@@ -207,7 +207,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <nav class="sidebar" id="sidebar" aria-label="Daftar isi">
   <div class="toc-title">Daftar Isi</div>
   <div class="toc" id="toc"></div>
-  <div class="sidebar-footer"><div class="sf-project">radian-skills</div><div class="sf-row"><span>Versi proyek</span><b>0.9.0</b></div><div class="sf-row"><span>Versi dokumen</span><b>0.9.0</b></div><div class="sf-row"><span>Dirender</span><b>2026-11-28 21:20</b></div></div>
+  <div class="sidebar-footer"><div class="sf-project">radian-skills</div><div class="sf-row"><span>Versi proyek</span><b>0.10.0</b></div><div class="sf-row"><span>Versi dokumen</span><b>0.10.0</b></div><div class="sf-row"><span>Dirender</span><b>2026-11-28 21:31</b></div></div>
 </nav>
 <div class="backdrop" id="backdrop"></div>
 <main class="main" id="content">
@@ -223,7 +223,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tbody>
 <tr>
 <td>Version</td>
-<td>0.9.0</td>
+<td>0.10.0</td>
 </tr>
 <tr>
 <td>Diperbarui</td>
@@ -251,7 +251,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Skill eksternal (vendor)</td>
-<td>4</td>
+<td>9</td>
 </tr>
 <tr>
 <td>Skill dari upstream</td>
@@ -741,7 +741,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.1.0 · active</td>
+<td>2.2.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
@@ -3267,11 +3267,46 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td>Helps users discover and install agent skills when they ask questions like "how do I do X", "find a skill for X", "is there a skill that can...", or express int</td>
 </tr>
 <tr>
-<td><code>stitch</code></td>
-<td>lokal ~/.agents/skills/stitch; asal tidak cocok dengan repo resmi google-labs-code/stitch-skills (Apache-2.0, skill stitch::*). Ganti dengan skill resmi atau hapus.</td>
+<td><code>stitch::code-to-design</code></td>
+<td>https://github.com/google-labs-code/stitch-skills</td>
 <td>-</td>
-<td>TIDAK DIKETAHUI</td>
-<td>Use when the user invokes /stitch, turns an existing app or codebase into Stitch designs, captures or uploads screens, generates screens or variants, edits scre</td>
+<td>Apache-2.0 (LICENSE di root repo google-labs-code/stitch-skills, dicek 2026-11-28)</td>
+<td>Convert frontend code (Vite, React, Angular, Vue, etc.) to a Stitch Design by chaining static HTML extraction, design system extraction, and file upload. **ALWA</td>
+</tr>
+<tr>
+<td><code>stitch::extract-design-md</code></td>
+<td>https://github.com/google-labs-code/stitch-skills</td>
+<td>-</td>
+<td>Apache-2.0 (LICENSE di root repo google-labs-code/stitch-skills, dicek 2026-11-28)</td>
+<td>Extract a comprehensive design system (DESIGN.md) directly from frontend source code — React, Vue, Svelte, Angular, plain HTML/CSS, or any web framework. Analyz</td>
+</tr>
+<tr>
+<td><code>stitch::extract-static-html</code></td>
+<td>https://github.com/google-labs-code/stitch-skills</td>
+<td>-</td>
+<td>Apache-2.0 (LICENSE di root repo google-labs-code/stitch-skills, dicek 2026-11-28)</td>
+<td>Extract self-contained static HTML from a built web application or React components by inlining CSS and images. Use this skill whenever you need to capture a sp</td>
+</tr>
+<tr>
+<td><code>stitch::generate-design</code></td>
+<td>https://github.com/google-labs-code/stitch-skills</td>
+<td>-</td>
+<td>Apache-2.0 (LICENSE di root repo google-labs-code/stitch-skills, dicek 2026-11-28)</td>
+<td>Generate new screens from text prompts or images, edit existing screens with prompts and design system tokens, and generate design variants using Stitch MCP. In</td>
+</tr>
+<tr>
+<td><code>stitch::manage-design-system</code></td>
+<td>https://github.com/google-labs-code/stitch-skills</td>
+<td>-</td>
+<td>Apache-2.0 (LICENSE di root repo google-labs-code/stitch-skills, dicek 2026-11-28)</td>
+<td>Manage design systems in Stitch using MCP tools. Includes retrieval of assets, creating/updating design systems in Stitch, and applying them to screens.</td>
+</tr>
+<tr>
+<td><code>stitch::upload-to-stitch</code></td>
+<td>https://github.com/google-labs-code/stitch-skills</td>
+<td>-</td>
+<td>Apache-2.0 (LICENSE di root repo google-labs-code/stitch-skills, dicek 2026-11-28)</td>
+<td>Upload local assets (images, mockups, extracted HTML, design markdown) to a Stitch project. ALWAYS use this skill when you need to upload visual assets, HTML pa</td>
 </tr>
 <tr>
 <td><code>web-design-guidelines</code></td>
@@ -4223,7 +4258,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tbody>
 </table>
   </article>
-  <footer class="doc-footer">Proyek: radian-skills v0.9.0 · Dokumen v0.9.0 · Sumber: index.md · Dirender 2026-11-28 21:20 · doc-html-render 1.2.0</footer>
+  <footer class="doc-footer">Proyek: radian-skills v0.10.0 · Dokumen v0.10.0 · Sumber: index.md · Dirender 2026-11-28 21:31 · doc-html-render 1.2.0</footer>
 </main>
 <script>/* skills-check: ignore[SEC-SVG-SCRIPT] interaksi viewer (TOC, tema, font, fullscreen, print) */
 (function () {

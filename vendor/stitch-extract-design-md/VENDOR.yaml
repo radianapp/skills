@@ -1,0 +1,9 @@
+# Skill eksternal. Jangan edit isi folder ini; perubahan organisasi ditulis sebagai overlay/skill sendiri.
+name: stitch-extract-design-md
+source: "https://github.com/google-labs-code/stitch-skills"
+subdir: "plugins/stitch-design/skills/extract-design-md"
+ref: ""
+commit: "c78718b7f0515a201daf495753bc31e096b4c463"
+license: "Apache-2.0 (LICENSE di root repo google-labs-code/stitch-skills, dicek 2026-11-28)"
+imported: "2026-11-28"
+sha256: "c73c5205a229590233fc32b279e0171381ad791a52cc812ed91bf3d78b7c3575"

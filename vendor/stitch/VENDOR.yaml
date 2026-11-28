@@ -1,9 +1,0 @@
-# Skill eksternal. Jangan edit isi folder ini; perubahan organisasi ditulis sebagai overlay/skill sendiri.
-name: stitch
-source: "lokal ~/.agents/skills/stitch; asal tidak cocok dengan repo resmi google-labs-code/stitch-skills (Apache-2.0, skill stitch::*). Ganti dengan skill resmi atau hapus."
-subdir: ""
-ref: ""
-commit: ""
-license: "TIDAK DIKETAHUI"
-imported: "2026-11-28"
-sha256: "68f32230f4fd25a7ea63acebf6b22e348c089878931e9a42b96f8e84879193ac"

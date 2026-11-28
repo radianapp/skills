@@ -3,6 +3,18 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/) dan versi repo mengikuti SemVer.
 Versi tiap skill dicatat di `metadata.version` masing-masing skill.
 
+## [0.10.0] - 2026-11-28
+
+### Added
+- `skill wireframe <spec.md>`: renderer HTML low-fi satu berkas dari spesifikasi `design-wireframe-spec` (satu frame per state; tanpa dependensi).
+- Vendor resmi `google-labs-code/stitch-skills` (Apache-2.0): stitch-generate-design, -manage-design-system, -extract-design-md, -upload-to-stitch, -code-to-design, -extract-static-html.
+
+### Removed
+- Vendor `stitch` lokal (lisensi dan asal tidak diketahui), diganti enam skill resmi di atas.
+
+### Changed
+- `design-wireframe-spec` 2.2.0: menyebut jalur `skill wireframe` tanpa alat desain.
+
 ## [0.9.0] - 2026-11-28
 
 ### Added

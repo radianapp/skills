@@ -407,6 +407,11 @@ def cmd_ui(args, _cfg) -> int:
     return skill_ui.serve(args.port, not args.no_browser)
 
 
+def cmd_wireframe(args, _cfg) -> int:
+    import wireframe_render
+    return wireframe_render.main([args.spec, *(["-o", args.out] if args.out else [])])
+
+
 def cmd_render(args, _cfg) -> int:
     renderer = skills_repo.renderer()
     if not renderer:
@@ -443,7 +448,7 @@ def cmd_home(args, _cfg) -> int:
 
 
 TOOLING = ["scripts/skill_cli.py", "scripts/skills_repo.py", "scripts/skills_catalog.py", "scripts/skills_check.py",
-           "scripts/skills_vendor.py", "scripts/install_skills.py", "scripts/skill_ui.py", "scripts/skill_ui_static/index.html", "skill.ps1", "skill.cmd", "skill.sh",
+           "scripts/skills_vendor.py", "scripts/install_skills.py", "scripts/skill_ui.py", "scripts/wireframe_render.py", "scripts/skill_ui_static/index.html", "skill.ps1", "skill.cmd", "skill.sh",
            "schemas/package.schema.json", "schemas/role.schema.json", "schemas/catalog.schema.json",
            "taxonomy.yaml", ".github/workflows/skills-ci.yml"]
 
@@ -668,6 +673,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("ui", cmd_ui, "Skill Manager lokal (web)")
     sp.add_argument("--port", type=int, default=8765)
     sp.add_argument("--no-browser", action="store_true")
+    sp = add("wireframe", cmd_wireframe, "spesifikasi wireframe → HTML low-fi")
+    sp.add_argument("spec")
+    sp.add_argument("-o", "--out")
     add("render", cmd_render, "Markdown → HTML").add_argument("files", nargs="+")
     sp = add("hooks", cmd_hooks, "pasang git hook")
     sp.add_argument("action", choices=["install"])

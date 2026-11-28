@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.9.0 |
+| Version | 0.10.0 |
 | Diperbarui | 2026-11-28 |
 | Sumber | Dibuat otomatis oleh `scripts/skills_catalog.py build`. Jangan diedit manual. |
 
@@ -13,7 +13,7 @@ Katalog ini menjelaskan semua skill: apa yang bisa dikerjakan, cara memakainya, 
 | Item | Jumlah |
 |---|---|
 | Skill aktif (repo) | 45 |
-| Skill eksternal (vendor) | 4 |
+| Skill eksternal (vendor) | 9 |
 | Skill dari upstream | 0 |
 | Paket kerja | 2 |
 | Role agen | 11 |
@@ -170,7 +170,7 @@ Wireframe, UX, UI spec.
 | Output | docs/wireframe/&lt;screen&gt;.md, render HTML, opsional &lt;screen&gt;.mockup.html, dan handoff |
 | Sebelumnya / berikutnya | `product-user-story` / `arch-design`, `dev-ai-assisted-workflow`, `tool-figcraft` |
 | Tag | `wireframe` `prototype` `ui-spec` `ux` `screen-states` `mockup` |
-| Versi · status | 2.1.0 · active |
+| Versi · status | 2.2.0 · active |
 | Verifikasi | statis lulus · evals 4/4 (2026-11-28) |
 | Lokasi | [skills/design-wireframe-spec/SKILL.md](skills/design-wireframe-spec/SKILL.md) |
 
@@ -970,7 +970,12 @@ Skill tentang skill, agen, prompt, dan biaya AI.
 |---|---|---|---|---|
 | `baseline-ui` | https://github.com/ibelick/ui-skills (impor dari salinan lokal ~/.agents/skills) | - | MIT (file LICENSE di root repo, dicek 2026-11-28) | Quickly deslop UI code by fixing spacing, hierarchy, typography, and small layout issues. Use when the interface needs a fast cleanup or polish pass. |
 | `find-skills` | https://github.com/vercel-labs/skills (impor dari salinan lokal ~/.agents/skills) | - | MIT (README dan LICENSE repo, dicek 2026-11-28) | Helps users discover and install agent skills when they ask questions like "how do I do X", "find a skill for X", "is there a skill that can...", or express int |
-| `stitch` | lokal ~/.agents/skills/stitch; asal tidak cocok dengan repo resmi google-labs-code/stitch-skills (Apache-2.0, skill stitch::*). Ganti dengan skill resmi atau hapus. | - | TIDAK DIKETAHUI | Use when the user invokes /stitch, turns an existing app or codebase into Stitch designs, captures or uploads screens, generates screens or variants, edits scre |
+| `stitch::code-to-design` | https://github.com/google-labs-code/stitch-skills | - | Apache-2.0 (LICENSE di root repo google-labs-code/stitch-skills, dicek 2026-11-28) | Convert frontend code (Vite, React, Angular, Vue, etc.) to a Stitch Design by chaining static HTML extraction, design system extraction, and file upload. **ALWA |
+| `stitch::extract-design-md` | https://github.com/google-labs-code/stitch-skills | - | Apache-2.0 (LICENSE di root repo google-labs-code/stitch-skills, dicek 2026-11-28) | Extract a comprehensive design system (DESIGN.md) directly from frontend source code — React, Vue, Svelte, Angular, plain HTML/CSS, or any web framework. Analyz |
+| `stitch::extract-static-html` | https://github.com/google-labs-code/stitch-skills | - | Apache-2.0 (LICENSE di root repo google-labs-code/stitch-skills, dicek 2026-11-28) | Extract self-contained static HTML from a built web application or React components by inlining CSS and images. Use this skill whenever you need to capture a sp |
+| `stitch::generate-design` | https://github.com/google-labs-code/stitch-skills | - | Apache-2.0 (LICENSE di root repo google-labs-code/stitch-skills, dicek 2026-11-28) | Generate new screens from text prompts or images, edit existing screens with prompts and design system tokens, and generate design variants using Stitch MCP. In |
+| `stitch::manage-design-system` | https://github.com/google-labs-code/stitch-skills | - | Apache-2.0 (LICENSE di root repo google-labs-code/stitch-skills, dicek 2026-11-28) | Manage design systems in Stitch using MCP tools. Includes retrieval of assets, creating/updating design systems in Stitch, and applying them to screens. |
+| `stitch::upload-to-stitch` | https://github.com/google-labs-code/stitch-skills | - | Apache-2.0 (LICENSE di root repo google-labs-code/stitch-skills, dicek 2026-11-28) | Upload local assets (images, mockups, extracted HTML, design markdown) to a Stitch project. ALWAYS use this skill when you need to upload visual assets, HTML pa |
 | `web-design-guidelines` | https://github.com/vercel-labs/agent-skills (impor dari salinan lokal ~/.agents/skills) | - | MIT (dinyatakan di README repo, dicek 2026-11-28; file LICENSE tidak terlihat) | Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site  |
 
 ## 18. Skill Direncanakan

@@ -10,7 +10,7 @@ description: >-
   screen", atau sebelum coding layar yang kompleks atau berisiko membingungkan.
   Bukan untuk desain visual final, design system baru, atau implementasi kode.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   status: active
   domain: design
   type: process
@@ -80,6 +80,7 @@ Mockup memakai nama `.mockup.html` agar tidak bertabrakan dengan HTML hasil rend
 dokumen spec. Sketsa SVG mengikuti aturan ilustrasi di skill `doc-html-render`.
 Bila layar perlu digambar di aplikasi desain (mis. FigCraft), pakai `tool-figcraft`: spesifikasi
 tetap sumber kebenaran dan gambar hanya turunannya, dicatat di bagian "Jembatan desain".
+Tanpa alat desain, `skill wireframe docs/wireframe/<layar>.md` membuat HTML low-fi satu berkas (satu frame per state) langsung dari tabel Key Elements dan States; pakai ini untuk tinjauan cepat, bukan sebagai desain akhir.
 
 ### 4. Periksa
 
@@ -151,7 +152,7 @@ wireframe_handoff:
 <Tautan sketsa SVG atau mockup HTML, atau `_N/A_`.>
 
 ### Jembatan desain (opsional)
-<Bila layar digambar di alat desain (mis. FigCraft lewat `tool-figcraft`): path berkas desain, nama frame per state, tautan ekspor. Spesifikasi ini tetap sumber kebenaran; bila berbeda dengan gambar, ubah spesifikasi dulu lalu gambar ulang. Atau `_N/A_`.>
+<Bila layar digambar di alat desain (mis. FigCraft lewat `tool-figcraft`): path berkas desain, nama frame per state, tautan ekspor. Spesifikasi ini tetap sumber kebenaran; bila berbeda dengan gambar, ubah spesifikasi dulu lalu gambar ulang. Atau jalur tanpa alat: `skill wireframe` menghasilkan `<layar>.wireframe.html`. Atau `_N/A_`.>
 
 ## 8. Out of Scope
 - 

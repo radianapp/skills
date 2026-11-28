@@ -1,0 +1,9 @@
+# Skill eksternal. Jangan edit isi folder ini; perubahan organisasi ditulis sebagai overlay/skill sendiri.
+name: stitch-upload-to-stitch
+source: "https://github.com/google-labs-code/stitch-skills"
+subdir: "plugins/stitch-design/skills/upload-to-stitch"
+ref: ""
+commit: "c78718b7f0515a201daf495753bc31e096b4c463"
+license: "Apache-2.0 (LICENSE di root repo google-labs-code/stitch-skills, dicek 2026-11-28)"
+imported: "2026-11-28"
+sha256: "02fd143b5ef535ce42a8ac36cf07816350a62fc695156d15f16cf62e9d84850a"

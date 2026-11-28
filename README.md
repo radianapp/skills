@@ -41,6 +41,7 @@ skill restore <nama>
 skill vendor add <path|url-git>      # impor skill pihak ketiga (dipindai dulu)
 skill find <kata>                    # cari di katalog lokal + ekosistem skills.sh
 skill eval <nama>                    # jalankan test case (claude plugin eval)
+skill wireframe docs/wireframe/x.md    # spesifikasi wireframe → HTML low-fi
 skill ui                             # Skill Manager lokal di browser (lihat bagian di bawah)
 skill hooks install                  # git hook: validasi sebelum commit, sync setelah pull
 skill home --apply                   # set SKILLS_HOME agar AI di project lain menemukan CLI ini

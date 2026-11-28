@@ -1,0 +1,9 @@
+# Skill eksternal. Jangan edit isi folder ini; perubahan organisasi ditulis sebagai overlay/skill sendiri.
+name: stitch-code-to-design
+source: "https://github.com/google-labs-code/stitch-skills"
+subdir: "plugins/stitch-design/skills/code-to-design"
+ref: ""
+commit: "c78718b7f0515a201daf495753bc31e096b4c463"
+license: "Apache-2.0 (LICENSE di root repo google-labs-code/stitch-skills, dicek 2026-11-28)"
+imported: "2026-11-28"
+sha256: "712f46377fc87da5836bf230acd607923ad598791c609766b58dd9b8db00eef7"

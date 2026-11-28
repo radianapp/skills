@@ -1,0 +1,9 @@
+# Skill eksternal. Jangan edit isi folder ini; perubahan organisasi ditulis sebagai overlay/skill sendiri.
+name: stitch-extract-static-html
+source: "https://github.com/google-labs-code/stitch-skills"
+subdir: "plugins/stitch-design/skills/extract-static-html"
+ref: ""
+commit: "c78718b7f0515a201daf495753bc31e096b4c463"
+license: "Apache-2.0 (LICENSE di root repo google-labs-code/stitch-skills, dicek 2026-11-28)"
+imported: "2026-11-28"
+sha256: "4169750e907386328fd61858de290f10d63d806b3a65cdb90942adde4dca79a3"
