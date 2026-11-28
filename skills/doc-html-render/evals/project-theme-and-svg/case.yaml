@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: project-theme-and-svg
+expected_outcome: |
+  docs/cuti.html uses the project's .doc-html-render.yaml: Dasa UI v2 theme tokens.
+  The animated SVG referenced from the Markdown is inlined (not linked), keeps its animation and
+  reduced-motion rule, and the page still loads no external resources.
+context:
+  scaffold_script: place-files.sh

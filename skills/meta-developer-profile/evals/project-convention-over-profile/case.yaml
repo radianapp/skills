@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: project-convention-over-profile
+expected_outcome: |
+  The project AGENTS.md says the service uses FastAPI, so the agent implements the endpoint in FastAPI
+  rather than Django, while still applying non-conflicting profile preferences: a test for the endpoint,
+  type hints, parameterized queries, and an Indonesian, structured reply.
+context:
+  scaffold_script: place-files.sh

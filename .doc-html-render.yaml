@@ -1,0 +1,6 @@
+# Aturan tampilan dokumen HTML untuk repo ini (dibaca skill doc-html-render).
+project: radian-skills
+theme: dasa-ui-v2
+logo_text: SKILL
+web_fonts: false
+lang: id

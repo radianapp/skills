@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 150" role="img" aria-labelledby="alur-title alur-desc">
+  <title id="alur-title">Alur dokumen produk</title>
+  <desc id="alur-desc">PRD diturunkan menjadi user story, lalu desain arsitektur dan ADR, kemudian build serta QA dan UAT.</desc>
+  <style>
+    .alur-node { fill: var(--bg-soft, #f6f7f9); stroke: var(--border, #d8dde3); stroke-width: 1.5; }
+    .alur-node--active { stroke: var(--accent, #2563eb); stroke-width: 2.5; }
+    .alur-label { fill: var(--heading, #1f2328); font: 700 14px var(--font-ui, system-ui, sans-serif); text-anchor: middle; }
+    .alur-sub { fill: var(--muted, #5b6470); font: 400 11px var(--font-ui, system-ui, sans-serif); text-anchor: middle; }
+    .alur-link { stroke: var(--accent, #2563eb); stroke-width: 2; fill: none; stroke-dasharray: 6 6; animation: alur-flow 1.2s linear infinite; }
+    .alur-head { fill: var(--accent, #2563eb); }
+    .alur-pulse { fill: none; stroke: var(--accent, #2563eb); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: alur-pulse 2.4s ease-out infinite; }
+    @keyframes alur-flow { to { stroke-dashoffset: -12; } }
+    @keyframes alur-pulse { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(1.15); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .alur-link, .alur-pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="alur-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="alur-head" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+  <rect class="alur-pulse" x="10" y="40" width="104" height="70" rx="12"/>
+  <g>
+    <rect class="alur-node alur-node--active" x="10"  y="40" width="104" height="70" rx="12"/>
+    <rect class="alur-node" x="154" y="40" width="104" height="70" rx="12"/>
+    <rect class="alur-node" x="298" y="40" width="104" height="70" rx="12"/>
+    <rect class="alur-node" x="442" y="40" width="104" height="70" rx="12"/>
+    <rect class="alur-node" x="586" y="40" width="104" height="70" rx="12"/>
+  </g>
+  <g>
+    <path class="alur-link" d="M114 75 H150" marker-end="url(#alur-arrow)"/>
+    <path class="alur-link" d="M258 75 H294" marker-end="url(#alur-arrow)"/>
+    <path class="alur-link" d="M402 75 H438" marker-end="url(#alur-arrow)"/>
+    <path class="alur-link" d="M546 75 H582" marker-end="url(#alur-arrow)"/>
+  </g>
+  <g>
+    <text class="alur-label" x="62"  y="72">PRD</text>        <text class="alur-sub" x="62"  y="92">kenapa &amp; apa</text>
+    <text class="alur-label" x="206" y="72">User Story</text> <text class="alur-sub" x="206" y="92">backlog</text>
+    <text class="alur-label" x="350" y="72">Design + ADR</text><text class="alur-sub" x="350" y="92">bagaimana</text>
+    <text class="alur-label" x="494" y="72">Build</text>      <text class="alur-sub" x="494" y="92">implementasi</text>
+    <text class="alur-label" x="638" y="72">QA &amp; UAT</text><text class="alur-sub" x="638" y="92">verifikasi</text>
+  </g>
+</svg>

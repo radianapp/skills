@@ -1,0 +1,2210 @@
+{
+  "generated": "20261128-0440",
+  "agents": [
+    {
+      "agent": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills",
+      "dirs": [
+        "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills"
+      ],
+      "detected": true,
+      "ok": [],
+      "outdated": [],
+      "missing": [
+        "arch-adr",
+        "arch-design",
+        "design-wireframe-spec",
+        "doc-html-render",
+        "meta-developer-profile",
+        "ops-deploy-vps",
+        "product-prd",
+        "product-roadmap",
+        "product-user-story",
+        "stack-celery",
+        "stack-django",
+        "stack-django-cotton",
+        "stack-drf",
+        "stack-htmx",
+        "stack-minio",
+        "stack-picocss",
+        "stack-postgresql",
+        "stack-rdp-ui",
+        "tool-rakit",
+        "tool-rakit-ask-human",
+        "tool-rakit-claim-ticket",
+        "tool-rakit-new-task",
+        "tool-rakit-release",
+        "tool-rakit-status",
+        "tool-rakit-sync-progress",
+        "tool-rakit-uat",
+        "tool-rakit-verify"
+      ],
+      "legacy": [
+        "01-prd",
+        "02-user-story",
+        "03-roadmap",
+        "04-wireframe",
+        "05-architecture-dan-adr",
+        "06-development-ai-assisted",
+        "07-dokumentasi-modul",
+        "08-test-uat-release",
+        "09-quality-gate-checklist",
+        "10-strategi-tooling-ai-token",
+        "Celery",
+        "DRF",
+        "Django",
+        "Django-Cotton",
+        "HTMX",
+        "MinIO",
+        "PicoCSS",
+        "PostgreSQL",
+        "RDP-UI",
+        "STATUS",
+        "VPS-Deploy",
+        "aboutme",
+        "adr-baru",
+        "alpine-js",
+        "api-documentation",
+        "baseline-ui",
+        "context7-mcp",
+        "dasa-ui",
+        "django-pecah-file-gemuk",
+        "find-skills",
+        "flutter",
+        "graphify",
+        "pola-kode-senior",
+        "prd-baru",
+        "pytest-django",
+        "rakit",
+        "rakit-adr",
+        "rakit-ask-human",
+        "rakit-claim-ticket",
+        "rakit-db-design",
+        "rakit-new-task",
+        "rakit-prd",
+        "rakit-proto",
+        "rakit-release",
+        "rakit-status",
+        "rakit-sync-progress",
+        "rakit-uat",
+        "rakit-user-story",
+        "rakit-verify",
+        "rdp-security",
+        "rdp-tooling",
+        "roadmap-update",
+        "stitch",
+        "user-story",
+        "versioning",
+        "web-design-guidelines",
+        "wireframe-spec"
+      ],
+      "duplicates": [],
+      "broken": [],
+      "others": []
+    }
+  ],
+  "skills": [
+    {
+      "name": "01-prd",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/01-prd",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "02-user-story",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/02-user-story",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "03-roadmap",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/03-roadmap",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "04-wireframe",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/04-wireframe",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "05-architecture-dan-adr",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/05-architecture-dan-adr",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "06-development-ai-assisted",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/06-development-ai-assisted",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "07-dokumentasi-modul",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/07-dokumentasi-modul",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "08-test-uat-release",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/08-test-uat-release",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "09-quality-gate-checklist",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/09-quality-gate-checklist",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "10-strategi-tooling-ai-token",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/10-strategi-tooling-ai-token",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "Celery",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/Celery",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "name": "DRF",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/DRF",
+      "version": "1.1.0",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "Django",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/Django",
+      "version": "1.1.1",
+      "files": 1,
+      "scripts": [],
+      "domains": [
+        "cdn.jsdelivr.net",
+        "unpkg.com"
+      ]
+    },
+    {
+      "name": "Django-Cotton",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/Django-Cotton",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": [
+        "cdn.jsdelivr.net",
+        "cdn.radian.web.id",
+        "unpkg.com"
+      ]
+    },
+    {
+      "name": "HTMX",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/HTMX",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": [
+        "unpkg.com"
+      ]
+    },
+    {
+      "name": "MinIO",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/MinIO",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": [
+        "dl.min.io",
+        "localhost",
+        "minio",
+        "minio.internal"
+      ]
+    },
+    {
+      "name": "PicoCSS",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/PicoCSS",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": [
+        "cdn.jsdelivr.net",
+        "cdn.radian.web.id"
+      ]
+    },
+    {
+      "name": "PostgreSQL",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/PostgreSQL",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "RDP-UI",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/RDP-UI",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": [
+        "cdn.jsdelivr.net",
+        "cdn.radian.web.id",
+        "unpkg.com"
+      ]
+    },
+    {
+      "name": "STATUS",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/STATUS",
+      "version": "",
+      "files": 2,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "VPS-Deploy",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/VPS-Deploy",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": [
+        "astral.sh",
+        "django",
+        "github.com",
+        "kenalapp",
+        "localhost",
+        "rdp"
+      ]
+    },
+    {
+      "name": "aboutme",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/aboutme",
+      "version": "1.0.0",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "adr-baru",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/adr-baru",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "alpine-js",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/alpine-js",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "api-documentation",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/api-documentation",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "baseline-ui",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/baseline-ui",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": [
+        "base-ui.com"
+      ]
+    },
+    {
+      "name": "context7-mcp",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/context7-mcp",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "dasa-ui",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/dasa-ui",
+      "version": "1.0.0",
+      "files": 1,
+      "scripts": [],
+      "domains": [
+        "ui.dasa.my.id"
+      ]
+    },
+    {
+      "name": "django-pecah-file-gemuk",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/django-pecah-file-gemuk",
+      "version": "1.2.0",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "find-skills",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/find-skills",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": [
+        "skills.sh"
+      ]
+    },
+    {
+      "name": "flutter",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/flutter",
+      "version": "1.0.0",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "graphify",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/graphify",
+      "version": "",
+      "files": 10,
+      "scripts": [],
+      "domains": [
+        "github.com"
+      ]
+    },
+    {
+      "name": "pola-kode-senior",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/pola-kode-senior",
+      "version": "1.0.0",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "prd-baru",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/prd-baru",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "pytest-django",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/pytest-django",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "rakit",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/rakit",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "rakit-adr",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/rakit-adr",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "rakit-ask-human",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/rakit-ask-human",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "rakit-claim-ticket",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/rakit-claim-ticket",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "rakit-db-design",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/rakit-db-design",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "rakit-new-task",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/rakit-new-task",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "rakit-prd",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/rakit-prd",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "rakit-proto",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/rakit-proto",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "rakit-release",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/rakit-release",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "rakit-status",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/rakit-status",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "rakit-sync-progress",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/rakit-sync-progress",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "rakit-uat",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/rakit-uat",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "rakit-user-story",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/rakit-user-story",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "rakit-verify",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/rakit-verify",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "rdp-security",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/rdp-security",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "rdp-tooling",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/rdp-tooling",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "roadmap-update",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/roadmap-update",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "stitch",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/stitch",
+      "version": "",
+      "files": 18,
+      "scripts": [],
+      "domains": [
+        "localhost"
+      ]
+    },
+    {
+      "name": "user-story",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/user-story",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "versioning",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/versioning",
+      "version": "",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "web-design-guidelines",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/web-design-guidelines",
+      "version": "1.1.0",
+      "files": 2,
+      "scripts": [],
+      "domains": [
+        "github.com",
+        "raw.githubusercontent.com"
+      ]
+    },
+    {
+      "name": "wireframe-spec",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills/wireframe-spec",
+      "version": "1.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    }
+  ],
+  "findings": [
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "arch-adr",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "arch-design",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "design-wireframe-spec",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "doc-html-render",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "meta-developer-profile",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "ops-deploy-vps",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "product-prd",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "product-roadmap",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "product-user-story",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "stack-celery",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "stack-django",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "stack-django-cotton",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "stack-drf",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "stack-htmx",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "stack-minio",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "stack-picocss",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "stack-postgresql",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "stack-rdp-ui",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "tool-rakit",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "tool-rakit-ask-human",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "tool-rakit-claim-ticket",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "tool-rakit-new-task",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "tool-rakit-release",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "tool-rakit-status",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "tool-rakit-sync-progress",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "tool-rakit-uat",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "INS-MISSING",
+      "skill": "tool-rakit-verify",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "01-prd",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan product-prd",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "02-user-story",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan product-user-story",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "03-roadmap",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan product-roadmap",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "04-wireframe",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan design-wireframe-spec",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "05-architecture-dan-adr",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan arch-design, arch-adr",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "06-development-ai-assisted",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan dev-ai-assisted-workflow",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "07-dokumentasi-modul",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan doc-module",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "08-test-uat-release",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan qa-uat-release",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "09-quality-gate-checklist",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan qa-quality-gate",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "10-strategi-tooling-ai-token",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan meta-ai-token-strategy",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "Celery",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-celery",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "DRF",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-drf",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "Django",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-django",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "Django-Cotton",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-django-cotton",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "HTMX",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-htmx",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "MinIO",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-minio",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "PicoCSS",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-picocss",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "PostgreSQL",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-postgresql",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "RDP-UI",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-rdp-ui",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "STATUS",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan (lihat audit)",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "VPS-Deploy",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan ops-deploy-vps",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "aboutme",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan meta-developer-profile",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "adr-baru",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan arch-adr",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "alpine-js",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-alpinejs",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "api-documentation",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan doc-api",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "baseline-ui",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan vendor/baseline-ui",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "context7-mcp",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-context7",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "dasa-ui",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-dasa-ui",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "django-pecah-file-gemuk",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan dev-refactor-large-files",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "find-skills",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan vendor/find-skills",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "flutter",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-flutter",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "graphify",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-graphify",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "pola-kode-senior",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan dev-code-patterns",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "prd-baru",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan product-prd",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "pytest-django",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-pytest-django",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "rakit",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-rakit",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "rakit-adr",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan arch-adr",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "rakit-ask-human",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-rakit-ask-human",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "rakit-claim-ticket",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-rakit-claim-ticket",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "rakit-db-design",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan arch-design",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "rakit-new-task",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-rakit-new-task",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "rakit-prd",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan product-prd, tool-rakit",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "rakit-proto",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan design-wireframe-spec",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "rakit-release",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-rakit-release",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "rakit-status",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-rakit-status",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "rakit-sync-progress",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-rakit-sync-progress",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "rakit-uat",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-rakit-uat",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "rakit-user-story",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan product-user-story",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "rakit-verify",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-rakit-verify",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "rdp-security",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan sec-baseline",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "rdp-tooling",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan (lihat audit)",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "roadmap-update",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan product-roadmap",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "stitch",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-stitch",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "user-story",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan product-user-story",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "versioning",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan ops-release",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "web-design-guidelines",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan vendor/web-design-guidelines",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "INS-LEGACY",
+      "skill": "wireframe-spec",
+      "file": "",
+      "line": 0,
+      "message": "Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan design-wireframe-spec",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "01-prd",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'prd-baru' berbeda dengan nama folder '01-prd'",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "01-prd",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: fase, input, output, trigger, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NUMREF",
+      "skill": "01-prd",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Merujuk skill dengan nomor; rujuk dengan nama",
+      "snippet": "# Skill 01 — PRD (Product Requirement Document) Generator"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "02-user-story",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'user-story' berbeda dengan nama folder '02-user-story'",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "02-user-story",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: fase, input, output, trigger, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NUMREF",
+      "skill": "02-user-story",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Merujuk skill dengan nomor; rujuk dengan nama",
+      "snippet": "# Skill 02 — User Story Generator"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "03-roadmap",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'roadmap-update' berbeda dengan nama folder '03-roadmap'",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "03-roadmap",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: catatan_eksekusi, fase, output, trigger, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NUMREF",
+      "skill": "03-roadmap",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Merujuk skill dengan nomor; rujuk dengan nama",
+      "snippet": "# Skill 03 — Roadmap Updater"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "04-wireframe",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'wireframe-spec' berbeda dengan nama folder '04-wireframe'",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "04-wireframe",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: fase, input, output, trigger, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NUMREF",
+      "skill": "04-wireframe",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Merujuk skill dengan nomor; rujuk dengan nama",
+      "snippet": "# Skill 04 — Wireframe Spec Generator"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "05-architecture-dan-adr",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'architecture-dan-adr' berbeda dengan nama folder '05-architecture-dan-adr'",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "05-architecture-dan-adr",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: fase, input_adr, output_adr, trigger, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NUMREF",
+      "skill": "05-architecture-dan-adr",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Merujuk skill dengan nomor; rujuk dengan nama",
+      "snippet": "# Skill 05 — Architecture Design & ADR (Architecture Decision Record)"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "06-development-ai-assisted",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'development-ai-assisted' berbeda dengan nama folder '06-development-ai-assisted'",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-DESC",
+      "skill": "06-development-ai-assisted",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "description mengandung < atau >",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "06-development-ai-assisted",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: fase, trigger, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NUMREF",
+      "skill": "06-development-ai-assisted",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Merujuk skill dengan nomor; rujuk dengan nama",
+      "snippet": "# Skill 06 — Development AI-Assisted (Coding & Debug Harian)"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "07-dokumentasi-modul",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'dokumentasi-modul' berbeda dengan nama folder '07-dokumentasi-modul'",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "07-dokumentasi-modul",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: fase, output, trigger, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NUMREF",
+      "skill": "07-dokumentasi-modul",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Merujuk skill dengan nomor; rujuk dengan nama",
+      "snippet": "# Skill 07 — Dokumentasi Modul (`docs/modules/`)"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "08-test-uat-release",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'test-uat-release' berbeda dengan nama folder '08-test-uat-release'",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-DESC",
+      "skill": "08-test-uat-release",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "description terlalu pendek untuk memicu skill dengan tepat",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "08-test-uat-release",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: fase, trigger, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NUMREF",
+      "skill": "08-test-uat-release",
+      "file": "SKILL.md",
+      "line": 2,
+      "message": "Merujuk skill dengan nomor; rujuk dengan nama",
+      "snippet": "# Skill 08 — Test Plan, UAT, & Release Notes"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "09-quality-gate-checklist",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'quality-gate-checklist' berbeda dengan nama folder '09-quality-gate-checklist'",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-DESC",
+      "skill": "09-quality-gate-checklist",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "description terlalu pendek untuk memicu skill dengan tepat",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "09-quality-gate-checklist",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: fase, trigger, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NUMREF",
+      "skill": "09-quality-gate-checklist",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Merujuk skill dengan nomor; rujuk dengan nama",
+      "snippet": "# Skill 09 — Quality Gate & Checklist Kualitas"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "10-strategi-tooling-ai-token",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'strategi-tooling-ai-token' berbeda dengan nama folder '10-strategi-tooling-ai-token'",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-DESC",
+      "skill": "10-strategi-tooling-ai-token",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "description terlalu pendek untuk memicu skill dengan tepat",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "10-strategi-tooling-ai-token",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: fase, trigger, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NUMREF",
+      "skill": "10-strategi-tooling-ai-token",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Merujuk skill dengan nomor; rujuk dengan nama",
+      "snippet": "# Skill 10 — Strategi Tooling AI Berlapis & Efisiensi Token"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "Celery",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'celery' berbeda dengan nama folder 'Celery'",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-DESC",
+      "skill": "Celery",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "description kosong: agen tidak tahu kapan memakai skill",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "Celery",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: stack, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-LONG",
+      "skill": "Celery",
+      "file": "SKILL.md",
+      "line": 0,
+      "message": "Isi 555 baris; pindahkan detail ke references/",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "DRF",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'drf' berbeda dengan nama folder 'DRF'",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "DRF",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: stack, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-LONG",
+      "skill": "DRF",
+      "file": "SKILL.md",
+      "line": 0,
+      "message": "Isi 640 baris; pindahkan detail ke references/",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "Django",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'django' berbeda dengan nama folder 'Django'",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-DESC",
+      "skill": "Django",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "description kosong: agen tidak tahu kapan memakai skill",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "Django",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: stack, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-LONG",
+      "skill": "Django",
+      "file": "SKILL.md",
+      "line": 0,
+      "message": "Isi 781 baris; pindahkan detail ke references/",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "Django-Cotton",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'django-cotton' berbeda dengan nama folder 'Django-Cotton'",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-DESC",
+      "skill": "Django-Cotton",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "description kosong: agen tidak tahu kapan memakai skill",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "Django-Cotton",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: stack, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-LONG",
+      "skill": "Django-Cotton",
+      "file": "SKILL.md",
+      "line": 0,
+      "message": "Isi 751 baris; pindahkan detail ke references/",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "HTMX",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'htmx' berbeda dengan nama folder 'HTMX'",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-DESC",
+      "skill": "HTMX",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "description kosong: agen tidak tahu kapan memakai skill",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "HTMX",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: stack, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-LONG",
+      "skill": "HTMX",
+      "file": "SKILL.md",
+      "line": 0,
+      "message": "Isi 629 baris; pindahkan detail ke references/",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "MinIO",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'minio' berbeda dengan nama folder 'MinIO'",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-DESC",
+      "skill": "MinIO",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "description kosong: agen tidak tahu kapan memakai skill",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "MinIO",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: stack, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-LONG",
+      "skill": "MinIO",
+      "file": "SKILL.md",
+      "line": 0,
+      "message": "Isi 534 baris; pindahkan detail ke references/",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "PicoCSS",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'picocss' berbeda dengan nama folder 'PicoCSS'",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-DESC",
+      "skill": "PicoCSS",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "description kosong: agen tidak tahu kapan memakai skill",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "PicoCSS",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: stack, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-LONG",
+      "skill": "PicoCSS",
+      "file": "SKILL.md",
+      "line": 0,
+      "message": "Isi 870 baris; pindahkan detail ke references/",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "PostgreSQL",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'postgresql' berbeda dengan nama folder 'PostgreSQL'",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-DESC",
+      "skill": "PostgreSQL",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "description kosong: agen tidak tahu kapan memakai skill",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "PostgreSQL",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: stack, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-LONG",
+      "skill": "PostgreSQL",
+      "file": "SKILL.md",
+      "line": 0,
+      "message": "Isi 714 baris; pindahkan detail ke references/",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "RDP-UI",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'rdp-ui' berbeda dengan nama folder 'RDP-UI'",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-DESC",
+      "skill": "RDP-UI",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "description kosong: agen tidak tahu kapan memakai skill",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "RDP-UI",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: stack, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-LONG",
+      "skill": "RDP-UI",
+      "file": "SKILL.md",
+      "line": 0,
+      "message": "Isi 776 baris; pindahkan detail ke references/",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "STATUS",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'status-tracker' berbeda dengan nama folder 'STATUS'",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "VPS-Deploy",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'vps-deploy' berbeda dengan nama folder 'VPS-Deploy'",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-DESC",
+      "skill": "VPS-Deploy",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "description kosong: agen tidak tahu kapan memakai skill",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "VPS-Deploy",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: stack, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-LONG",
+      "skill": "VPS-Deploy",
+      "file": "SKILL.md",
+      "line": 0,
+      "message": "Isi 798 baris; pindahkan detail ke references/",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "SEC-PRIVILEGE",
+      "skill": "VPS-Deploy",
+      "file": "SKILL.md",
+      "line": 30,
+      "message": "Butuh hak akses tinggi atau izin file terlalu longgar (23 baris: 30, 33, 42, 43, 44, 47, 73, 129, 130, 131, 132, 135 ...)",
+      "snippet": "sudo apt update && sudo apt upgrade -y"
+    },
+    {
+      "severity": "HIGH",
+      "rule": "SEC-PIPE-SHELL",
+      "skill": "VPS-Deploy",
+      "file": "SKILL.md",
+      "line": 38,
+      "message": "Mengunduh lalu langsung menjalankan script dari internet",
+      "snippet": "curl -LsSf https://astral.sh/uv/install.sh | sh"
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "aboutme",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'developer-profile' berbeda dengan nama folder 'aboutme'",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "aboutme",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: always_loaded, architecture, author, category, documentation, language, last_updated, primary_stack, priority, role, tags, title, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "adr-baru",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: argument-hint, disable-model-invocation, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "dasa-ui",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-DESC",
+      "skill": "django-pecah-file-gemuk",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "description mengandung < atau >",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "django-pecah-file-gemuk",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: stack, trigger, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "flutter",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: stack, trigger, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-LONG",
+      "skill": "flutter",
+      "file": "SKILL.md",
+      "line": 0,
+      "message": "Isi 806 baris; pindahkan detail ke references/",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "graphify",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'graphify-windows' berbeda dengan nama folder 'graphify'",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-LONG",
+      "skill": "graphify",
+      "file": "SKILL.md",
+      "line": 0,
+      "message": "Isi 708 baris; pindahkan detail ke references/",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "pola-kode-senior",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: fase, trigger, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "prd-baru",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: argument-hint, disable-model-invocation, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-DESC",
+      "skill": "rakit-adr",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "description mengandung < atau >",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-DESC",
+      "skill": "rakit-prd",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "description mengandung < atau >",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "roadmap-update",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: context, disable-model-invocation, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "user-story",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: argument-hint, disable-model-invocation, updated, version",
+      "snippet": ""
+    },
+    {
+      "severity": "MEDIUM",
+      "rule": "FMT-NAME",
+      "skill": "versioning",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "name 'Feature Completion & Auto-Docs' berbeda dengan nama folder 'versioning'",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-NONPORTABLE",
+      "skill": "wireframe-spec",
+      "file": "SKILL.md",
+      "line": 1,
+      "message": "Key frontmatter tidak portabel: argument-hint, disable-model-invocation, updated, version",
+      "snippet": ""
+    }
+  ]
+}

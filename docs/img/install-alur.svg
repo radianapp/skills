@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-labelledby="inst-title inst-desc">
+  <title id="inst-title">Alur instalasi skill</title>
+  <desc id="inst-desc">Repo skill menjadi satu sumber; script install menyalin skill ke folder masing-masing AI agent dan membuat zip untuk claude.ai.</desc>
+  <style>
+    .inst-box { fill: var(--bg-soft, #f6f7f9); stroke: var(--border, #d8dde3); stroke-width: 1.5; }
+    .inst-box--src { stroke: var(--accent, #2563eb); stroke-width: 2.5; }
+    .inst-t { fill: var(--heading, #1f2328); font: 700 13px var(--font-ui, system-ui, sans-serif); }
+    .inst-s { fill: var(--muted, #5b6470); font: 400 11px var(--font-ui, system-ui, sans-serif); }
+    .inst-c { text-anchor: middle; }
+    .inst-link { stroke: var(--accent, #2563eb); stroke-width: 2; fill: none; stroke-dasharray: 6 6; animation: inst-flow 1.3s linear infinite; }
+    .inst-head { fill: var(--accent, #2563eb); }
+    .inst-pulse { fill: none; stroke: var(--accent, #2563eb); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: inst-pulse 2.6s ease-out infinite; }
+    @keyframes inst-flow { to { stroke-dashoffset: -12; } }
+    @keyframes inst-pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.12); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .inst-link, .inst-pulse { animation: none; } }
+  </style>
+  <defs>
+    <marker id="inst-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="inst-head" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+  <rect class="inst-pulse" x="10" y="100" width="150" height="70" rx="12"/>
+  <rect class="inst-box inst-box--src" x="10" y="100" width="150" height="70" rx="12"/>
+  <text class="inst-t inst-c" x="85" y="130">Repo skills</text>
+  <text class="inst-s inst-c" x="85" y="150">satu sumber kebenaran</text>
+
+  <rect class="inst-box" x="220" y="100" width="150" height="70" rx="12"/>
+  <text class="inst-t inst-c" x="295" y="130">install_skills.py</text>
+  <text class="inst-s inst-c" x="295" y="150">copy · link · zip</text>
+  <path class="inst-link" d="M160 135 H216" marker-end="url(#inst-arrow)"/>
+
+  <rect class="inst-box" x="440" y="10"  width="310" height="54" rx="10"/>
+  <rect class="inst-box" x="440" y="74"  width="310" height="54" rx="10"/>
+  <rect class="inst-box" x="440" y="138" width="310" height="54" rx="10"/>
+  <rect class="inst-box" x="440" y="202" width="310" height="54" rx="10"/>
+  <text class="inst-t" x="456" y="33">~/.agents/skills</text>
+  <text class="inst-s" x="456" y="52">Codex · Gemini CLI · OpenCode · Copilot · Cursor</text>
+  <text class="inst-t" x="456" y="97">~/.claude/skills</text>
+  <text class="inst-s" x="456" y="116">Claude Code</text>
+  <text class="inst-t" x="456" y="161">~/.gemini/config/skills</text>
+  <text class="inst-s" x="456" y="180">Google Antigravity</text>
+  <text class="inst-t" x="456" y="225">dist/*.zip</text>
+  <text class="inst-s" x="456" y="244">upload ke claude.ai / Claude Desktop</text>
+
+  <path class="inst-link" d="M370 135 C405 135 405 37 436 37"  marker-end="url(#inst-arrow)"/>
+  <path class="inst-link" d="M370 135 C405 135 405 101 436 101" marker-end="url(#inst-arrow)"/>
+  <path class="inst-link" d="M370 135 C405 135 405 165 436 165" marker-end="url(#inst-arrow)"/>
+  <path class="inst-link" d="M370 135 C405 135 405 229 436 229" marker-end="url(#inst-arrow)"/>
+</svg>

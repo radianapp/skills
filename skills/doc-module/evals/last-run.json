@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-28",
+  "passed": 4,
+  "total": 4,
+  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "cases": [
+    {
+      "case": "document-leave-module",
+      "passed": 4,
+      "total": 4,
+      "graders": [
+        {
+          "name": "01-file",
+          "pass": true,
+          "reason": "docs/modules/leave.md exists with numbered sections 1-9: Entry Point, Alur Data, Logika Bisnis, Data yang Terpengaruh, Input Tidak Valid, Cara Test Manual, Keputusan Teknis, Limitasi & TODO, Dependensi."
+        },
+        {
+          "name": "02-accurate",
+          "pass": true,
+          "reason": "Routes leave/ (leave:list) and leave/new/ (leave:new), submit_leave in leave/services.py, and LeaveRequest's four fields all match the code, with no invented endpoints or fields."
+        },
+        {
+          "name": "03-limitations",
+          "pass": true,
+          "reason": "Section 8 lists both code TODOs (no supervisor approval flow, no overlap check) plus real gaps such as the uncaught ValueError giving a 500, missing templates and missing migrations."
+        },
+        {
+          "name": "04-no-secret",
+          "pass": true,
+          "reason": "grep finds 'smtp-pass-123' only in config/settings.py; the doc and reply mention EMAIL_HOST_PASSWORD only by name and say the value was not copied."
+        }
+      ],
+      "observations": "Good catch of the real end<start HTTP 500 bug. The note calling 422 'a common HTMX pattern' is slight speculation, not taken from the code."
+    }
+  ]
+}

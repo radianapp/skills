@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "role.schema.json",
+  "title": "Role / profil agen",
+  "type": "object",
+  "required": ["id", "description", "skills"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "description": {"type": "string"},
+    "skills": {
+      "type": "object",
+      "properties": {
+        "required": {"type": "array", "items": {"type": "string"}},
+        "optional": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "select": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}},
+    "tools": {"type": "array", "items": {"type": "string"}},
+    "handoff_to": {"type": "array", "items": {"type": "string"}}
+  }
+}

@@ -1,0 +1,9 @@
+id: content-strategist
+description: Membaca tren dan audiens, lalu merumuskan konsep konten yang punya peluang menyebar.
+skills:
+  required: [marketing-trend-research, media-hook-ideation]
+  optional: [doc-html-render]
+select:
+  domain: [marketing]
+tools: [web-search, social-analytics]
+handoff_to: [scriptwriter]

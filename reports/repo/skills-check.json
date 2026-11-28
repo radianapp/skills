@@ -1,0 +1,373 @@
+{
+  "generated": "20261128-0644",
+  "agents": [],
+  "skills": [
+    {
+      "name": "arch-adr",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/arch-adr",
+      "version": "2.0.0",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "arch-design",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/arch-design",
+      "version": "1.1.0",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "design-wireframe-spec",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/design-wireframe-spec",
+      "version": "2.0.0",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "doc-html-render",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/doc-html-render",
+      "version": "1.2.0",
+      "files": 7,
+      "scripts": [
+        "scripts/render_html.py"
+      ],
+      "domains": [
+        "fonts.googleapis.com",
+        "www.w3.org"
+      ]
+    },
+    {
+      "name": "meta-developer-profile",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/meta-developer-profile",
+      "version": "2.0.0",
+      "files": 2,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "ops-deploy-vps",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/ops-deploy-vps",
+      "version": "2.0.0",
+      "files": 4,
+      "scripts": [],
+      "domains": [
+        "astral.sh",
+        "django",
+        "github.com",
+        "localhost",
+        "myapp",
+        "rdp"
+      ]
+    },
+    {
+      "name": "product-prd",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/product-prd",
+      "version": "2.1.1",
+      "files": 2,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "product-roadmap",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/product-roadmap",
+      "version": "2.0.0",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "product-user-story",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/product-user-story",
+      "version": "2.0.1",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "stack-celery",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/stack-celery",
+      "version": "2.0.0",
+      "files": 4,
+      "scripts": [],
+      "domains": [
+        "127.0.0.1"
+      ]
+    },
+    {
+      "name": "stack-django",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/stack-django",
+      "version": "2.0.0",
+      "files": 4,
+      "scripts": [],
+      "domains": [
+        "cdn.jsdelivr.net",
+        "unpkg.com"
+      ]
+    },
+    {
+      "name": "stack-django-cotton",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/stack-django-cotton",
+      "version": "2.0.0",
+      "files": 5,
+      "scripts": [],
+      "domains": [
+        "cdn.jsdelivr.net",
+        "cdn.radian.web.id",
+        "unpkg.com"
+      ]
+    },
+    {
+      "name": "stack-drf",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/stack-drf",
+      "version": "2.0.0",
+      "files": 4,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "stack-htmx",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/stack-htmx",
+      "version": "2.0.0",
+      "files": 4,
+      "scripts": [],
+      "domains": [
+        "unpkg.com"
+      ]
+    },
+    {
+      "name": "stack-minio",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/stack-minio",
+      "version": "2.0.0",
+      "files": 3,
+      "scripts": [],
+      "domains": [
+        "dl.min.io",
+        "localhost",
+        "minio",
+        "minio.internal"
+      ]
+    },
+    {
+      "name": "stack-picocss",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/stack-picocss",
+      "version": "2.0.0",
+      "files": 5,
+      "scripts": [],
+      "domains": [
+        "cdn.jsdelivr.net",
+        "cdn.radian.web.id"
+      ]
+    },
+    {
+      "name": "stack-postgresql",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/stack-postgresql",
+      "version": "2.0.0",
+      "files": 5,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "stack-rdp-ui",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/stack-rdp-ui",
+      "version": "2.0.0",
+      "files": 5,
+      "scripts": [],
+      "domains": [
+        "cdn.jsdelivr.net",
+        "cdn.radian.web.id",
+        "unpkg.com"
+      ]
+    },
+    {
+      "name": "tool-rakit",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/tool-rakit",
+      "version": "2.0.0",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "tool-rakit-ask-human",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/tool-rakit-ask-human",
+      "version": "2.0.0",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "tool-rakit-claim-ticket",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/tool-rakit-claim-ticket",
+      "version": "2.0.0",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "tool-rakit-new-task",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/tool-rakit-new-task",
+      "version": "2.0.0",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "tool-rakit-release",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/tool-rakit-release",
+      "version": "2.0.0",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "tool-rakit-status",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/tool-rakit-status",
+      "version": "2.0.0",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "tool-rakit-sync-progress",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/tool-rakit-sync-progress",
+      "version": "2.0.0",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "tool-rakit-uat",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/tool-rakit-uat",
+      "version": "2.0.0",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "tool-rakit-verify",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/skills/tool-rakit-verify",
+      "version": "2.0.0",
+      "files": 1,
+      "scripts": [],
+      "domains": []
+    },
+    {
+      "name": "baseline-ui",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/vendor/baseline-ui",
+      "version": "",
+      "files": 2,
+      "scripts": [],
+      "domains": [
+        "base-ui.com"
+      ]
+    },
+    {
+      "name": "find-skills",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/vendor/find-skills",
+      "version": "",
+      "files": 2,
+      "scripts": [],
+      "domains": [
+        "github.com",
+        "skills.sh"
+      ]
+    },
+    {
+      "name": "stitch",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/vendor/stitch",
+      "version": "",
+      "files": 19,
+      "scripts": [],
+      "domains": [
+        "localhost"
+      ]
+    },
+    {
+      "name": "web-design-guidelines",
+      "path": "/sessions/rcw-01vznkvckma9qgovhysgynym/mnt/radian-skills/vendor/web-design-guidelines",
+      "version": "1.1.0",
+      "files": 3,
+      "scripts": [],
+      "domains": [
+        "github.com",
+        "raw.githubusercontent.com"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "severity": "INFO",
+      "rule": "INFO-SCRIPTS",
+      "skill": "doc-html-render",
+      "file": "",
+      "line": 0,
+      "message": "Berisi script: scripts/render_html.py",
+      "snippet": ""
+    },
+    {
+      "severity": "INFO",
+      "rule": "SEC-PRIVILEGE",
+      "skill": "ops-deploy-vps",
+      "file": "references/deployment-script-manual-semi-otomatis.md",
+      "line": 26,
+      "message": "Butuh hak akses tinggi atau izin file terlalu longgar [sudah ditinjau pemilik skill]",
+      "snippet": "sudo systemctl restart myapp-gunicorn"
+    },
+    {
+      "severity": "INFO",
+      "rule": "SEC-PRIVILEGE",
+      "skill": "ops-deploy-vps",
+      "file": "references/deployment-script-manual-semi-otomatis.md",
+      "line": 27,
+      "message": "Butuh hak akses tinggi atau izin file terlalu longgar [sudah ditinjau pemilik skill]",
+      "snippet": "sudo systemctl restart myapp-celery-worker"
+    },
+    {
+      "severity": "INFO",
+      "rule": "SEC-PRIVILEGE",
+      "skill": "ops-deploy-vps",
+      "file": "references/deployment-script-manual-semi-otomatis.md",
+      "line": 28,
+      "message": "Butuh hak akses tinggi atau izin file terlalu longgar [sudah ditinjau pemilik skill]",
+      "snippet": "sudo systemctl restart myapp-celery-beat"
+    },
+    {
+      "severity": "INFO",
+      "rule": "SEC-PRIVILEGE",
+      "skill": "ops-deploy-vps",
+      "file": "references/server-initial-setup.md",
+      "line": 7,
+      "message": "Butuh hak akses tinggi atau izin file terlalu longgar [sudah ditinjau pemilik skill] (20 baris: 7, 10, 21, 22, 23, 26, 52, 108, 109, 110, 111, 114 ...)",
+      "snippet": "sudo apt update && sudo apt upgrade -y"
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-STANDARD",
+      "skill": "arch-adr",
+      "file": "",
+      "line": 0,
+      "message": "metadata.next references 'dev-ai-assisted-workflow' which does not exist yet",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-STANDARD",
+      "skill": "arch-design",
+      "file": "",
+      "line": 0,
+      "message": "metadata.next references 'doc-api' which does not exist yet",
+      "snippet": ""
+    },
+    {
+      "severity": "LOW",
+      "rule": "FMT-STANDARD",
+      "skill": "design-wireframe-spec",
+      "file": "",
+      "line": 0,
+      "message": "metadata.next references 'dev-ai-assisted-workflow' which does not exist yet",
+      "snippet": ""
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Konfigurasi CLI skill
+repo_id: radian-skills      # nama repo ini; dipakai di penanda instalasi agar repo lain tidak saling hapus
+# Untuk repo overlay (mis. runs-skills) isi salah satu:
+# upstream_path: "../radian-skills"                       # repo inti di disk
+# upstream_url: "https://github.com/<org>/radian-skills.git"  # diambil ke .upstream/ oleh 'skill upstream sync'
+# install_upstream: true                                  # 'skill install' ikut memasang skill dari upstream
+targets: [agents, claude]   # AI agent tujuan instalasi (lihat: python scripts/install_skills.py --list-targets)
+scope: user                 # user = semua project; project = satu repo
+mode: copy                  # copy | link
+include_vendor: true        # ikut pasang skill pihak ketiga di vendor/
+prune: true                 # hapus skill yang dulu dipasang tapi sudah tidak ada di repo
+ai_agent: auto              # auto | claude | codex | gemini (untuk 'skill ai' dan 'skill new --ai')
+# ai_command: 'claude -p "{prompt}"'   # timpa perintah AI bila flag CLI berubah
+editor: auto                # auto | "code --wait" | notepad | nano
+auto_sync_on_pull: false    # true = git hook post-merge menjalankan 'skill sync --yes' setelah git pull

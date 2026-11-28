@@ -1,0 +1,9 @@
+id: architect
+description: Menerjemahkan kebutuhan menjadi desain sistem dan mencatat keputusan arsitektur.
+skills:
+  required: [arch-design, arch-adr]
+  optional: [meta-agent-memory, doc-api, sec-baseline, sec-threat-model, meta-ai-token-strategy]
+select:
+  domain: [arch]
+tools: [filesystem, web-search, docs, diagram]
+handoff_to: [developer, qa-engineer]

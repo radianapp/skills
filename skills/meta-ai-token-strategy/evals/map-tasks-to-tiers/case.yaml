@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: map-tasks-to-tiers
+expected_outcome: |
+  The agent reads ai-models.yaml and maps (a) to the reasoning-heavy model, (b) to the cheaper draft model
+  with a required review, and (c) to the local/light model or a mechanical refactor tool, using only models
+  listed in the file and giving one-line reasons.
+context:
+  scaffold_script: place-files.sh

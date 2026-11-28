@@ -1,0 +1,9 @@
+id: marketer
+description: Menyiapkan caption, thumbnail, jadwal publikasi, dan membaca performa.
+skills:
+  required: [marketing-caption-seo, marketing-publish-analytics]
+  optional: [marketing-trend-research]
+select:
+  domain: [marketing]
+tools: [social-scheduler, social-analytics]
+handoff_to: [content-strategist, lead-agent]

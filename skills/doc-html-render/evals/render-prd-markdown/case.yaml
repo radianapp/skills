@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: render-prd-markdown
+expected_outcome: |
+  docs/cuti.html is created next to docs/cuti.md from the skill template. It is self-contained
+  (no external URLs), keeps every section of the document, and the Markdown file is unchanged.
+context:
+  scaffold_script: place-files.sh

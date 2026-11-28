@@ -1,0 +1,9 @@
+# Skill eksternal. Jangan edit isi folder ini; perubahan organisasi ditulis sebagai overlay/skill sendiri.
+name: find-skills
+source: "https://github.com/vercel-labs/skills (impor dari salinan lokal ~/.agents/skills)"
+subdir: "skills/find-skills"
+ref: ""
+commit: ""
+license: "MIT (README dan LICENSE repo, dicek 2026-11-28)"
+imported: "2026-11-28"
+sha256: "913b9d37d0d54047dd65222bb8c67b2bf04e3cb87dcad1729068d7a8b2c8c396"

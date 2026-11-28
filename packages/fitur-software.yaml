@@ -1,0 +1,62 @@
+id: fitur-software
+name: Fitur Software dari Ide sampai Rilis
+version: "0.1.0"
+status: active
+goal: Mengubah ide fitur menjadi fitur yang dirilis, terdokumentasi, dan terlacak dari kebutuhan sampai kode.
+when_to_use: Fitur baru atau perubahan besar pada aplikasi web.
+inputs:
+  - Ide atau masalah, bukti (data, keluhan, interview)
+  - Repo proyek dan konvensi (AGENTS.md)
+outputs:
+  - PRD, user story, desain arsitektur, ADR, wireframe
+  - Kode + test, laporan verifikasi, rilis
+lead:
+  role: lead-agent
+  skills: [meta-package-runner, agent-handoff, agent-ask-human]
+  responsibilities:
+    - Menjaga keterlacakan PRD → story → desain → kode → test
+    - Menegakkan gate dan eskalasi keputusan ke manusia
+stages:
+  - id: S1
+    name: Kebutuhan (PRD)
+    agent: product-manager
+    skills: [product-prd]
+    output: docs/prd/<slug>.md
+    gate: PRD Approved
+  - id: S2
+    name: User story
+    agent: product-manager
+    skills: [product-user-story]
+    output: docs/user-stories/<slug>.md
+  - id: S3
+    name: Desain & keputusan
+    agent: architect
+    skills: [arch-design, arch-adr]
+    output: docs/architecture/<slug>.md + ADR
+    gate: ADR besar Accepted
+  - id: S4
+    name: Wireframe
+    agent: designer
+    skills: [design-wireframe-spec]
+    output: docs/wireframe/<screen>.md
+  - id: S5
+    name: Implementasi
+    agent: developer
+    skills: [dev-ai-assisted-workflow, dev-code-patterns, doc-module, stack-django, stack-htmx, stack-drf, stack-pytest-django]
+    output: kode + test
+  - id: S6
+    name: Verifikasi & UAT
+    agent: qa-engineer
+    skills: [qa-quality-gate, qa-uat-release, sec-baseline]
+    output: laporan uji
+    gate: UAT disetujui
+  - id: S7
+    name: Rilis & deploy
+    agent: devops
+    skills: [ops-release, ops-deploy-vps]
+    output: rilis + CHANGELOG
+metrics:
+  - Lead time ide → rilis
+  - Bug lolos ke produksi per rilis
+risks:
+  - Lompat ke kode sebelum PRD Approved → gate S1

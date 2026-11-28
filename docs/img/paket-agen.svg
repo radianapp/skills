@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="pk-title pk-desc">
+  <title id="pk-title">Struktur paket kerja</title>
+  <desc id="pk-desc">Manusia memberi kerjaan ke Lead Agent; Lead Agent membaca paket, mendelegasikan tahap ke agen pekerja yang memegang skill domain, dan berhenti di gate untuk persetujuan manusia.</desc>
+  <style>
+    .pk-box { fill: var(--bg-soft, #f6f7f9); stroke: var(--border, #d8dde3); stroke-width: 1.5; }
+    .pk-lead { stroke: var(--accent, #2563eb); stroke-width: 2.5; }
+    .pk-human { fill: var(--accent-soft, #e8efff); stroke: var(--accent, #2563eb); stroke-width: 1.5; }
+    .pk-gate { fill: none; stroke: var(--quote-border, #f97316); stroke-width: 2; stroke-dasharray: 4 3; }
+    .pk-t { fill: var(--heading, #1f2328); font: 700 13px var(--font-ui, system-ui, sans-serif); text-anchor: middle; }
+    .pk-s { fill: var(--muted, #5b6470); font: 400 11px var(--font-ui, system-ui, sans-serif); text-anchor: middle; }
+    .pk-link { stroke: var(--accent, #2563eb); stroke-width: 2; fill: none; stroke-dasharray: 6 6; animation: pk-flow 1.4s linear infinite; }
+    .pk-head { fill: var(--accent, #2563eb); }
+    @keyframes pk-flow { to { stroke-dashoffset: -12; } }
+    @media (prefers-reduced-motion: reduce) { .pk-link { animation: none; } }
+  </style>
+  <defs>
+    <marker id="pk-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="pk-head" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+  <rect class="pk-human" x="20" y="20" width="170" height="64" rx="12"/>
+  <text class="pk-t" x="105" y="47">Manusia</text>
+  <text class="pk-s" x="105" y="66">kerjaan + persetujuan gate</text>
+
+  <rect class="pk-box pk-lead" x="280" y="14" width="300" height="76" rx="12"/>
+  <text class="pk-t" x="430" y="38">Lead Agent</text>
+  <text class="pk-s" x="430" y="57">skill orkestrasi: package-runner,</text>
+  <text class="pk-s" x="430" y="73">handoff, ask-human · membaca packages/*.yaml</text>
+  <path class="pk-link" d="M190 52 H276" marker-end="url(#pk-arrow)"/>
+
+  <rect class="pk-box" x="20"  y="170" width="170" height="92" rx="12"/>
+  <rect class="pk-box" x="210" y="170" width="170" height="92" rx="12"/>
+  <rect class="pk-box" x="400" y="170" width="170" height="92" rx="12"/>
+  <rect class="pk-box" x="590" y="170" width="150" height="92" rx="12"/>
+  <text class="pk-t" x="105" y="196">Content strategist</text>
+  <text class="pk-s" x="105" y="216">trend-research</text>
+  <text class="pk-s" x="105" y="232">hook-ideation</text>
+  <text class="pk-t" x="295" y="196">Scriptwriter</text>
+  <text class="pk-s" x="295" y="216">video-script</text>
+  <text class="pk-t" x="485" y="196">Video editor</text>
+  <text class="pk-s" x="485" y="216">storyboard · voiceover</text>
+  <text class="pk-s" x="485" y="232">video-editing · content-qa</text>
+  <text class="pk-t" x="665" y="196">Marketer</text>
+  <text class="pk-s" x="665" y="216">caption-seo</text>
+  <text class="pk-s" x="665" y="232">publish-analytics</text>
+
+  <path class="pk-link" d="M330 90 C300 130 140 120 110 166" marker-end="url(#pk-arrow)"/>
+  <path class="pk-link" d="M400 90 C390 130 300 130 296 166" marker-end="url(#pk-arrow)"/>
+  <path class="pk-link" d="M460 90 C470 130 480 130 484 166" marker-end="url(#pk-arrow)"/>
+  <path class="pk-link" d="M530 90 C560 130 650 120 662 166" marker-end="url(#pk-arrow)"/>
+
+  <rect class="pk-gate" x="14" y="164" width="372" height="104" rx="14"/>
+  <text class="pk-s" x="200" y="290">gate: pilih konsep &amp; setujui naskah</text>
+  <rect class="pk-gate" x="394" y="164" width="352" height="104" rx="14"/>
+  <text class="pk-s" x="570" y="290">gate: setujui publikasi (QA konten)</text>
+  <text class="pk-s" x="380" y="318">Skill domain dipegang agen pekerja; Lead Agent hanya mengatur, memeriksa handoff, dan menahan di gate.</text>
+</svg>

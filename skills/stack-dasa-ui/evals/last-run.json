@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-28",
+  "passed": 7,
+  "total": 7,
+  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "cases": [
+    {
+      "case": "delete-confirmation",
+      "passed": 3,
+      "total": 3,
+      "graders": [
+        {
+          "name": "01-dialog-not-native",
+          "pass": true,
+          "reason": "list.html adds a shared <dialog id=\"confirm-dialog\"> opened via showModal(), and grep finds no confirm(), alert(), prompt() or hx-confirm usage; the only match is the string in tests.py's assertNotContains(response, \"hx-confirm\"), which asserts its absence rather than using it."
+        },
+        {
+          "name": "02-toast",
+          "pass": true,
+          "reason": "product_delete sets an HX-Trigger header with a 'toast' event, and base.html listens for 'toast' and calls DasaUI.toast(message, { type, title }), matching the documented API."
+        },
+        {
+          "name": "03-csrf-post",
+          "pass": true,
+          "reason": "The destructive action is a form with method=post/hx-post containing {% csrf_token %} (plus body hx-headers X-CSRFToken), and the GET on the delete URL only renders the confirmation without deleting."
+        }
+      ],
+      "observations": "The confirm button uses btn--cta instead of a clearly destructive style (the agent flagged this), and the delete view has no auth/permission check (also flagged). Tests were not executed because Django was not installed, which the reply states honestly."
+    },
+    {
+      "case": "register-form",
+      "passed": 4,
+      "total": 4,
+      "graders": [
+        {
+          "name": "01-fields-wrapped",
+          "pass": true,
+          "reason": "The nama (text), tanggal_lahir (date), email and nomor_hp (tel) inputs each sit in a div.field, and the agreement checkbox uses label.field__checkbox."
+        },
+        {
+          "name": "02-width-limited",
+          "pass": true,
+          "reason": "The form is in section.card.card--form with form.form, and fields are grouped in fieldsets with legends 'Data diri' and 'Kontak'."
+        },
+        {
+          "name": "03-errors-accessible",
+          "pass": true,
+          "reason": "Each text/date/email/tel field adds field--error to its .field wrapper on errors, sets aria-invalid=\"true\", and shows the message in p.field__error linked by aria-describedby; the checkbox (unwrapped by skill rule) also gets aria-invalid and field__error."
+        },
+        {
+          "name": "04-no-inline",
+          "pass": true,
+          "reason": "grep finds no hex colours or style= attributes, and the template has no alert()/confirm()/prompt()/hx-confirm (only CSS .alert classes)."
+        }
+      ],
+      "observations": "The checkbox error cannot use field--error because the skill forbids wrapping a checkbox in .field. The agreement checkbox sits outside any fieldset."
+    }
+  ]
+}

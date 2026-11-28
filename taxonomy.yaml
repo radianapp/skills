@@ -1,0 +1,71 @@
+# Kosakata terkontrol untuk metadata skill.
+# Validator (scripts/skills_catalog.py) menolak nilai di luar daftar ini,
+# supaya tidak terjadi "tag sprawl" (prd / PRD / requirement / reqs).
+# Menambah nilai baru = ubah file ini lewat PR, bukan langsung di skill.
+
+domains:            # = prefix nama skill (satu per skill)
+  product: Discovery, PRD, user story, roadmap
+  design:  Wireframe, UX, UI spec
+  arch:    Arsitektur, ADR, system design, integrasi
+  dev:     Membaca kode, menulis kode, refactor, debug, code review
+  qa:      Strategi test, quality gate, UAT
+  ops:     Deploy, release, infrastruktur, observability, incident
+  sec:     Security review, threat model, hardening
+  data:    Data modeling, analisis, pipeline
+  doc:     Dokumentasi modul, API, runbook
+  stack:   Pengetahuan teknologi spesifik (framework, library, database)
+  tool:    Cara memakai tool / MCP / aplikasi tertentu
+  meta:    Skill tentang skill, agen, prompt, dan biaya AI
+  agent:   Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, handoff)
+  media:   Produksi konten (riset ide, naskah, storyboard, suara, video, gambar)
+  marketing: Distribusi konten, caption/SEO, kampanye, analitik performa
+  org:     Konvensi khas satu organisasi atau project (hanya di repo overlay, bukan repo inti)
+
+types:
+  process:   Alur kerja / metodologi, tidak terikat teknologi (paling stabil)
+  knowledge: Pengetahuan teknologi spesifik (paling sering berubah)
+  tool:      Panduan memakai tool / integrasi tertentu
+  meta:      Mengelola skill dan agen itu sendiri
+
+phases:             # urutan = urutan alur kerja di Skill Map
+  discover: Menggali masalah dan peluang
+  define:   Menetapkan kebutuhan (PRD, user story)
+  design:   Merancang solusi (UX, arsitektur, ADR)
+  build:    Implementasi dan code review
+  verify:   Pengujian, quality gate, UAT
+  release:  Rilis dan deploy
+  operate:  Operasional, monitoring, insiden
+  any:      Lintas fase (utilitas, format output)
+
+roles:
+  - product-manager
+  - product-owner
+  - business-analyst
+  - designer
+  - architect
+  - developer
+  - qa-engineer
+  - devops
+  - security-engineer
+  - data-engineer
+  - tech-writer
+  - lead-agent
+  - content-strategist
+  - scriptwriter
+  - video-editor
+  - marketer
+
+statuses: [draft, active, deprecated, archived]
+
+# Key frontmatter level atas yang portabel (Agent Skills spec).
+# Key lain tetap boleh, tapi validator memberi warning karena tidak semua runtime membacanya.
+portable_frontmatter: [name, description, license, compatibility, metadata, allowed-tools]
+
+# Skill direview ulang paling lambat N hari setelah last-reviewed.
+review_days: 180
+
+# Istilah yang TIDAK boleh muncul di skill generik (nama organisasi, orang, project).
+# Isi sesuai kebutuhan; taruh hal spesifik organisasi di overlay/project, bukan di skill.
+forbidden_terms: []
+#  - "Nama Organisasi"
+#  - "Nama Project Internal"

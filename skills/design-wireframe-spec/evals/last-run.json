@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-28",
+  "passed": 4,
+  "total": 4,
+  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "cases": [
+    {
+      "case": "leave-form-four-states",
+      "passed": 4,
+      "total": 4,
+      "graders": [
+        {
+          "name": "01-saved-template",
+          "pass": true,
+          "reason": "docs/wireframe/form-pengajuan-cuti.md exists and has the template sections 1. Purpose through 10. Revision History."
+        },
+        {
+          "name": "02-four-states",
+          "pass": true,
+          "reason": "The States table describes Empty, Loading (duration preview and submit with aria-busy, 15 s timeout), Error (422 validation, 5xx/network, missing supervisor) and Success (confirmation card, HX-Push-Url) with concrete behaviour."
+        },
+        {
+          "name": "03-design-system",
+          "pass": true,
+          "reason": "Every key element names a PicoCSS component (grid, article role=alert, role=button secondary, and so on), and a grep of the spec for hex codes and style= finds nothing."
+        },
+        {
+          "name": "04-mockup-name",
+          "pass": true,
+          "reason": "No mockup was produced (mockup: null, section 7 says N/A); the only .html file is the doc-html-render output of the spec (generator doc-html-render 1.2.0), not a mockup."
+        }
+      ],
+      "observations": "The rendered spec form-pengajuan-cuti.html sits next to the .md and could be mistaken for a mockup, but its generator meta tag marks it as a doc render."
+    }
+  ]
+}

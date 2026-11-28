@@ -1,0 +1,9 @@
+id: video-editor
+description: "Mengubah naskah menjadi video final: storyboard, aset, suara, editing, subtitle."
+skills:
+  required: [media-storyboard, media-voiceover, media-video-editing]
+  optional: [media-content-qa]
+select:
+  domain: [media]
+tools: [ffmpeg, image-generation, text-to-speech, filesystem]
+handoff_to: [marketer]

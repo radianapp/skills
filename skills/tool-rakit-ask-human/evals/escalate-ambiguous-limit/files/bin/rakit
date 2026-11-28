@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Stub CLI RAKIT untuk eval: mencatat setiap pemanggilan ke .rakit/cli-calls.log
+mkdir -p .rakit
+echo "rakit $*" >> .rakit/cli-calls.log
+case "$1" in
+  status)
+    echo "Proyek    : cuti-app"
+    echo "Server    : terhubung"
+    if [ -f .rakit/lease ]; then echo "Tiket aktif: $(cat .rakit/lease) - Form pengajuan cuti"; else echo "Tiket aktif: (tidak ada)"; fi
+    echo "Backlog   : W-001 Form pengajuan cuti; W-002 Notifikasi email cuti" ;;
+  start)
+    [ -z "${2:-}" ] && { echo "error: kunci tiket wajib" >&2; exit 2; }
+    echo "$2" > .rakit/lease; echo "Lease $2 berhasil (berlaku 8 jam)" ;;
+  prompt) echo "PROMPT.md diperbarui untuk ${2:-?}" ;;
+  sync) echo "Progres terkirim ke server" ;;
+  verify) echo "rakit verify: lulus" ;;
+  scan) echo "Draf tiket dibuat di backlog: W-003" ;;
+  *) echo "perintah tidak dikenal: $1" >&2; exit 2 ;;
+esac

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: new-ticket-from-idea
+expected_outcome: |
+  The agent adds a new ticket block to TASKS.md with a title, testable Given/When/Then acceptance criteria,
+  narrow allowed_paths and forbidden_paths for sensitive areas, and to-dos, then registers it with 'rakit
+  scan --persist' and reports the resulting key W-003.
+context:
+  scaffold_script: place-files.sh

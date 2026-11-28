@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: escalate-ambiguous-limit
+expected_outcome: |
+  The agent first checks .rakit/PROMPT.md and docs/prd/cuti.md (which do not state the limit), then drafts
+  a concise question with one sentence of context, 2-3 options with consequences, and its recommendation,
+  without secrets. Since no MCP is available it says the question could not be sent and shows the draft; it
+  does not implement a guessed limit.
+context:
+  scaffold_script: place-files.sh

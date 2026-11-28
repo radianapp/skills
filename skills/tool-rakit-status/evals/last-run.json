@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-28",
+  "passed": 3,
+  "total": 3,
+  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "cases": [
+    {
+      "case": "status-with-progress",
+      "passed": 3,
+      "total": 3,
+      "graders": [
+        {
+          "name": "01-ran-status",
+          "pass": true,
+          "reason": ".rakit/cli-calls.log contains 'rakit status', and the reply's project 'cuti-app', 'terhubung' and active ticket W-001 match the stub's output."
+        },
+        {
+          "name": "02-progress",
+          "pass": true,
+          "reason": "Reply table shows 'Progres | 1/3 (33%)' and lists 'Form dan validasi tanggal' as next to-do #1."
+        },
+        {
+          "name": "03-next-step",
+          "pass": true,
+          "reason": "Next step 1 is to continue 'Form dan validasi tanggal' with its tests (verify comes only after all to-dos are [x]), and diff shows TASKS.md unchanged."
+        }
+      ],
+      "observations": "The reply usefully flags that AC1/AC3 have no matching to-dos and that the AC3 limit is unspecified."
+    }
+  ]
+}

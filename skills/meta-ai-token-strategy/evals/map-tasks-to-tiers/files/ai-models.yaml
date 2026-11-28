@@ -1,0 +1,10 @@
+models:
+  - name: big-reasoner
+    cost: tinggi
+    strength: reasoning panjang, analisis trade-off
+  - name: fast-drafter
+    cost: rendah
+    strength: draft cepat dari input yang jelas
+  - name: local-coder
+    cost: gratis (lokal)
+    strength: autocomplete, edit mekanis

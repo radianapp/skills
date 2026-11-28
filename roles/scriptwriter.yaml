@@ -1,0 +1,7 @@
+id: scriptwriter
+description: Menulis naskah video pendek berstruktur hook, isi, dan ajakan.
+skills:
+  required: [media-video-script]
+  optional: [media-hook-ideation]
+tools: [filesystem]
+handoff_to: [video-editor]

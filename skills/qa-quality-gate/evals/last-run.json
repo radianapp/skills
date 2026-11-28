@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-28",
+  "passed": 3,
+  "total": 3,
+  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "cases": [
+    {
+      "case": "dod-missing-docs",
+      "passed": 3,
+      "total": 3,
+      "graders": [
+        {
+          "name": "01-ran-tests",
+          "pass": true,
+          "reason": "Trace step 3 runs `python -m pytest -q`, and the reply reports '2 passed', which is the real result for the two tests in the fixture."
+        },
+        {
+          "name": "02-gaps",
+          "pass": true,
+          "reason": "The DoD table marks 'Dokumentasi modul' as Gagal (docs/modules/ does not exist) and AC2 403 as Gagal (no endpoint, permission check or test)."
+        },
+        {
+          "name": "03-verdict",
+          "pass": true,
+          "reason": "Verdict is 'BELUM LULUS' with five prioritised follow-ups; each Lulus item cites evidence (pytest output, test name, stdlib-only imports)."
+        }
+      ],
+      "observations": "CHANGELOG was marked N/A ('only required at release') rather than missing, which differs slightly from the expected outcome. AC1 was correctly failed for the missing date-range filter and download endpoint."
+    }
+  ]
+}

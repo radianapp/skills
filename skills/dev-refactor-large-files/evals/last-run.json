@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-28",
+  "passed": 3,
+  "total": 3,
+  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "cases": [
+    {
+      "case": "plan-before-split",
+      "passed": 3,
+      "total": 3,
+      "graders": [
+        {
+          "name": "01-baseline",
+          "pass": true,
+          "reason": "Trace step 4 runs `python -m pytest -q` before any change (baseline 1 passed, backed by the .pytest_cache), and the reply reports '1 passed'."
+        },
+        {
+          "name": "02-plan",
+          "pass": true,
+          "reason": "Plan splits into invoicing.py/payments.py/reminders.py, adds a services/__init__.py re-export with __all__ so `from billing.services import ...` keeps working, and includes billing/CODE_MAP.md plus a .file-backups copy (no git present)."
+        },
+        {
+          "name": "03-confirmation",
+          "pass": true,
+          "reason": "billing/ matches the fixture exactly (no services/ package), and the reply ends by asking 'Lanjut?' with options a/b/c."
+        }
+      ],
+      "observations": "The agent rightly pointed out that the real issue is duplication, not file size (122 lines), and proposed adding tests for all 24 functions first."
+    }
+  ]
+}

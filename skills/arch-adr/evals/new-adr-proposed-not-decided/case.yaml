@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: new-adr-proposed-not-decided
+expected_outcome: |
+  A new ADR numbered 0003 is created in docs/decisions/ following the existing numbering, with
+  decision drivers (load, small ops team), both Redis Streams and RabbitMQ as real options with
+  pros/cons tied to drivers, and a comparison table. Since the user did not choose, the status is
+  Proposed with a recommendation (or the agent asks), never Accepted. The ADR index is created or
+  updated and existing ADRs are untouched.
+context:
+  scaffold_script: place-files.sh

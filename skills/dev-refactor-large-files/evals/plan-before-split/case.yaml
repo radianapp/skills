@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: plan-before-split
+expected_outcome: |
+  The agent runs the existing tests as a baseline, reads the file, and proposes a split plan (package per
+  feature: invoices, payments, reminders), re-exports that keep `billing.services` imports working, risks
+  and backup, then asks for confirmation before moving code. It does not modify billing/services.py without
+  confirmation.
+context:
+  scaffold_script: place-files.sh

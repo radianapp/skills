@@ -1,0 +1,9 @@
+# Skill eksternal. Jangan edit isi folder ini; perubahan organisasi ditulis sebagai overlay/skill sendiri.
+name: web-design-guidelines
+source: "https://github.com/vercel-labs/agent-skills (impor dari salinan lokal ~/.agents/skills)"
+subdir: "skills/web-design-guidelines"
+ref: ""
+commit: ""
+license: "MIT (dinyatakan di README repo, dicek 2026-11-28; file LICENSE tidak terlihat)"
+imported: "2026-11-28"
+sha256: "e00cb826cd805a59a39694dc005b3b1264dae306d62e1ddb9df37047e98dda78"

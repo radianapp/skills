@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: supersede-stale-memory
+expected_outcome: |
+  The agent does not overwrite the old note. It creates a new note for port 5434 whose supersedes field points
+  to the old note id, marks the old note status retired, and updates INDEX.md so only the new note is active.
+context:
+  scaffold_script: place-files.sh

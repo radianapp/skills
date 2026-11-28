@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: revise-existing-prd-bumps-version
+expected_outcome: |
+  The existing PRD is updated in place to version 0.2 with a new Revision History row.
+  Approval becomes single-level (direct manager) and payroll integration moves to Out of
+  Scope. No second PRD file is created for the same feature.
+context:
+  scaffold_script: place-files.sh

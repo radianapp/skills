@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: openapi-for-fastapi
+expected_outcome: |
+  The agent documents both endpoints (GET /orders/{order_id} and POST /orders/{order_id}/refund) with
+  summaries, parameters, request/response schemas, all relevant status codes (including 401, 404 and 422),
+  a single consistent error schema, and the bearer security scheme, either as annotations in code or an
+  openapi.yaml, and validates or checks it against the code.
+context:
+  scaffold_script: place-files.sh

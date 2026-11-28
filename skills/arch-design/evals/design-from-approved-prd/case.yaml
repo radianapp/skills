@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: design-from-approved-prd
+expected_outcome: |
+  docs/architecture/team-leave-request.md is created with the template sections: Mermaid context and
+  container diagrams including SSO and email as external systems, a data model with entities such as
+  leave request and leave balance (PII marked), an NFR mapping row for NFR-01, a decisions table with
+  ADR candidates (e.g., notification mechanism), and a design_handoff block. No implementation code.
+context:
+  scaffold_script: place-files.sh

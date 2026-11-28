@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "catalog.schema.json",
+  "title": "catalog.json (dibuat oleh scripts/skills_catalog.py build)",
+  "type": "object",
+  "required": ["generated", "version", "skills", "roles", "packages", "planned"],
+  "properties": {
+    "generated": {"type": "string"},
+    "version": {"type": "string"},
+    "skills": {"type": "array", "items": {"$ref": "#/$defs/skill"}},
+    "vendor": {"type": "array", "items": {"$ref": "#/$defs/skill"}},
+    "roles": {"type": "array", "items": {"$ref": "role.schema.json"}},
+    "packages": {"type": "array", "items": {"$ref": "package.schema.json"}},
+    "planned": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "skill": {
+      "type": "object",
+      "required": ["name", "description", "domain", "type", "phase", "version", "status", "path"],
+      "properties": {
+        "name": {"type": "string"},
+        "source": {"enum": ["repo", "vendor"]},
+        "description": {"type": "string"},
+        "domain": {"type": "string"},
+        "type": {"type": "string"},
+        "phase": {"type": "string"},
+        "version": {"type": "string"},
+        "status": {"type": "string"},
+        "roles": {"type": "array", "items": {"type": "string"}},
+        "tags": {"type": "array", "items": {"type": "string"}},
+        "requires": {"type": "array", "items": {"type": "string"}},
+        "next": {"type": "array", "items": {"type": "string"}},
+        "inputs": {"type": "string"},
+        "outputs": {"type": "string"},
+        "dependencies": {"type": "string"},
+        "limitations": {"type": "string"},
+        "example": {"type": "string"},
+        "path": {"type": "string"},
+        "evals": {"type": "object"}
+      }
+    }
+  }
+}

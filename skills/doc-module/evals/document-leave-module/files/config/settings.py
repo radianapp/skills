@@ -1,0 +1,2 @@
+EMAIL_HOST_PASSWORD = "smtp-pass-123"
+INSTALLED_APPS = ["leave"]

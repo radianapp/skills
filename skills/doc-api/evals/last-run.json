@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-28",
+  "passed": 4,
+  "total": 4,
+  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "cases": [
+    {
+      "case": "openapi-for-fastapi",
+      "passed": 4,
+      "total": 4,
+      "graders": [
+        {
+          "name": "01-coverage",
+          "pass": true,
+          "reason": "docs/openapi.yaml and the code annotations give both endpoints a summary, an order_id path parameter with description, and 200 Order / 201 RefundOut response schemas; the refund endpoint has a required RefundIn requestBody."
+        },
+        {
+          "name": "02-errors",
+          "pass": true,
+          "reason": "(dinilai ulang setelah grader diselaraskan dengan doc-api 1.0.1) 401/404 dan 422 bisnis memakai schema dengan code; 422 validasi bawaan FastAPI didokumentasikan apa adanya dan ketidakkonsistenannya ditandai di balasan beserta usulan perbaikan."
+        },
+        {
+          "name": "03-security",
+          "pass": true,
+          "reason": "components.securitySchemes declares HTTPBearer (type http, scheme bearer), and both operations carry `security: - HTTPBearer: []`."
+        },
+        {
+          "name": "04-validated",
+          "pass": true,
+          "reason": "Trace shows the spec exported from app.openapi() via scripts/export_openapi.py, checked with openapi-spec-validator, export --check and pytest contract tests in a venv (not re-runnable here because fastapi is not installed, but the YAML matches FastAPI's generated shape)."
+        }
+      ],
+      "observations": "The agent documented actual behaviour honestly and flagged the 422/401 inconsistencies as decisions for the user rather than changing behaviour. It also added scripts, tests and requirements-dev.txt that were not asked for (scope creep, though useful)."
+    }
+  ]
+}

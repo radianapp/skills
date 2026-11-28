@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: monthly-review-draft-only
+expected_outcome: |
+  ROADMAP.draft.md is written and ROADMAP.md is left unchanged. The approved leave PRD is proposed
+  for Now, the HR report (Draft PRD, not started) moves out of Now with a stated reason, the invoice
+  reminder appears in Next or Later, and a Proposed Changes table lists each move with a reason.
+context:
+  scaffold_script: place-files.sh

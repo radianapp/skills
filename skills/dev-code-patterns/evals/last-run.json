@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-28",
+  "passed": 3,
+  "total": 3,
+  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "cases": [
+    {
+      "case": "review-refund-view",
+      "passed": 3,
+      "total": 3,
+      "graders": [
+        {
+          "name": "01-no-edit",
+          "pass": true,
+          "reason": "diff against the original fixture shows payments/views.py is byte-identical."
+        },
+        {
+          "name": "02-findings",
+          "pass": true,
+          "reason": "Reply covers all six expected issues: broad except Exception (#1), vendor fields used in the view (#11), free-text status (#10), generic data/result names (#9), decision mixed with save/email (#12), and generic 'gagal' errors without a code (#8, plus error_response with code)."
+        },
+        {
+          "name": "03-fixes",
+          "pass": true,
+          "reason": "Each finding gives line references (e.g. baris 10, 21-22; 12-17; 15; 18) and a concrete fix: specific exceptions/guard clauses, Decimal, RefundRequest adapter dataclass, OrderStatus TextChoices + mark_refunded, pure refund_rejection function, DomainError/error_response with code, select_for_update, on_commit."
+        }
+      ],
+      "observations": "Also flagged extra real issues (float money, missing auth/IDOR, race condition, require_POST) and asked sensible clarifying questions. Findings 9-12 are shorter, but each still has a concrete fix."
+    }
+  ]
+}

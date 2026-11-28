@@ -1,0 +1,11 @@
+# Profil agen. Skill tidak tahu siapa pemakainya; role yang memilih skill.
+# Lead Agent membaca file ini untuk merakit agen: skill + tools + handoff.
+id: product-manager
+description: Mendefinisikan masalah, outcome, dan kebutuhan sebelum build dimulai.
+skills:
+  required: [product-prd, product-user-story]
+  optional: [product-roadmap, design-wireframe-spec]
+select:              # pilihan dinamis - semua skill aktif yang cocok
+  domain: [product]
+tools: [filesystem, web-search, docs]
+handoff_to: [architect, designer]

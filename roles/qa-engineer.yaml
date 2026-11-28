@@ -1,0 +1,9 @@
+id: qa-engineer
+description: Menurunkan acceptance criteria menjadi pengujian dan menjaga gerbang mutu.
+skills:
+  required: [qa-uat-release, qa-quality-gate]
+  optional: [sec-baseline, tool-rakit-verify, tool-rakit-uat]
+select:
+  domain: [qa]
+tools: [shell, test-runner, browser]
+handoff_to: [devops, lead-agent]

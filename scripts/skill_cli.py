@@ -1,0 +1,689 @@
+#!/usr/bin/env python3
+"""skill — satu pintu untuk mengelola repo skill.
+
+Jalankan tanpa argumen untuk menu interaktif, atau langsung:
+
+  skill doctor                         cek lingkungan (Python, paket, git, Mermaid, AI CLI)
+  skill list | search <kata> | info <nama>
+  skill new <nama> [--ai "deskripsi"]  buat skill baru dari template (atau disusun AI)
+  skill edit <nama>                    buka di editor, lalu validasi otomatis
+  skill ai <nama> "instruksi"          minta AI (claude/codex/gemini) mengedit skill
+  skill build                          validasi + catalog.json + index.html
+  skill check [content|install|all|preflight] [--report]
+  skill install [--target ...]         pasang ke AI agent (default dari skill.config.yaml)
+  skill sync                           build → cek → preflight → install --prune (otomatis)
+  skill retire <nama> --replaced-by X | --no-replacement [--archive]
+  skill restore <nama>                 pulihkan dari archive/
+  skill vendor add|list|verify|update  skill pihak ketiga
+  skill find <kata>                    cari di katalog lokal lalu ekosistem (npx skills find)
+  skill eval <nama>                    jalankan test case skill (claude plugin eval)
+  skill render <file.md>               Markdown → HTML
+  skill hooks install                  git hook: validasi sebelum commit, sync setelah pull
+  skill home [--apply]                 set SKILLS_HOME agar AI di project lain menemukan CLI ini
+  skill init <folder> [--name X]       buat repo skill baru (overlay) yang memakai repo ini sebagai upstream
+  skill upstream sync                  ambil/perbarui repo upstream (untuk repo overlay)
+  skill tooling update                 salin versi terbaru script/CLI dari upstream (untuk repo overlay)
+
+Perintah yang mengubah file atau folder AI agent mendukung --dry-run dan meminta
+konfirmasi (lewati dengan --yes).
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import filecmp
+import json
+import os
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS = ROOT / "scripts"
+PY = sys.executable
+CONFIG_FILE = ROOT / "skill.config.yaml"
+sys.path.insert(0, str(SCRIPTS))
+import skills_repo  # noqa: E402
+DEFAULTS = {"targets": ["agents", "claude"], "scope": "user", "mode": "copy", "include_vendor": True,
+            "prune": True, "ai_agent": "auto", "editor": "auto", "auto_sync_on_pull": False, "install_upstream": True}
+AI_COMMANDS = {  # {prompt} diganti teks prompt; sesuaikan di skill.config.yaml (ai_command) bila CLI berubah
+    "claude": ["claude", "-p", "{prompt}", "--permission-mode", "acceptEdits",
+               "--allowedTools", "Read,Edit,Write,Glob,Grep,Bash(python scripts/*),Bash(python3 scripts/*)"],
+    "codex": ["codex", "exec", "--full-auto", "{prompt}"],
+    "gemini": ["gemini", "-p", "{prompt}", "--approval-mode", "auto_edit"],
+}
+
+
+# ---------- util ----------
+
+def load_config() -> dict:
+    cfg = dict(DEFAULTS)
+    if CONFIG_FILE.is_file():
+        try:
+            import yaml
+            cfg.update(yaml.safe_load(CONFIG_FILE.read_text(encoding="utf-8")) or {})
+        except ImportError:
+            print("WARN  PyYAML tidak ada; skill.config.yaml diabaikan (pip install pyyaml)")
+    return cfg
+
+
+def run(cmd: list[str], cwd: Path = ROOT, check: bool = False) -> int:
+    print("$ " + " ".join(shlex.quote(c) if " " in c else c for c in cmd), flush=True)
+    return subprocess.run(cmd, cwd=cwd, check=check).returncode
+
+
+def script(name: str, *args: str) -> int:
+    return run([PY, str(SCRIPTS / name), *args])
+
+
+def confirm(message: str, yes: bool) -> bool:
+    if yes:
+        return True
+    if not sys.stdin.isatty():
+        print(f"{message} → dibatalkan (non-interaktif; tambahkan --yes)")
+        return False
+    return input(f"{message} [y/N] ").strip().lower() in ("y", "ya", "yes")
+
+
+def skill_dir(name: str) -> Path:
+    d = ROOT / "skills" / name
+    if not (d / "SKILL.md").is_file():
+        sys.exit(f"Skill '{name}' tidak ditemukan di skills/. Lihat: skill list")
+    return d
+
+
+def detect_ai(cfg: dict) -> str | None:
+    want = cfg.get("ai_agent", "auto")
+    if want != "auto":
+        return want if shutil.which(want) or cfg.get("ai_command") else None
+    for name in ("claude", "codex", "gemini"):
+        if shutil.which(name):
+            return name
+    return None
+
+
+# ---------- perintah ----------
+
+def cmd_doctor(_args, cfg) -> int:
+    rows = [("Python", sys.version.split()[0], sys.version_info >= (3, 9))]
+    for mod, why in (("yaml", "katalog & konfigurasi"), ("markdown", "render HTML"), ("jsonschema", "validasi paket (opsional)")):
+        try:
+            __import__(mod)
+            rows.append((f"paket {mod}", "ada", True))
+        except ImportError:
+            rows.append((f"paket {mod}", f"tidak ada → pip install {'pyyaml' if mod == 'yaml' else mod} ({why})", mod == "jsonschema"))
+    hints = {"mmdc": "opsional, diagram Mermaid → npm install -g @mermaid-js/mermaid-cli",
+             "npx": "opsional, skill find → pasang Node.js LTS", "claude": "AI edit & eval → Claude Code",
+             "codex": "opsional, AI edit", "gemini": "opsional, AI edit"}
+    for tool in ("git", "mmdc", "npx", "claude", "codex", "gemini"):
+        path = shutil.which(tool)
+        rows.append((tool, path or f"tidak ada ({hints.get(tool, 'wajib')})", bool(path) or (None if tool != "git" else False)))
+    ai = detect_ai(cfg)
+    rows.append(("AI untuk 'skill ai'", ai or "tidak ada (pasang Claude Code, Codex, atau Gemini CLI)", True if ai else None))
+    rows.append(("Konfigurasi", str(CONFIG_FILE.name) if CONFIG_FILE.is_file() else "default (buat skill.config.yaml)", True))
+    rows.append(("Repo", skills_repo.repo_id(), True))
+    up = skills_repo.upstream_root()
+    if cfg.get("upstream_path") or cfg.get("upstream_url"):
+        rows.append(("Upstream", str(up) if up else "belum ada → skill upstream sync", bool(up)))
+    home = os.environ.get("SKILLS_HOME")
+    rows.append(("SKILLS_HOME", home or "belum di-set → skill home --apply", True if home else None))
+    width = max(len(r[0]) for r in rows)
+    for name, value, ok in rows:
+        print(f"{'OK ' if ok else ('-- ' if ok is None else 'XX ')} {name:{width}}  {value}")
+    print("\nOK = siap, -- = opsional/belum di-set, XX = wajib diperbaiki")
+    return 0 if all(r[2] is not False for r in rows) else 1
+
+
+def cmd_list(args, _cfg) -> int:
+    extra = ["--domain", args.domain] if getattr(args, "domain", None) else []
+    return script("skills_catalog.py", "search", "", *extra)
+
+
+def cmd_search(args, _cfg) -> int:
+    return script("skills_catalog.py", "search", " ".join(args.text))
+
+
+def cmd_info(args, _cfg) -> int:
+    d = skill_dir(args.name)
+    text = (d / "SKILL.md").read_text(encoding="utf-8")
+    fm = re.match(r"^---\n(.*?)\n---", text.replace("\r\n", "\n"), re.S)
+    print(fm.group(1) if fm else text[:800])
+    print(f"\nFile: {', '.join(p.relative_to(d).as_posix() for p in sorted(d.rglob('*')) if p.is_file() and 'evals' not in p.parts)}")
+    cases = [c.name for c in (d / "evals").iterdir()] if (d / "evals").is_dir() else []
+    print(f"Test case: {', '.join(cases) or '-'}")
+    return 0
+
+
+TEMPLATE = '''---
+name: {name}
+description: >-
+  {description}
+metadata:
+  version: "0.1.0"
+  status: draft
+  domain: {domain}
+  type: {type}
+  phase: {phase}
+  roles: "{roles}"
+  tags: "{tags}"
+  inputs: "TODO"
+  outputs: "TODO"
+  dependencies: "TODO"
+  limitations: "TODO"
+  example: "TODO contoh permintaan user"
+  last-reviewed: "{today}"
+---
+
+# {title}
+
+TODO: satu paragraf tujuan skill.
+
+## Prinsip
+
+- TODO (jelaskan alasannya, bukan hanya aturan)
+
+## Alur Kerja
+
+1. Baca konteks proyek (AGENTS.md, konvensi).
+2. TODO
+3. Periksa hasil dengan checklist.
+4. Simpan dan, bila menghasilkan dokumen, render HTML dengan `doc-html-render`.
+
+## Checklist
+
+- [ ] TODO
+'''
+
+
+def cmd_new(args, cfg) -> int:
+    name = args.name
+    d = ROOT / "skills" / name
+    if d.exists():
+        sys.exit(f"skills/{name} sudah ada. Pakai: skill edit {name}")
+    import yaml
+    tax = yaml.safe_load((ROOT / "taxonomy.yaml").read_text(encoding="utf-8"))
+    domain = name.split("-")[0]
+    if domain not in tax["domains"] or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
+        sys.exit(f"Nama harus <domain>-<subjek> kebab-case. Domain tersedia: {', '.join(tax['domains'])}")
+    ask = lambda q, default: (input(f"{q} [{default}]: ").strip() or default) if sys.stdin.isatty() and not args.yes else default
+    values = {
+        "name": name, "domain": domain, "title": name.replace("-", " ").title(), "today": dt.date.today().isoformat(),
+        "description": args.description or ask("Description (apa + kapan dipakai + kapan tidak)", "TODO: apa yang dilakukan, kapan dipakai, kapan tidak"),
+        "type": ask(f"Type {list(tax['types'])}", "knowledge" if domain == "stack" else "process"),
+        "phase": ask(f"Phase {list(tax['phases'])}", "any"),
+        "roles": ask("Roles (pisah koma)", "developer"),
+        "tags": ask("Tags (pisah koma)", domain),
+    }
+    if args.dry_run:
+        print(f"[dry-run] akan membuat skills/{name}/SKILL.md (status draft) dan references/")
+        return 0
+    (d / "references").mkdir(parents=True)
+    (d / "SKILL.md").write_text(TEMPLATE.format(**values), encoding="utf-8")
+    print(f"Dibuat skills/{name}/SKILL.md (status draft).")
+    if args.ai:
+        args.instruction = [f"Tulis isi lengkap skill ini dari deskripsi berikut: {args.ai}"]
+        return cmd_ai(args, cfg)
+    print(f"Lanjut: skill edit {name}  atau  skill ai {name} \"isi skill ini untuk ...\"")
+    return 0
+
+
+def find_editor(cfg) -> list[str]:
+    ed = cfg.get("editor", "auto")
+    if ed != "auto":
+        return shlex.split(ed)
+    if os.environ.get("EDITOR"):
+        return shlex.split(os.environ["EDITOR"])
+    if shutil.which("code"):
+        return ["code", "--wait"]
+    return ["notepad"] if os.name == "nt" else ["nano" if shutil.which("nano") else "vi"]
+
+
+def validate_skill(name: str) -> int:
+    rc = script("skills_catalog.py", "validate")
+    rc |= script("skills_check.py", "content", str(ROOT / "skills" / name))
+    if shutil.which("git"):
+        run(["git", "status", "--short", "--", f"skills/{name}"])
+    return rc
+
+
+def cmd_edit(args, cfg) -> int:
+    d = skill_dir(args.name)
+    run(find_editor(cfg) + [str(d / "SKILL.md")])
+    print("\nValidasi setelah edit:")
+    return validate_skill(args.name)
+
+
+def ai_prompt(name: str, instruction: str) -> str:
+    return (f"Kamu mengedit skill `{name}` di repo skill ini (folder skills/{name}/).\n"
+            f"Instruksi: {instruction}\n\n"
+            "Aturan:\n"
+            "- Baca AGENTS.md dan CONVENTIONS.md dulu, lalu ikuti (bahasa Indonesia, frontmatter standar, "
+            "nama <domain>-<subjek>, metadata dependencies/limitations/example).\n"
+            "- Jika skill-creator tersedia, ikuti praktiknya (description yang memicu, progressive disclosure, evals).\n"
+            "- Ubah hanya file di skills/" + name + "/ kecuali instruksi meminta lain.\n"
+            "- Naikkan metadata.version sesuai SemVer dan perbarui last-reviewed.\n"
+            "- Setelah selesai jalankan: python scripts/skills_catalog.py validate dan "
+            f"python scripts/skills_check.py content skills/{name}; perbaiki semua error.\n"
+            "- Akhiri dengan ringkasan perubahan.")
+
+
+def cmd_ai(args, cfg) -> int:
+    skill_dir(args.name)
+    instruction = " ".join(args.instruction)
+    agent = args.agent or detect_ai(cfg)
+    if not agent:
+        sys.exit("Tidak ada AI CLI (claude, codex, gemini). Pasang salah satu atau set ai_command di skill.config.yaml.")
+    template = shlex.split(cfg["ai_command"]) if cfg.get("ai_command") else AI_COMMANDS[agent]
+    prompt = ai_prompt(args.name, instruction)
+    cmd = [part.replace("{prompt}", prompt) for part in template]
+    if args.dry_run:
+        print(f"[dry-run] agen: {agent}\n[dry-run] prompt:\n{prompt}")
+        return 0
+    rc = run(cmd)
+    print("\nValidasi hasil AI:")
+    return rc or validate_skill(args.name)
+
+
+def cmd_build(_args, _cfg) -> int:
+    return script("skills_catalog.py", "build")
+
+
+def cmd_check(args, _cfg) -> int:
+    extra = ["--report", "reports"] if args.report else []
+    return script("skills_check.py", args.mode, *extra)
+
+
+def install_args(args, cfg) -> list[str]:
+    targets = args.target or cfg["targets"]
+    out = ["--target", *targets, "--scope", args.scope or cfg["scope"], "--mode", cfg["mode"]]
+    if cfg.get("include_vendor"):
+        out.append("--include-vendor")
+    if cfg.get("prune"):
+        out.append("--prune")
+    return out
+
+
+def cmd_install(args, cfg) -> int:
+    base = install_args(args, cfg)
+    up = skills_repo.upstream_root() if cfg.get("install_upstream") else None
+    up_installer = up / "scripts" / "install_skills.py" if up else None
+    script("install_skills.py", *base, "--dry-run")
+    if up_installer and up_installer.is_file():
+        print(f"\n== Upstream: {up.name}")
+        run([PY, str(up_installer), *base, "--dry-run"], cwd=up)
+    if args.dry_run:
+        return 0
+    if not confirm("Lanjutkan instalasi sesuai rencana di atas?", args.yes):
+        return 1
+    rc = script("install_skills.py", *base)
+    if up_installer and up_installer.is_file():
+        rc |= run([PY, str(up_installer), *base], cwd=up)
+    return rc
+
+
+def cmd_sync(args, cfg) -> int:
+    steps = [("Build katalog", ["skills_catalog.py", "build"]),
+             ("Cek keamanan & format", ["skills_check.py", "content", "--quiet"]),
+             ("Preflight", ["skills_check.py", "preflight"])]
+    for title, cmd in steps:
+        print(f"\n== {title}")
+        if script(*cmd):
+            print(f"Berhenti: '{title}' gagal. Perbaiki lalu ulangi.")
+            return 1
+    print("\n== Instalasi")
+    args.target, args.scope = None, None
+    return cmd_install(args, cfg)
+
+
+def cmd_retire(args, _cfg) -> int:
+    opts = ["--replaced-by", args.replaced_by] if args.replaced_by else ["--no-replacement"]
+    opts += ["--archive"] if args.archive else []
+    script("skills_catalog.py", "retire", args.name, *opts, "--dry-run")
+    if args.dry_run or not confirm(f"Pensiunkan '{args.name}'?", args.yes):
+        return 0
+    rc = script("skills_catalog.py", "retire", args.name, *opts)
+    return rc or script("skills_catalog.py", "build")
+
+
+def cmd_restore(args, _cfg) -> int:
+    script("skills_catalog.py", "restore", args.name, "--dry-run")
+    if args.dry_run or not confirm(f"Pulihkan '{args.name}'?", args.yes):
+        return 0
+    rc = script("skills_catalog.py", "restore", args.name)
+    return rc or script("skills_catalog.py", "build")
+
+
+def cmd_vendor(args, _cfg) -> int:
+    rest = list(args.rest)
+    if args.action in ("add", "update") and not args.dry_run:
+        script("skills_vendor.py", args.action, *rest, "--dry-run")
+        if not confirm("Impor/perbarui skill vendor ini?", args.yes):
+            return 1
+    return script("skills_vendor.py", args.action, *rest, *(["--dry-run"] if args.dry_run else []))
+
+
+def cmd_find(args, _cfg) -> int:
+    query = " ".join(args.text)
+    print("== Katalog lokal")
+    script("skills_catalog.py", "search", query)
+    print("\n== Ekosistem (skills.sh)")
+    if shutil.which("npx"):
+        run(["npx", "--yes", "skills", "find", query])
+    else:
+        print("npx tidak ada. Cari manual di skills.sh, github.com/anthropics/skills, github.com/openai/skills,")
+        print("github.com/vercel-labs/agent-skills, atau registri tessl.io. Lalu: skill vendor add <url-git> --dry-run")
+    return 0
+
+
+def cmd_eval(args, _cfg) -> int:
+    d = skill_dir(args.name)
+    cases = [c for c in (d / "evals").iterdir() if (c / "prompt.md").is_file()] if (d / "evals").is_dir() else []
+    if not cases:
+        sys.exit(f"'{args.name}' belum punya test case di evals/. Minta AI: skill ai {args.name} \"buat 2-3 test case evals\"")
+    if not shutil.which("claude"):
+        sys.exit("Butuh Claude Code (perintah 'claude') untuk 'claude plugin eval'. Atau minta Claude menjalankan evals lewat skill-creator.")
+    cmd = ["claude", "plugin", "eval", ".", "--allow-tools", "Write,Edit,Bash"]
+    if any((c / "place-files.sh").is_file() for c in cases):
+        cmd.append("--scaffold")
+    if args.dry_run:
+        print(f"[dry-run] di {d}: {' '.join(cmd)}  ({len(cases)} test case; ini menjalankan model berbayar)")
+        return 0
+    if not confirm(f"Jalankan {len(cases)} test case (memakai kuota model)?", args.yes):
+        return 1
+    rc = run(cmd, cwd=d)
+    (d / "evals" / "last-run.json").write_text(json.dumps(
+        {"date": dt.date.today().isoformat(), "passed": None, "total": len(cases), "tool": "claude plugin eval", "exit_code": rc},
+        indent=2), encoding="utf-8")
+    print("Hasil detail di evals/results/. Catatan disimpan di evals/last-run.json; jalankan 'skill build' untuk memperbarui index.")
+    return rc
+
+
+def cmd_render(args, _cfg) -> int:
+    renderer = skills_repo.renderer()
+    if not renderer:
+        sys.exit("doc-html-render tidak ditemukan di repo ini maupun upstream.")
+    return run([PY, str(renderer), *args.files])
+
+
+def cmd_home(args, _cfg) -> int:
+    current = os.environ.get("SKILLS_HOME")
+    print(f"Repo ini      : {ROOT}")
+    print(f"SKILLS_HOME   : {current or '(belum di-set)'}")
+    if current and Path(current).resolve() == ROOT.resolve():
+        print("Sudah benar. AI di project lain menemukan CLI lewat skill meta-skill-library.")
+        return 0
+    if os.name == "nt":
+        cmd = ["setx", "SKILLS_HOME", str(ROOT)]
+        how = "setx SKILLS_HOME (berlaku di terminal baru)"
+    else:
+        shell_rc = Path.home() / (".zshrc" if "zsh" in os.environ.get("SHELL", "") else ".bashrc")
+        cmd = None
+        how = f"tambahkan export SKILLS_HOME=... ke {shell_rc}"
+    print(f"Rencana       : {how}")
+    if not args.apply or args.dry_run:
+        print("Jalankan 'skill home --apply' untuk menerapkan.")
+        return 0
+    if not confirm("Set SKILLS_HOME ke repo ini?", args.yes):
+        return 1
+    if cmd:
+        return run(cmd)
+    with open(shell_rc, "a", encoding="utf-8") as fh:
+        fh.write(f'\n# Repo skill (dipakai skill meta-skill-library)\nexport SKILLS_HOME="{ROOT}"\n')
+    print(f"Ditambahkan ke {shell_rc}. Buka terminal baru.")
+    return 0
+
+
+TOOLING = ["scripts/skill_cli.py", "scripts/skills_repo.py", "scripts/skills_catalog.py", "scripts/skills_check.py",
+           "scripts/skills_vendor.py", "scripts/install_skills.py", "skill.ps1", "skill.cmd", "skill.sh",
+           "schemas/package.schema.json", "schemas/role.schema.json", "schemas/catalog.schema.json",
+           "taxonomy.yaml", ".github/workflows/skills-ci.yml"]
+
+OVERLAY_AGENTS = """# AGENTS.md: {name}
+
+Repo skill **{name}** adalah overlay dari repo inti **{upstream}** (lihat `skill.config.yaml`).
+Isinya hanya skill, role, dan paket yang khas {name}; skill generik ada di repo inti.
+
+- Ikuti `CONVENTIONS.md` repo inti ({upstream_path}/CONVENTIONS.md) dan aturan AGENTS.md-nya.
+- Nama skill di sini tidak boleh sama dengan skill inti; untuk konvensi khas organisasi
+  pakai awalan domain yang sesuai (mis. `org-` atau `stack-<produk>`).
+- Skill generik yang berguna untuk semua project diusulkan ke repo inti, bukan ditaruh di sini.
+- Setelah mengubah skill: `python scripts/skills_catalog.py validate`,
+  `python scripts/skills_check.py content skills/<nama>`, `python scripts/skills_catalog.py build`.
+- CLI: `python scripts/skill_cli.py --help`.
+"""
+
+
+def cmd_init(args, cfg) -> int:
+    dest = Path(args.folder).expanduser().resolve()
+    name = args.name or dest.name
+    if dest.exists() and any(dest.iterdir()):
+        sys.exit(f"{dest} sudah ada dan tidak kosong.")
+    upstream_path = os.path.relpath(ROOT, dest)
+    upstream_url = ""
+    if shutil.which("git"):
+        res = subprocess.run(["git", "-C", str(ROOT), "remote", "get-url", "origin"], capture_output=True, text=True)
+        upstream_url = res.stdout.strip() if res.returncode == 0 else ""
+    print(f"Repo baru     : {dest} (repo_id: {name})")
+    print(f"Upstream      : {ROOT.name} → upstream_path: {upstream_path}" + (f", upstream_url: {upstream_url}" if upstream_url else ""))
+    print("Disalin       : " + ", ".join(TOOLING))
+    print("Dibuat        : skill.config.yaml, .doc-html-render.yaml, AGENTS.md, CLAUDE.md, GEMINI.md, README.md,")
+    print("                CONVENTIONS.md (rujukan ke inti), VERSION, CHANGELOG.md, .gitignore, skills/, roles/, packages/, docs/")
+    if args.dry_run or not confirm("Buat repo skill baru?", args.yes):
+        return 0
+    for rel in TOOLING:
+        src = ROOT / rel
+        if src.is_file():
+            (dest / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dest / rel)
+    for d in ("skills", "roles", "packages", "docs"):
+        (dest / d).mkdir(parents=True, exist_ok=True)
+        (dest / d / ".gitkeep").write_text("", encoding="utf-8")
+    cfg_text = (CONFIG_FILE.read_text(encoding="utf-8") if CONFIG_FILE.is_file() else "")
+    (dest / "skill.config.yaml").write_text(
+        f"# Konfigurasi CLI skill untuk {name}\nrepo_id: {name}\nupstream_path: \"{upstream_path.replace(os.sep, '/')}\"\n"
+        + (f"upstream_url: \"{upstream_url}\"\n" if upstream_url else "# upstream_url: https://github.com/<org>/<repo-inti>.git\n")
+        + "install_upstream: true      # 'skill install' ikut memasang skill inti dari upstream\n"
+        + "\n".join(l for l in cfg_text.splitlines() if not l.startswith(("#", "repo_id", "upstream", "install_upstream"))) + "\n",
+        encoding="utf-8")
+    (dest / ".doc-html-render.yaml").write_text(
+        f"project: {name}\ntheme: default\nlogo_text: {re.sub(r'[^A-Za-z]', '', name)[:5].upper() or 'SKILL'}\nweb_fonts: false\nlang: id\n",
+        encoding="utf-8")
+    (dest / "AGENTS.md").write_text(OVERLAY_AGENTS.format(name=name, upstream=ROOT.name, upstream_path=upstream_path.replace(os.sep, "/")), encoding="utf-8")
+    (dest / "CLAUDE.md").write_text("# CLAUDE.md\n\n@AGENTS.md\n", encoding="utf-8")
+    (dest / "GEMINI.md").write_text("# GEMINI.md\n\n@./AGENTS.md\n", encoding="utf-8")
+    (dest / "CONVENTIONS.md").write_text(
+        f"# Konvensi\n\nRepo ini mengikuti konvensi repo inti `{ROOT.name}`: `{upstream_path.replace(os.sep, '/')}/CONVENTIONS.md`.\n"
+        "Tambahan khusus repo ini ditulis di bawah.\n", encoding="utf-8")
+    (dest / "README.md").write_text(
+        f"# {name}\n\nSkill khusus {name}, overlay dari repo inti `{ROOT.name}`.\n\n"
+        "```bash\nskill doctor\nskill new org-<nama>\nskill build\nskill sync      # pasang skill repo ini + skill inti\n```\n", encoding="utf-8")
+    (dest / "VERSION").write_text("0.1.0\n", encoding="utf-8")
+    (dest / "CHANGELOG.md").write_text(f"# Changelog\n\n## [0.1.0] - {dt.date.today().isoformat()}\n\n### Added\n- Repo overlay dibuat dari `{ROOT.name}`.\n", encoding="utf-8")
+    (dest / ".gitignore").write_text("local/\n.upstream/\n__pycache__/\n", encoding="utf-8")
+    if args.git and shutil.which("git"):
+        run(["git", "init"], cwd=dest)
+    print(f"\nSelesai. Lanjut: cd {dest} → skill doctor → skill new org-<nama> → skill build")
+    return run([PY, str(dest / "scripts" / "skills_catalog.py"), "build"], cwd=dest)
+
+
+def cmd_upstream(args, cfg) -> int:
+    up = skills_repo.upstream_root()
+    url = cfg.get("upstream_url")
+    if up and not str(up).startswith(str(ROOT / ".upstream")):
+        print(f"Upstream lokal: {up}. Perbarui dengan 'git -C \"{up}\" pull' (tidak diubah otomatis).")
+        return 0
+    if not url:
+        sys.exit("Repo ini tidak punya upstream (set upstream_path atau upstream_url di skill.config.yaml).")
+    target = ROOT / ".upstream" / re.sub(r"\.git$", "", url.rstrip("/").split("/")[-1])
+    cmd = ["git", "-C", str(target), "pull", "--ff-only"] if target.is_dir() else ["git", "clone", "--depth", "1", url, str(target)]
+    if args.dry_run:
+        print("[dry-run] " + " ".join(cmd))
+        return 0
+    return run(cmd)
+
+
+def cmd_tooling(args, cfg) -> int:
+    up = skills_repo.upstream_root()
+    if not up:
+        sys.exit("Repo ini bukan overlay (tidak ada upstream); tooling sudah yang terbaru di sini.")
+    changed = [rel for rel in TOOLING if (up / rel).is_file() and
+               (not (ROOT / rel).is_file() or not filecmp.cmp(up / rel, ROOT / rel, shallow=False))]
+    if not changed:
+        print("Tooling sudah sama dengan upstream.")
+        return 0
+    print("Akan diperbarui dari upstream:\n  " + "\n  ".join(changed))
+    if args.dry_run or not confirm("Salin file di atas?", args.yes):
+        return 0
+    for rel in changed:
+        (ROOT / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(up / rel, ROOT / rel)
+    print("Tooling diperbarui. Jalankan 'skill build' lalu commit.")
+    return 0
+
+
+HOOK_PRE = """#!/bin/sh
+# Dipasang oleh 'skill hooks install': validasi skill sebelum commit.
+PY=$(command -v python3 || command -v python)
+"$PY" scripts/skills_catalog.py validate && "$PY" scripts/skills_check.py content --quiet --fail-on high
+"""
+HOOK_POST = """#!/bin/sh
+# Dipasang oleh 'skill hooks install': sinkron skill ke AI agent setelah git pull.
+PY=$(command -v python3 || command -v python)
+"$PY" scripts/skill_cli.py sync --yes
+"""
+
+
+def cmd_hooks(args, cfg) -> int:
+    hooks = ROOT / ".git" / "hooks"
+    if not hooks.is_dir():
+        sys.exit("Folder .git/hooks tidak ditemukan (repo belum git init?).")
+    plan = {"pre-commit": HOOK_PRE}
+    if cfg.get("auto_sync_on_pull"):
+        plan["post-merge"] = HOOK_POST
+    for name in plan:
+        print(f"{'[dry-run] ' if args.dry_run else ''}pasang .git/hooks/{name}")
+    if not cfg.get("auto_sync_on_pull"):
+        print("(post-merge tidak dipasang; set auto_sync_on_pull: true di skill.config.yaml untuk sinkron otomatis setelah pull)")
+    if args.dry_run:
+        return 0
+    for name, body in plan.items():
+        f = hooks / name
+        f.write_text(body, encoding="utf-8", newline="\n")
+        f.chmod(0o755)
+    return 0
+
+
+# ---------- menu ----------
+
+MENU = [
+    ("Lihat daftar skill", ["list"]), ("Cari skill", ["search", "?kata"]), ("Detail skill", ["info", "?nama"]),
+    ("Buat skill baru", ["new", "?nama"]), ("Edit skill di editor", ["edit", "?nama"]),
+    ("Edit skill lewat AI", ["ai", "?nama", "?instruksi"]), ("Build katalog + index.html", ["build"]),
+    ("Cek keamanan & format", ["check", "content"]), ("Preflight sebelum instal", ["check", "preflight"]),
+    ("Pasang ke AI agent", ["install"]), ("Sinkron otomatis (build → cek → install)", ["sync"]),
+    ("Pensiunkan skill", ["retire", "?nama", "--no-replacement"]), ("Pulihkan skill dari arsip", ["restore", "?nama"]),
+    ("Daftar skill vendor", ["vendor", "list"]), ("Impor skill pihak ketiga", ["vendor", "add", "?path-atau-url-git"]),
+    ("Cari skill di ekosistem", ["find", "?kata"]), ("Jalankan test case skill", ["eval", "?nama"]),
+    ("Cek lingkungan", ["doctor"]), ("Set SKILLS_HOME (AI di project lain)", ["home", "--apply"]),
+    ("Buat repo skill baru (overlay)", ["init", "?folder"]),
+]
+
+
+def menu(parser) -> int:
+    while True:
+        print("\n=== skill: menu ===")
+        for i, (label, _) in enumerate(MENU, 1):
+            print(f"{i:2}. {label}")
+        print(" 0. Keluar")
+        choice = input("Pilih: ").strip()
+        if choice in ("0", "q", ""):
+            return 0
+        if not choice.isdigit() or not 1 <= int(choice) <= len(MENU):
+            continue
+        argv = []
+        for part in MENU[int(choice) - 1][1]:
+            argv.append(input(f"  {part[1:]}: ").strip() if part.startswith("?") else part)
+        try:
+            args = parser.parse_args(argv)
+            args.func(args, load_config())
+        except SystemExit as exc:
+            if exc.code not in (0, None):
+                print(exc)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="skill", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd")
+
+    def add(name, func, help_):
+        sp = sub.add_parser(name, help=help_)
+        sp.set_defaults(func=func)
+        sp.add_argument("--yes", "-y", action="store_true", help="lewati konfirmasi")
+        sp.add_argument("--dry-run", action="store_true", help="tampilkan rencana tanpa mengubah apa pun")
+        return sp
+
+    add("doctor", cmd_doctor, "cek lingkungan")
+    add("list", cmd_list, "daftar skill").add_argument("--domain")
+    add("search", cmd_search, "cari skill").add_argument("text", nargs="+")
+    add("info", cmd_info, "detail skill").add_argument("name")
+    sp = add("new", cmd_new, "buat skill baru")
+    sp.add_argument("name")
+    sp.add_argument("--description")
+    sp.add_argument("--ai", metavar="DESKRIPSI", help="minta AI menulis isi skill")
+    sp.add_argument("--agent", choices=list(AI_COMMANDS))
+    add("edit", cmd_edit, "edit skill di editor").add_argument("name")
+    sp = add("ai", cmd_ai, "edit skill lewat AI")
+    sp.add_argument("name")
+    sp.add_argument("instruction", nargs="+")
+    sp.add_argument("--agent", choices=list(AI_COMMANDS))
+    add("build", cmd_build, "build katalog")
+    sp = add("check", cmd_check, "pemeriksaan")
+    sp.add_argument("mode", nargs="?", default="content", choices=["content", "install", "all", "preflight"])
+    sp.add_argument("--report", action="store_true", help="tulis laporan ke reports/")
+    sp = add("install", cmd_install, "pasang ke AI agent")
+    sp.add_argument("--target", nargs="+")
+    sp.add_argument("--scope", choices=["user", "project"])
+    add("sync", cmd_sync, "build → cek → preflight → install")
+    sp = add("retire", cmd_retire, "pensiunkan skill")
+    sp.add_argument("name")
+    g = sp.add_mutually_exclusive_group(required=True)
+    g.add_argument("--replaced-by")
+    g.add_argument("--no-replacement", action="store_true")
+    sp.add_argument("--archive", action="store_true")
+    add("restore", cmd_restore, "pulihkan dari archive/").add_argument("name")
+    sp = add("vendor", cmd_vendor, "skill pihak ketiga")
+    sp.add_argument("action", choices=["add", "list", "verify", "update"])
+    sp.add_argument("rest", nargs=argparse.REMAINDER)
+    add("find", cmd_find, "cari skill lokal + ekosistem").add_argument("text", nargs="+")
+    add("eval", cmd_eval, "jalankan test case").add_argument("name")
+    add("render", cmd_render, "Markdown → HTML").add_argument("files", nargs="+")
+    sp = add("hooks", cmd_hooks, "pasang git hook")
+    sp.add_argument("action", choices=["install"])
+    add("home", cmd_home, "set SKILLS_HOME").add_argument("--apply", action="store_true")
+    sp = add("init", cmd_init, "buat repo skill overlay baru")
+    sp.add_argument("folder")
+    sp.add_argument("--name")
+    sp.add_argument("--git", action="store_true", help="jalankan git init")
+    sp = add("upstream", cmd_upstream, "ambil/perbarui upstream")
+    sp.add_argument("action", choices=["sync"])
+    sp = add("tooling", cmd_tooling, "perbarui script dari upstream")
+    sp.add_argument("action", choices=["update"])
+    return p
+
+
+def main() -> int:
+    parser = build_parser()
+    if len(sys.argv) == 1:
+        return menu(parser)
+    args = parser.parse_args()
+    if not getattr(args, "func", None):
+        parser.print_help()
+        return 0
+    return args.func(args, load_config()) or 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

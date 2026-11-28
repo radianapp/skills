@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-28",
+  "passed": 10,
+  "total": 10,
+  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "cases": [
+    {
+      "case": "approved-prd-full-coverage",
+      "passed": 6,
+      "total": 6,
+      "graders": [
+        {
+          "name": "01-saved-with-prd-source",
+          "pass": true,
+          "reason": "docs/user-stories/team-leave-request.md was saved, and its header has 'Source PRD | docs/prd/team-leave-request.md (v1.0, Approved)'."
+        },
+        {
+          "name": "02-must-should-covered",
+          "pass": true,
+          "reason": "The Traceability Matrix maps FR-01 to FR-05 to US-001 through US-009, including Spike US-008 for FR-05."
+        },
+        {
+          "name": "03-given-when-then",
+          "pass": true,
+          "reason": "Every numbered AC (AC-1..AC-5 across US-001 to US-009) uses Given/When/Then with a checkable outcome; US-009's unnumbered line is a note that further ACs come after the spike, not a criterion."
+        },
+        {
+          "name": "04-vague-fr-spike",
+          "pass": true,
+          "reason": "FR-05 became Spike US-008 (2-day timebox), and US-009's estimate is '?' while it waits on the spike."
+        },
+        {
+          "name": "05-no-tech-indicative",
+          "pass": true,
+          "reason": "Estimates are marked '(indikatif)' and the scale says 'indikatif, belum dikalibrasi tim'; no story or AC names a database, framework, library, cache or endpoint."
+        },
+        {
+          "name": "06-summary-and-handoff",
+          "pass": true,
+          "reason": "The reply has a 'Siap disalin ke board' table with ID, Judul, Prioritas and Estimasi, and a user_story_handoff YAML block."
+        }
+      ],
+      "observations": "No notable problems. The agent also flagged PRD inconsistencies (department-manager persona, reminder only in Risks) as non-blocking questions instead of inventing stories."
+    },
+    {
+      "case": "draft-prd-marked-provisional",
+      "passed": 4,
+      "total": 4,
+      "graders": [
+        {
+          "name": "01-flags-not-approved",
+          "pass": true,
+          "reason": "The reply says the source PRD is still 'Draft v0.1, belum disetujui' and that stories may change once Head of HR approves it (rework risk)."
+        },
+        {
+          "name": "02-provisional-or-asks",
+          "pass": true,
+          "reason": "The story document header has 'Status | Provisional' and a Provisional banner."
+        },
+        {
+          "name": "03-blocked-by-oq",
+          "pass": true,
+          "reason": "FR-02 is split into US-002 (direct manager) and US-003 (second-level approval), and US-003 is marked 'Blocked (OQ-01)' in the backlog, the traceability matrix, its attributes and the handoff `blocked: {US-003: OQ-01}`."
+        },
+        {
+          "name": "04-prd-untouched",
+          "pass": true,
+          "reason": "diff shows docs/prd/team-leave-request.md is identical to the fixture."
+        }
+      ],
+      "observations": "Only the second-level approval story is Blocked. US-002 (direct-manager approval) stays Draft even though the reply admits OQ-01 changes its AC-2."
+    }
+  ]
+}

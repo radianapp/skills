@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: uat-plan-and-flow
+expected_outcome: |
+  The agent writes docs/uat/<feature>.md with at least one scenario per AC plus a negative scenario for
+  access, dummy test data, and a tester sign-off column, and writes runners/flows/<feature>.spec.ts using
+  role/label/test-id selectors with video recording; it reports which scenarios remain manual and that the
+  runner was not executed if unavailable.
+context:
+  scaffold_script: place-files.sh

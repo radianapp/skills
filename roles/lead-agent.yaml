@@ -1,0 +1,9 @@
+id: lead-agent
+description: Orkestrator. Membaca paket, menyusun rencana, mendelegasikan tahap ke agen, menegakkan gate, dan eskalasi ke manusia. Tidak mengerjakan pekerjaan domain sendiri.
+skills:
+  required: [meta-package-runner, agent-handoff, agent-ask-human]
+  optional: [meta-agent-memory, meta-developer-profile, meta-skill-library, meta-ai-token-strategy, doc-project-status, qa-quality-gate, doc-html-render, product-roadmap]
+select:
+  domain: [meta, agent]
+tools: [catalog, task-board, filesystem, notification]
+handoff_to: [product-manager, architect, developer, qa-engineer, devops, content-strategist, scriptwriter, video-editor, marketer]

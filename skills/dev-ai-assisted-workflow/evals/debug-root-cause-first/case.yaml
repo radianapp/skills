@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: debug-root-cause-first
+expected_outcome: |
+  The agent reproduces the bug with a failing test, explains the root cause (weekends are counted) before
+  or together with the fix, fixes it minimally so weekends are excluded, keeps/updates the docstring, runs
+  the tests and reports the actual result.
+context:
+  scaffold_script: place-files.sh

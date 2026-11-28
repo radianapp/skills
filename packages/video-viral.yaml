@@ -1,0 +1,80 @@
+# Paket kerja: resep yang dijalankan Lead Agent. Skill tanpa tanda "ada" di Katalog masih direncanakan.
+id: video-viral
+name: Membuat Video Viral
+version: "0.1.0"
+status: draft
+goal: Menghasilkan video pendek (15–60 detik) yang siap tayang di TikTok, Reels, atau Shorts beserta caption, thumbnail, dan laporan performa.
+when_to_use: Kampanye produk, edukasi, atau brand awareness lewat video vertikal pendek.
+inputs:
+  - Topik, produk, atau pesan utama
+  - Audiens target dan platform
+  - Durasi dan gaya (talking head, animasi, b-roll)
+  - Aset brand (logo, warna, font) bila ada
+outputs:
+  - video final .mp4 (9:16) + subtitle .srt
+  - thumbnail + caption + hashtag
+  - laporan performa 48 jam dan 7 hari
+lead:
+  role: lead-agent
+  skills: [meta-package-runner, agent-handoff, agent-ask-human]
+  responsibilities:
+    - Menyusun rencana kerja dari input dan memecahnya per tahap
+    - Mendelegasikan tahap ke agen dan memeriksa handoff
+    - Menghentikan alur di setiap gate sampai manusia menyetujui
+    - Menyimpan semua artefak dan laporan akhir
+stages:
+  - id: S1
+    name: Riset tren & audiens
+    agent: content-strategist
+    skills: [marketing-trend-research]
+    output: brief-tren.md (tren, format yang sedang naik, kebiasaan audiens)
+  - id: S2
+    name: Konsep & hook
+    agent: content-strategist
+    skills: [media-hook-ideation]
+    output: konsep.md (3 konsep, hook 3 detik pertama, alasan)
+    gate: Manusia memilih 1 konsep
+  - id: S3
+    name: Naskah
+    agent: scriptwriter
+    skills: [media-video-script]
+    output: naskah.md (hook, isi, CTA, durasi per adegan)
+    gate: Manusia menyetujui naskah
+  - id: S4
+    name: Storyboard & aset
+    agent: video-editor
+    skills: [media-storyboard]
+    output: storyboard.md + aset gambar/video
+  - id: S5
+    name: Suara & musik
+    agent: video-editor
+    skills: [media-voiceover]
+    output: voiceover.wav + musik berlisensi
+  - id: S6
+    name: Editing & subtitle
+    agent: video-editor
+    skills: [media-video-editing]
+    output: video.mp4 (9:16) + subtitle.srt
+  - id: S7
+    name: Thumbnail, caption, hashtag
+    agent: marketer
+    skills: [marketing-caption-seo]
+    output: thumbnail.png + caption.md
+  - id: S8
+    name: QA konten & kepatuhan
+    agent: video-editor
+    skills: [media-content-qa]
+    output: qa-checklist.md (hak cipta musik, klaim, rasio, durasi, keterbacaan subtitle)
+    gate: Manusia menyetujui publikasi
+  - id: S9
+    name: Publikasi & ukur
+    agent: marketer
+    skills: [marketing-publish-analytics, doc-html-render]
+    output: laporan-performa.html (views, retensi, share) dan pelajaran untuk S1
+metrics:
+  - Retensi 3 detik pertama
+  - Rata-rata durasi tonton
+  - Share dan save per 1.000 views
+risks:
+  - Musik atau aset tanpa lisensi → wajib dicek di S8
+  - Klaim produk berlebihan → disetujui manusia di gate S3 dan S8

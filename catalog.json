@@ -1,0 +1,2467 @@
+{
+  "generated": "2026-11-28",
+  "version": "0.7.0",
+  "repo": "radian-skills",
+  "upstream": null,
+  "skills": [
+    {
+      "name": "arch-adr",
+      "source": "repo",
+      "description": "Tulis, perbarui status, atau gantikan (supersede) Architecture Decision Record (ADR) untuk keputusan teknis yang mahal dibalik, berdampak ke lebih dari satu modul atau tim, atau kemungkinan dipertanyakan ulang di kemudian hari: konteks, decision drivers, minimal dua opsi nyata dengan pro/kontra, perbandingan, keputusan, konsekuensi, dan cara verifikasi. Pakai saat user atau agen minta \"buat ADR\", \"catat keputusan arsitektur\", \"kenapa kita pilih X\", \"bandingkan opsi lalu putuskan\", atau mengganti keputusan lama. Bukan untuk dokumen desain arsitektur lengkap (pakai arch-design), PRD, atau keputusan kecil yang mudah dibalik.",
+      "domain": "arch",
+      "type": "process",
+      "phase": "design",
+      "version": "2.0.0",
+      "status": "active",
+      "inputs": "pertanyaan atau judul keputusan; konteks (PRD, NFR, desain, batasan); opsi kandidat bila ada; siapa decider",
+      "outputs": "docs/decisions/NNNN-<slug>.md, indeks ADR, render HTML, dan handoff",
+      "dependencies": "Folder ADR proyek; konteks PRD/desain (opsional)",
+      "limitations": "Tidak memutuskan atas nama decider; ADR Accepted tidak diedit, hanya di-supersede",
+      "example": "Buat ADR memilih Redis Streams atau RabbitMQ untuk antrian notifikasi",
+      "replaced-by": "",
+      "roles": [
+        "architect",
+        "developer"
+      ],
+      "tags": [
+        "adr",
+        "architecture-decision",
+        "trade-off",
+        "decision-log",
+        "madr"
+      ],
+      "next": [
+        "dev-ai-assisted-workflow"
+      ],
+      "requires": [
+        "arch-design"
+      ],
+      "path": "skills/arch-adr/SKILL.md",
+      "evals": {
+        "cases": 2,
+        "last_run": "2026-11-28",
+        "passed": 7,
+        "total": 7
+      }
+    },
+    {
+      "name": "arch-design",
+      "source": "repo",
+      "description": "Susun dokumen desain arsitektur untuk fitur atau sistem sebelum development: diagram C4 (Context, Container, Component bila perlu), model data dan ERD, integrasi dan ringkasan kontrak API, pemetaan NFR ke solusi, aspek lintas fungsi (security, observability, deployment, migrasi), serta daftar keputusan yang perlu ADR. Pakai saat user atau agen minta \"desain arsitektur\", \"architecture design\", \"C4 diagram\", \"ERD\", \"rancang integrasi\", atau setelah PRD dan user story siap dan fitur menyentuh struktur data baru, integrasi eksternal, atau keputusan teknis besar. Bukan untuk mencatat satu keputusan (pakai arch-adr), dokumentasi API detail (doc-api), atau menulis kode.",
+      "domain": "arch",
+      "type": "process",
+      "phase": "design",
+      "version": "1.1.0",
+      "status": "active",
+      "inputs": "PRD (FR, NFR, batasan); user story; dokumen arsitektur yang ada; konvensi stack project",
+      "outputs": "docs/architecture/<slug>.md, diagram, render HTML, daftar kandidat ADR, dan handoff",
+      "dependencies": "PRD dan user story; konvensi stack proyek; Mermaid CLI untuk diagram HTML (opsional)",
+      "limitations": "Tidak menulis kode; keputusan besar dirujuk ke ADR; detail OpenAPI di skill lain",
+      "example": "Buat desain arsitektur aplikasi cuti dari PRD yang sudah approved",
+      "replaced-by": "",
+      "roles": [
+        "architect",
+        "developer"
+      ],
+      "tags": [
+        "architecture",
+        "c4",
+        "erd",
+        "data-model",
+        "api-contract",
+        "integration",
+        "nfr"
+      ],
+      "next": [
+        "arch-adr",
+        "doc-api"
+      ],
+      "requires": [
+        "product-user-story"
+      ],
+      "path": "skills/arch-design/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 5,
+        "total": 5
+      }
+    },
+    {
+      "name": "design-wireframe-spec",
+      "source": "repo",
+      "description": "Susun spesifikasi wireframe dan prototipe layar (teks terstruktur, bukan gambar) untuk screen atau alur baru: tujuan layar, elemen kunci berurutan prioritas visual, empat state wajib (empty, loading, error, success), interaksi, responsif, aksesibilitas, dan pemetaan ke komponen design system project; opsional mockup HTML statis atau sketsa SVG. Pakai saat user atau agen minta \"wireframe\", \"spesifikasi layar\", \"prototipe UI\", \"mockup\", \"desain screen\", atau sebelum coding layar yang kompleks atau berisiko membingungkan. Bukan untuk desain visual final, design system baru, atau implementasi kode.",
+      "domain": "design",
+      "type": "process",
+      "phase": "design",
+      "version": "2.0.0",
+      "status": "active",
+      "inputs": "nama screen atau alur; user story terkait; design system dan stack UI project",
+      "outputs": "docs/wireframe/<screen>.md, render HTML, opsional <screen>.mockup.html, dan handoff",
+      "dependencies": "User story; design system proyek di AGENTS.md; opsional doc-html-render",
+      "limitations": "Spesifikasi teks + mockup statis, bukan desain visual final",
+      "example": "Buatkan wireframe spec layar form pengajuan cuti",
+      "replaced-by": "",
+      "roles": [
+        "designer",
+        "product-owner",
+        "developer"
+      ],
+      "tags": [
+        "wireframe",
+        "prototype",
+        "ui-spec",
+        "ux",
+        "screen-states",
+        "mockup"
+      ],
+      "next": [
+        "arch-design",
+        "dev-ai-assisted-workflow"
+      ],
+      "requires": [
+        "product-user-story"
+      ],
+      "path": "skills/design-wireframe-spec/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 4,
+        "total": 4
+      }
+    },
+    {
+      "name": "dev-ai-assisted-workflow",
+      "source": "repo",
+      "description": "Alur kerja harian coding dan debug bersama AI: brief fitur, rencana implementasi sebelum kode kompleks, dokumentasi inline (docstring, keputusan teknis, penanda titik kritis), walkthrough mandiri, test, commit, serta debug berbasis root cause dan onboarding ke codebase. Pakai saat membuat fitur baru, memperbaiki bug, atau mulai bekerja di project yang belum dikenal. Bukan untuk menulis PRD/ADR (pakai product-*/arch-*) atau pola desain kode (pakai dev-code-patterns).",
+      "domain": "dev",
+      "type": "process",
+      "phase": "build",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "brief fitur atau laporan bug; konvensi proyek (AGENTS.md)",
+      "outputs": "rencana implementasi, kode terdokumentasi, test, commit, catatan root cause",
+      "dependencies": "Git; perintah test proyek",
+      "limitations": "Tidak menentukan stack; konvensi proyek menang bila berbeda",
+      "example": "Tambahkan fitur export CSV di modul laporan",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "lead-agent"
+      ],
+      "tags": [
+        "coding",
+        "debug",
+        "workflow",
+        "inline-docs",
+        "onboarding",
+        "implementation-plan"
+      ],
+      "next": [
+        "doc-module",
+        "qa-quality-gate"
+      ],
+      "requires": [],
+      "path": "skills/dev-ai-assisted-workflow/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 4,
+        "total": 4
+      }
+    },
+    {
+      "name": "dev-code-patterns",
+      "source": "repo",
+      "description": "Tujuh pola kode yang mengurangi kejutan bagi pembaca berikutnya: guard clause, nama bermakna bisnis, boundary untuk data eksternal, invalid state sulit terjadi, keputusan dipisah dari aksi, error yang berguna, dan diff kecil. Pakai saat menulis atau me-review kode, menyusun rencana implementasi, atau saat user meminta kode \"lebih rapi\", \"lebih senior\", atau \"mudah dirawat\". Contoh memakai Python; prinsipnya berlaku lintas bahasa.",
+      "domain": "dev",
+      "type": "process",
+      "phase": "build",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "kode atau rencana implementasi",
+      "outputs": "kode/rencana yang mengikuti 7 pola; temuan review",
+      "dependencies": "-",
+      "limitations": "Bukan aturan framework; overkill untuk prototipe sekali pakai (sebutkan trade-off)",
+      "example": "Review fungsi refund ini dengan 7 pola kode",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "architect"
+      ],
+      "tags": [
+        "clean-code",
+        "code-review",
+        "patterns",
+        "maintainability",
+        "refactoring"
+      ],
+      "next": [
+        "dev-refactor-large-files"
+      ],
+      "requires": [],
+      "path": "skills/dev-code-patterns/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 3,
+        "total": 3
+      }
+    },
+    {
+      "name": "dev-refactor-large-files",
+      "source": "repo",
+      "description": "Pecah file kode yang terlalu gemuk (banyak tanggung jawab, sulit dinavigasi/dites) menjadi modul atau package per fitur tanpa mengubah perilaku, dengan rencana dan backup yang dikonfirmasi, test sebelum dan sesudah, re-export agar API publik tetap, serta peta kode (CODE_MAP.md) fitur → file. Pakai saat user meminta \"pecah file ini\", \"rapikan views/services yang terlalu besar\", saat file melewati ambang ukuran, atau sebelum menambah fitur ke file yang sudah gemuk. Detail Django (views, services, models, admin) ada di references.",
+      "domain": "dev",
+      "type": "process",
+      "phase": "build",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "file gemuk dan test-nya",
+      "outputs": "package per fitur, re-export, CODE_MAP.md, commit refactor terpisah",
+      "dependencies": "Test otomatis yang mencakup perilaku file; Git",
+      "limitations": "Refactor struktural saja; perubahan perilaku dikerjakan di commit terpisah",
+      "example": "Pecah services.py app reimbursement yang sudah 1000 baris",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "architect"
+      ],
+      "tags": [
+        "refactoring",
+        "modularization",
+        "code-map",
+        "large-files",
+        "package-structure"
+      ],
+      "next": [
+        "doc-module"
+      ],
+      "requires": [],
+      "path": "skills/dev-refactor-large-files/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 3,
+        "total": 3
+      }
+    },
+    {
+      "name": "doc-api",
+      "source": "repo",
+      "description": "Dokumentasikan API HTTP secara API-first dengan OpenAPI 3: kontrak endpoint (path, method, parameter, request/response schema, kode status, error, autentikasi, contoh), konsistensi dengan kode, dan publikasi (Swagger UI/Redoc). Pakai saat membuat atau mengubah endpoint, saat user meminta dokumentasi API/Swagger/OpenAPI, atau sebelum API dipakai pihak lain. Generator per framework (drf-spectacular, FastAPI, dll.) ada di references. Bukan untuk dokumentasi alur modul internal (pakai doc-module).",
+      "domain": "doc",
+      "type": "process",
+      "phase": "design",
+      "version": "1.0.1",
+      "status": "active",
+      "inputs": "desain endpoint atau kode API",
+      "outputs": "spesifikasi OpenAPI (YAML/JSON) dan/atau anotasi di kode; halaman dokumentasi",
+      "dependencies": "Generator OpenAPI sesuai framework (opsional)",
+      "limitations": "Tidak mencakup API non-HTTP (gRPC, GraphQL) selain catatan singkat",
+      "example": "Buatkan dokumentasi OpenAPI untuk endpoint refund",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "architect"
+      ],
+      "tags": [
+        "api",
+        "openapi",
+        "swagger",
+        "contract",
+        "documentation",
+        "api-first"
+      ],
+      "next": [
+        "doc-module"
+      ],
+      "requires": [],
+      "path": "skills/doc-api/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 4,
+        "total": 4
+      }
+    },
+    {
+      "name": "doc-html-render",
+      "source": "repo",
+      "description": "Render dokumen Markdown (PRD, user story, ADR, laporan, spesifikasi, catatan teknis) menjadi satu file HTML mandiri yang nyaman dibaca dan dibagikan: sidebar daftar isi otomatis (bab dan sub bab), tombol hamburger di dekat logo, tema terang/gelap, perbesar/perkecil huruf, layar penuh, dan cetak. Mendukung tema visual organisasi (mis. Dasa UI v2) lewat konfigurasi per project, ilustrasi SVG animasi, dan diagram Mermaid. Pakai setiap kali skill lain selesai menghasilkan dokumen untuk dibaca manusia, atau saat user minta dokumen \"versi HTML\", \"bisa dibuka di browser\", \"rapi untuk dibagikan atau dicetak\". Bukan untuk membangun website atau aplikasi web.",
+      "domain": "doc",
+      "type": "tool",
+      "phase": "any",
+      "version": "1.2.0",
+      "status": "active",
+      "inputs": "satu atau lebih file Markdown; opsional .doc-html-render.yaml di project",
+      "outputs": "file .html mandiri di samping file .md",
+      "dependencies": "Python 3.9+ dan paket markdown; Mermaid CLI (opsional); file .doc-html-render.yaml (opsional)",
+      "limitations": "Bukan pembuat website; font web butuh internet; diagram Mermaid butuh mmdc",
+      "example": "Jadikan docs/prd/cuti.md versi HTML yang bisa dicetak",
+      "replaced-by": "",
+      "roles": [
+        "tech-writer",
+        "product-manager",
+        "product-owner",
+        "architect",
+        "developer"
+      ],
+      "tags": [
+        "html",
+        "render",
+        "output-format",
+        "toc",
+        "dark-mode",
+        "print",
+        "theme",
+        "svg",
+        "mermaid"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/doc-html-render/SKILL.md",
+      "evals": {
+        "cases": 2,
+        "last_run": "2026-11-28",
+        "passed": 7,
+        "total": 7
+      }
+    },
+    {
+      "name": "doc-module",
+      "source": "repo",
+      "description": "Buat atau perbarui dokumentasi modul/fitur di docs/modules/NAMA-MODUL.md dari kode yang benar-benar ada: entry point, alur data, logika bisnis, data yang terpengaruh, penanganan input tidak valid, cara test manual, keputusan teknis, limitasi, dan dependensi. Pakai setelah fitur selesai atau berubah signifikan, saat user meminta \"dokumentasikan modul ini\", atau untuk dokumentasi retroaktif kode lama. Bukan untuk dokumentasi API publik (pakai doc-api) atau keputusan arsitektur (pakai arch-adr).",
+      "domain": "doc",
+      "type": "process",
+      "phase": "build",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "kode modul; PRD/user story terkait (opsional)",
+      "outputs": "docs/modules/<modul>.md (+ HTML)",
+      "dependencies": "doc-html-render (opsional, untuk HTML)",
+      "limitations": "Hanya mendokumentasikan kode yang ada; tidak menebak perilaku yang tidak terlihat di kode",
+      "example": "Dokumentasikan modul pengajuan cuti",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "architect",
+        "lead-agent"
+      ],
+      "tags": [
+        "documentation",
+        "module",
+        "walkthrough",
+        "retroactive-docs",
+        "definition-of-done"
+      ],
+      "next": [
+        "qa-quality-gate"
+      ],
+      "requires": [],
+      "path": "skills/doc-module/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 4,
+        "total": 4
+      }
+    },
+    {
+      "name": "doc-project-status",
+      "source": "repo",
+      "description": "Buat dan perbarui STATUS.md: ringkasan kondisi proyek yang dibaca manusia dan agen di awal sesi (metadata, progres, fokus, perubahan terbaru, tugas berikutnya, blocker, keputusan, masalah, risiko, milestone, kesehatan). Pakai saat user meminta \"update status proyek\", \"catat progres\", \"buat STATUS.md\", di akhir sesi kerja panjang untuk serah terima, atau di awal sesi untuk membaca kondisi terakhir. Bukan pengganti papan tiket, roadmap (product-roadmap), atau changelog (ops-release).",
+      "domain": "doc",
+      "type": "process",
+      "phase": "any",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "STATUS.md lama (bila ada), TASKS/tiket, git log, catatan user",
+      "outputs": "STATUS.md (+ HTML opsional)",
+      "dependencies": "doc-html-render (opsional)",
+      "limitations": "Hanya mencatat fakta yang ada di repo atau dinyatakan user; tidak mengarang progres",
+      "example": "Update STATUS.md setelah sesi hari ini",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "product-manager",
+        "lead-agent"
+      ],
+      "tags": [
+        "status",
+        "progress",
+        "handoff",
+        "session-summary",
+        "project-health"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/doc-project-status/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 4,
+        "total": 4
+      }
+    },
+    {
+      "name": "meta-agent-memory",
+      "source": "repo",
+      "description": "Kelola memori agen AI: kapan menyimpan, kapan mencari, dan cara menulis catatan memori yang aman dan bisa diaudit. Memilah memori jadi instruksi (skill), fakta terkurasi (file Markdown di git), memori kerja dan log (database), serta recall semantik (pgvector). Mewajibkan scope, status pending sebelum disetujui, sumber, kedaluwarsa, supersedes, dan melarang menyimpan rahasia. Pakai saat agen perlu mengingat keputusan atau fakta lintas sesi, saat user berkata ingat/catat/lupakan ini, saat serah terima antar agen, saat merancang atau memakai memori di Nakhoda atau Lead Agent, atau saat memori terasa usang dan saling bertentangan. Memakai tool memory.* Nakhoda bila ada; bila tidak, folder memory/ berisi file Markdown.",
+      "domain": "meta",
+      "type": "meta",
+      "phase": "any",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "fakta atau keputusan yang perlu diingat; pertanyaan yang butuh konteks lama; folder memory/ atau tool memory.*",
+      "outputs": "catatan memori (Markdown atau usulan memory.propose); daftar memori relevan untuk sesi berjalan",
+      "dependencies": "doc-html-render (opsional); meta-ai-token-strategy (anggaran konteks)",
+      "limitations": "Tidak menggantikan skill (prosedur) atau dokumen proyek; kualitas recall bergantung pada backend; tidak menyimpan rahasia atau data pribadi sensitif",
+      "example": "Kita putuskan pakai PostgreSQL port 5433 di staging, ingat ini untuk sesi berikutnya",
+      "replaced-by": "",
+      "roles": [
+        "lead-agent",
+        "developer",
+        "architect"
+      ],
+      "tags": [
+        "memory",
+        "recall",
+        "handoff",
+        "scope",
+        "pgvector",
+        "audit",
+        "agent"
+      ],
+      "next": [
+        "doc-project-status"
+      ],
+      "requires": [],
+      "path": "skills/meta-agent-memory/SKILL.md",
+      "evals": {
+        "cases": 3,
+        "last_run": "2026-11-28",
+        "passed": 9,
+        "total": 9
+      }
+    },
+    {
+      "name": "meta-ai-token-strategy",
+      "source": "repo",
+      "description": "Pilih tingkat model/tool AI yang tepat per jenis tugas dan hemat token/biaya: pemetaan tugas ke tier (reasoning berat, draft templated, autocomplete lokal), teknik batching, checkpoint ringkasan untuk berpindah sesi atau tool, pemuatan skill seperlunya, dan menjaga file instruksi tetap ringkas. Pakai saat sesi mulai panjang atau mahal, saat user bertanya model/tool mana yang cocok untuk suatu tugas, atau saat merancang pembagian kerja agen. Tidak merekomendasikan vendor tertentu secara permanen; nama model dibaca dari konfigurasi proyek.",
+      "domain": "meta",
+      "type": "meta",
+      "phase": "any",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "jenis tugas; daftar model/tool yang tersedia (konfigurasi proyek atau user)",
+      "outputs": "rekomendasi tier per tugas; ringkasan checkpoint sesi",
+      "dependencies": "-",
+      "limitations": "Harga dan kemampuan model berubah; pemetaan tier harus ditinjau berkala",
+      "example": "Sesi ini sudah panjang, buatkan checkpoint untuk dilanjutkan besok",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "lead-agent",
+        "architect"
+      ],
+      "tags": [
+        "tokens",
+        "cost",
+        "model-selection",
+        "context-management",
+        "checkpoint",
+        "efficiency"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/meta-ai-token-strategy/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 3,
+        "total": 3
+      }
+    },
+    {
+      "name": "meta-developer-profile",
+      "source": "repo",
+      "description": "Muat dan terapkan profil developer atau pemilik proyek (peran, stack pilihan, prinsip arsitektur, standar dokumentasi, gaya jawaban, hal yang harus dihindari) agar solusi agen konsisten dengan cara kerjanya; juga membuat atau memperbarui file profil tersebut. Pakai di awal sesi pengembangan, arsitektur, atau dokumentasi ketika ada file profil developer, saat user berkata \"ingat preferensi saya\", \"sesuaikan dengan gaya saya\", \"perbarui profil developer saya\", atau saat memilih stack dan format output tanpa instruksi eksplisit. Bukan pengganti konvensi proyek (AGENTS.md) atau permintaan user saat ini.",
+      "domain": "meta",
+      "type": "meta",
+      "phase": "any",
+      "version": "2.0.0",
+      "status": "active",
+      "inputs": "file profil developer (bila ada); jawaban wawancara singkat saat membuat profil",
+      "outputs": "keputusan dan jawaban yang selaras profil; file profil baru atau diperbarui",
+      "dependencies": "File profil developer (~/.agents/developer-profile.md atau docs/DEVELOPER-PROFILE.md)",
+      "limitations": "Tidak mengarang profil; kalah prioritas dari permintaan user dan konvensi proyek",
+      "example": "Perbarui profil developer saya: stack utama sekarang Django + HTMX",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "architect",
+        "product-owner",
+        "lead-agent"
+      ],
+      "tags": [
+        "profile",
+        "preferences",
+        "personalization",
+        "context",
+        "onboarding"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/meta-developer-profile/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 4,
+        "total": 4
+      }
+    },
+    {
+      "name": "meta-skill-library",
+      "source": "repo",
+      "description": "Kelola pustaka Agent Skills milik user dari project mana pun lewat CLI pustaka itu (skill_cli.py di $SKILLS_HOME): cari, lihat, buat, ubah, pensiunkan, periksa keamanan, dan pasang ulang skill ke AI agent. Pakai saat user meminta membuat skill baru, memperbaiki atau menambah aturan di skill, menghapus atau mengganti skill, memasang atau menyinkronkan skill, mencari skill yang cocok, atau bertanya skill apa saja yang dimiliki, termasuk saat user sedang bekerja di project lain. Mencegah agen mengedit salinan terpasang di folder agent (mis. ~/.agents/skills, ~/.claude/skills) yang akan tertimpa saat sinkronisasi berikutnya.",
+      "domain": "meta",
+      "type": "meta",
+      "phase": "any",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "permintaan user tentang skill; variabel lingkungan SKILLS_HOME",
+      "outputs": "perubahan di repo sumber skill, laporan validasi, rencana dry-run, skill terpasang ulang",
+      "dependencies": "Repo pustaka skill dengan scripts/skill_cli.py; Python 3.9+ dan pyyaml; SKILLS_HOME menunjuk ke repo itu",
+      "limitations": "Tidak mengubah skill pihak ketiga di vendor/; operasi yang mengubah atau menghapus selalu lewat dry-run dan konfirmasi user",
+      "example": "Tambahkan aturan aria-label untuk tombol ikon di skill stack-dasa-ui",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "lead-agent",
+        "architect",
+        "product-manager"
+      ],
+      "tags": [
+        "skills",
+        "library",
+        "cli",
+        "install",
+        "sync",
+        "retire",
+        "governance",
+        "skills-home"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/meta-skill-library/SKILL.md",
+      "evals": {
+        "cases": 2,
+        "last_run": "2026-11-28",
+        "passed": 7,
+        "total": 7
+      }
+    },
+    {
+      "name": "ops-deploy-vps",
+      "source": "repo",
+      "description": "Panduan deploy aplikasi Django ke VPS: memilih jalur (bare-metal + systemd, container Compose, Kubernetes ringan), setup server yang aman, Gunicorn, Celery worker dan beat, Nginx dengan SSL, load balancing multi-VPS, script deploy, checklist keamanan, dan rollback. Pakai saat menyiapkan server baru, deploy atau redeploy, menulis unit systemd atau konfigurasi Nginx, atau memilih strategi deployment. Perintah ber-hak admin selalu dikonfirmasi ke user sebelum dijalankan.",
+      "domain": "ops",
+      "type": "process",
+      "phase": "release",
+      "version": "2.0.1",
+      "status": "active",
+      "inputs": "aplikasi siap rilis, akses server, domain",
+      "outputs": "server terkonfigurasi, service berjalan, langkah rollback",
+      "dependencies": "Akses SSH ke server, domain, aplikasi Django siap rilis; konfirmasi user untuk perintah sudo",
+      "limitations": "Fokus VPS + systemd/Compose; Kubernetes hanya ringkas; tidak mengelola DNS/cloud provider",
+      "example": "Siapkan deploy aplikasi Django ke VPS Ubuntu baru dengan Nginx dan SSL",
+      "replaced-by": "",
+      "roles": [
+        "devops",
+        "developer"
+      ],
+      "tags": [
+        "deploy",
+        "vps",
+        "systemd",
+        "nginx",
+        "gunicorn",
+        "ssl",
+        "docker",
+        "kubernetes"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/ops-deploy-vps/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 5,
+        "total": 5
+      }
+    },
+    {
+      "name": "ops-release",
+      "source": "repo",
+      "description": "Tutup pekerjaan menjadi rilis yang tercatat: tentukan kenaikan versi SemVer dari isi perubahan, perbarui file versi, tulis CHANGELOG (Keep a Changelog) dan catatan rilis, sinkronkan dokumentasi terdampak, dan siapkan tag. Pakai saat fitur/perbaikan selesai dan akan dirilis, saat user meminta \"naikkan versi\", \"update changelog\", \"buat release notes\", atau \"siapkan rilis\". Tidak melakukan deploy (pakai skill deploy proyek, mis. ops-deploy-vps) dan tidak push/tag tanpa persetujuan.",
+      "domain": "ops",
+      "type": "process",
+      "phase": "release",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "daftar perubahan sejak rilis terakhir (commit, PR, tiket)",
+      "outputs": "versi baru di file versi, CHANGELOG.md, catatan rilis, usulan tag",
+      "dependencies": "Git",
+      "limitations": "Tidak deploy; tidak membuat tag/push tanpa persetujuan user",
+      "example": "Siapkan rilis untuk fitur export CSV",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "devops",
+        "lead-agent"
+      ],
+      "tags": [
+        "semver",
+        "changelog",
+        "release-notes",
+        "versioning",
+        "tag"
+      ],
+      "next": [
+        "ops-deploy-vps"
+      ],
+      "requires": [
+        "qa-quality-gate"
+      ],
+      "path": "skills/ops-release/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 4,
+        "total": 4
+      }
+    },
+    {
+      "name": "product-prd",
+      "source": "repo",
+      "description": "Susun atau revisi Product Requirements Document (PRD) untuk produk, project, atau fitur besar: problem statement, goals dan non-goals, success metric SMART, persona, scope, functional dan non-functional requirements, risiko, dan open questions. Pakai saat user atau agen orkestrator minta \"buat PRD\", \"product spec\", \"dokumen requirement\", \"dokumen kebutuhan produk\", atau ingin menetapkan apa yang dibangun dan kenapa sebelum desain atau arsitektur dimulai, termasuk memperbarui atau menaikkan versi PRD yang sudah ada. Bukan untuk desain teknis (ADR/arsitektur), user story, atau tugas coding biasa.",
+      "domain": "product",
+      "type": "process",
+      "phase": "define",
+      "version": "2.1.1",
+      "status": "active",
+      "inputs": "ide produk atau fitur; bukti masalah (interview, data, tiket); target user; batasan",
+      "outputs": "file PRD Markdown (default docs/prd/<slug>.md), render HTML, dan handoff",
+      "dependencies": "Tidak ada; opsional doc-html-render untuk HTML",
+      "limitations": "Tidak memutuskan solusi teknis; metric butuh data baseline dari user; tidak menyetujui PRD sendiri",
+      "example": "Buatkan PRD fitur pengingat jatuh tempo invoice, 38% invoice telat bayar",
+      "replaced-by": "",
+      "roles": [
+        "product-manager",
+        "product-owner",
+        "business-analyst"
+      ],
+      "tags": [
+        "prd",
+        "requirements",
+        "scope",
+        "success-metrics",
+        "product-spec"
+      ],
+      "next": [
+        "product-user-story",
+        "arch-design"
+      ],
+      "requires": [],
+      "path": "skills/product-prd/SKILL.md",
+      "evals": {
+        "cases": 3,
+        "last_run": "2026-11-28",
+        "passed": 13,
+        "total": 13
+      }
+    },
+    {
+      "name": "product-roadmap",
+      "source": "repo",
+      "description": "Susun draft pembaruan roadmap produk format Now / Next / Later / Parked dari PRD, user story, ADR, dan jejak git, lalu tampilkan perbedaannya dengan roadmap yang berlaku beserta alasan setiap perpindahan. Pakai saat user atau agen minta \"update roadmap\", \"review roadmap bulanan\", \"susun prioritas fitur\", \"apa yang sedang dan akan dikerjakan\", atau setelah PRD baru disetujui. Hanya menghasilkan usulan (ROADMAP.draft.md); keputusan prioritas tetap milik pemilik produk. Bukan untuk menulis PRD, user story, atau jadwal Gantt bertanggal.",
+      "domain": "product",
+      "type": "process",
+      "phase": "define",
+      "version": "2.1.0",
+      "status": "active",
+      "inputs": "folder PRD; dokumen user story; indeks ADR; ROADMAP.md yang berlaku; git log (opsional)",
+      "outputs": "ROADMAP.draft.md, render HTML, ringkasan perubahan, dan handoff",
+      "dependencies": "Folder PRD; ROADMAP.md lama (opsional); git log (opsional)",
+      "limitations": "Hanya draft usulan; tidak menimpa ROADMAP.md; tanpa tanggal pasti",
+      "example": "Review roadmap bulan ini dari PRD yang ada",
+      "replaced-by": "",
+      "roles": [
+        "product-manager",
+        "product-owner"
+      ],
+      "tags": [
+        "roadmap",
+        "prioritization",
+        "now-next-later",
+        "planning",
+        "portfolio"
+      ],
+      "next": [
+        "product-prd",
+        "product-user-story"
+      ],
+      "requires": [
+        "product-prd"
+      ],
+      "path": "skills/product-roadmap/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 3,
+        "total": 3
+      }
+    },
+    {
+      "name": "product-user-story",
+      "source": "repo",
+      "description": "Pecah Functional Requirements (FR) sebuah PRD menjadi Epic dan User Story yang lolos INVEST, lengkap dengan acceptance criteria Given/When/Then, prioritas MoSCoW, estimasi indikatif, dependensi, dan matriks keterlacakan FR ke story. Pakai saat user atau agen orkestrator minta \"buat user story\", \"breakdown PRD\", \"pecah requirement jadi story atau backlog\", \"tulis acceptance criteria\", menyiapkan backlog sprint dari PRD, atau menyinkronkan story setelah PRD berubah versi. Bukan untuk menulis PRD (pakai product-prd), desain teknis atau ADR, maupun task teknis implementasi.",
+      "domain": "product",
+      "type": "process",
+      "phase": "define",
+      "version": "2.0.1",
+      "status": "active",
+      "inputs": "path PRD Markdown dengan FR ber-ID; opsional Definition of Done dan skala estimasi tim",
+      "outputs": "dokumen user story Markdown (default docs/user-stories/<slug-prd>.md), render HTML, dan handoff",
+      "dependencies": "PRD dengan FR ber-ID (ideal dari product-prd); opsional doc-html-render",
+      "limitations": "Estimasi story point hanya indikatif; tidak menggantikan refinement tim",
+      "example": "Pecah PRD docs/prd/cuti.md jadi user story untuk sprint",
+      "replaced-by": "",
+      "roles": [
+        "product-owner",
+        "product-manager",
+        "business-analyst",
+        "qa-engineer"
+      ],
+      "tags": [
+        "user-story",
+        "backlog",
+        "acceptance-criteria",
+        "invest",
+        "epic",
+        "traceability"
+      ],
+      "next": [
+        "arch-design",
+        "design-wireframe-spec"
+      ],
+      "requires": [
+        "product-prd"
+      ],
+      "path": "skills/product-user-story/SKILL.md",
+      "evals": {
+        "cases": 2,
+        "last_run": "2026-11-28",
+        "passed": 10,
+        "total": 10
+      }
+    },
+    {
+      "name": "qa-quality-gate",
+      "source": "repo",
+      "description": "Gerbang mutu generik: Definition of Ready (boleh mulai development) dan Definition of Done (boleh ditandai selesai/rilis), checklist kualitas kode dan dokumentasi, serta aturan kapan artefak boleh disederhanakan. Pakai sebelum mulai mengerjakan story, sebelum menyatakan fitur selesai atau siap rilis, saat user bertanya \"sudah boleh mulai?\", \"sudah selesai?\", atau \"siap rilis?\". Hasilnya laporan lulus/gagal per butir dengan bukti. Untuk proyek RAKIT pakai gerbang G1–G3 di tool-rakit.",
+      "domain": "qa",
+      "type": "process",
+      "phase": "verify",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "PRD, user story, kode, hasil test, dokumentasi",
+      "outputs": "laporan gerbang (lulus/gagal + bukti + tindak lanjut)",
+      "dependencies": "Perintah test/lint proyek",
+      "limitations": "Tidak menjalankan UAT atau rilis; tidak meluluskan butir tanpa bukti",
+      "example": "Cek Definition of Done untuk fitur export CSV",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "qa-engineer",
+        "product-manager",
+        "lead-agent"
+      ],
+      "tags": [
+        "quality-gate",
+        "definition-of-ready",
+        "definition-of-done",
+        "checklist",
+        "release-readiness"
+      ],
+      "next": [
+        "qa-uat-release",
+        "ops-release"
+      ],
+      "requires": [],
+      "path": "skills/qa-quality-gate/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 3,
+        "total": 3
+      }
+    },
+    {
+      "name": "qa-uat-release",
+      "source": "repo",
+      "description": "Susun rencana pengujian dan UAT: struktur test (unit, integrasi, E2E), checklist UAT dari acceptance criteria yang dijalankan sebagai pengguna, skenario negatif, data uji dummy, serta laporan hasil UAT sebelum rilis. Pakai saat fitur siap diuji, mendekati rilis, atau saat user meminta test plan, checklist UAT, atau skenario E2E. Bukan untuk versi dan changelog (pakai ops-release); untuk proyek RAKIT pakai tool-rakit-uat.",
+      "domain": "qa",
+      "type": "process",
+      "phase": "verify",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "user story + acceptance criteria; build di staging",
+      "outputs": "docs/uat/<versi-atau-fitur>.md (rencana + hasil), skenario E2E opsional",
+      "dependencies": "Lingkungan staging; runner E2E (opsional, mis. Playwright)",
+      "limitations": "Tidak menggantikan pengujian oleh pengguna nyata; tidak memakai data produksi",
+      "example": "Buat checklist UAT untuk rilis 1.3",
+      "replaced-by": "",
+      "roles": [
+        "qa-engineer",
+        "developer",
+        "product-manager"
+      ],
+      "tags": [
+        "uat",
+        "test-plan",
+        "e2e",
+        "acceptance-testing",
+        "qa"
+      ],
+      "next": [
+        "ops-release"
+      ],
+      "requires": [
+        "product-user-story"
+      ],
+      "path": "skills/qa-uat-release/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 4,
+        "total": 4
+      }
+    },
+    {
+      "name": "sec-baseline",
+      "source": "repo",
+      "description": "Baseline keamanan aplikasi web/API untuk desain dan review: manajemen rahasia, kontrol akses per data (tenancy, cegah IDOR), validasi dan escaping output (XSS), CSRF, enkripsi data sensitif saat disimpan, audit log untuk akses penting, logging aman, dan dependensi. Pakai saat mendesain fitur yang menyimpan data sensitif atau pribadi, membuat endpoint, me-review keamanan kode, atau sebelum rilis. Bukan pengganti audit keamanan profesional atau threat model formal; hardening server ada di ops-deploy-vps.",
+      "domain": "sec",
+      "type": "knowledge",
+      "phase": "design",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "desain fitur atau kode",
+      "outputs": "keputusan desain aman; temuan review dengan tingkat keparahan dan perbaikan",
+      "dependencies": "-",
+      "limitations": "Contoh memakai Python/Django; tidak mencakup keamanan mobile/infra secara mendalam",
+      "example": "Review keamanan endpoint download dokumen karyawan",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "architect",
+        "qa-engineer"
+      ],
+      "tags": [
+        "security",
+        "owasp",
+        "idor",
+        "xss",
+        "csrf",
+        "secrets",
+        "encryption",
+        "audit-log"
+      ],
+      "next": [
+        "qa-quality-gate"
+      ],
+      "requires": [],
+      "path": "skills/sec-baseline/SKILL.md",
+      "evals": {
+        "cases": 0,
+        "last_run": "",
+        "passed": null,
+        "total": null
+      }
+    },
+    {
+      "name": "stack-alpinejs",
+      "source": "repo",
+      "description": "Konvensi Alpine.js untuk interaktivitas sisi klien yang ringan di template server-side (Django, Laravel, Rails): state lokal UI (dropdown, tab, toggle, validasi ringan) dengan x-data, x-show, x-cloak, komponen dalam fungsi, dan kombinasi dengan HTMX. Pakai saat membuat interaksi UI kecil di halaman server-rendered atau saat user menyebut Alpine.js. Data dan submit form ke server tetap lewat HTMX/form biasa; modal dan toast mengikuti design system proyek (mis. stack-dasa-ui).",
+      "domain": "stack",
+      "type": "knowledge",
+      "phase": "build",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "template HTML",
+      "outputs": "komponen Alpine.js sesuai konvensi",
+      "dependencies": "Alpine.js 3.x",
+      "limitations": "Bukan untuk state aplikasi kompleks atau SPA",
+      "example": "Buat tab sederhana di halaman profil",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "designer"
+      ],
+      "tags": [
+        "alpinejs",
+        "frontend",
+        "interactivity",
+        "htmx",
+        "server-rendered"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/stack-alpinejs/SKILL.md",
+      "evals": {
+        "cases": 0,
+        "last_run": "",
+        "passed": null,
+        "total": null
+      }
+    },
+    {
+      "name": "stack-celery",
+      "source": "repo",
+      "description": "Panduan Celery 5 untuk background task di Django: setup, pemisahan queue dan worker, retry dengan backoff, idempotensi, Celery Beat, canvas (chain, group, chord), arsitektur worker multi-node, dan monitoring. Pakai saat menulis atau meninjau task asynchronous, job terjadwal, antrian, atau worker, dan saat proses berat (crawling, ekspor, AI inference, webhook) perlu dipindah dari request. Bukan untuk desain antrian lintas sistem tanpa Celery.",
+      "domain": "stack",
+      "type": "knowledge",
+      "phase": "build",
+      "version": "2.0.1",
+      "status": "active",
+      "inputs": "kode Django dan kebutuhan proses latar belakang",
+      "outputs": "task, konfigurasi queue/worker/beat, dan test",
+      "dependencies": "Celery 5 + Redis/RabbitMQ; django-celery-beat untuk jadwal",
+      "limitations": "Tidak membahas orkestrasi antrian lintas sistem non-Celery",
+      "example": "Pindahkan ekspor laporan Excel ke background task dengan retry",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "devops"
+      ],
+      "tags": [
+        "celery",
+        "background-task",
+        "queue",
+        "retry",
+        "idempotency",
+        "celery-beat",
+        "django"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/stack-celery/SKILL.md",
+      "evals": {
+        "cases": 0,
+        "last_run": "",
+        "passed": null,
+        "total": null
+      }
+    },
+    {
+      "name": "stack-dasa-ui",
+      "source": "repo",
+      "description": "Panduan design system Dasa UI v2 (open source, MIT) untuk membangun dan meninjau UI web: setup tanpa bundler, tema terang/gelap, palet, profil perangkat, app shell dengan sidebar, form yang tidak melebar dan tidak \"telanjang\", tombol, alert, toast, dialog, tabel, empty state, ikon, aturan aksesibilitas, integrasi Django-Cotton/HTMX, dan protokol A2UI untuk UI yang dibuat agen AI. Pakai saat proyek memakai Dasa UI, user menyebut Dasa UI, ui.dasa.my.id, kelas seperti btn--cta, field, app-shell, atau meminta membuat halaman, form, dashboard, atau komponen dengan gaya Dasa. Bukan untuk proyek dengan design system lain.",
+      "domain": "stack",
+      "type": "knowledge",
+      "phase": "build",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "template HTML/Django proyek; kebutuhan layar atau komponen",
+      "outputs": "markup dan template sesuai kelas, token, dan aturan Dasa UI v2",
+      "dependencies": "Folder v2/ Dasa UI (styles.css, dasa-ui.js, icons.svg) dari github.com/DasaApp/ui; opsional runtime A2UI",
+      "limitations": "Hanya Dasa UI v2 (v1 untuk proyek lama); atribut JS yang tidak terdokumentasi harus dicek di dasa-ui.js, bukan ditebak",
+      "example": "Buatkan halaman login dan dashboard dengan Dasa UI v2, form tidak boleh melebar",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "designer"
+      ],
+      "tags": [
+        "dasa-ui",
+        "design-system",
+        "css",
+        "forms",
+        "app-shell",
+        "accessibility",
+        "a2ui"
+      ],
+      "next": [
+        "design-wireframe-spec"
+      ],
+      "requires": [],
+      "path": "skills/stack-dasa-ui/SKILL.md",
+      "evals": {
+        "cases": 2,
+        "last_run": "2026-11-28",
+        "passed": 7,
+        "total": 7
+      }
+    },
+    {
+      "name": "stack-django",
+      "source": "repo",
+      "description": "Panduan Django 5 untuk aplikasi web server-rendered: struktur project dan app (folder per objek), abstract base model, view dengan pola HTMX, service dan selector layer, form, URL, template, settings berlapis, keamanan, dan isolasi multi-tenant. Pakai saat membuat atau mengubah kode Django (model, view, form, URL, settings, app baru) atau meninjau struktur project Django. Bukan untuk endpoint REST (pakai stack-drf) atau background task (stack-celery).",
+      "domain": "stack",
+      "type": "knowledge",
+      "phase": "build",
+      "version": "2.0.0",
+      "status": "active",
+      "inputs": "project Django dan fitur yang dikerjakan",
+      "outputs": "kode Django sesuai pola, dengan test",
+      "dependencies": "Proyek Django 5",
+      "limitations": "Spesifik Django server-rendered; API REST di stack-drf, task di stack-celery",
+      "example": "Tambahkan app articles dengan model, service layer, dan view HTMX",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "architect"
+      ],
+      "tags": [
+        "django",
+        "python",
+        "service-layer",
+        "htmx",
+        "project-structure",
+        "multi-tenant"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/stack-django/SKILL.md",
+      "evals": {
+        "cases": 0,
+        "last_run": "",
+        "passed": null,
+        "total": null
+      }
+    },
+    {
+      "name": "stack-django-cotton",
+      "source": "repo",
+      "description": "Panduan komponen template Django-Cotton: struktur direktori, penamaan, c-vars, proxy attrs untuk atribut HTMX, slot, pola layout, render_component sebagai partial HTMX, komponen standar di atas design system, serta do dan don't. Pakai saat membuat, merapikan, atau meninjau komponen UI di template Django, layout halaman, atau partial HTMX berbasis Cotton.",
+      "domain": "stack",
+      "type": "knowledge",
+      "phase": "build",
+      "version": "2.1.0",
+      "status": "active",
+      "inputs": "template Django dan design system proyek",
+      "outputs": "komponen Cotton dan layout",
+      "dependencies": "django-cotton 2 + design system proyek",
+      "limitations": "Hanya template server-side Django",
+      "example": "Buat komponen Cotton tombol dan modal yang meneruskan atribut hx-*",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "designer"
+      ],
+      "tags": [
+        "django-cotton",
+        "components",
+        "templates",
+        "htmx",
+        "design-system"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/stack-django-cotton/SKILL.md",
+      "evals": {
+        "cases": 0,
+        "last_run": "",
+        "passed": null,
+        "total": null
+      }
+    },
+    {
+      "name": "stack-drf",
+      "source": "repo",
+      "description": "Panduan Django REST Framework: konfigurasi, struktur API per app, serializer, APIView dan ViewSet, envelope response standar, permission dan isolasi tenant, routing, testing endpoint, dan dokumentasi OpenAPI. Pakai saat membuat atau meninjau endpoint API Django, autentikasi token, atau format response API. Bukan untuk view HTML/HTMX (pakai stack-django).",
+      "domain": "stack",
+      "type": "knowledge",
+      "phase": "build",
+      "version": "2.0.0",
+      "status": "active",
+      "inputs": "kebutuhan endpoint API dan model terkait",
+      "outputs": "serializer, view, URL, permission, dan test API",
+      "dependencies": "Django + djangorestframework",
+      "limitations": "Asumsi UI First; proyek API First perlu penyesuaian lewat ADR",
+      "example": "Buat endpoint API token personal dengan envelope response standar",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "architect"
+      ],
+      "tags": [
+        "drf",
+        "rest-api",
+        "serializer",
+        "token-auth",
+        "response-envelope",
+        "multi-tenant"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/stack-drf/SKILL.md",
+      "evals": {
+        "cases": 0,
+        "last_run": "",
+        "passed": null,
+        "total": null
+      }
+    },
+    {
+      "name": "stack-flutter",
+      "source": "repo",
+      "description": "Konvensi arsitektur dan workflow project Flutter/Dart: struktur feature- first, state management Riverpod, routing GoRouter, pola widget, integrasi native (platform channel), theme dan design token, testing, error handling, dokumentasi inline, performa, dependensi, commit, quality gate, dan CI. Pakai saat workspace berisi pubspec.yaml, saat membuat atau me-review fitur Flutter, atau saat user bertanya cara menyusun kode Flutter. Bila proyek memakai state management atau router lain, konvensi proyek menang.",
+      "domain": "stack",
+      "type": "knowledge",
+      "phase": "build",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "workspace Flutter (pubspec.yaml)",
+      "outputs": "kode, test, dan struktur sesuai konvensi",
+      "dependencies": "Flutter 3.x, Dart 3.x; Riverpod dan GoRouter (default)",
+      "limitations": "Default Riverpod + GoRouter; versi library berubah cepat, cek dokumentasi terbaru (tool-context7)",
+      "example": "Tambahkan fitur pengaturan notifikasi di aplikasi Flutter",
+      "replaced-by": "",
+      "roles": [
+        "developer"
+      ],
+      "tags": [
+        "flutter",
+        "dart",
+        "riverpod",
+        "gorouter",
+        "mobile",
+        "testing"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/stack-flutter/SKILL.md",
+      "evals": {
+        "cases": 0,
+        "last_run": "",
+        "passed": null,
+        "total": null
+      }
+    },
+    {
+      "name": "stack-htmx",
+      "source": "repo",
+      "description": "Panduan HTMX 2 dengan Django: atribut inti, swap, trigger, pola CRUD, live search, infinite scroll, modal, validasi real-time, response header dari server, loading state, CSRF, event, toast, dan out-of-band swap. Pakai saat menambahkan interaktivitas tanpa SPA, partial update, atau meninjau kode dengan atribut hx-*. Bukan untuk aplikasi SPA berbasis JSON.",
+      "domain": "stack",
+      "type": "knowledge",
+      "phase": "build",
+      "version": "2.0.0",
+      "status": "active",
+      "inputs": "view dan template Django",
+      "outputs": "view yang mengembalikan fragment HTML dan template hx-*",
+      "dependencies": "HTMX 2 + django-htmx",
+      "limitations": "Bukan untuk SPA berbasis JSON",
+      "example": "Buat live search daftar karyawan dengan HTMX",
+      "replaced-by": "",
+      "roles": [
+        "developer"
+      ],
+      "tags": [
+        "htmx",
+        "hypermedia",
+        "partial-update",
+        "django",
+        "interactivity"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/stack-htmx/SKILL.md",
+      "evals": {
+        "cases": 0,
+        "last_run": "",
+        "passed": null,
+        "total": null
+      }
+    },
+    {
+      "name": "stack-minio",
+      "source": "repo",
+      "description": "Panduan MinIO/S3 dengan Django: setup, STORAGES dengan django-storages, model file, upload lewat service layer, presigned URL untuk file privat, bucket policy, penyimpanan snapshot berkala dengan retensi, backup database ke object storage, dan enkripsi kredensial per tenant. Pakai saat menyimpan, mengunggah, atau mengunduh file, mengatur bucket, atau memberi akses sementara ke file privat.",
+      "domain": "stack",
+      "type": "knowledge",
+      "phase": "build",
+      "version": "2.0.1",
+      "status": "active",
+      "inputs": "kebutuhan penyimpanan file",
+      "outputs": "konfigurasi storage, service upload/download, kebijakan bucket",
+      "dependencies": "MinIO/S3 + django-storages + boto3",
+      "limitations": "Bukan panduan administrasi cluster MinIO",
+      "example": "Simpan lampiran cuti di MinIO privat dan beri link unduh sementara",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "devops"
+      ],
+      "tags": [
+        "minio",
+        "s3",
+        "object-storage",
+        "presigned-url",
+        "django-storages",
+        "backup"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/stack-minio/SKILL.md",
+      "evals": {
+        "cases": 0,
+        "last_run": "",
+        "passed": null,
+        "total": null
+      }
+    },
+    {
+      "name": "stack-picocss",
+      "source": "repo",
+      "description": "Panduan PicoCSS v2 sebagai fondasi CSS berbasis semantic HTML: posisi di stack bersama design system, setup, dark mode, layout, tipografi, navigasi, form, komponen native, kustomisasi variabel, aksesibilitas, serta integrasi dengan HTMX dan template Django. Pakai saat menulis atau meninjau HTML/template yang distyling PicoCSS.",
+      "domain": "stack",
+      "type": "knowledge",
+      "phase": "build",
+      "version": "2.0.1",
+      "status": "active",
+      "inputs": "template HTML",
+      "outputs": "markup semantik yang memanfaatkan PicoCSS",
+      "dependencies": "PicoCSS v2",
+      "limitations": "Tidak menyediakan komponen kompleks; padukan dengan design system proyek",
+      "example": "Rapikan template form pendaftaran memakai PicoCSS",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "designer"
+      ],
+      "tags": [
+        "picocss",
+        "css",
+        "semantic-html",
+        "dark-mode",
+        "forms",
+        "accessibility"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/stack-picocss/SKILL.md",
+      "evals": {
+        "cases": 0,
+        "last_run": "",
+        "passed": null,
+        "total": null
+      }
+    },
+    {
+      "name": "stack-postgresql",
+      "source": "repo",
+      "description": "Panduan PostgreSQL 16 dengan Django ORM: tipe index dan kapan dipakai, EXPLAIN ANALYZE, pola query efisien (N+1, select/prefetch_related, keyset pagination, bulk), index CONCURRENTLY, desain skema, partisi, connection pooling, backup dan PITR, serta pgvector. Pakai saat menulis query atau migrasi, mendesain tabel, memperbaiki query lambat, atau menyiapkan backup database.",
+      "domain": "stack",
+      "type": "knowledge",
+      "phase": "build",
+      "version": "2.0.1",
+      "status": "active",
+      "inputs": "model, query, atau masalah performa",
+      "outputs": "query, index, migrasi, dan konfigurasi database",
+      "dependencies": "PostgreSQL 16 + Django ORM; pgvector (opsional)",
+      "limitations": "Bukan panduan DBA penuh (replikasi, HA cluster)",
+      "example": "Kenapa query daftar transaksi lambat? Ini EXPLAIN ANALYZE-nya",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "data-engineer",
+        "devops"
+      ],
+      "tags": [
+        "postgresql",
+        "index",
+        "query-optimization",
+        "django-orm",
+        "partitioning",
+        "backup"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/stack-postgresql/SKILL.md",
+      "evals": {
+        "cases": 0,
+        "last_run": "",
+        "passed": null,
+        "total": null
+      }
+    },
+    {
+      "name": "stack-pytest-django",
+      "source": "repo",
+      "description": "Konvensi menulis test Django dengan pytest dan pytest-django: lokasi file, fixture di conftest, akses database, factory, test view biasa dan partial HTMX, status 422 untuk validasi form, test aturan bisnis tanpa DB, coverage, dan perintah menjalankan test. Pakai saat menambah fitur atau memperbaiki bug di proyek Django, saat user meminta unit test/test coverage, atau saat menyiapkan konfigurasi pytest. Perintah eksekusi mengikuti konvensi proyek (mis. uv run pytest).",
+      "domain": "stack",
+      "type": "knowledge",
+      "phase": "build",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "kode Django",
+      "outputs": "test pytest yang lulus",
+      "dependencies": "pytest, pytest-django; factory-boy dan pytest-cov (opsional)",
+      "limitations": "Tidak mencakup test E2E browser (lihat qa-uat-release)",
+      "example": "Buat test untuk view pengajuan cuti",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "qa-engineer"
+      ],
+      "tags": [
+        "pytest",
+        "django",
+        "testing",
+        "htmx",
+        "coverage",
+        "fixtures"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/stack-pytest-django/SKILL.md",
+      "evals": {
+        "cases": 0,
+        "last_run": "",
+        "passed": null,
+        "total": null
+      }
+    },
+    {
+      "name": "tool-context7",
+      "source": "repo",
+      "description": "Ambil dokumentasi library/framework terbaru dari Context7 (MCP resolve- library-id dan query-docs) sebelum menjawab pertanyaan setup, konfigurasi, API, atau menulis kode yang memakai library, agar tidak bergantung pada pengetahuan training yang mungkin usang. Pakai saat user menyebut library/framework tertentu (React, Next.js, Django, Prisma, dll.), meminta contoh kode library, atau menyebut versi tertentu. Butuh MCP Context7 terpasang; bila tidak ada, sebutkan dan gunakan dokumentasi resmi.",
+      "domain": "tool",
+      "type": "tool",
+      "phase": "build",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "pertanyaan tentang library/framework",
+      "outputs": "jawaban/kode berdasarkan dokumentasi terkini dengan versi disebut",
+      "dependencies": "MCP server Context7 (resolve-library-id, query-docs)",
+      "limitations": "Hanya library yang terindeks Context7; tetap verifikasi untuk versi yang sangat baru",
+      "example": "Bagaimana konfigurasi middleware di Next.js 15?",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "architect"
+      ],
+      "tags": [
+        "context7",
+        "mcp",
+        "documentation",
+        "library",
+        "up-to-date-docs"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/tool-context7/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 4,
+        "total": 4
+      }
+    },
+    {
+      "name": "tool-rakit",
+      "source": "repo",
+      "description": "Panduan kerja agen di proyek yang dikelola orkestrator RAKIT: prinsip eksekusi, siklus tiket dari ide sampai rilis, gerbang mutu G1 (spesifikasi), G2 (QA/UAT), G3 (rilis produksi), pemakaian tool MCP rakit_* dan CLI rakit, serta peta perintah ke skill lain. Pakai saat workspace berisi folder .rakit/ atau TASKS.md RAKIT, user menyebut RAKIT, tiket RAKIT, Web Console RAKIT, perintah /rakit, atau saat tool MCP rakit_* tersedia. Bukan untuk proyek tanpa RAKIT; untuk PRD, user story, dan ADR biasa pakai skill product-* dan arch-*.",
+      "domain": "tool",
+      "type": "tool",
+      "phase": "any",
+      "version": "2.0.0",
+      "status": "active",
+      "inputs": "workspace dengan .rakit/ atau koneksi MCP RAKIT; kunci tiket (opsional)",
+      "outputs": "tindakan nyata via MCP/CLI RAKIT, TASKS.md, artefak dokumen sesuai gerbang",
+      "dependencies": "Orkestrator RAKIT (MCP rakit_* atau CLI rakit)",
+      "limitations": "Tidak berguna di proyek tanpa RAKIT",
+      "example": "Lanjutkan pekerjaan dari RAKIT",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "lead-agent",
+        "product-owner",
+        "qa-engineer"
+      ],
+      "tags": [
+        "rakit",
+        "orchestrator",
+        "ticket",
+        "mcp",
+        "quality-gate",
+        "workflow"
+      ],
+      "next": [
+        "tool-rakit-status",
+        "tool-rakit-claim-ticket",
+        "tool-rakit-new-task"
+      ],
+      "requires": [],
+      "path": "skills/tool-rakit/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 3,
+        "total": 3
+      }
+    },
+    {
+      "name": "tool-rakit-ask-human",
+      "source": "repo",
+      "description": "Jeda pekerjaan dan eskalasi ke manusia lewat RAKIT: status tiket menjadi NEEDS_HUMAN dan pertanyaan terkirim ke Web Console serta aplikasi mobile pengembang. Pakai saat agen menemukan kebutuhan ambigu, konflik arsitektur, kebutuhan kredensial, perubahan di luar allowed_paths, atau kegagalan sistem eksternal di tiket RAKIT, atau saat user mengetik /rakit-ask-human. Bukan untuk pertanyaan yang bisa dijawab dari dokumen proyek.",
+      "domain": "tool",
+      "type": "tool",
+      "phase": "any",
+      "version": "2.0.1",
+      "status": "active",
+      "inputs": "blocker dan opsi solusi",
+      "outputs": "tiket berstatus NEEDS_HUMAN; pertanyaan terkirim",
+      "dependencies": "RAKIT MCP",
+      "limitations": "Hanya eskalasi; tidak menjawab sendiri",
+      "example": "Eskalasi: butuh kredensial API pihak ketiga",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "lead-agent"
+      ],
+      "tags": [
+        "rakit",
+        "escalation",
+        "human-in-the-loop",
+        "blocker"
+      ],
+      "next": [],
+      "requires": [
+        "tool-rakit"
+      ],
+      "path": "skills/tool-rakit-ask-human/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 4,
+        "total": 4
+      }
+    },
+    {
+      "name": "tool-rakit-claim-ticket",
+      "source": "repo",
+      "description": "Klaim (lease) tiket dari backlog RAKIT ke workspace lokal, buat .rakit/PROMPT.md, pahami pagar direktori dan acceptance criteria, lalu mulai mengerjakan dengan test. Pakai saat user mengetik /rakit diikuti kunci tiket, /rakit-claim-ticket, atau \"kerjakan tiket W-001\" di proyek RAKIT. Bukan untuk membuat tiket baru (pakai tool-rakit-new-task).",
+      "domain": "tool",
+      "type": "tool",
+      "phase": "build",
+      "version": "2.0.1",
+      "status": "active",
+      "inputs": "kunci tiket (mis. W-001)",
+      "outputs": ".rakit/PROMPT.md, rencana di TASKS.md, mulai implementasi",
+      "dependencies": "RAKIT MCP/CLI; kunci tiket",
+      "limitations": "Tidak memilih tiket sendiri tanpa persetujuan",
+      "example": "Kerjakan tiket W-001",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "lead-agent"
+      ],
+      "tags": [
+        "rakit",
+        "ticket",
+        "lease",
+        "tdd"
+      ],
+      "next": [
+        "tool-rakit-sync-progress",
+        "tool-rakit-verify"
+      ],
+      "requires": [
+        "tool-rakit"
+      ],
+      "path": "skills/tool-rakit-claim-ticket/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 3,
+        "total": 3
+      }
+    },
+    {
+      "name": "tool-rakit-new-task",
+      "source": "repo",
+      "description": "Rumuskan tiket atau task baru untuk RAKIT dari ide atau user story: judul, acceptance criteria Given/When/Then, pagar direktori (allowed_paths), to-do di TASKS.md, lalu daftarkan ke backlog RAKIT. Pakai saat user mengetik /rakit-new-task, \"buat tiket RAKIT\", \"daftarkan story ke backlog RAKIT\", atau setelah user story siap dikerjakan di proyek RAKIT. Bukan untuk menulis PRD atau user story lengkap (pakai product-prd dan product-user-story).",
+      "domain": "tool",
+      "type": "tool",
+      "phase": "define",
+      "version": "2.0.1",
+      "status": "active",
+      "inputs": "ide atau user story (US-xxx); modul terkait",
+      "outputs": "to-do di TASKS.md; draf tiket di backlog RAKIT",
+      "dependencies": "RAKIT CLI (rakit scan); user story (ideal)",
+      "limitations": "Bukan pengganti PRD atau user story",
+      "example": "Daftarkan US-003 ke backlog RAKIT",
+      "replaced-by": "",
+      "roles": [
+        "product-owner",
+        "developer",
+        "lead-agent"
+      ],
+      "tags": [
+        "rakit",
+        "ticket",
+        "backlog",
+        "acceptance-criteria"
+      ],
+      "next": [
+        "tool-rakit-claim-ticket"
+      ],
+      "requires": [
+        "tool-rakit"
+      ],
+      "path": "skills/tool-rakit-new-task/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 4,
+        "total": 4
+      }
+    },
+    {
+      "name": "tool-rakit-release",
+      "source": "repo",
+      "description": "Periksa gerbang G3 RAKIT dan siapkan rilis produksi: kelulusan tiket dan audit keamanan, kenaikan versi SemVer, CHANGELOG, dan verifikasi artefak build (wheel, image, APK). Pakai saat user mengetik /rakit-release, minta \"siapkan rilis\", \"bump versi\", atau \"cek kesiapan produksi\" di proyek RAKIT. Bukan untuk deploy server itu sendiri.",
+      "domain": "tool",
+      "type": "tool",
+      "phase": "release",
+      "version": "2.0.1",
+      "status": "active",
+      "inputs": "versi target (opsional); daftar tiket rilis",
+      "outputs": "versi naik, CHANGELOG.md, checklist G3",
+      "dependencies": "RAKIT; file versi proyek; pipeline build",
+      "limitations": "Tidak melakukan deploy",
+      "example": "Siapkan rilis 1.4.0",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "devops",
+        "lead-agent"
+      ],
+      "tags": [
+        "rakit",
+        "release",
+        "semver",
+        "changelog",
+        "g3"
+      ],
+      "next": [],
+      "requires": [
+        "tool-rakit"
+      ],
+      "path": "skills/tool-rakit-release/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 4,
+        "total": 4
+      }
+    },
+    {
+      "name": "tool-rakit-status",
+      "source": "repo",
+      "description": "Tampilkan status proyek RAKIT: proyek aktif, koneksi server, tiket yang sedang di-lease, dan progres to-do di TASKS.md beserta langkah berikutnya. Pakai saat user mengetik /rakit-status atau /tool-rakit-status, bertanya \"status RAKIT\", \"tiket apa yang aktif\", \"progres tiket\", atau sebelum melanjutkan pekerjaan di proyek RAKIT. Bukan untuk status proyek tanpa RAKIT.",
+      "domain": "tool",
+      "type": "tool",
+      "phase": "any",
+      "version": "2.0.1",
+      "status": "active",
+      "inputs": "workspace RAKIT",
+      "outputs": "laporan status ringkas",
+      "dependencies": "RAKIT MCP/CLI",
+      "limitations": "Hanya membaca status",
+      "example": "/tool-rakit-status",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "lead-agent",
+        "product-owner"
+      ],
+      "tags": [
+        "rakit",
+        "status",
+        "progress",
+        "ticket"
+      ],
+      "next": [],
+      "requires": [
+        "tool-rakit"
+      ],
+      "path": "skills/tool-rakit-status/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 3,
+        "total": 3
+      }
+    },
+    {
+      "name": "tool-rakit-sync-progress",
+      "source": "repo",
+      "description": "Sinkronkan progres to-do TASKS.md ke server/Web Console RAKIT dengan catatan singkat, setelah menyensor rahasia; bila luring, event masuk antrean lokal yang idempoten. Pakai saat to-do tiket RAKIT selesai, saat user mengetik /rakit-sync-progress, atau meminta \"update progres ke RAKIT\". Bukan untuk mengubah status tiket ke QA (pakai tool-rakit-verify).",
+      "domain": "tool",
+      "type": "tool",
+      "phase": "build",
+      "version": "2.0.1",
+      "status": "active",
+      "inputs": "TASKS.md; catatan progres (opsional)",
+      "outputs": "progres tersinkron; ringkasan persentase",
+      "dependencies": "RAKIT MCP/CLI; TASKS.md",
+      "limitations": "Tidak mengubah status ke QA",
+      "example": "Sinkronkan progres tiket ke RAKIT",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "lead-agent"
+      ],
+      "tags": [
+        "rakit",
+        "progress",
+        "sync"
+      ],
+      "next": [],
+      "requires": [
+        "tool-rakit"
+      ],
+      "path": "skills/tool-rakit-sync-progress/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 4,
+        "total": 4
+      }
+    },
+    {
+      "name": "tool-rakit-uat",
+      "source": "repo",
+      "description": "Susun rencana User Acceptance Test untuk tiket atau fitur RAKIT dan flow E2E Playwright yang kompatibel dengan Playwright Runner RAKIT (rekaman video sebagai bukti). Pakai saat user mengetik /rakit-uat, minta \"rencana UAT\", \"skenario uji penerimaan\", atau \"flow E2E\" di proyek RAKIT setelah G2. Bukan untuk unit test (bagian implementasi) atau rilis.",
+      "domain": "tool",
+      "type": "tool",
+      "phase": "verify",
+      "version": "2.0.1",
+      "status": "active",
+      "inputs": "user story + acceptance criteria; tiket",
+      "outputs": "docs/uat/<fitur>.md, runners/flows/<fitur>.spec.ts, render HTML",
+      "dependencies": "Playwright + Playwright Runner RAKIT",
+      "limitations": "Tidak menggantikan uji manual oleh user bisnis",
+      "example": "Susun rencana UAT dan flow E2E fitur cuti",
+      "replaced-by": "",
+      "roles": [
+        "qa-engineer",
+        "developer",
+        "product-owner"
+      ],
+      "tags": [
+        "rakit",
+        "uat",
+        "e2e",
+        "playwright",
+        "g2"
+      ],
+      "next": [
+        "tool-rakit-release"
+      ],
+      "requires": [
+        "tool-rakit"
+      ],
+      "path": "skills/tool-rakit-uat/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 5,
+        "total": 5
+      }
+    },
+    {
+      "name": "tool-rakit-verify",
+      "source": "repo",
+      "description": "Jalankan verifikasi lokal gerbang G2 RAKIT: cek to-do TASKS.md, lint, test, coverage, dan rakit verify, lalu ajukan tiket ke QA/UAT dengan laporan hasil. Pakai saat implementasi tiket RAKIT selesai, saat user mengetik /rakit-verify, atau bertanya \"siap QA?\". Bukan untuk membuat rencana UAT (pakai tool-rakit-uat) atau rilis (tool-rakit-release).",
+      "domain": "tool",
+      "type": "tool",
+      "phase": "verify",
+      "version": "2.0.1",
+      "status": "active",
+      "inputs": "tiket aktif; perintah lint/test proyek",
+      "outputs": "hasil verifikasi; tiket berstatus siap QA atau daftar perbaikan",
+      "dependencies": "RAKIT CLI; perintah lint/test proyek",
+      "limitations": "Tidak membuat rencana UAT atau merilis",
+      "example": "Tiket W-001 sudah selesai, verifikasi G2",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "qa-engineer",
+        "lead-agent"
+      ],
+      "tags": [
+        "rakit",
+        "quality-gate",
+        "g2",
+        "lint",
+        "test"
+      ],
+      "next": [
+        "tool-rakit-uat"
+      ],
+      "requires": [
+        "tool-rakit"
+      ],
+      "path": "skills/tool-rakit-verify/SKILL.md",
+      "evals": {
+        "cases": 1,
+        "last_run": "2026-11-28",
+        "passed": 3,
+        "total": 3
+      }
+    }
+  ],
+  "vendor": [
+    {
+      "name": "baseline-ui",
+      "source": "vendor",
+      "description": "Quickly deslop UI code by fixing spacing, hierarchy, typography, and small layout issues. Use when the interface needs a fast cleanup or polish pass.",
+      "domain": "vendor",
+      "type": "",
+      "phase": "",
+      "version": "",
+      "status": "vendor",
+      "inputs": "",
+      "outputs": "",
+      "dependencies": "",
+      "limitations": "",
+      "example": "",
+      "replaced-by": "",
+      "roles": [],
+      "tags": [],
+      "next": [],
+      "requires": [],
+      "path": "vendor/baseline-ui/SKILL.md",
+      "evals": {
+        "cases": 0,
+        "last_run": "",
+        "passed": null,
+        "total": null
+      },
+      "vendor": {
+        "name": "baseline-ui",
+        "source": "https://github.com/ibelick/ui-skills (impor dari salinan lokal ~/.agents/skills)",
+        "subdir": "skills/baseline-ui",
+        "ref": "",
+        "commit": "",
+        "license": "MIT (file LICENSE di root repo, dicek 2026-11-28)",
+        "imported": "2026-11-28",
+        "sha256": "dfcb3e778b57ad1cba92375689bb8265fa5aef78fba523a744f5220b3c619901"
+      }
+    },
+    {
+      "name": "find-skills",
+      "source": "vendor",
+      "description": "Helps users discover and install agent skills when they ask questions like \"how do I do X\", \"find a skill for X\", \"is there a skill that can...\", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill.",
+      "domain": "vendor",
+      "type": "",
+      "phase": "",
+      "version": "",
+      "status": "vendor",
+      "inputs": "",
+      "outputs": "",
+      "dependencies": "",
+      "limitations": "",
+      "example": "",
+      "replaced-by": "",
+      "roles": [],
+      "tags": [],
+      "next": [],
+      "requires": [],
+      "path": "vendor/find-skills/SKILL.md",
+      "evals": {
+        "cases": 0,
+        "last_run": "",
+        "passed": null,
+        "total": null
+      },
+      "vendor": {
+        "name": "find-skills",
+        "source": "https://github.com/vercel-labs/skills (impor dari salinan lokal ~/.agents/skills)",
+        "subdir": "skills/find-skills",
+        "ref": "",
+        "commit": "",
+        "license": "MIT (README dan LICENSE repo, dicek 2026-11-28)",
+        "imported": "2026-11-28",
+        "sha256": "913b9d37d0d54047dd65222bb8c67b2bf04e3cb87dcad1729068d7a8b2c8c396"
+      }
+    },
+    {
+      "name": "stitch",
+      "source": "vendor",
+      "description": "Use when the user invokes /stitch, turns an existing app or codebase into Stitch designs, captures or uploads screens, generates screens or variants, edits screens, extracts or uploads DESIGN.md, manages design systems, reviews a running app against DESIGN.md, or runs stitch CLI commands.",
+      "domain": "vendor",
+      "type": "",
+      "phase": "",
+      "version": "",
+      "status": "vendor",
+      "inputs": "",
+      "outputs": "",
+      "dependencies": "",
+      "limitations": "",
+      "example": "",
+      "replaced-by": "",
+      "roles": [],
+      "tags": [],
+      "next": [],
+      "requires": [],
+      "path": "vendor/stitch/SKILL.md",
+      "evals": {
+        "cases": 0,
+        "last_run": "",
+        "passed": null,
+        "total": null
+      },
+      "vendor": {
+        "name": "stitch",
+        "source": "lokal ~/.agents/skills/stitch; asal tidak cocok dengan repo resmi google-labs-code/stitch-skills (Apache-2.0, skill stitch::*). Ganti dengan skill resmi atau hapus.",
+        "subdir": "",
+        "ref": "",
+        "commit": "",
+        "license": "TIDAK DIKETAHUI",
+        "imported": "2026-11-28",
+        "sha256": "68f32230f4fd25a7ea63acebf6b22e348c089878931e9a42b96f8e84879193ac"
+      }
+    },
+    {
+      "name": "web-design-guidelines",
+      "source": "vendor",
+      "description": "Review UI code for Web Interface Guidelines compliance. Use when asked to \"review my UI\", \"check accessibility\", \"audit design\", \"review UX\", or \"check my site against best practices\".",
+      "domain": "vendor",
+      "type": "",
+      "phase": "",
+      "version": "",
+      "status": "vendor",
+      "inputs": "",
+      "outputs": "",
+      "dependencies": "",
+      "limitations": "",
+      "example": "",
+      "replaced-by": "",
+      "roles": [],
+      "tags": [],
+      "next": [],
+      "requires": [],
+      "path": "vendor/web-design-guidelines/SKILL.md",
+      "evals": {
+        "cases": 0,
+        "last_run": "",
+        "passed": null,
+        "total": null
+      },
+      "vendor": {
+        "name": "web-design-guidelines",
+        "source": "https://github.com/vercel-labs/agent-skills (impor dari salinan lokal ~/.agents/skills)",
+        "subdir": "skills/web-design-guidelines",
+        "ref": "",
+        "commit": "",
+        "license": "MIT (dinyatakan di README repo, dicek 2026-11-28; file LICENSE tidak terlihat)",
+        "imported": "2026-11-28",
+        "sha256": "e00cb826cd805a59a39694dc005b3b1264dae306d62e1ddb9df37047e98dda78"
+      }
+    }
+  ],
+  "upstream_skills": [],
+  "roles": [
+    {
+      "id": "architect",
+      "description": "Menerjemahkan kebutuhan menjadi desain sistem dan mencatat keputusan arsitektur.",
+      "skills": {
+        "required": [
+          "arch-design",
+          "arch-adr"
+        ],
+        "optional": [
+          "meta-agent-memory",
+          "doc-api",
+          "sec-baseline",
+          "sec-threat-model",
+          "meta-ai-token-strategy"
+        ]
+      },
+      "select": {
+        "domain": [
+          "arch"
+        ]
+      },
+      "tools": [
+        "filesystem",
+        "web-search",
+        "docs",
+        "diagram"
+      ],
+      "handoff_to": [
+        "developer",
+        "qa-engineer"
+      ]
+    },
+    {
+      "id": "content-strategist",
+      "description": "Membaca tren dan audiens, lalu merumuskan konsep konten yang punya peluang menyebar.",
+      "skills": {
+        "required": [
+          "marketing-trend-research",
+          "media-hook-ideation"
+        ],
+        "optional": [
+          "doc-html-render"
+        ]
+      },
+      "select": {
+        "domain": [
+          "marketing"
+        ]
+      },
+      "tools": [
+        "web-search",
+        "social-analytics"
+      ],
+      "handoff_to": [
+        "scriptwriter"
+      ]
+    },
+    {
+      "id": "designer",
+      "description": "Merancang layar, alur, dan aset visual sesuai design system.",
+      "skills": {
+        "required": [
+          "design-wireframe-spec"
+        ],
+        "optional": [
+          "stack-picocss",
+          "stack-dasa-ui",
+          "stack-django-cotton",
+          "media-storyboard"
+        ]
+      },
+      "select": {
+        "domain": [
+          "design"
+        ]
+      },
+      "tools": [
+        "filesystem",
+        "image-generation",
+        "browser"
+      ],
+      "handoff_to": [
+        "developer",
+        "video-editor"
+      ]
+    },
+    {
+      "id": "developer",
+      "description": "Membaca, menulis, men-debug, dan mereview kode sesuai standar proyek.",
+      "skills": {
+        "required": [
+          "dev-ai-assisted-workflow",
+          "dev-code-patterns"
+        ],
+        "optional": [
+          "meta-agent-memory",
+          "dev-refactor-large-files",
+          "doc-module",
+          "doc-api",
+          "sec-baseline",
+          "stack-pytest-django",
+          "tool-context7",
+          "meta-skill-library",
+          "doc-project-status"
+        ]
+      },
+      "select": {
+        "domain": [
+          "dev",
+          "stack"
+        ]
+      },
+      "tools": [
+        "shell",
+        "git",
+        "filesystem",
+        "test-runner"
+      ],
+      "handoff_to": [
+        "qa-engineer"
+      ]
+    },
+    {
+      "id": "devops",
+      "description": "Menyiapkan infrastruktur, deploy, rilis, dan operasional.",
+      "skills": {
+        "required": [
+          "ops-deploy-vps",
+          "ops-release"
+        ],
+        "optional": [
+          "stack-postgresql",
+          "stack-minio",
+          "stack-celery",
+          "ops-runbook"
+        ]
+      },
+      "select": {
+        "domain": [
+          "ops"
+        ]
+      },
+      "tools": [
+        "shell",
+        "ssh",
+        "git"
+      ],
+      "handoff_to": [
+        "lead-agent"
+      ]
+    },
+    {
+      "id": "lead-agent",
+      "description": "Orkestrator. Membaca paket, menyusun rencana, mendelegasikan tahap ke agen, menegakkan gate, dan eskalasi ke manusia. Tidak mengerjakan pekerjaan domain sendiri.",
+      "skills": {
+        "required": [
+          "meta-package-runner",
+          "agent-handoff",
+          "agent-ask-human"
+        ],
+        "optional": [
+          "meta-agent-memory",
+          "meta-developer-profile",
+          "meta-skill-library",
+          "meta-ai-token-strategy",
+          "doc-project-status",
+          "qa-quality-gate",
+          "doc-html-render",
+          "product-roadmap"
+        ]
+      },
+      "select": {
+        "domain": [
+          "meta",
+          "agent"
+        ]
+      },
+      "tools": [
+        "catalog",
+        "task-board",
+        "filesystem",
+        "notification"
+      ],
+      "handoff_to": [
+        "product-manager",
+        "architect",
+        "developer",
+        "qa-engineer",
+        "devops",
+        "content-strategist",
+        "scriptwriter",
+        "video-editor",
+        "marketer"
+      ]
+    },
+    {
+      "id": "marketer",
+      "description": "Menyiapkan caption, thumbnail, jadwal publikasi, dan membaca performa.",
+      "skills": {
+        "required": [
+          "marketing-caption-seo",
+          "marketing-publish-analytics"
+        ],
+        "optional": [
+          "marketing-trend-research"
+        ]
+      },
+      "select": {
+        "domain": [
+          "marketing"
+        ]
+      },
+      "tools": [
+        "social-scheduler",
+        "social-analytics"
+      ],
+      "handoff_to": [
+        "content-strategist",
+        "lead-agent"
+      ]
+    },
+    {
+      "id": "product-manager",
+      "description": "Mendefinisikan masalah, outcome, dan kebutuhan sebelum build dimulai.",
+      "skills": {
+        "required": [
+          "product-prd",
+          "product-user-story"
+        ],
+        "optional": [
+          "product-roadmap",
+          "design-wireframe-spec"
+        ]
+      },
+      "select": {
+        "domain": [
+          "product"
+        ]
+      },
+      "tools": [
+        "filesystem",
+        "web-search",
+        "docs"
+      ],
+      "handoff_to": [
+        "architect",
+        "designer"
+      ]
+    },
+    {
+      "id": "qa-engineer",
+      "description": "Menurunkan acceptance criteria menjadi pengujian dan menjaga gerbang mutu.",
+      "skills": {
+        "required": [
+          "qa-uat-release",
+          "qa-quality-gate"
+        ],
+        "optional": [
+          "sec-baseline",
+          "tool-rakit-verify",
+          "tool-rakit-uat"
+        ]
+      },
+      "select": {
+        "domain": [
+          "qa"
+        ]
+      },
+      "tools": [
+        "shell",
+        "test-runner",
+        "browser"
+      ],
+      "handoff_to": [
+        "devops",
+        "lead-agent"
+      ]
+    },
+    {
+      "id": "scriptwriter",
+      "description": "Menulis naskah video pendek berstruktur hook, isi, dan ajakan.",
+      "skills": {
+        "required": [
+          "media-video-script"
+        ],
+        "optional": [
+          "media-hook-ideation"
+        ]
+      },
+      "tools": [
+        "filesystem"
+      ],
+      "handoff_to": [
+        "video-editor"
+      ]
+    },
+    {
+      "id": "video-editor",
+      "description": "Mengubah naskah menjadi video final: storyboard, aset, suara, editing, subtitle.",
+      "skills": {
+        "required": [
+          "media-storyboard",
+          "media-voiceover",
+          "media-video-editing"
+        ],
+        "optional": [
+          "media-content-qa"
+        ]
+      },
+      "select": {
+        "domain": [
+          "media"
+        ]
+      },
+      "tools": [
+        "ffmpeg",
+        "image-generation",
+        "text-to-speech",
+        "filesystem"
+      ],
+      "handoff_to": [
+        "marketer"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "id": "fitur-software",
+      "name": "Fitur Software dari Ide sampai Rilis",
+      "version": "0.1.0",
+      "status": "active",
+      "goal": "Mengubah ide fitur menjadi fitur yang dirilis, terdokumentasi, dan terlacak dari kebutuhan sampai kode.",
+      "when_to_use": "Fitur baru atau perubahan besar pada aplikasi web.",
+      "inputs": [
+        "Ide atau masalah, bukti (data, keluhan, interview)",
+        "Repo proyek dan konvensi (AGENTS.md)"
+      ],
+      "outputs": [
+        "PRD, user story, desain arsitektur, ADR, wireframe",
+        "Kode + test, laporan verifikasi, rilis"
+      ],
+      "lead": {
+        "role": "lead-agent",
+        "skills": [
+          "meta-package-runner",
+          "agent-handoff",
+          "agent-ask-human"
+        ],
+        "responsibilities": [
+          "Menjaga keterlacakan PRD → story → desain → kode → test",
+          "Menegakkan gate dan eskalasi keputusan ke manusia"
+        ]
+      },
+      "stages": [
+        {
+          "id": "S1",
+          "name": "Kebutuhan (PRD)",
+          "agent": "product-manager",
+          "skills": [
+            "product-prd"
+          ],
+          "output": "docs/prd/<slug>.md",
+          "gate": "PRD Approved"
+        },
+        {
+          "id": "S2",
+          "name": "User story",
+          "agent": "product-manager",
+          "skills": [
+            "product-user-story"
+          ],
+          "output": "docs/user-stories/<slug>.md"
+        },
+        {
+          "id": "S3",
+          "name": "Desain & keputusan",
+          "agent": "architect",
+          "skills": [
+            "arch-design",
+            "arch-adr"
+          ],
+          "output": "docs/architecture/<slug>.md + ADR",
+          "gate": "ADR besar Accepted"
+        },
+        {
+          "id": "S4",
+          "name": "Wireframe",
+          "agent": "designer",
+          "skills": [
+            "design-wireframe-spec"
+          ],
+          "output": "docs/wireframe/<screen>.md"
+        },
+        {
+          "id": "S5",
+          "name": "Implementasi",
+          "agent": "developer",
+          "skills": [
+            "dev-ai-assisted-workflow",
+            "dev-code-patterns",
+            "doc-module",
+            "stack-django",
+            "stack-htmx",
+            "stack-drf",
+            "stack-pytest-django"
+          ],
+          "output": "kode + test"
+        },
+        {
+          "id": "S6",
+          "name": "Verifikasi & UAT",
+          "agent": "qa-engineer",
+          "skills": [
+            "qa-quality-gate",
+            "qa-uat-release",
+            "sec-baseline"
+          ],
+          "output": "laporan uji",
+          "gate": "UAT disetujui"
+        },
+        {
+          "id": "S7",
+          "name": "Rilis & deploy",
+          "agent": "devops",
+          "skills": [
+            "ops-release",
+            "ops-deploy-vps"
+          ],
+          "output": "rilis + CHANGELOG"
+        }
+      ],
+      "metrics": [
+        "Lead time ide → rilis",
+        "Bug lolos ke produksi per rilis"
+      ],
+      "risks": [
+        "Lompat ke kode sebelum PRD Approved → gate S1"
+      ]
+    },
+    {
+      "id": "video-viral",
+      "name": "Membuat Video Viral",
+      "version": "0.1.0",
+      "status": "draft",
+      "goal": "Menghasilkan video pendek (15–60 detik) yang siap tayang di TikTok, Reels, atau Shorts beserta caption, thumbnail, dan laporan performa.",
+      "when_to_use": "Kampanye produk, edukasi, atau brand awareness lewat video vertikal pendek.",
+      "inputs": [
+        "Topik, produk, atau pesan utama",
+        "Audiens target dan platform",
+        "Durasi dan gaya (talking head, animasi, b-roll)",
+        "Aset brand (logo, warna, font) bila ada"
+      ],
+      "outputs": [
+        "video final .mp4 (9:16) + subtitle .srt",
+        "thumbnail + caption + hashtag",
+        "laporan performa 48 jam dan 7 hari"
+      ],
+      "lead": {
+        "role": "lead-agent",
+        "skills": [
+          "meta-package-runner",
+          "agent-handoff",
+          "agent-ask-human"
+        ],
+        "responsibilities": [
+          "Menyusun rencana kerja dari input dan memecahnya per tahap",
+          "Mendelegasikan tahap ke agen dan memeriksa handoff",
+          "Menghentikan alur di setiap gate sampai manusia menyetujui",
+          "Menyimpan semua artefak dan laporan akhir"
+        ]
+      },
+      "stages": [
+        {
+          "id": "S1",
+          "name": "Riset tren & audiens",
+          "agent": "content-strategist",
+          "skills": [
+            "marketing-trend-research"
+          ],
+          "output": "brief-tren.md (tren, format yang sedang naik, kebiasaan audiens)"
+        },
+        {
+          "id": "S2",
+          "name": "Konsep & hook",
+          "agent": "content-strategist",
+          "skills": [
+            "media-hook-ideation"
+          ],
+          "output": "konsep.md (3 konsep, hook 3 detik pertama, alasan)",
+          "gate": "Manusia memilih 1 konsep"
+        },
+        {
+          "id": "S3",
+          "name": "Naskah",
+          "agent": "scriptwriter",
+          "skills": [
+            "media-video-script"
+          ],
+          "output": "naskah.md (hook, isi, CTA, durasi per adegan)",
+          "gate": "Manusia menyetujui naskah"
+        },
+        {
+          "id": "S4",
+          "name": "Storyboard & aset",
+          "agent": "video-editor",
+          "skills": [
+            "media-storyboard"
+          ],
+          "output": "storyboard.md + aset gambar/video"
+        },
+        {
+          "id": "S5",
+          "name": "Suara & musik",
+          "agent": "video-editor",
+          "skills": [
+            "media-voiceover"
+          ],
+          "output": "voiceover.wav + musik berlisensi"
+        },
+        {
+          "id": "S6",
+          "name": "Editing & subtitle",
+          "agent": "video-editor",
+          "skills": [
+            "media-video-editing"
+          ],
+          "output": "video.mp4 (9:16) + subtitle.srt"
+        },
+        {
+          "id": "S7",
+          "name": "Thumbnail, caption, hashtag",
+          "agent": "marketer",
+          "skills": [
+            "marketing-caption-seo"
+          ],
+          "output": "thumbnail.png + caption.md"
+        },
+        {
+          "id": "S8",
+          "name": "QA konten & kepatuhan",
+          "agent": "video-editor",
+          "skills": [
+            "media-content-qa"
+          ],
+          "output": "qa-checklist.md (hak cipta musik, klaim, rasio, durasi, keterbacaan subtitle)",
+          "gate": "Manusia menyetujui publikasi"
+        },
+        {
+          "id": "S9",
+          "name": "Publikasi & ukur",
+          "agent": "marketer",
+          "skills": [
+            "marketing-publish-analytics",
+            "doc-html-render"
+          ],
+          "output": "laporan-performa.html (views, retensi, share) dan pelajaran untuk S1"
+        }
+      ],
+      "metrics": [
+        "Retensi 3 detik pertama",
+        "Rata-rata durasi tonton",
+        "Share dan save per 1.000 views"
+      ],
+      "risks": [
+        "Musik atau aset tanpa lisensi → wajib dicek di S8",
+        "Klaim produk berlebihan → disetujui manusia di gate S3 dan S8"
+      ]
+    }
+  ],
+  "planned": [
+    "agent-ask-human",
+    "agent-handoff",
+    "marketing-caption-seo",
+    "marketing-publish-analytics",
+    "marketing-trend-research",
+    "media-content-qa",
+    "media-hook-ideation",
+    "media-storyboard",
+    "media-video-editing",
+    "media-video-script",
+    "media-voiceover",
+    "meta-package-runner",
+    "ops-runbook",
+    "sec-threat-model"
+  ]
+}

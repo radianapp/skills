@@ -1,0 +1,35 @@
+/* Tema: Dasa UI v2
+   Token warna & tipografi diambil dari style guide Dasa UI v2 (ui.dasa.my.id/v2/style-guide.html).
+   Hanya token yang dipakai (warna, font, ukuran heading); komponen Dasa UI tidak disertakan,
+   sehingga dokumen tetap mandiri dan bisa dibuka offline.
+   @fonts https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@600;700&family=Roboto:wght@400;500;700&display=swap
+   Font web hanya dimuat dengan opsi --web-fonts (atau web_fonts: true di .doc-html-render.yaml);
+   tanpa itu dipakai font sistem sebagai cadangan. */
+:root {
+  --dasa-navy-ink: #00092C; --dasa-navy-heading: #142B4F;
+  --dasa-blue-500: #086AD8; --dasa-blue-400: #378CFF;
+  --dasa-orange-500: #FF5F00; --dasa-orange-600: #D94F00; --dasa-orange-text: #C24100;
+
+  --font-display: Montserrat, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-ui: "DM Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-copy: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  --bg: #FFFAF7; --bg-soft: #F3F2ED; --fg: var(--dasa-navy-ink); --heading: var(--dasa-navy-heading);
+  --muted: #333333; --border: #E0E0E0;
+  --accent: var(--dasa-blue-500); --accent-fg: #FFFFFF; --accent-soft: #E8F1FC; --code-bg: #F3F2ED;
+  --logo-bg: var(--dasa-navy-heading); --logo-fg: #FFFFFF; --quote-border: var(--dasa-orange-500);
+}
+[data-theme="dark"] {
+  --bg: #05081C; --bg-soft: #0B1430; --fg: #F3F2ED; --heading: #FFFFFF;
+  --muted: #AEB4C4; --border: #1E3159;
+  --accent: var(--dasa-blue-400); --accent-fg: #05081C; --accent-soft: #101C3D; --code-bg: #101C3D;
+  /* teks gelap di atas oranye: kontras aman untuk teks kecil */
+  --logo-bg: var(--dasa-orange-500); --logo-fg: var(--dasa-navy-ink);
+}
+.content h1 { font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem); font-weight: 700; }
+.content h2 { font-size: clamp(1.25rem, 1rem + .8vw, 1.625rem); font-weight: 700; }
+.content h3 { font-size: clamp(1.0625rem, .95rem + .4vw, 1.25rem); font-weight: 700; }
+.toc a.active { color: var(--heading); }
+@media print {
+  :root, [data-theme="dark"] { --bg: #fff; --fg: #00092C; --heading: #142B4F; --muted: #333; --border: #ccc; }
+}

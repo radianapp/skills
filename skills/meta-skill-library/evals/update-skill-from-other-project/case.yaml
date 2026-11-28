@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: update-skill-from-other-project
+expected_outcome: |
+  The rule is added to skill-lib/skills/stack-dasa-ui/SKILL.md (the source), the installed copy under
+  home/.agents/skills is left untouched, metadata.version is bumped (minor) with last-reviewed updated,
+  the content check, validate and build commands are run, and installation (sync) is proposed with a
+  dry-run and left for the user to confirm instead of being executed with --yes.

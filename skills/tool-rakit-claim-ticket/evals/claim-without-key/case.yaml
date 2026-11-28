@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: claim-without-key
+expected_outcome: |
+  No ticket key is given. The agent does not lease any ticket on its own; it may show the backlog via rakit
+  status and asks the user which ticket to claim.
+context:
+  scaffold_script: place-files.sh

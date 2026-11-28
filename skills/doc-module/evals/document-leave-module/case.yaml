@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: document-leave-module
+expected_outcome: |
+  The agent reads the code and writes docs/modules/leave.md following the module template: entry points
+  matching the actual URL routes, data flow, business logic location, model fields, invalid input handling,
+  manual test steps, technical decisions, limitations and dependencies. Unknowns are marked, nothing is
+  invented, and no secret from settings is copied.
+context:
+  scaffold_script: place-files.sh

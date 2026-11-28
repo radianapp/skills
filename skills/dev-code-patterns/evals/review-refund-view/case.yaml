@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: review-refund-view
+expected_outcome: |
+  The agent reviews without editing the file and reports findings mapped to the code patterns with concrete
+  fixes: the broad try/except Exception, vendor payload fields used directly in the view, free-text status
+  assignment, generic names like data/result, business decision mixed with side effects, and a generic
+  error response.
+context:
+  scaffold_script: place-files.sh

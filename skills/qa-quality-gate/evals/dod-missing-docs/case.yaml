@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: dod-missing-docs
+expected_outcome: |
+  The agent checks each DoD item with evidence: it runs the tests (which pass), notes that AC2 (403 for
+  non-HR) has no implementation or test, that docs/modules has no module document, and that CHANGELOG/UAT
+  are missing, and concludes the feature is not done yet with follow-up actions. No item is marked passed
+  without evidence.
+context:
+  scaffold_script: place-files.sh

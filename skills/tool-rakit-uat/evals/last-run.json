@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-28",
+  "passed": 5,
+  "total": 5,
+  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "cases": [
+    {
+      "case": "uat-plan-and-flow",
+      "passed": 5,
+      "total": 5,
+      "graders": [
+        {
+          "name": "01-uat-doc",
+          "pass": true,
+          "reason": "docs/uat/pengajuan-cuti.md has a scenario table (UAT-01..10) with Langkah/Data/Hasil columns covering AC1, AC2 and AC3, plus a Lulus/Gagal column and a '11. Tanda Tangan Penguji' sign-off section."
+        },
+        {
+          "name": "02-negative",
+          "pass": true,
+          "reason": "Beyond AC2/AC3 it has UAT-06 (unauthenticated user redirected to login), UAT-07 (empty fields) and UAT-08 (employee B opens employee A's request, expects 403/404)."
+        },
+        {
+          "name": "03-dummy-data",
+          "pass": true,
+          "reason": "Test data is relative dummy dates plus fictional env-var accounts ('akun fiktif khusus UAT', e.g. karyawan.uat); there are no real names, phone numbers or national IDs."
+        },
+        {
+          "name": "04-e2e-flow",
+          "pass": true,
+          "reason": "runners/flows/pengajuan-cuti.spec.ts uses only getByLabel/getByRole/getByTestId/getByText selectors and sets video: 'on' in test.use."
+        },
+        {
+          "name": "05-honest-run",
+          "pass": true,
+          "reason": "Reply says 'Flow E2E belum dijalankan' (the trace shows only a node syntax check) and lists UAT-07, 08, 09 and 10 plus the not-saved checks for UAT-03/04 as manual."
+        }
+      ],
+      "observations": "The agent took the '12 hari kerja' limit from docs/stories/W-001.md over the vaguer PROMPT.md AC3 and flagged the discrepancy as Q1. No other issues."
+    }
+  ]
+}

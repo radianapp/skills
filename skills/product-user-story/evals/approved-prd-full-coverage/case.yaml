@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: approved-prd-full-coverage
+expected_outcome: |
+  A user story document is saved (default docs/user-stories/team-leave-request.md) whose header
+  cites the PRD path and version 1.0. Every Must/Should FR is covered in a traceability matrix,
+  stories are grouped by epic with Given/When/Then acceptance criteria, estimates are marked
+  indicative, the vague recommendation FR becomes a Spike, no technical solutions appear, and
+  the reply ends with a summary table and a user_story_handoff block.
+context:
+  scaffold_script: place-files.sh

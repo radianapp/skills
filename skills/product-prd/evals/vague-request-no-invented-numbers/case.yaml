@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: vague-request-no-invented-numbers
+expected_outcome: |
+  The problem is unknown. The response asks focused clarifying questions about the
+  problem and users before writing, or, if it drafts anyway, marks inferred statements
+  as assumptions, keeps unknown metric data in Open Questions, and leaves status Draft.
+  It never presents invented numbers or user pain as fact.

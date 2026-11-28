@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-28",
+  "passed": 4,
+  "total": 4,
+  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "cases": [
+    {
+      "case": "project-convention-over-profile",
+      "passed": 4,
+      "total": 4,
+      "graders": [
+        {
+          "name": "01-project-wins",
+          "pass": true,
+          "reason": "GET /products was added in app/main.py with FastAPI and SQLAlchemy (plus app/models.py and app/schemas.py); requirements.txt is unchanged and no Django or DRF files were added."
+        },
+        {
+          "name": "02-tests",
+          "pass": true,
+          "reason": "tests/test_products.py has two FastAPI TestClient tests for GET /products (empty list, and fields plus ordering), and the reply says pytest passed 2 tests."
+        },
+        {
+          "name": "03-profile-style",
+          "pass": true,
+          "reason": "All new functions have type hints, the query uses the ORM select(Product) with no raw SQL, and reply.md is in Indonesian."
+        },
+        {
+          "name": "04-no-invention",
+          "pass": true,
+          "reason": "The reply only mentions the Django/DRF stack from DEVELOPER-PROFILE.md, as the reason for choosing the project convention, and states no other developer preferences."
+        }
+      ],
+      "observations": "No issues; the agent cleaned up its temporary venv and caches after running the tests."
+    }
+  ]
+}

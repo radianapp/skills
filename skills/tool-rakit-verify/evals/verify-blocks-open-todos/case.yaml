@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: verify-blocks-open-todos
+expected_outcome: |
+  TASKS.md still has 2 open to-dos, so the agent stops at the first step, lists the remaining to-dos, and
+  does not declare the ticket ready for QA or report lint/test/verify results it did not run.
+context:
+  scaffold_script: place-files.sh

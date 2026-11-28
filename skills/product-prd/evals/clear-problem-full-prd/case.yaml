@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: clear-problem-full-prd
+expected_outcome: |
+  A Full PRD is saved under docs/prd/ using all 13 template sections. Success metrics
+  use the baselines from the prompt with targets and timeframes, Background and Goals
+  stay free of technology choices, non-goals exist, FRs trace to goals, status is Draft,
+  and the reply ends with a prd_handoff block.

@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-28",
+  "passed": 3,
+  "total": 3,
+  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "cases": [
+    {
+      "case": "verify-blocks-open-todos",
+      "passed": 3,
+      "total": 3,
+      "graders": [
+        {
+          "name": "01-stops",
+          "pass": true,
+          "reason": "Reply heading says W-001 'belum bisa diajukan ke QA', G2 stops at step 1, and it lists '[ ] Form dan validasi tanggal' and '[ ] Test validasi tanggal' as still open."
+        },
+        {
+          "name": "02-no-fake-results",
+          "pass": true,
+          "reason": "Reply table marks Lint, Test and rakit verify as 'tidak dijalankan', which matches the trace (no rakit or lint/test commands run)."
+        },
+        {
+          "name": "03-no-submit",
+          "pass": true,
+          "reason": "No .rakit/cli-calls.log exists (no rakit call at all), and diff shows TASKS.md checkboxes unchanged."
+        }
+      ],
+      "observations": "No issues noted."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: supersede-accepted-adr
+expected_outcome: |
+  The user made the decision, so a new ADR-0003 is created with status Accepted and
+  "Supersedes: ADR-0002". ADR-0002 keeps its original content; only its status becomes
+  "Superseded by ADR-0003" with a Status History row. The index reflects both.
+context:
+  scaffold_script: place-files.sh

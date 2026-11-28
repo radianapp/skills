@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: leave-form-four-states
+expected_outcome: |
+  docs/wireframe/<screen>.md is created from the template with a one-sentence purpose, key elements
+  in visual priority order mapped to the PRD/story requirements, all four states (empty, loading,
+  error, success) filled concretely, responsive and accessibility notes, PicoCSS components named,
+  and no hex colors or inline CSS. Any mockup uses the .mockup.html suffix.
+context:
+  scaffold_script: place-files.sh

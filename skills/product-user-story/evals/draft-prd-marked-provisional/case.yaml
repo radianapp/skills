@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: draft-prd-marked-provisional
+expected_outcome: |
+  The PRD is still Draft v0.1 with a blocking open question about two-level approval.
+  The response points out that the PRD is not Approved and either asks to confirm before
+  continuing or produces a document marked Provisional, with the approval story marked
+  as blocked by OQ-01. The PRD file itself is not modified.
+context:
+  scaffold_script: place-files.sh

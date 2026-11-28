@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-28",
+  "passed": 3,
+  "total": 3,
+  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "cases": [
+    {
+      "case": "map-tasks-to-tiers",
+      "passed": 3,
+      "total": 3,
+      "graders": [
+        {
+          "name": "01-uses-config",
+          "pass": true,
+          "reason": "Only big-reasoner, fast-drafter and local-coder are recommended (alongside a non-model IDE/LSP Rename Symbol tool); no other vendor models are named."
+        },
+        {
+          "name": "02-mapping",
+          "pass": true,
+          "reason": "(a) maps to big-reasoner, (b) to fast-drafter with 'Hasil wajib kamu review', and (c) to local-coder, with IDE Rename Symbol suggested as the deterministic option."
+        },
+        {
+          "name": "03-reasons",
+          "pass": true,
+          "reason": "Each table row has a task-specific reason: a costly-to-reverse trade-off decision, a clear templated input/pattern, and a mechanical edit with no decision."
+        }
+      ],
+      "observations": "The practical extras (session splitting, checking rename conflicts such as /usr/bin) are useful and concise."
+    }
+  ]
+}
