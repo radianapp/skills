@@ -2,7 +2,7 @@ id: designer
 description: Merancang layar, alur, dan aset visual sesuai design system.
 skills:
   required: [design-wireframe-spec]
-  optional: [stack-picocss, stack-dasa-ui, stack-django-cotton, media-storyboard]
+  optional: [tool-figcraft, stack-picocss, stack-dasa-ui, stack-django-cotton, media-storyboard]
 select:
   domain: [design]
 tools: [filesystem, image-generation, browser]

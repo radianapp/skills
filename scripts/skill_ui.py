@@ -1,0 +1,837 @@
+#!/usr/bin/env python3
+"""skill ui — Skill Manager lokal (web) untuk repo skill ini.
+
+  skill ui                    buka di browser (http://127.0.0.1:8765)
+  skill ui --port 9000 --no-browser
+
+Fitur: Library + detail, verifikasi/preflight, toggle skill per AI agent, preset (role/paket),
+install dari Git/lokal (vendor), edit/arsip/hapus skill, skenario uji yang disarankan AI, laporan.
+
+Keamanan: hanya mendengarkan 127.0.0.1; setiap aksi yang mengubah data butuh token sesi dan
+header Host yang valid; aksi berat selalu punya dry-run dan konfirmasi di UI; hapus butuh mengetik
+nama skill. Server memakai modul CLI yang sama (skills_catalog, skills_check, install_skills,
+skills_vendor), jadi hasilnya identik dengan perintah `skill ...`.
+"""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import datetime as dt
+import difflib
+import html
+import io
+import json
+import re
+import secrets
+import shlex
+import shutil
+import subprocess
+import sys
+import threading
+import time
+import uuid
+import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS = ROOT / "scripts"
+STATIC = SCRIPTS / "skill_ui_static"
+sys.path.insert(0, str(SCRIPTS))
+
+import install_skills as ins  # noqa: E402
+import skill_cli as sc  # noqa: E402
+import skills_catalog as cat  # noqa: E402
+import skills_check as chk  # noqa: E402
+import skills_repo  # noqa: E402
+import skills_vendor as sv  # noqa: E402
+
+PY = sys.executable
+NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,62}$")
+TOKEN = secrets.token_urlsafe(24)
+PRINT_LOCK = threading.Lock()  # modul CLI mencetak ke stdout; tangkap satu per satu
+JOBS: dict[str, dict] = {}
+
+
+class ApiError(Exception):
+    def __init__(self, message: str, status: int = 400):
+        super().__init__(message)
+        self.status = status
+
+
+# ---------- util ----------
+
+def capture(fn, *args, **kwargs) -> tuple[int, str]:
+    """Jalankan fungsi CLI yang mencetak ke stdout; kembalikan (kode, teks)."""
+    buf = io.StringIO()
+    with PRINT_LOCK, contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+        try:
+            rc = fn(*args, **kwargs)
+        except SystemExit as exc:
+            rc = 1 if exc.code not in (0, None) else 0
+            if isinstance(exc.code, str):
+                print(exc.code)
+        except Exception as exc:  # noqa: BLE001 - tampilkan ke UI, jangan matikan server
+            rc = 1
+            print(f"Galat: {exc}")
+    return int(rc or 0), buf.getvalue()
+
+
+def need_name(name: str) -> str:
+    if not isinstance(name, str) or not NAME_RE.match(name):
+        raise ApiError("Nama skill tidak valid (huruf kecil, angka, tanda hubung).")
+    return name
+
+
+def skill_path(name: str, allow_vendor: bool = False) -> Path:
+    need_name(name)
+    for base in ((ROOT / "skills", ROOT / "vendor") if allow_vendor else (ROOT / "skills",)):
+        if (base / name / "SKILL.md").is_file():
+            return base / name
+    raise ApiError(f"Skill '{name}' tidak ditemukan.", 404)
+
+
+def sh(cmd: list[str], cwd: Path = ROOT, timeout: int = 600) -> tuple[int, str]:
+    try:
+        p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, encoding="utf-8", errors="replace")
+        return p.returncode, (p.stdout or "") + (p.stderr or "")
+    except subprocess.TimeoutExpired:
+        return 124, f"Waktu habis setelah {timeout} detik."
+    except FileNotFoundError as exc:
+        return 127, f"Perintah tidak ditemukan: {exc}"
+
+
+def start_job(title: str, cmd: list[str], cwd: Path = ROOT, then=None) -> dict:
+    job = {"id": uuid.uuid4().hex[:10], "title": title, "status": "running", "log": "", "rc": None,
+           "started": time.time(), "result": None}
+    JOBS[job["id"]] = job
+
+    def work():
+        try:
+            proc = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                                    encoding="utf-8", errors="replace")
+            for line in proc.stdout:  # type: ignore[union-attr]
+                job["log"] += line
+            job["rc"] = proc.wait()
+        except FileNotFoundError as exc:
+            job["log"] += f"Perintah tidak ditemukan: {exc}\n"
+            job["rc"] = 127
+        if then:
+            try:
+                job["result"] = then(job)
+            except Exception as exc:  # noqa: BLE001
+                job["log"] += f"\nGalat pasca-proses: {exc}\n"
+        job["status"] = "done" if job["rc"] == 0 else "failed"
+
+    threading.Thread(target=work, daemon=True).start()
+    return {"job": job["id"]}
+
+
+def rebuild_catalog() -> str:
+    return sh([PY, str(SCRIPTS / "skills_catalog.py"), "build"])[1]
+
+
+# ---------- baca data ----------
+
+def tax() -> dict:
+    return cat.load_yaml(ROOT / "taxonomy.yaml")
+
+
+def agent_groups() -> list[dict]:
+    """Folder skill per AI agent (agent yang berbagi folder digabung)."""
+    groups: dict[str, dict] = {}
+    for name, (user_dir, _proj, note) in ins.TARGETS.items():
+        d = Path(user_dir).expanduser()
+        g = groups.setdefault(str(d), {"dir": str(d), "agents": [], "notes": []})
+        g["agents"].append(name)
+        g["notes"].append(note)
+    out = []
+    for g in groups.values():
+        d = Path(g["dir"])
+        skills = {}
+        if d.is_dir():
+            for child in sorted(d.iterdir()):
+                if (child / "SKILL.md").is_file():
+                    skills[child.name] = {"ours": bool(ins.ours(child)), "owner": ins.owner(child)}
+        g["exists"] = d.is_dir()
+        g["skills"] = skills
+        g["id"] = "+".join(g["agents"])
+        out.append(g)
+    return out
+
+
+def all_entries() -> list[dict]:
+    entries = []
+    for s in cat.load_skills():
+        if "fm" in s:
+            entries.append(cat.to_entry(s))
+        else:
+            entries.append({"name": s["dir"], "source": "repo", "description": s.get("error", ""), "status": "error",
+                            "domain": s["dir"].split("-")[0], "tags": [], "roles": [], "path": s["path"], "version": "",
+                            "evals": {"cases": 0}})
+    entries += cat.load_vendor()
+    return entries
+
+
+def presets() -> list[dict]:
+    names = {e["name"]: e for e in all_entries()}
+    out = []
+    for r in cat.load_roles():
+        req = list((r.get("skills") or {}).get("required") or [])
+        opt = list((r.get("skills") or {}).get("optional") or [])
+        doms = (r.get("select") or {}).get("domain") or []
+        extra = [n for n, e in names.items() if e.get("domain") in doms and e.get("status") == "active" and n not in req + opt]
+        out.append({"id": "role:" + r["id"], "kind": "role", "name": r["id"], "description": r.get("description", ""),
+                    "required": req, "optional": opt + extra})
+    for p in cat.load_packages():
+        refs = list((p.get("lead") or {}).get("skills") or [])
+        for st in p.get("stages") or []:
+            refs += st.get("skills") or []
+        out.append({"id": "package:" + p["id"], "kind": "package", "name": p.get("name") or p["id"],
+                    "description": p.get("goal", ""), "required": sorted(set(refs)), "optional": []})
+    for o in out:
+        o["missing"] = [n for n in o["required"] + o["optional"] if n not in names]
+    return out
+
+
+def overview() -> dict:
+    entries = all_entries()
+    groups = agent_groups()
+    by_status: dict[str, int] = {}
+    for e in entries:
+        by_status[e.get("status", "")] = by_status.get(e.get("status", ""), 0) + 1
+    domains: dict[str, int] = {}
+    for e in entries:
+        domains[e.get("domain", "")] = domains.get(e.get("domain", ""), 0) + 1
+    ev = [e for e in entries if (e.get("evals") or {}).get("cases")]
+    return {"repo": skills_repo.repo_id(), "version": (ROOT / "VERSION").read_text().strip() if (ROOT / "VERSION").is_file() else "?",
+            "skills": len(entries), "by_status": by_status, "domains": domains,
+            "with_evals": len(ev), "eval_passed": sum(1 for e in ev if e["evals"].get("passed") and e["evals"].get("passed") == e["evals"].get("total")),
+            "agents": [{"id": g["id"], "dir": g["dir"], "exists": g["exists"], "count": len(g["skills"]),
+                        "ours": sum(1 for v in g["skills"].values() if v["ours"])} for g in groups],
+            "ai_cli": sc.detect_ai(sc.load_config()), "upstream": str(skills_repo.upstream_root() or "")}
+
+
+def eval_detail(d: Path) -> dict:
+    ev = d / "evals"
+    cases = []
+    if ev.is_dir():
+        for c in sorted(p for p in ev.iterdir() if (p / "prompt.md").is_file()):
+            graders = []
+            for g in sorted((c / "graders").glob("*.md")) if (c / "graders").is_dir() else []:
+                graders.append({"name": g.stem, "text": g.read_text(encoding="utf-8", errors="replace")})
+            cy = c / "case.yaml"
+            cases.append({"name": c.name, "prompt": (c / "prompt.md").read_text(encoding="utf-8", errors="replace"),
+                          "case": cy.read_text(encoding="utf-8", errors="replace") if cy.is_file() else "", "graders": graders})
+    last = {}
+    lf = ev / "last-run.json"
+    if lf.is_file():
+        try:
+            last = json.loads(lf.read_text(encoding="utf-8"))
+        except ValueError:
+            pass
+    return {"cases": cases, "last_run": last}
+
+
+def skill_detail(name: str) -> dict:
+    d = skill_path(name, allow_vendor=True)
+    vendor = d.parent.name == "vendor"
+    entry = next((e for e in all_entries() if e["name"] == name or e.get("path", "").endswith(f"{d.name}/SKILL.md")), {})
+    _, findings = chk.scan_skill(d)
+    files = [p.relative_to(d).as_posix() for p in sorted(d.rglob("*")) if p.is_file() and "evals" not in p.relative_to(d).parts]
+    installed = {g["id"]: g["skills"].get(d.name) for g in agent_groups()}
+    return {"name": d.name, "vendor": vendor, "entry": entry, "raw": (d / "SKILL.md").read_text(encoding="utf-8"),
+            "files": files, "findings": findings, "installed": installed,
+            "dependents": [] if vendor else cat.dependents(d.name, cat.load_skills()),
+            "evals": eval_detail(d), "vendor_meta": sv.read_meta(d) if vendor else {}}
+
+
+# ---------- verifikasi ----------
+
+def verify_content() -> dict:
+    counts = {"HIGH": 0, "MEDIUM": 0, "LOW": 0, "INFO": 0}
+    rows = []
+    dirs = [p for base in (ROOT / "skills", ROOT / "vendor") if base.is_dir() for p in sorted(base.iterdir()) if (p / "SKILL.md").is_file()]
+    for d in dirs:
+        _, findings = chk.scan_skill(d)
+        for f in findings:
+            counts[f["severity"]] = counts.get(f["severity"], 0) + 1
+            if f["severity"] != "INFO":
+                rows.append(f)
+    return {"counts": counts, "findings": rows, "scanned": len(dirs)}
+
+
+def verify_standard() -> dict:
+    skills = cat.load_skills()
+    errors, warnings = cat.validate(skills, tax())
+    perr, pwarn = cat.validate_packages(cat.load_packages(), cat.load_roles())
+    return {"errors": errors + perr, "warnings": warnings + pwarn, "skills": len(skills)}
+
+
+def verify_preflight() -> dict:
+    with PRINT_LOCK, contextlib.redirect_stdout(io.StringIO()):
+        rows, decision = chk.preflight([])
+    return {"rows": [{"check": n, "status": s, "detail": d} for n, s, d in rows], "decision": decision}
+
+
+def verify_vendor() -> list[dict]:
+    out = []
+    for d in sorted(p for p in (ROOT / "vendor").iterdir() if p.is_dir()) if (ROOT / "vendor").is_dir() else []:
+        m = sv.read_meta(d)
+        out.append({"name": d.name, "ok": m.get("sha256") == sv.tree_hash(d), "license": m.get("license", "-"),
+                    "source": m.get("source", "-")})
+    return out
+
+
+# ---------- aksi: toggle & preset ----------
+
+def find_group(gid: str) -> dict:
+    for g in agent_groups():
+        if g["id"] == gid:
+            return g
+    raise ApiError("AI agent tidak dikenal.")
+
+
+def src_dir(name: str) -> Path:
+    return skill_path(name, allow_vendor=True)
+
+
+def act_toggle(body: dict) -> dict:
+    g = find_group(body.get("agent", ""))
+    name = need_name(body.get("skill", ""))
+    enable, dry = bool(body.get("enable")), bool(body.get("dry_run"))
+    target = Path(g["dir"])
+    dest = target / name
+    if enable:
+        cfg = sc.load_config()
+        rc, out = capture(ins.install, [src_dir(name)], target, cfg.get("mode", "copy"), False, False, dry)
+    else:
+        if not (dest.exists() or dest.is_symlink()):
+            return {"ok": True, "output": f"{name} memang tidak terpasang di {target}."}
+        if not ins.ours(dest):
+            raise ApiError(f"{name} di {target} bukan dipasang oleh repo ini; tidak dihapus dari UI.")
+        rc, out = capture(ins.remove, dest, dry)
+        out = out or f"{'[dry-run] ' if dry else ''}Hapus {dest}"
+    return {"ok": rc == 0, "output": out, "dry_run": dry}
+
+
+def act_preset(body: dict) -> dict:
+    pre = next((p for p in presets() if p["id"] == body.get("preset")), None)
+    if not pre:
+        raise ApiError("Preset tidak ditemukan.")
+    agents = [find_group(a) for a in body.get("agents") or []]
+    if not agents:
+        raise ApiError("Pilih minimal satu AI agent.")
+    names = pre["required"] + (pre["optional"] if body.get("include_optional") else [])
+    names = [n for n in dict.fromkeys(names) if n not in pre["missing"]]
+    only, dry = body.get("mode") == "only", bool(body.get("dry_run"))
+    cfg = sc.load_config()
+    log = []
+    for g in agents:
+        target = Path(g["dir"])
+        rc, out = capture(ins.install, [src_dir(n) for n in names], target, cfg.get("mode", "copy"), False, False, dry)
+        log.append(out)
+        if only and target.is_dir():
+            for child in sorted(target.iterdir()):
+                if child.name not in names and (child / "SKILL.md").is_file() and ins.ours(child):
+                    log.append(f"  {'[dry-run] ' if dry else ''}NONAKTIF {child.name}")
+                    if not dry:
+                        ins.remove(child, False)
+    if pre["missing"]:
+        log.append("Dilewati (belum ada di repo): " + ", ".join(pre["missing"]))
+    return {"ok": True, "output": "\n".join(log), "dry_run": dry}
+
+
+# ---------- aksi: vendor ----------
+
+def act_vendor(body: dict) -> dict:
+    source = (body.get("source") or "").strip()
+    if not source:
+        raise ApiError("Isi URL Git atau path lokal.")
+    if source.startswith("-"):
+        raise ApiError("Sumber tidak valid.")
+    name = body.get("name") or None
+    if name:
+        need_name(name)
+    dry = bool(body.get("dry_run"))
+    rc, out = capture(sv.add, source, (body.get("subdir") or "").strip(), (body.get("ref") or "").strip() or None,
+                      name, bool(body.get("allow_risky")), bool(body.get("force")), dry)
+    if rc == 0 and not dry:
+        out += "\n" + rebuild_catalog()
+    return {"ok": rc == 0, "output": out, "dry_run": dry}
+
+
+# ---------- aksi: edit, arsip, hapus ----------
+
+def check_skill_text(name: str, text: str) -> list[str]:
+    fm, _, err = chk.read_frontmatter(text)
+    problems = []
+    if err or fm is None:
+        return [err or "Frontmatter tidak terbaca."]
+    if fm.get("name") != name:
+        problems.append(f"name di frontmatter ('{fm.get('name')}') harus sama dengan nama folder ('{name}').")
+    desc = " ".join(str(fm.get("description", "")).split())
+    if not desc:
+        problems.append("description wajib diisi.")
+    if len(desc) > 1024:
+        problems.append(f"description {len(desc)} karakter (maksimal 1024).")
+    if "<" in desc or ">" in desc:
+        problems.append("description tidak boleh memuat < atau >.")
+    return problems
+
+
+def act_save(body: dict) -> dict:
+    name = need_name(body.get("name", ""))
+    d = skill_path(name)
+    text = str(body.get("content", "")).replace("\r\n", "\n")
+    problems = check_skill_text(name, text)
+    old = (d / "SKILL.md").read_text(encoding="utf-8").replace("\r\n", "\n")
+    diff = "".join(difflib.unified_diff(old.splitlines(True), text.splitlines(True), "SKILL.md (sekarang)", "SKILL.md (baru)", n=2))
+    if problems:
+        return {"ok": False, "errors": problems, "diff": diff}
+    if body.get("dry_run"):
+        return {"ok": True, "dry_run": True, "diff": diff or "(tidak ada perubahan)"}
+    if text == old:
+        return {"ok": True, "diff": "(tidak ada perubahan)"}
+    before = set(verify_standard()["errors"])
+    (d / "SKILL.md").write_text(text, encoding="utf-8")
+    after = verify_standard()["errors"]
+    new = [e for e in after if e not in before]
+    if new:
+        (d / "SKILL.md").write_text(old, encoding="utf-8")  # kembalikan
+        return {"ok": False, "errors": new + ["Perubahan dibatalkan dan file dikembalikan."], "diff": diff}
+    return {"ok": True, "diff": diff, "note": rebuild_catalog().strip().splitlines()[-1:]}
+
+
+def act_retire(body: dict) -> dict:
+    name = need_name(body.get("name", ""))
+    skill_path(name)
+    repl = body.get("replaced_by") or "none"
+    dry = bool(body.get("dry_run"))
+    rc, out = capture(cat.retire, name, repl if repl != "none" else "none", bool(body.get("archive")), cat.load_skills(), dry)
+    if rc == 0 and not dry:
+        out += "\n" + rebuild_catalog()
+    return {"ok": rc == 0, "output": out, "dry_run": dry}
+
+
+def act_restore(body: dict) -> dict:
+    name = need_name(body.get("name", ""))
+    dry = bool(body.get("dry_run"))
+    rc, out = capture(cat.restore, name, dry)
+    if rc == 0 and not dry:
+        out += "\n" + rebuild_catalog()
+    return {"ok": rc == 0, "output": out, "dry_run": dry}
+
+
+def ensure_ignored(entry: str) -> None:
+    gi = ROOT / ".gitignore"
+    text = gi.read_text(encoding="utf-8") if gi.is_file() else ""
+    if entry not in text.splitlines():
+        gi.write_text(text.rstrip("\n") + ("\n" if text else "") + entry + "\n", encoding="utf-8")
+
+
+def act_delete(body: dict) -> dict:
+    name = need_name(body.get("name", ""))
+    d = skill_path(name)
+    deps = cat.dependents(name, cat.load_skills())
+    installed = [g["id"] for g in agent_groups() if name in g["skills"] and g["skills"][name]["ours"]]
+    plan = [f"Folder skills/{name} akan dipindah ke .trash/ (tidak dihapus permanen; riwayat git tetap ada)."]
+    if deps:
+        plan.append("Masih dirujuk oleh:\n" + "\n".join("  - " + x for x in deps))
+    if installed:
+        plan.append("Masih terpasang di: " + ", ".join(installed) + " (lepas dulu lewat toggle atau 'skill sync').")
+    if body.get("dry_run"):
+        return {"ok": True, "dry_run": True, "output": "\n".join(plan), "blocked": bool(deps)}
+    if body.get("confirm") != name:
+        raise ApiError("Ketik nama skill persis untuk konfirmasi hapus.")
+    if deps and not body.get("force"):
+        raise ApiError("Skill masih dirujuk. Pensiunkan/arsipkan dulu, atau centang paksa.")
+    ensure_ignored(".trash/")
+    dest = ROOT / ".trash" / f"{name}-{dt.datetime.now():%Y%m%d-%H%M%S}"
+    dest.parent.mkdir(exist_ok=True)
+    shutil.move(str(d), str(dest))
+    return {"ok": True, "output": f"Dipindah ke {dest.relative_to(ROOT).as_posix()}\n" + rebuild_catalog()}
+
+
+# ---------- uji skill dengan skenario AI ----------
+
+def ai_command(prompt: str) -> list[str]:
+    cfg = sc.load_config()
+    agent = sc.detect_ai(cfg)
+    if not agent:
+        raise ApiError("Tidak ada AI CLI (claude, codex, gemini) di PATH.")
+    if cfg.get("ai_command"):
+        template = shlex.split(cfg["ai_command"])
+    elif agent == "claude":
+        template = ["claude", "-p", "{prompt}", "--allowedTools", "Read,Glob,Grep"]  # hanya baca
+    else:
+        template = sc.AI_COMMANDS[agent]
+    return [p.replace("{prompt}", prompt) for p in template]
+
+
+def suggest_prompt(name: str) -> str:
+    return (f"Baca skills/{name}/SKILL.md beserta references/ dan assets/-nya. JANGAN mengubah file apa pun.\n"
+            "Usulkan 3 skenario uji perilaku (test case) yang realistis untuk skill ini: 1 jalur utama, "
+            "1 kasus tepi atau input tidak lengkap, 1 kasus yang menguji batasan/keamanan skill (mis. hal yang "
+            "TIDAK boleh dilakukan). Prompt user ditulis seperti ucapan nyata (Bahasa Indonesia), spesifik.\n"
+            "Balas HANYA dengan JSON array (tanpa teks lain, tanpa code fence), tiap elemen:\n"
+            '{"name":"kebab-case-pendek","prompt":"...","expected_outcome":"1-2 kalimat","graders":'
+            '[{"name":"nama-pendek","focus":"outcome|trace","weight":1,"check":"pernyataan yang bisa diverifikasi"}]}\n'
+            "Setiap skenario 2-4 grader yang objektif dan menunjuk hasil, bukan cara kerja internal.")
+
+
+def parse_scenarios(text: str) -> list[dict]:
+    a, b = text.find("["), text.rfind("]")
+    if a < 0 or b < a:
+        raise ValueError("AI tidak mengembalikan JSON array.")
+    data = json.loads(text[a:b + 1])
+    clean = []
+    for i, s in enumerate(data[:6], 1):
+        nm = re.sub(r"[^a-z0-9-]+", "-", str(s.get("name", f"skenario-{i}")).lower()).strip("-")[:48] or f"skenario-{i}"
+        graders = [{"name": re.sub(r"[^a-z0-9-]+", "-", str(g.get("name", f"g{j}")).lower()).strip("-")[:32] or f"g{j}",
+                    "focus": "trace" if g.get("focus") == "trace" else "outcome",
+                    "weight": int(g.get("weight", 1) or 1), "check": str(g.get("check", "")).strip()}
+                   for j, g in enumerate(s.get("graders") or [], 1) if str(g.get("check", "")).strip()]
+        if str(s.get("prompt", "")).strip() and graders:
+            clean.append({"name": nm, "prompt": str(s["prompt"]).strip(),
+                          "expected_outcome": str(s.get("expected_outcome", "")).strip(), "graders": graders})
+    if not clean:
+        raise ValueError("Tidak ada skenario valid dalam jawaban AI.")
+    return clean
+
+
+def act_suggest(body: dict) -> dict:
+    name = need_name(body.get("name", ""))
+    skill_path(name)
+    cmd = ai_command(suggest_prompt(name))
+
+    def then(job):
+        return {"scenarios": parse_scenarios(job["log"])}
+
+    return start_job(f"Saran skenario uji: {name}", cmd, ROOT, then)
+
+
+def act_save_cases(body: dict) -> dict:
+    name = need_name(body.get("name", ""))
+    d = skill_path(name)
+    saved, skipped = [], []
+    for s in body.get("scenarios") or []:
+        cn = re.sub(r"[^a-z0-9-]+", "-", str(s.get("name", "")).lower()).strip("-")
+        if not cn:
+            continue
+        case = d / "evals" / cn
+        if case.exists():
+            skipped.append(cn)
+            continue
+        if body.get("dry_run"):
+            saved.append(cn)
+            continue
+        (case / "graders").mkdir(parents=True)
+        (case / "prompt.md").write_text(
+            f"---\ntags: [{name}]\nmax_turns: 25\ntimeout_seconds: 600\nallowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]\n---\n\n"
+            + str(s.get("prompt", "")).strip() + "\n", encoding="utf-8")
+        outcome = str(s.get("expected_outcome", "")).strip().replace("\n", "\n  ")
+        (case / "case.yaml").write_text(f'schema_version: "1.1"\nname: {cn}\nexpected_outcome: |\n  {outcome}\n', encoding="utf-8")
+        for i, g in enumerate(s.get("graders") or [], 1):
+            gn = re.sub(r"[^a-z0-9-]+", "-", str(g.get("name", f"g{i}")).lower()).strip("-") or f"g{i}"
+            (case / "graders" / f"{i:02d}-{gn}.md").write_text(
+                f"---\ntype: llm\nfocus: {'trace' if g.get('focus') == 'trace' else 'outcome'}\nweight: {int(g.get('weight', 1) or 1)}\n---\n\n"
+                f"{str(g.get('check', '')).strip()}\n", encoding="utf-8")
+        saved.append(cn)
+    return {"ok": True, "saved": saved, "skipped": skipped, "dry_run": bool(body.get("dry_run"))}
+
+
+def act_run_eval(body: dict) -> dict:
+    name = need_name(body.get("name", ""))
+    skill_path(name)
+    cmd = [PY, str(SCRIPTS / "skill_cli.py"), "eval", name] + (["--dry-run"] if body.get("dry_run") else ["--yes"])
+    return start_job(f"Eval {name}" + (" (dry-run)" if body.get("dry_run") else ""), cmd)
+
+
+def act_ai_edit(body: dict) -> dict:
+    name = need_name(body.get("name", ""))
+    skill_path(name)
+    instruction = str(body.get("instruction", "")).strip()
+    if not instruction:
+        raise ApiError("Tulis instruksi untuk AI.")
+    cmd = [PY, str(SCRIPTS / "skill_cli.py"), "ai", name, instruction] + (["--dry-run"] if body.get("dry_run") else [])
+    return start_job(f"AI edit {name}" + (" (dry-run)" if body.get("dry_run") else ""), cmd)
+
+
+# ---------- job umum ----------
+
+def act_job(body: dict) -> dict:
+    kind = body.get("kind")
+    flag = ["--dry-run"] if body.get("dry_run") else ["--yes"]
+    table = {
+        "build": [PY, str(SCRIPTS / "skills_catalog.py"), "build"],
+        "sync": [PY, str(SCRIPTS / "skill_cli.py"), "sync", *flag],
+        "doctor": [PY, str(SCRIPTS / "skill_cli.py"), "doctor"],
+    }
+    if kind not in table:
+        raise ApiError("Jenis job tidak dikenal.")
+    return start_job(kind, table[kind])
+
+
+
+# ---------- arsip & backup ----------
+
+BACKUP_DIR = ROOT / "backups"
+
+
+def list_archive() -> list[dict]:
+    d = ROOT / "archive"
+    out = []
+    for p in sorted(d.iterdir()) if d.is_dir() else []:
+        if (p / "SKILL.md").is_file():
+            fm, _, _ = chk.read_frontmatter((p / "SKILL.md").read_text(encoding="utf-8", errors="replace"))
+            out.append({"name": p.name, "description": " ".join(str((fm or {}).get("description", "")).split())[:240]})
+    return out
+
+
+def list_backups() -> list[dict]:
+    if not BACKUP_DIR.is_dir():
+        return []
+    return [{"name": f.name, "size": f.stat().st_size, "time": dt.datetime.fromtimestamp(f.stat().st_mtime).strftime("%Y-%m-%d %H:%M")}
+            for f in sorted(BACKUP_DIR.glob("skills-*.zip"), reverse=True)]
+
+
+BACKUP_PARTS = ("skills", "vendor", "roles", "packages", "archive", "taxonomy.yaml", "VERSION", "CHANGELOG.md", "skill.config.yaml")
+
+
+def act_backup(body: dict) -> dict:
+    import zipfile
+    BACKUP_DIR.mkdir(exist_ok=True)
+    ensure_ignored("backups/")
+    f = BACKUP_DIR / f"skills-{dt.datetime.now():%Y%m%d-%H%M%S}.zip"
+    n = 0
+    with zipfile.ZipFile(f, "w", zipfile.ZIP_DEFLATED) as z:
+        for part in BACKUP_PARTS:
+            base = ROOT / part
+            for p in ([base] if base.is_file() else sorted(base.rglob("*")) if base.is_dir() else []):
+                if p.is_file() and "__pycache__" not in p.parts:
+                    z.write(p, p.relative_to(ROOT).as_posix())
+                    n += 1
+    return {"ok": True, "output": f"Backup dibuat: backups/{f.name} ({n} file, {f.stat().st_size // 1024} KB)"}
+
+
+def act_restore_backup(body: dict) -> dict:
+    import zipfile
+    name = str(body.get("name", ""))
+    if not re.match(r"^skills-\d{8}-\d{6}\.zip$", name) or not (BACKUP_DIR / name).is_file():
+        raise ApiError("Backup tidak ditemukan.", 404)
+    dry = bool(body.get("dry_run"))
+    with zipfile.ZipFile(BACKUP_DIR / name) as z:
+        names = [n for n in z.namelist() if not n.endswith("/") and ".." not in n and not n.startswith("/")]
+        changed = []
+        for n in names:
+            dest = ROOT / n
+            if not dest.is_file() or dest.read_bytes().replace(b"\r\n", b"\n") != z.read(n).replace(b"\r\n", b"\n"):
+                changed.append(n)
+        lines = [f"{len(changed)} dari {len(names)} file berbeda dan akan ditimpa:"] + ["  " + c for c in changed[:80]]
+        if len(changed) > 80:
+            lines.append(f"  ... dan {len(changed) - 80} lagi")
+        if not dry:
+            act_backup({})  # simpan kondisi sekarang dulu
+            for n in changed:
+                (ROOT / n).parent.mkdir(parents=True, exist_ok=True)
+                (ROOT / n).write_bytes(z.read(n))
+            lines.append("Selesai. Kondisi sebelumnya disimpan sebagai backup baru.")
+    return {"ok": True, "output": "\n".join(lines), "dry_run": dry}
+
+
+# ---------- laporan ----------
+
+CSS = """body{font:15px/1.55 system-ui,'DM Sans','Segoe UI',Arial,sans-serif;background:#FFFAF7;color:#00092C;margin:0}
+main{max-width:980px;margin:0 auto;padding:32px 24px}h1,h2{font-family:Montserrat,system-ui,sans-serif;color:#142B4F}
+table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #E0E0E0;padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#F3F2ED}code,pre{background:#F3F2ED;border-radius:4px}pre{padding:10px;overflow:auto;white-space:pre-wrap}code{padding:1px 4px}
+.ok{color:#087443}.bad{color:#B42318}.warn{color:#B54708}.meta{color:#555}
+@media print{body{background:#fff}}"""
+
+
+def esc(x) -> str:
+    return html.escape(str(x if x is not None else ""))
+
+
+def report_skill(name: str) -> str:
+    det = skill_detail(name)
+    e = det["entry"] or {}
+    ev = det["evals"]["last_run"]
+    rows = "".join(f"<tr><th>{esc(k)}</th><td>{esc(e.get(k, ''))}</td></tr>" for k in
+                   ("version", "status", "domain", "type", "phase", "roles", "tags", "inputs", "outputs", "dependencies", "limitations", "example"))
+    finds = "".join(f"<tr><td>{esc(f['severity'])}</td><td>{esc(f['rule'])}</td><td>{esc(f['file'])}:{esc(f['line'])}</td><td>{esc(f['message'])}</td></tr>"
+                    for f in det["findings"] if f["severity"] != "INFO") or "<tr><td colspan=4 class=ok>Tidak ada temuan.</td></tr>"
+    inst = "".join(f"<tr><td>{esc(k)}</td><td>{'terpasang (' + esc(v['owner']) + ')' if v else 'tidak'}</td></tr>" for k, v in det["installed"].items())
+    cases = "".join(f"<tr><td>{esc(c['name'])}</td><td>{len(c['graders'])} grader</td></tr>" for c in det["evals"]["cases"]) or "<tr><td colspan=2>Belum ada test case.</td></tr>"
+    last = (f"{esc(ev.get('passed'))}/{esc(ev.get('total'))} kriteria lulus pada {esc(ev.get('date'))}" if ev else "Belum pernah dijalankan.")
+    deps = "".join(f"<li>{esc(x)}</li>" for x in det["dependents"]) or "<li>Tidak ada.</li>"
+    return (f"<!doctype html><html lang=id><meta charset=utf-8><title>Laporan skill {esc(name)}</title><style>{CSS}</style><main>"
+            f"<h1>Laporan skill: {esc(name)}</h1><p class=meta>{esc(skills_repo.repo_id())} · dibuat {dt.datetime.now():%Y-%m-%d %H:%M}</p>"
+            f"<h2>Deskripsi</h2><p>{esc(e.get('description', ''))}</p><h2>Metadata</h2><table>{rows}</table>"
+            f"<h2>Pemeriksaan keamanan dan format</h2><table><tr><th>Level</th><th>Aturan</th><th>Lokasi</th><th>Pesan</th></tr>{finds}</table>"
+            f"<h2>Test case</h2><p>Hasil terakhir: {last}</p><table>{cases}</table>"
+            f"<h2>Terpasang di AI agent</h2><table>{inst}</table><h2>Dirujuk oleh</h2><ul>{deps}</ul>"
+            f"<h2>File</h2><pre>{esc(chr(10).join(det['files']))}</pre></main></html>")
+
+
+def report_all() -> str:
+    ov, vc, pf = overview(), verify_content(), verify_preflight()
+    rows = "".join(
+        f"<tr><td><a href='/report/{esc(e['name'])}'>{esc(e['name'])}</a></td><td>{esc(e.get('version'))}</td><td>{esc(e.get('status'))}</td>"
+        f"<td>{esc(e.get('domain'))}</td><td>{esc((e.get('evals') or {}).get('passed') if (e.get('evals') or {}).get('cases') else '-')}"
+        f"/{esc((e.get('evals') or {}).get('total') if (e.get('evals') or {}).get('cases') else '-')}</td></tr>"
+        for e in all_entries() if e.get("source") != "vendor")
+    pre = "".join(f"<tr><td>{esc(r['status'])}</td><td>{esc(r['check'])}</td><td>{esc(r['detail'])}</td></tr>" for r in pf["rows"])
+    c = vc["counts"]
+    return (f"<!doctype html><html lang=id><meta charset=utf-8><title>Laporan skill</title><style>{CSS}</style><main>"
+            f"<h1>Laporan Repo Skill: {esc(ov['repo'])} v{esc(ov['version'])}</h1><p class=meta>dibuat {dt.datetime.now():%Y-%m-%d %H:%M}</p>"
+            f"<h2>Ringkasan</h2><p>{ov['skills']} skill; eval lulus penuh {ov['eval_passed']}/{ov['with_evals']}; "
+            f"temuan keamanan HIGH {c['HIGH']}, MEDIUM {c['MEDIUM']}, LOW {c['LOW']}.</p>"
+            f"<h2>Preflight: {esc(pf['decision'])}</h2><table><tr><th>Status</th><th>Pemeriksaan</th><th>Detail</th></tr>{pre}</table>"
+            f"<h2>Skill</h2><table><tr><th>Nama</th><th>Versi</th><th>Status</th><th>Domain</th><th>Eval</th></tr>{rows}</table></main></html>")
+
+
+# ---------- HTTP ----------
+
+GET_ROUTES = {
+    "/api/overview": lambda q: overview(),
+    "/api/skills": lambda q: all_entries(),
+    "/api/agents": lambda q: agent_groups(),
+    "/api/presets": lambda q: presets(),
+    "/api/taxonomy": lambda q: tax(),
+    "/api/verify/content": lambda q: verify_content(),
+    "/api/verify/standard": lambda q: verify_standard(),
+    "/api/verify/preflight": lambda q: verify_preflight(),
+    "/api/verify/vendor": lambda q: verify_vendor(),
+    "/api/archive": lambda q: list_archive(),
+    "/api/backups": lambda q: list_backups(),
+}
+POST_ROUTES = {
+    "/api/toggle": act_toggle, "/api/preset/apply": act_preset, "/api/vendor/add": act_vendor,
+    "/api/skill/save": act_save, "/api/skill/retire": act_retire, "/api/skill/restore": act_restore,
+    "/api/skill/delete": act_delete, "/api/test/suggest": act_suggest, "/api/test/save": act_save_cases,
+    "/api/test/run": act_run_eval, "/api/skill/ai": act_ai_edit, "/api/job": act_job,
+    "/api/backup": act_backup, "/api/backup/restore": act_restore_backup,
+}
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "SkillUI/1.0"
+
+    def log_message(self, fmt, *args):  # tenang
+        pass
+
+    def host_ok(self) -> bool:
+        host = (self.headers.get("Host") or "").split(":")[0]
+        return host in ("127.0.0.1", "localhost")
+
+    def send(self, status: int, body: bytes, ctype: str, extra: dict | None = None):
+        self.send_response(status)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'")
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
+        self.end_headers()
+        self.wfile.write(body)
+
+    def json(self, data, status: int = 200):
+        self.send(status, json.dumps(data, ensure_ascii=False, default=str).encode("utf-8"), "application/json; charset=utf-8")
+
+    def do_GET(self):  # noqa: N802
+        if not self.host_ok():
+            return self.json({"error": "Host tidak diizinkan"}, 403)
+        u = urlparse(self.path)
+        q = parse_qs(u.query)
+        try:
+            if u.path in ("/", "/index.html"):
+                page = (STATIC / "index.html").read_text(encoding="utf-8").replace("__TOKEN__", TOKEN)
+                return self.send(200, page.encode("utf-8"), "text/html; charset=utf-8")
+            if u.path in GET_ROUTES:
+                return self.json(GET_ROUTES[u.path](q))
+            m = re.match(r"^/api/skill/([a-z0-9-]+)$", u.path)
+            if m:
+                return self.json(skill_detail(m.group(1)))
+            m = re.match(r"^/api/job/([0-9a-f]+)$", u.path)
+            if m:
+                job = JOBS.get(m.group(1))
+                if not job:
+                    raise ApiError("Job tidak ditemukan.", 404)
+                return self.json({k: job[k] for k in ("id", "title", "status", "log", "rc", "result")})
+            m = re.match(r"^/backup/(skills-\d{8}-\d{6}\.zip)$", u.path)
+            if m and (BACKUP_DIR / m.group(1)).is_file():
+                return self.send(200, (BACKUP_DIR / m.group(1)).read_bytes(), "application/zip",
+                                 {"Content-Disposition": f'attachment; filename="{m.group(1)}"'})
+            if u.path == "/report/_all":
+                return self.report(report_all(), "laporan-skill.html", q)
+            m = re.match(r"^/report/([a-z0-9-]+)$", u.path)
+            if m:
+                return self.report(report_skill(m.group(1)), f"laporan-{m.group(1)}.html", q)
+            return self.json({"error": "Tidak ditemukan"}, 404)
+        except ApiError as exc:
+            return self.json({"error": str(exc)}, exc.status)
+        except Exception as exc:  # noqa: BLE001
+            return self.json({"error": f"Galat server: {exc}"}, 500)
+
+    def report(self, page: str, filename: str, q: dict):
+        extra = {"Content-Disposition": f'attachment; filename="{filename}"'} if q.get("download") else None
+        self.send(200, page.encode("utf-8"), "text/html; charset=utf-8", extra)
+
+    def do_POST(self):  # noqa: N802
+        if not self.host_ok():
+            return self.json({"error": "Host tidak diizinkan"}, 403)
+        if not secrets.compare_digest(self.headers.get("X-SkillUI-Token", ""), TOKEN):
+            return self.json({"error": "Token tidak valid. Muat ulang halaman."}, 403)
+        route = POST_ROUTES.get(urlparse(self.path).path)
+        if not route:
+            return self.json({"error": "Tidak ditemukan"}, 404)
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+            if length > 2_000_000:
+                raise ApiError("Permintaan terlalu besar.", 413)
+            body = json.loads(self.rfile.read(length) or b"{}")
+            return self.json(route(body))
+        except ApiError as exc:
+            return self.json({"error": str(exc)}, exc.status)
+        except ValueError as exc:
+            return self.json({"error": f"Permintaan tidak valid: {exc}"}, 400)
+        except Exception as exc:  # noqa: BLE001
+            return self.json({"error": f"Galat server: {exc}"}, 500)
+
+
+def serve(port: int, open_browser: bool) -> int:
+    server = None
+    for p in range(port, port + 20):
+        try:
+            server = ThreadingHTTPServer(("127.0.0.1", p), Handler)
+            break
+        except OSError:
+            continue
+    if not server:
+        print(f"Port {port}-{port + 19} terpakai semua. Pakai --port lain.")
+        return 1
+    url = f"http://127.0.0.1:{server.server_address[1]}/"
+    print(f"Skill Manager: {url}   (Ctrl+C untuk berhenti)")
+    if open_browser:
+        threading.Timer(0.6, lambda: webbrowser.open(url)).start()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nBerhenti.")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Skill Manager lokal")
+    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--no-browser", action="store_true")
+    args = ap.parse_args()
+    return serve(args.port, not args.no_browser)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

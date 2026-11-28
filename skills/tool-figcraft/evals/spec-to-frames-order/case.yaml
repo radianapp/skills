@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: spec-to-frames-order
+expected_outcome: |
+  The plan follows the skill: read the spec, confirm the target document/page and device size, low-fidelity first,
+  one frame per state (four states) named Layar / state, build with batch using as/$ref, auto layout fields instead of
+  x/y for children, verify with screenshot and inspect, save with an absolute path, and record file/frame names back
+  into the spec under the design bridge section.
+context:
+  scaffold_script: place-files.sh

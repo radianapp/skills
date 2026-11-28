@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.7.0 |
+| Version | 0.9.0 |
 | Diperbarui | 2026-11-28 |
 | Sumber | Dibuat otomatis oleh `scripts/skills_catalog.py build`. Jangan diedit manual. |
 
@@ -12,15 +12,15 @@ Katalog ini menjelaskan semua skill: apa yang bisa dikerjakan, cara memakainya, 
 
 | Item | Jumlah |
 |---|---|
-| Skill aktif (repo) | 44 |
+| Skill aktif (repo) | 45 |
 | Skill eksternal (vendor) | 4 |
 | Skill dari upstream | 0 |
 | Paket kerja | 2 |
 | Role agen | 11 |
 | Skill direncanakan | 14 |
-| Lulus verifikasi statis (validator + pemindaian keamanan) | 44/44 |
-| Punya test case perilaku (evals) | 32/44 |
-| Evals sudah dijalankan | 32/44 |
+| Lulus verifikasi statis (validator + pemindaian keamanan) | 45/45 |
+| Punya test case perilaku (evals) | 33/45 |
+| Evals sudah dijalankan | 33/45 |
 
 ## 2. Cara Memakai Skill
 
@@ -87,7 +87,7 @@ Output: video final .mp4 (9:16) + subtitle .srt; thumbnail + caption + hashtag; 
 |---|---|---|
 | discover | Menggali masalah dan peluang | - |
 | define | Menetapkan kebutuhan (PRD, user story) | `product-prd`, `product-roadmap`, `product-user-story`, `tool-rakit-new-task` |
-| design | Merancang solusi (UX, arsitektur, ADR) | `arch-adr`, `arch-design`, `design-wireframe-spec`, `doc-api`, `sec-baseline` |
+| design | Merancang solusi (UX, arsitektur, ADR) | `arch-adr`, `arch-design`, `design-wireframe-spec`, `doc-api`, `sec-baseline`, `tool-figcraft` |
 | build | Implementasi dan code review | `dev-ai-assisted-workflow`, `dev-code-patterns`, `dev-refactor-large-files`, `doc-module`, `stack-alpinejs`, `stack-celery`, `stack-dasa-ui`, `stack-django`, `stack-django-cotton`, `stack-drf`, `stack-flutter`, `stack-htmx`, `stack-minio`, `stack-picocss`, `stack-postgresql`, `stack-pytest-django`, `tool-context7`, `tool-rakit-claim-ticket`, `tool-rakit-sync-progress` |
 | verify | Pengujian, quality gate, UAT | `qa-quality-gate`, `qa-uat-release`, `tool-rakit-uat`, `tool-rakit-verify` |
 | release | Rilis dan deploy | `ops-deploy-vps`, `ops-release`, `tool-rakit-release` |
@@ -168,9 +168,9 @@ Wireframe, UX, UI spec.
 | Keterbatasan | Spesifikasi teks + mockup statis, bukan desain visual final |
 | Input | nama screen atau alur; user story terkait; design system dan stack UI project |
 | Output | docs/wireframe/&lt;screen&gt;.md, render HTML, opsional &lt;screen&gt;.mockup.html, dan handoff |
-| Sebelumnya / berikutnya | `product-user-story` / `arch-design`, `dev-ai-assisted-workflow` |
+| Sebelumnya / berikutnya | `product-user-story` / `arch-design`, `dev-ai-assisted-workflow`, `tool-figcraft` |
 | Tag | `wireframe` `prototype` `ui-spec` `ux` `screen-states` `mockup` |
-| Versi · status | 2.0.0 · active |
+| Versi · status | 2.1.0 · active |
 | Verifikasi | statis lulus · evals 4/4 (2026-11-28) |
 | Lokasi | [skills/design-wireframe-spec/SKILL.md](skills/design-wireframe-spec/SKILL.md) |
 
@@ -692,6 +692,24 @@ Cara memakai tool / MCP / aplikasi tertentu.
 | Verifikasi | statis lulus · evals 4/4 (2026-11-28) |
 | Lokasi | [skills/tool-context7/SKILL.md](skills/tool-context7/SKILL.md) |
 
+### tool-figcraft
+
+> Pakai aplikasi desain FigCraft lewat server MCP-nya untuk membuat dan merevisi layar, wireframe, komponen, style, dan prototipe langsung di jendela FigCraft: alur spesifikasi ke gambar, aturan auto layout, daftar tool (create_node, batch, screenshot, save_file, export), verifikasi lewat screenshot, simpan dan ekspor, serta batas keamanan (port kontrol lokal, read/write root, tanpa rahasia di teks desain). Pakai saat user minta gambar wireframe atau mockup di FigCraft, menyambungkan FigCraft ke agen AI, atau mengubah spesifikasi layar menjadi desain visual. Spesifikasi tetap di design-wireframe-spec; FigCraft hanya hasil turunannya. Bila tool mcp figcraft tidak tersedia, jelaskan cara menyambung, jangan berpura-pura sudah menggambar.
+
+| Aspek | Keterangan |
+|---|---|
+| Cocok untuk | designer, developer, product-owner · fase design · tipe tool |
+| Contoh permintaan | Gambarkan wireframe layar login di FigCraft dari spesifikasi docs/wireframe/login.md |
+| Dependensi | design-wireframe-spec; aplikasi FigCraft desktop dengan server MCP (figcraft-cli mcp) |
+| Keterbatasan | Butuh aplikasi FigCraft terpasang dan berjalan di komputer user; nama tool dan perintah bergantung versi FigCraft; hasil visual perlu ditinjau manusia |
+| Input | spesifikasi layar (design-wireframe-spec) atau deskripsi layar; FigCraft terbuka dengan port kontrol; server MCP figcraft terhubung |
+| Output | desain di dokumen .figcraft, ekspor PNG/SVG/PDF, catatan berkas dan id node untuk ditautkan ke spesifikasi |
+| Sebelumnya / berikutnya | `design-wireframe-spec` / `dev-ai-assisted-workflow` |
+| Tag | `figcraft` `mcp` `wireframe` `mockup` `auto-layout` `design-tool` |
+| Versi · status | 1.0.0 · active |
+| Verifikasi | statis lulus · evals 9/9 (2026-11-28) |
+| Lokasi | [skills/tool-figcraft/SKILL.md](skills/tool-figcraft/SKILL.md) |
+
 ### tool-rakit
 
 > Panduan kerja agen di proyek yang dikelola orkestrator RAKIT: prinsip eksekusi, siklus tiket dari ide sampai rilis, gerbang mutu G1 (spesifikasi), G2 (QA/UAT), G3 (rilis produksi), pemakaian tool MCP rakit_* dan CLI rakit, serta peta perintah ke skill lain. Pakai saat workspace berisi folder .rakit/ atau TASKS.md RAKIT, user menyebut RAKIT, tiket RAKIT, Web Console RAKIT, perintah /rakit, atau saat tool MCP rakit_* tersedia. Bukan untuk proyek tanpa RAKIT; untuk PRD, user story, dan ADR biasa pakai skill product-* dan arch-*.
@@ -936,7 +954,7 @@ Skill tentang skill, agen, prompt, dan biaya AI.
 |---|---|---|---|---|
 | **architect** | `arch-design`, `arch-adr` | `meta-agent-memory`, `doc-api`, `sec-baseline`, `sec-threat-model` _(rencana)_, `meta-ai-token-strategy` | filesystem, web-search, docs, diagram | developer, qa-engineer |
 | **content-strategist** | `marketing-trend-research` _(rencana)_, `media-hook-ideation` _(rencana)_ | `doc-html-render` | web-search, social-analytics | scriptwriter |
-| **designer** | `design-wireframe-spec` | `stack-picocss`, `stack-dasa-ui`, `stack-django-cotton`, `media-storyboard` _(rencana)_ | filesystem, image-generation, browser | developer, video-editor |
+| **designer** | `design-wireframe-spec` | `tool-figcraft`, `stack-picocss`, `stack-dasa-ui`, `stack-django-cotton`, `media-storyboard` _(rencana)_ | filesystem, image-generation, browser | developer, video-editor |
 | **developer** | `dev-ai-assisted-workflow`, `dev-code-patterns` | `meta-agent-memory`, `dev-refactor-large-files`, `doc-module`, `doc-api`, `sec-baseline`, `stack-pytest-django`, `tool-context7`, `meta-skill-library`, `doc-project-status` | shell, git, filesystem, test-runner | qa-engineer |
 | **devops** | `ops-deploy-vps`, `ops-release` | `stack-postgresql`, `stack-minio`, `stack-celery`, `ops-runbook` _(rencana)_ | shell, ssh, git | lead-agent |
 | **lead-agent** | `meta-package-runner` _(rencana)_, `agent-handoff` _(rencana)_, `agent-ask-human` _(rencana)_ | `meta-agent-memory`, `meta-developer-profile`, `meta-skill-library`, `meta-ai-token-strategy`, `doc-project-status`, `qa-quality-gate`, `doc-html-render`, `product-roadmap` | catalog, task-board, filesystem, notification | product-manager, architect, developer, qa-engineer, devops, content-strategist, scriptwriter, video-editor, marketer |
@@ -993,6 +1011,7 @@ Skill tentang skill, agen, prompt, dan biaya AI.
 | `architecture-decision` | `arch-adr` |
 | `audit` | `meta-agent-memory` |
 | `audit-log` | `sec-baseline` |
+| `auto-layout` | `tool-figcraft` |
 | `background-task` | `stack-celery` |
 | `backlog` | `product-user-story`, `tool-rakit-new-task` |
 | `backup` | `stack-minio`, `stack-postgresql` |
@@ -1027,6 +1046,7 @@ Skill tentang skill, agen, prompt, dan biaya AI.
 | `definition-of-ready` | `qa-quality-gate` |
 | `deploy` | `ops-deploy-vps` |
 | `design-system` | `stack-dasa-ui`, `stack-django-cotton` |
+| `design-tool` | `tool-figcraft` |
 | `django` | `stack-celery`, `stack-django`, `stack-htmx`, `stack-pytest-django` |
 | `django-cotton` | `stack-django-cotton` |
 | `django-orm` | `stack-postgresql` |
@@ -1040,6 +1060,7 @@ Skill tentang skill, agen, prompt, dan biaya AI.
 | `epic` | `product-user-story` |
 | `erd` | `arch-design` |
 | `escalation` | `tool-rakit-ask-human` |
+| `figcraft` | `tool-figcraft` |
 | `fixtures` | `stack-pytest-django` |
 | `flutter` | `stack-flutter` |
 | `forms` | `stack-dasa-ui`, `stack-picocss` |
@@ -1070,12 +1091,12 @@ Skill tentang skill, agen, prompt, dan biaya AI.
 | `lint` | `tool-rakit-verify` |
 | `madr` | `arch-adr` |
 | `maintainability` | `dev-code-patterns` |
-| `mcp` | `tool-context7`, `tool-rakit` |
+| `mcp` | `tool-context7`, `tool-figcraft`, `tool-rakit` |
 | `memory` | `meta-agent-memory` |
 | `mermaid` | `doc-html-render` |
 | `minio` | `stack-minio` |
 | `mobile` | `stack-flutter` |
-| `mockup` | `design-wireframe-spec` |
+| `mockup` | `design-wireframe-spec`, `tool-figcraft` |
 | `model-selection` | `meta-ai-token-strategy` |
 | `modularization` | `dev-refactor-large-files` |
 | `module` | `doc-module` |
@@ -1173,7 +1194,7 @@ Skill tentang skill, agen, prompt, dan biaya AI.
 | `versioning` | `ops-release` |
 | `vps` | `ops-deploy-vps` |
 | `walkthrough` | `doc-module` |
-| `wireframe` | `design-wireframe-spec` |
+| `wireframe` | `design-wireframe-spec`, `tool-figcraft` |
 | `workflow` | `dev-ai-assisted-workflow`, `tool-rakit` |
 | `xss` | `sec-baseline` |
 

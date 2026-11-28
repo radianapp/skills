@@ -10,7 +10,7 @@ description: >-
   screen", atau sebelum coding layar yang kompleks atau berisiko membingungkan.
   Bukan untuk desain visual final, design system baru, atau implementasi kode.
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   status: active
   domain: design
   type: process
@@ -20,7 +20,7 @@ metadata:
   inputs: "nama screen atau alur; user story terkait; design system dan stack UI project"
   outputs: "docs/wireframe/<screen>.md, render HTML, opsional <screen>.mockup.html, dan handoff"
   requires: "product-user-story"
-  next: "arch-design, dev-ai-assisted-workflow"
+  next: "arch-design, dev-ai-assisted-workflow, tool-figcraft"
   dependencies: "User story; design system proyek di AGENTS.md; opsional doc-html-render"
   limitations: "Spesifikasi teks + mockup statis, bukan desain visual final"
   example: "Buatkan wireframe spec layar form pengajuan cuti"
@@ -78,6 +78,8 @@ umpan balik (termasuk partial update bila stack memakainya).
 
 Mockup memakai nama `.mockup.html` agar tidak bertabrakan dengan HTML hasil render
 dokumen spec. Sketsa SVG mengikuti aturan ilustrasi di skill `doc-html-render`.
+Bila layar perlu digambar di aplikasi desain (mis. FigCraft), pakai `tool-figcraft`: spesifikasi
+tetap sumber kebenaran dan gambar hanya turunannya, dicatat di bagian "Jembatan desain".
 
 ### 4. Periksa
 
@@ -147,6 +149,9 @@ wireframe_handoff:
 
 ## 7. Sketch / Mockup
 <Tautan sketsa SVG atau mockup HTML, atau `_N/A_`.>
+
+### Jembatan desain (opsional)
+<Bila layar digambar di alat desain (mis. FigCraft lewat `tool-figcraft`): path berkas desain, nama frame per state, tautan ekspor. Spesifikasi ini tetap sumber kebenaran; bila berbeda dengan gambar, ubah spesifikasi dulu lalu gambar ulang. Atau `_N/A_`.>
 
 ## 8. Out of Scope
 - 

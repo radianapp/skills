@@ -207,7 +207,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <nav class="sidebar" id="sidebar" aria-label="Daftar isi">
   <div class="toc-title">Daftar Isi</div>
   <div class="toc" id="toc"></div>
-  <div class="sidebar-footer"><div class="sf-project">radian-skills</div><div class="sf-row"><span>Versi proyek</span><b>0.7.0</b></div><div class="sf-row"><span>Versi dokumen</span><b>0.7.0</b></div><div class="sf-row"><span>Dirender</span><b>2026-11-28 20:35</b></div></div>
+  <div class="sidebar-footer"><div class="sf-project">radian-skills</div><div class="sf-row"><span>Versi proyek</span><b>0.9.0</b></div><div class="sf-row"><span>Versi dokumen</span><b>0.9.0</b></div><div class="sf-row"><span>Dirender</span><b>2026-11-28 21:20</b></div></div>
 </nav>
 <div class="backdrop" id="backdrop"></div>
 <main class="main" id="content">
@@ -223,7 +223,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tbody>
 <tr>
 <td>Version</td>
-<td>0.7.0</td>
+<td>0.9.0</td>
 </tr>
 <tr>
 <td>Diperbarui</td>
@@ -247,7 +247,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tbody>
 <tr>
 <td>Skill aktif (repo)</td>
-<td>44</td>
+<td>45</td>
 </tr>
 <tr>
 <td>Skill eksternal (vendor)</td>
@@ -271,15 +271,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lulus verifikasi statis (validator + pemindaian keamanan)</td>
-<td>44/44</td>
+<td>45/45</td>
 </tr>
 <tr>
 <td>Punya test case perilaku (evals)</td>
-<td>32/44</td>
+<td>33/45</td>
 </tr>
 <tr>
 <td>Evals sudah dijalankan</td>
-<td>32/44</td>
+<td>33/45</td>
 </tr>
 </tbody>
 </table>
@@ -488,7 +488,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td>design</td>
 <td>Merancang solusi (UX, arsitektur, ADR)</td>
-<td><code>arch-adr</code>, <code>arch-design</code>, <code>design-wireframe-spec</code>, <code>doc-api</code>, <code>sec-baseline</code></td>
+<td><code>arch-adr</code>, <code>arch-design</code>, <code>design-wireframe-spec</code>, <code>doc-api</code>, <code>sec-baseline</code>, <code>tool-figcraft</code></td>
 </tr>
 <tr>
 <td>build</td>
@@ -733,7 +733,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
-<td><code>product-user-story</code> / <code>arch-design</code>, <code>dev-ai-assisted-workflow</code></td>
+<td><code>product-user-story</code> / <code>arch-design</code>, <code>dev-ai-assisted-workflow</code>, <code>tool-figcraft</code></td>
 </tr>
 <tr>
 <td>Tag</td>
@@ -741,7 +741,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.0 · active</td>
+<td>2.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
@@ -2335,6 +2335,64 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 </tbody>
 </table>
+<h3 id="tool-figcraft">tool-figcraft</h3>
+<blockquote>
+<p>Pakai aplikasi desain FigCraft lewat server MCP-nya untuk membuat dan merevisi layar, wireframe, komponen, style, dan prototipe langsung di jendela FigCraft: alur spesifikasi ke gambar, aturan auto layout, daftar tool (create_node, batch, screenshot, save_file, export), verifikasi lewat screenshot, simpan dan ekspor, serta batas keamanan (port kontrol lokal, read/write root, tanpa rahasia di teks desain). Pakai saat user minta gambar wireframe atau mockup di FigCraft, menyambungkan FigCraft ke agen AI, atau mengubah spesifikasi layar menjadi desain visual. Spesifikasi tetap di design-wireframe-spec; FigCraft hanya hasil turunannya. Bila tool mcp figcraft tidak tersedia, jelaskan cara menyambung, jangan berpura-pura sudah menggambar.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>designer, developer, product-owner · fase design · tipe tool</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Gambarkan wireframe layar login di FigCraft dari spesifikasi docs/wireframe/login.md</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>design-wireframe-spec; aplikasi FigCraft desktop dengan server MCP (figcraft-cli mcp)</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Butuh aplikasi FigCraft terpasang dan berjalan di komputer user; nama tool dan perintah bergantung versi FigCraft; hasil visual perlu ditinjau manusia</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>spesifikasi layar (design-wireframe-spec) atau deskripsi layar; FigCraft terbuka dengan port kontrol; server MCP figcraft terhubung</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>desain di dokumen .figcraft, ekspor PNG/SVG/PDF, catatan berkas dan id node untuk ditautkan ke spesifikasi</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td><code>design-wireframe-spec</code> / <code>dev-ai-assisted-workflow</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>figcraft</code> <code>mcp</code> <code>wireframe</code> <code>mockup</code> <code>auto-layout</code> <code>design-tool</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · active</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 9/9 (2026-11-28)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/tool-figcraft/SKILL.md">skills/tool-figcraft/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
 <h3 id="tool-rakit">tool-rakit</h3>
 <blockquote>
 <p>Panduan kerja agen di proyek yang dikelola orkestrator RAKIT: prinsip eksekusi, siklus tiket dari ide sampai rilis, gerbang mutu G1 (spesifikasi), G2 (QA/UAT), G3 (rilis produksi), pemakaian tool MCP rakit_* dan CLI rakit, serta peta perintah ke skill lain. Pakai saat workspace berisi folder .rakit/ atau TASKS.md RAKIT, user menyebut RAKIT, tiket RAKIT, Web Console RAKIT, perintah /rakit, atau saat tool MCP rakit_* tersedia. Bukan untuk proyek tanpa RAKIT; untuk PRD, user story, dan ADR biasa pakai skill product-* dan arch-*.</p>
@@ -3120,7 +3178,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><strong>designer</strong></td>
 <td><code>design-wireframe-spec</code></td>
-<td><code>stack-picocss</code>, <code>stack-dasa-ui</code>, <code>stack-django-cotton</code>, <code>media-storyboard</code> <em>(rencana)</em></td>
+<td><code>tool-figcraft</code>, <code>stack-picocss</code>, <code>stack-dasa-ui</code>, <code>stack-django-cotton</code>, <code>media-storyboard</code> <em>(rencana)</em></td>
 <td>filesystem, image-generation, browser</td>
 <td>developer, video-editor</td>
 </tr>
@@ -3376,6 +3434,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>sec-baseline</code></td>
 </tr>
 <tr>
+<td><code>auto-layout</code></td>
+<td><code>tool-figcraft</code></td>
+</tr>
+<tr>
 <td><code>background-task</code></td>
 <td><code>stack-celery</code></td>
 </tr>
@@ -3512,6 +3574,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>stack-dasa-ui</code>, <code>stack-django-cotton</code></td>
 </tr>
 <tr>
+<td><code>design-tool</code></td>
+<td><code>tool-figcraft</code></td>
+</tr>
+<tr>
 <td><code>django</code></td>
 <td><code>stack-celery</code>, <code>stack-django</code>, <code>stack-htmx</code>, <code>stack-pytest-django</code></td>
 </tr>
@@ -3562,6 +3628,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>escalation</code></td>
 <td><code>tool-rakit-ask-human</code></td>
+</tr>
+<tr>
+<td><code>figcraft</code></td>
+<td><code>tool-figcraft</code></td>
 </tr>
 <tr>
 <td><code>fixtures</code></td>
@@ -3685,7 +3755,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>mcp</code></td>
-<td><code>tool-context7</code>, <code>tool-rakit</code></td>
+<td><code>tool-context7</code>, <code>tool-figcraft</code>, <code>tool-rakit</code></td>
 </tr>
 <tr>
 <td><code>memory</code></td>
@@ -3705,7 +3775,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>mockup</code></td>
-<td><code>design-wireframe-spec</code></td>
+<td><code>design-wireframe-spec</code>, <code>tool-figcraft</code></td>
 </tr>
 <tr>
 <td><code>model-selection</code></td>
@@ -4097,7 +4167,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>wireframe</code></td>
-<td><code>design-wireframe-spec</code></td>
+<td><code>design-wireframe-spec</code>, <code>tool-figcraft</code></td>
 </tr>
 <tr>
 <td><code>workflow</code></td>
@@ -4153,7 +4223,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tbody>
 </table>
   </article>
-  <footer class="doc-footer">Proyek: radian-skills v0.7.0 · Dokumen v0.7.0 · Sumber: index.md · Dirender 2026-11-28 20:35 · doc-html-render 1.2.0</footer>
+  <footer class="doc-footer">Proyek: radian-skills v0.9.0 · Dokumen v0.9.0 · Sumber: index.md · Dirender 2026-11-28 21:20 · doc-html-render 1.2.0</footer>
 </main>
 <script>/* skills-check: ignore[SEC-SVG-SCRIPT] interaksi viewer (TOC, tema, font, fullscreen, print) */
 (function () {

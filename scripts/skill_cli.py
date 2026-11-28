@@ -18,6 +18,7 @@ Jalankan tanpa argumen untuk menu interaktif, atau langsung:
   skill find <kata>                    cari di katalog lokal lalu ekosistem (npx skills find)
   skill eval <nama>                    jalankan test case skill (claude plugin eval)
   skill render <file.md>               Markdown → HTML
+  skill ui [--port 8765]               Skill Manager lokal di browser (library, verifikasi, toggle per AI, edit, test, laporan)
   skill hooks install                  git hook: validasi sebelum commit, sync setelah pull
   skill home [--apply]                 set SKILLS_HOME agar AI di project lain menemukan CLI ini
   skill init <folder> [--name X]       buat repo skill baru (overlay) yang memakai repo ini sebagai upstream
@@ -401,6 +402,11 @@ def cmd_eval(args, _cfg) -> int:
     return rc
 
 
+def cmd_ui(args, _cfg) -> int:
+    import skill_ui
+    return skill_ui.serve(args.port, not args.no_browser)
+
+
 def cmd_render(args, _cfg) -> int:
     renderer = skills_repo.renderer()
     if not renderer:
@@ -437,7 +443,7 @@ def cmd_home(args, _cfg) -> int:
 
 
 TOOLING = ["scripts/skill_cli.py", "scripts/skills_repo.py", "scripts/skills_catalog.py", "scripts/skills_check.py",
-           "scripts/skills_vendor.py", "scripts/install_skills.py", "skill.ps1", "skill.cmd", "skill.sh",
+           "scripts/skills_vendor.py", "scripts/install_skills.py", "scripts/skill_ui.py", "scripts/skill_ui_static/index.html", "skill.ps1", "skill.cmd", "skill.sh",
            "schemas/package.schema.json", "schemas/role.schema.json", "schemas/catalog.schema.json",
            "taxonomy.yaml", ".github/workflows/skills-ci.yml"]
 
@@ -659,6 +665,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("rest", nargs=argparse.REMAINDER)
     add("find", cmd_find, "cari skill lokal + ekosistem").add_argument("text", nargs="+")
     add("eval", cmd_eval, "jalankan test case").add_argument("name")
+    sp = add("ui", cmd_ui, "Skill Manager lokal (web)")
+    sp.add_argument("--port", type=int, default=8765)
+    sp.add_argument("--no-browser", action="store_true")
     add("render", cmd_render, "Markdown → HTML").add_argument("files", nargs="+")
     sp = add("hooks", cmd_hooks, "pasang git hook")
     sp.add_argument("action", choices=["install"])

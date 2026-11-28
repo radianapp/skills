@@ -3,6 +3,21 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/) dan versi repo mengikuti SemVer.
 Versi tiap skill dicatat di `metadata.version` masing-masing skill.
 
+## [0.9.0] - 2026-11-28
+
+### Added
+- Skill `tool-figcraft` 1.0.0: memakai aplikasi desain FigCraft lewat MCP (alur spesifikasi ke gambar, aturan auto layout, tool, keamanan, penyambungan ke Claude Code/desktop/agen lain, pemecahan masalah); 3 eval (9/9).
+
+### Changed
+- `design-wireframe-spec` 2.1.0: bagian opsional "Jembatan desain" (spesifikasi tetap sumber kebenaran, gambar di alat desain adalah turunan); `next` menyertakan `tool-figcraft`.
+- Role `designer` memuat `tool-figcraft` sebagai skill opsional.
+
+## [0.8.0] - 2026-11-28
+
+### Added
+- `skill ui`: Skill Manager lokal (`scripts/skill_ui.py` + `scripts/skill_ui_static/index.html`): library, detail, verifikasi/preflight, toggle skill per AI agent, preset dari role/paket, impor Git/lokal (vendor), backup/pulihkan, edit SKILL.md tervalidasi, edit lewat AI, saran skenario uji dari AI, jalankan eval, arsip/hapus, laporan HTML.
+- Perbaikan: hash vendor tidak lagi bergantung urutan file dan akhir baris (Windows vs Linux).
+
 ## [0.7.0] - 2026-11-28
 
 ### Added

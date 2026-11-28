@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="skillui-token" content="__TOKEN__">
+<title>Skill Manager</title>
+<style>
+:root{--navy:#00092C;--head:#142B4F;--blue:#086AD8;--blue2:#378CFF;--orange:#FF5F00;
+--bg:#FFFAF7;--soft:#F3F2ED;--fg:#00092C;--muted:#4a4f5e;--border:#E0E0E0;--card:#fff;--accent:#086AD8;--accent-soft:#E8F1FC;
+--ok:#087443;--okbg:#E7F6EC;--bad:#B42318;--badbg:#FEECEA;--warn:#B54708;--warnbg:#FFF4E5;--side:#fff;
+--font:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--disp:Montserrat,var(--font)}
+[data-theme=dark]{--bg:#05081C;--soft:#0B1430;--fg:#F3F2ED;--head:#fff;--muted:#AEB4C4;--border:#1E3159;--card:#0B1430;
+--accent:#378CFF;--accent-soft:#101C3D;--ok:#4ADE80;--okbg:#0f2a1c;--bad:#FF8A80;--badbg:#341414;--warn:#FDBA74;--warnbg:#33210c;--side:#080F26}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 var(--font);background:var(--bg);color:var(--fg)}
+h1,h2,h3{font-family:var(--disp);color:var(--head);margin:0 0 .5em}h1{font-size:22px}h2{font-size:17px}h3{font-size:15px}
+a{color:var(--accent)}code,pre,textarea.mono{font-family:ui-monospace,Consolas,monospace}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12.5px}
+pre{background:var(--soft);padding:10px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:12.5px;max-height:420px;margin:8px 0}
+#app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+nav{background:var(--side);border-right:1px solid var(--border);padding:16px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px}
+.brand{font:700 18px var(--disp);color:var(--head);padding:4px 10px 14px;display:flex;align-items:center;gap:8px}
+.brand i{width:26px;height:26px;border-radius:7px;background:var(--head);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px}
+[data-theme=dark] .brand i{background:var(--orange);color:var(--navy)}
+nav button.nv{all:unset;cursor:pointer;padding:8px 10px;border-radius:8px;display:flex;justify-content:space-between;gap:8px}
+nav button.nv:hover{background:var(--soft)}nav button.nv.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav .sp{flex:1}nav .ft{font-size:12px;color:var(--muted);padding:8px 10px}
+main{padding:24px 28px;max-width:1280px;width:100%}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.col{display:flex;flex-direction:column;gap:8px}.grow{flex:1}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}.grid4{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+.card.click{cursor:pointer}.card.click:hover{border-color:var(--accent)}
+.stat b{display:block;font:700 26px var(--disp);color:var(--head)}.stat span{color:var(--muted);font-size:12.5px}
+.badge{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11.5px;font-weight:600;background:var(--soft);color:var(--muted);white-space:nowrap}
+.b-ok{background:var(--okbg);color:var(--ok)}.b-bad{background:var(--badbg);color:var(--bad)}.b-warn{background:var(--warnbg);color:var(--warn)}.b-blue{background:var(--accent-soft);color:var(--accent)}
+button,.btn{font:600 13px var(--font);padding:7px 13px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--fg);cursor:pointer;text-decoration:none;display:inline-block}
+button:hover{border-color:var(--accent)}button.pri{background:var(--accent);border-color:var(--accent);color:#fff}[data-theme=dark] button.pri{color:#05081C}
+button.dan{background:var(--bad);border-color:var(--bad);color:#fff}button:disabled{opacity:.5;cursor:not-allowed}button.sm{padding:3px 9px;font-size:12px}
+input,select,textarea{font:14px var(--font);padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--fg);width:100%}
+textarea{min-height:90px;resize:vertical}textarea.mono{font-size:12.5px;min-height:420px;line-height:1.45}
+label{font-size:12.5px;color:var(--muted);display:block;margin-bottom:3px}label.ck{display:flex;gap:7px;align-items:center;color:var(--fg);margin:0}label.ck input{width:auto}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top;font-size:13px}th{color:var(--muted);font-weight:600;background:var(--soft)}
+.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{font-size:11.5px;padding:2px 8px;border-radius:99px;border:1px solid var(--border);cursor:pointer;background:var(--card);color:var(--muted)}
+.chip.on{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}.chip:hover{border-color:var(--accent)}
+.desc{color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin:14px 0}.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 12px}
+.tabs button.on{border-bottom-color:var(--accent);color:var(--accent)}
+#modal{position:fixed;inset:0;background:rgba(0,9,44,.5);display:none;place-items:center;z-index:20}#modal.show{display:grid}
+#modal .box{background:var(--card);border-radius:14px;padding:20px;width:min(720px,92vw);max-height:86vh;overflow:auto;border:1px solid var(--border)}
+#toast{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:30}
+#toast div{background:var(--head);color:#fff;padding:9px 14px;border-radius:9px;max-width:420px;font-size:13px;white-space:pre-wrap}[data-theme=dark] #toast div{background:var(--orange);color:var(--navy)}
+.muted{color:var(--muted)}.sm{font-size:12.5px}.mt{margin-top:14px}.hide{display:none}
+@media(max-width:820px){#app{grid-template-columns:1fr}nav{position:static;height:auto;flex-direction:row;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div id="app">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<div id="modal"><div class="box" id="mbox"></div></div>
+<div id="toast"></div>
+<script>
+const TOKEN = document.querySelector('meta[name=skillui-token]').content;
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S = {page:'dashboard', skills:[], agents:[], presets:[], overview:null, q:'', domain:'', status:'', source:'', detail:null, tab:'ringkasan', jobTimer:null, lib:{}};
+const NAV = [['dashboard','Dashboard'],['library','Library'],['agents','AI Agent'],['presets','Presets'],['install','Install & Backup'],['verify','Verifikasi'],['archive','Arsip'],['reports','Laporan']];
+
+async function api(path, body){
+  const opt = body === undefined ? {} : {method:'POST', headers:{'Content-Type':'application/json','X-SkillUI-Token':TOKEN}, body:JSON.stringify(body)};
+  const r = await fetch(path, opt); const d = await r.json().catch(() => ({error:'Respons tidak valid'}));
+  if(!r.ok) throw new Error(d.error || ('HTTP ' + r.status));
+  return d;
+}
+function toast(msg){const d=document.createElement('div');d.textContent=msg;$('#toast').append(d);setTimeout(()=>d.remove(),5200)}
+function modal(html){$('#mbox').innerHTML=html;$('#modal').classList.add('show')}
+function closeModal(){$('#modal').classList.remove('show');clearInterval(S.jobTimer)}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+async function guard(fn){try{return await fn()}catch(e){toast('Gagal: '+e.message)}}
+
+// Pratinjau (dry-run) lalu konfirmasi: aksi berat selalu lewat sini
+function plan(title, text, onConfirm, label='Lanjutkan', danger=false, extra=''){
+  modal(`<h2>${esc(title)}</h2>${extra}<pre>${esc(text||'(tidak ada keluaran)')}</pre>
+  <div class="row mt"><button id="m-ok" class="${danger?'dan':'pri'}">${esc(label)}</button><button id="m-no">Batal</button></div>`);
+  $('#m-no').onclick = closeModal;
+  $('#m-ok').onclick = () => guard(async () => { $('#m-ok').disabled = true; await onConfirm(); });
+}
+function info(title, text){modal(`<h2>${esc(title)}</h2><pre>${esc(text)}</pre><div class="row mt"><button id="m-no" class="pri">Tutup</button></div>`);$('#m-no').onclick=closeModal}
+
+function watchJob(id, title, done){
+  modal(`<h2>${esc(title)}</h2><div class="muted sm" id="j-st">Berjalan…</div><pre id="j-log"></pre><div class="row mt"><button id="m-no">Tutup</button></div>`);
+  $('#m-no').onclick = closeModal;
+  clearInterval(S.jobTimer);
+  S.jobTimer = setInterval(async () => {
+    const j = await api('/api/job/' + id).catch(() => null); if(!j) return;
+    $('#j-log').textContent = j.log || ''; $('#j-log').scrollTop = 1e9;
+    $('#j-st').innerHTML = j.status === 'running' ? 'Berjalan…' : (j.status === 'done' ? '<span class="badge b-ok">Selesai</span>' : '<span class="badge b-bad">Gagal (kode ' + j.rc + ')</span>');
+    if(j.status !== 'running'){ clearInterval(S.jobTimer); if(done) done(j); }
+  }, 1200);
+}
+
+async function load(){
+  const [ov, sk, ag, pr] = await Promise.all([api('/api/overview'), api('/api/skills'), api('/api/agents'), api('/api/presets')]);
+  Object.assign(S, {overview:ov, skills:sk, agents:ag, presets:pr});
+}
+async function refresh(){await guard(async()=>{await load();render()})}
+
+function renderNav(){
+  $('#nav').innerHTML = `<div class="brand"><i>S</i>Skill Manager</div>` +
+    NAV.map(([k,l]) => `<button class="nv ${S.page===k && !S.detail?'on':''}" data-p="${k}">${l}${k==='library'&&S.skills.length?`<span class="badge">${S.skills.length}</span>`:''}</button>`).join('') +
+    `<div class="sp"></div><button class="nv" id="theme">Tema: terang/gelap</button>
+     <div class="ft">${esc(S.overview?.repo||'')} v${esc(S.overview?.version||'')}<br>${S.overview?.ai_cli?('AI CLI: '+esc(S.overview.ai_cli)):'AI CLI tidak ditemukan'}</div>`;
+  $('#nav').querySelectorAll('[data-p]').forEach(b => b.onclick = () => {S.page = b.dataset.p; S.detail = null; render()});
+  $('#theme').onclick = () => {const h=document.documentElement;h.dataset.theme = h.dataset.theme==='dark'?'light':'dark'};
+}
+function render(){renderNav(); const m=$('#main'); if(S.detail){return renderDetail(m)} ({dashboard,library,agents,presets,install,verify,archive,reports}[S.page])(m)}
+
+// ---------- Dashboard ----------
+function dashboard(m){
+  const o = S.overview;
+  m.innerHTML = `<h1>Dashboard</h1>
+  <div class="grid4">
+   <div class="card stat"><b>${o.skills}</b><span>skill di repo (termasuk vendor)</span></div>
+   <div class="card stat"><b>${o.by_status.active||0}</b><span>aktif</span></div>
+   <div class="card stat"><b>${o.eval_passed}/${o.with_evals}</b><span>skill dengan eval lulus penuh</span></div>
+   <div class="card stat"><b>${o.agents.filter(a=>a.ours).length}</b><span>folder AI agent berisi skill repo ini</span></div></div>
+  <div class="row mt"><button class="pri" id="d-pre">Jalankan preflight</button><button id="d-build">Bangun katalog</button><button id="d-sync">Sync ke AI agent…</button><a class="btn" href="/report/_all" target="_blank">Laporan lengkap</a></div>
+  <h2 class="mt">AI agent</h2>
+  <div class="grid">${o.agents.map(a=>`<div class="card"><b>${esc(a.id)}</b> ${a.exists?'':'<span class="badge b-warn">folder belum ada</span>'}
+    <div class="muted sm">${esc(a.dir)}</div><div class="mt sm">${a.count} skill terpasang; <b>${a.ours}</b> dari repo ini</div></div>`).join('')}</div>
+  <h2 class="mt">Domain</h2><div class="chips">${Object.entries(o.domains).sort().map(([d,n])=>`<span class="badge b-blue">${esc(d)} ${n}</span>`).join('')}</div>`;
+  $('#d-pre').onclick = () => {S.page='verify';render();runPreflight()};
+  $('#d-build').onclick = () => guard(async()=>{const j=await api('/api/job',{kind:'build'});watchJob(j.job,'Bangun katalog',()=>refresh())});
+  $('#d-sync').onclick = () => guard(async()=>{const j=await api('/api/job',{kind:'sync',dry_run:true});
+    watchJob(j.job,'Sync: rencana (dry-run)',jb=>{ if(jb.rc===0){ const b=document.createElement('button');b.className='pri';b.textContent='Jalankan sync sungguhan';
+      b.onclick=()=>guard(async()=>{const r=await api('/api/job',{kind:'sync'});watchJob(r.job,'Sync',()=>refresh())});$('#m-no').before(b)}})});
+}
+
+// ---------- Library ----------
+function badgeStatus(s){return `<span class="badge ${s==='active'?'b-ok':s==='vendor'?'b-blue':s==='error'?'b-bad':'b-warn'}">${esc(s)}</span>`}
+function evalBadge(e){const v=e.evals||{};return !v.cases?'<span class="badge">tanpa test</span>':(v.passed!=null&&v.passed===v.total?`<span class="badge b-ok">eval ${v.passed}/${v.total}</span>`:v.passed!=null?`<span class="badge b-warn">eval ${v.passed}/${v.total}</span>`:`<span class="badge">${v.cases} case</span>`)}
+function agentChips(name){
+  return `<div class="chips">${S.agents.map(g=>{const on=!!g.skills[name];const foreign=on&&!g.skills[name].ours;
+   return `<span class="chip ${on?'on':''}" data-tg="${esc(name)}" data-ag="${esc(g.id)}" title="${esc(g.dir)}${foreign?' (bukan dari repo ini)':''}">${esc(g.agents.join('+'))}${on?(foreign?' ·lain':' ✓'):''}</span>`}).join('')}</div>`;
+}
+function bindToggles(root){
+  root.querySelectorAll('[data-tg]').forEach(c => c.onclick = ev => {ev.stopPropagation();
+    const skill=c.dataset.tg, agent=c.dataset.ag, on=c.classList.contains('on');
+    guard(async()=>{const r=await api('/api/toggle',{skill,agent,enable:!on});toast((on?'Dinonaktifkan: ':'Diaktifkan: ')+skill+' @ '+agent);S.agents=await api('/api/agents');S.overview=await api('/api/overview');
+      if(S.detail)renderDetail($('#main'));else render()})});
+}
+function library(m){
+  const f = S.skills.filter(e => (!S.domain||e.domain===S.domain)&&(!S.status||e.status===S.status)&&(!S.source||e.source===S.source)&&
+     (!S.q||(e.name+' '+e.description+' '+(e.tags||[]).join(' ')).toLowerCase().includes(S.q.toLowerCase())));
+  const doms=[...new Set(S.skills.map(e=>e.domain))].sort(), sts=[...new Set(S.skills.map(e=>e.status))].sort();
+  m.innerHTML = `<div class="row"><h1 class="grow">Library <span class="muted sm">${f.length}/${S.skills.length}</span></h1><button id="l-new">Skill baru lewat AI…</button></div>
+  <div class="row"><input id="l-q" placeholder="Cari nama, deskripsi, tag…" value="${esc(S.q)}" style="max-width:340px">
+   <select id="l-d" style="width:auto"><option value="">Semua domain</option>${doms.map(d=>`<option ${d===S.domain?'selected':''}>${esc(d)}</option>`).join('')}</select>
+   <select id="l-s" style="width:auto"><option value="">Semua status</option>${sts.map(d=>`<option ${d===S.status?'selected':''}>${esc(d)}</option>`).join('')}</select>
+   <select id="l-src" style="width:auto"><option value="">Repo + vendor</option><option value="repo" ${S.source==='repo'?'selected':''}>Repo</option><option value="vendor" ${S.source==='vendor'?'selected':''}>Vendor</option></select></div>
+  <div class="grid mt">${f.map(e=>`<div class="card click" data-open="${esc(e.name)}"><div class="row"><b class="grow">${esc(e.name)}</b>${badgeStatus(e.status)}</div>
+    <div class="row sm muted"><span>v${esc(e.version||'-')}</span><span>${esc(e.domain)}</span>${evalBadge(e)}</div>
+    <div class="desc">${esc(e.description)}</div>${agentChips(e.name)}</div>`).join('')||'<p class="muted">Tidak ada skill yang cocok.</p>'}</div>`;
+  const kb = e => {S.q=$('#l-q').value;S.domain=$('#l-d').value;S.status=$('#l-s').value;S.source=$('#l-src').value;const pos=$('#l-q').selectionStart;library(m);$('#l-q').focus();$('#l-q').setSelectionRange(pos,pos)};
+  ['#l-q'].forEach(s=>$(s).oninput=kb); ['#l-d','#l-s','#l-src'].forEach(s=>$(s).onchange=kb);
+  m.querySelectorAll('[data-open]').forEach(c=>c.onclick=()=>openDetail(c.dataset.open)); bindToggles(m);
+  $('#l-new').onclick = newSkillAI;
+}
+function newSkillAI(){
+  modal(`<h2>Skill baru lewat AI</h2><p class="muted sm">AI membuat skill dari template repo, mengikuti konvensi dan Skill Creator. Berjalan di terminal AI CLI yang terpasang.</p>
+  <label>Nama (domain-subjek, huruf kecil)</label><input id="n-name" placeholder="mis. data-csv-cleaning"><label class="mt">Deskripsi / kebutuhan</label><textarea id="n-desc"></textarea>
+  <div class="row mt"><button class="pri" id="n-go">Buat perintah</button><button id="m-no">Batal</button></div>`);
+  $('#m-no').onclick=closeModal;
+  $('#n-go').onclick=()=>{const n=$('#n-name').value.trim(),d=$('#n-desc').value.trim();
+    info('Jalankan di terminal repo', `.\\skill.ps1 new ${n} --ai "${d.replace(/"/g,'\\"')}"\n\n(PowerShell. Di Linux/macOS: ./skill.sh new ${n} --ai "...")`)};
+}
+
+// ---------- Detail skill ----------
+async function openDetail(name){await guard(async()=>{S.detail=await api('/api/skill/'+name);S.tab='ringkasan';render()})}
+function renderDetail(m){
+  const d=S.detail, e=d.entry||{}, vendor=d.vendor;
+  const tabs=[['ringkasan','Ringkasan'],['edit','Edit'],['test','Test'],['temuan','Temuan '+(d.findings.filter(f=>f.severity!=='INFO').length||'')],['aksi','Aksi']];
+  m.innerHTML = `<div class="row"><button id="d-back">← Library</button><h1 class="grow" style="margin:0">${esc(d.name)}</h1>${badgeStatus(e.status||'')}<span class="badge">v${esc(e.version||'-')}</span>${evalBadge(e)}</div>
+  <div class="mt">${agentChips(d.name)}</div>
+  <div class="tabs">${tabs.map(([k,l])=>`<button data-t="${k}" class="${S.tab===k?'on':''}">${l}</button>`).join('')}</div><div id="tabbody"></div>`;
+  $('#d-back').onclick=()=>{S.detail=null;render()};
+  m.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;renderDetail(m)});
+  bindToggles(m);
+  ({ringkasan:tabRingkasan,edit:tabEdit,test:tabTest,temuan:tabTemuan,aksi:tabAksi})[S.tab]($('#tabbody'));
+}
+function kv(e,keys){return `<table>${keys.map(k=>e[k]?`<tr><th style="width:150px">${k}</th><td>${esc(Array.isArray(e[k])?e[k].join(', '):e[k])}</td></tr>`:'').join('')}</table>`}
+function tabRingkasan(b){
+  const d=S.detail,e=d.entry||{};
+  b.innerHTML=`<p>${esc(e.description)}</p>${kv(e,['domain','type','phase','roles','tags','inputs','outputs','requires','next','dependencies','limitations','example'])}
+  ${d.vendor?`<h3 class="mt">Vendor</h3>${kv(d.vendor_meta,['source','license','ref','commit','imported'])}`:''}
+  <h3 class="mt">Dirujuk oleh</h3>${d.dependents.length?`<ul>${d.dependents.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="muted">Tidak ada.</p>'}
+  <h3 class="mt">File</h3><pre>${esc(d.files.join('\n'))}</pre>`;
+}
+function tabEdit(b){
+  const d=S.detail;
+  if(d.vendor){b.innerHTML='<p class="muted">Skill vendor tidak diedit di sini (hash dijaga). Salin jadi skill sendiri atau perbarui dengan <code>skill vendor update</code>.</p><pre>'+esc(d.raw)+'</pre>';return}
+  b.innerHTML=`<div class="row"><span class="muted sm grow">Perubahan divalidasi (nama, description ≤1024 tanpa &lt; &gt;, taksonomi). Jika gagal, file dikembalikan otomatis. Naikkan <code>metadata.version</code> bila isi berubah.</span></div>
+  <textarea class="mono" id="e-text" spellcheck="false">${esc(d.raw)}</textarea>
+  <div class="row mt"><button id="e-prev">Pratinjau perubahan</button><button class="pri" id="e-save">Simpan…</button></div>
+  <h3 class="mt">Edit lewat AI</h3><div class="row"><input id="e-ai" class="grow" placeholder="mis. tambahkan bagian tentang kasus tepi X; perbaiki description agar lebih mudah terpicu"><button id="e-aigo">Pratinjau</button></div>`;
+  const save=dry=>api('/api/skill/save',{name:d.name,content:$('#e-text').value,dry_run:dry});
+  $('#e-prev').onclick=()=>guard(async()=>{const r=await save(true);r.ok?info('Perubahan (diff)',r.diff):info('Tidak valid',(r.errors||[]).join('\n')+'\n\n'+(r.diff||''))});
+  $('#e-save').onclick=()=>guard(async()=>{const r=await save(true);if(!r.ok)return info('Tidak valid',(r.errors||[]).join('\n'));
+    plan('Simpan SKILL.md?',r.diff,async()=>{const x=await save(false);if(!x.ok)return info('Dibatalkan',(x.errors||[]).join('\n'));closeModal();toast('Tersimpan');await openDetail(d.name);await refresh0()},'Simpan')});
+  const ai=dry=>api('/api/skill/ai',{name:d.name,instruction:$('#e-ai').value,dry_run:dry});
+  $('#e-aigo').onclick=()=>guard(async()=>{const j=await ai(true);watchJob(j.job,'Pratinjau edit AI (dry-run)',jb=>{if(jb.rc===0){const x=document.createElement('button');x.className='pri';x.textContent='Jalankan AI sungguhan';
+    x.onclick=()=>guard(async()=>{const r=await ai(false);watchJob(r.job,'AI mengedit '+d.name,()=>openDetail(d.name))});$('#m-no').before(x)}})});
+}
+async function refresh0(){await load()}
+function tabTest(b){
+  const d=S.detail,ev=d.evals,last=ev.last_run||{};
+  b.innerHTML=`<div class="row"><button class="pri" id="t-sug">Saran skenario dari AI</button><button id="t-run">Jalankan eval…</button>
+   <span class="muted sm">${last.date?`Terakhir ${esc(last.date)}: ${esc(last.passed)}/${esc(last.total)} kriteria lulus`:'Belum pernah dijalankan'}</span></div>
+   <div id="t-sugbox"></div>
+   <h3 class="mt">Test case (${ev.cases.length})</h3>${ev.cases.map(c=>`<div class="card mt"><b>${esc(c.name)}</b>
+     <pre>${esc(c.prompt.replace(/^---[\s\S]*?---\n/,'').trim())}</pre><div class="sm muted">Grader:</div>
+     <ul class="sm">${c.graders.map(g=>`<li>${esc(g.text.replace(/^---[\s\S]*?---\n/,'').trim())}</li>`).join('')}</ul></div>`).join('')||'<p class="muted">Belum ada test case. Minta saran skenario dari AI.</p>'}`;
+  $('#t-sug').onclick=()=>guard(async()=>{const j=await api('/api/test/suggest',{name:d.name});
+    watchJob(j.job,'AI menyusun skenario uji',jb=>{const sc=jb.result&&jb.result.scenarios;if(!sc){$('#j-log').textContent+='\nTidak ada skenario terbaca. Cek AI CLI sudah login.';return}
+      closeModal();showScenarios(sc)})});
+  $('#t-run').onclick=()=>guard(async()=>{const j=await api('/api/test/run',{name:d.name,dry_run:true});
+    watchJob(j.job,'Rencana eval (dry-run)',jb=>{if(jb.rc===0){const x=document.createElement('button');x.className='pri';x.textContent='Jalankan eval (memakai kuota model)';
+      x.onclick=()=>guard(async()=>{const r=await api('/api/test/run',{name:d.name});watchJob(r.job,'Eval '+d.name,async()=>{await openDetail(d.name);S.tab='test';render()})});$('#m-no').before(x)}})});
+}
+function showScenarios(sc){
+  S.scn=sc;
+  $('#t-sugbox').innerHTML=`<h3 class="mt">Skenario usulan AI — pilih yang disimpan</h3>`+sc.map((s,i)=>`<div class="card mt"><label class="ck"><input type="checkbox" data-sc="${i}" checked><b>${esc(s.name)}</b></label>
+   <pre>${esc(s.prompt)}</pre><div class="sm muted">Hasil yang diharapkan: ${esc(s.expected_outcome)}</div><ul class="sm">${s.graders.map(g=>`<li><span class="badge">${esc(g.focus)}</span> ${esc(g.check)}</li>`).join('')}</ul></div>`).join('')+
+   `<div class="row mt"><button class="pri" id="sc-save">Simpan sebagai test case…</button></div><p class="muted sm">Review tiap skenario sebelum disimpan: AI bisa keliru menebak perilaku yang benar.</p>`;
+  $('#sc-save').onclick=()=>guard(async()=>{const pick=[...document.querySelectorAll('[data-sc]')].filter(c=>c.checked).map(c=>S.scn[c.dataset.sc]);
+    const r=await api('/api/test/save',{name:S.detail.name,scenarios:pick,dry_run:true});
+    plan('Simpan test case?',`Akan dibuat di evals/: ${r.saved.join(', ')||'-'}\nSudah ada (dilewati): ${r.skipped.join(', ')||'-'}`,async()=>{await api('/api/test/save',{name:S.detail.name,scenarios:pick});closeModal();await openDetail(S.detail.name);S.tab='test';render()},'Simpan')});
+}
+function tabTemuan(b){
+  const f=S.detail.findings.filter(x=>x.severity!=='INFO');
+  b.innerHTML=f.length?`<table><tr><th>Level</th><th>Aturan</th><th>Lokasi</th><th>Pesan</th></tr>${f.map(x=>`<tr><td><span class="badge ${x.severity==='HIGH'?'b-bad':x.severity==='MEDIUM'?'b-warn':''}">${esc(x.severity)}</span></td><td>${esc(x.rule)}</td><td>${esc(x.file)}:${esc(x.line)}</td><td>${esc(x.message)}</td></tr>`).join('')}</table>`:'<p><span class="badge b-ok">Bersih</span> Tidak ada temuan keamanan atau format.</p>';
+}
+function tabAksi(b){
+  const d=S.detail;
+  b.innerHTML=`<div class="row"><a class="btn" href="/report/${esc(d.name)}" target="_blank">Lihat laporan</a><a class="btn" href="/report/${esc(d.name)}?download=1">Unduh laporan HTML</a></div>
+  ${d.vendor?'<p class="muted mt">Skill vendor: arsip/hapus dilakukan dengan menghapus folder vendor lewat git agar riwayat dan lisensi tercatat.</p>':`
+  <h3 class="mt">Arsipkan / pensiunkan</h3><p class="muted sm">Menandai skill deprecated (atau memindahkannya ke archive/) dan menampilkan dampaknya lebih dulu.</p>
+  <div class="row"><select id="a-rep" style="max-width:260px"><option value="none">Tanpa pengganti</option>${S.skills.filter(x=>x.source==='repo'&&x.name!==d.name).map(x=>`<option>${esc(x.name)}</option>`).join('')}</select>
+   <label class="ck"><input type="checkbox" id="a-arc" checked>pindahkan ke archive/</label><button id="a-go">Pratinjau…</button></div>
+  <h3 class="mt">Hapus</h3><p class="muted sm">Folder dipindah ke <code>.trash/</code> (tidak dihapus permanen). Ketik nama skill untuk konfirmasi.</p>
+  <div class="row"><input id="x-conf" placeholder="ketik: ${esc(d.name)}" style="max-width:260px"><label class="ck"><input type="checkbox" id="x-force">abaikan rujukan</label><button class="dan" id="x-go">Hapus…</button></div>`}`;
+  if(d.vendor)return;
+  $('#a-go').onclick=()=>guard(async()=>{const p={name:d.name,replaced_by:$('#a-rep').value,archive:$('#a-arc').checked};const r=await api('/api/skill/retire',{...p,dry_run:true});
+    plan('Pensiunkan '+d.name+'?',r.output,async()=>{const x=await api('/api/skill/retire',p);closeModal();info('Selesai',x.output);S.detail=null;await refresh()},'Pensiunkan')});
+  $('#x-go').onclick=()=>guard(async()=>{const p={name:d.name,confirm:$('#x-conf').value,force:$('#x-force').checked};const r=await api('/api/skill/delete',{...p,dry_run:true});
+    plan('Hapus '+d.name+'?',r.output,async()=>{const x=await api('/api/skill/delete',p);closeModal();info('Selesai',x.output);S.detail=null;await refresh()},'Hapus',true)});
+}
+
+// ---------- AI Agent (matrix toggle) ----------
+function agents(m){
+  m.innerHTML=`<h1>AI Agent</h1><p class="muted">Aktif/nonaktifkan skill per AI agent. Hanya skill yang dipasang repo ini yang bisa dinonaktifkan dari sini; skill buatan lain tidak disentuh.</p>
+  <div style="overflow:auto"><table><tr><th>Skill</th>${S.agents.map(g=>`<th title="${esc(g.dir)}">${esc(g.agents.join('+'))}<div class="muted sm">${Object.keys(g.skills).length} skill</div></th>`).join('')}</tr>
+  ${S.skills.filter(e=>e.status!=='error').map(e=>`<tr><td><a href="#" data-open="${esc(e.name)}">${esc(e.name)}</a></td>${S.agents.map(g=>{const s=g.skills[e.name];
+    return `<td><span class="chip ${s?'on':''}" data-tg="${esc(e.name)}" data-ag="${esc(g.id)}">${s?(s.ours?'aktif':'aktif (lain)'):'mati'}</span></td>`}).join('')}</tr>`).join('')}</table></div>`;
+  m.querySelectorAll('[data-open]').forEach(a=>a.onclick=ev=>{ev.preventDefault();openDetail(a.dataset.open)}); bindToggles(m);
+}
+
+// ---------- Presets ----------
+function presets(m){
+  m.innerHTML=`<h1>Presets</h1><p class="muted">Kumpulan skill dari role dan paket. Terapkan ke satu atau beberapa AI agent; mode "hanya preset" menonaktifkan skill repo ini yang tidak ada di preset.</p>
+  <div class="grid">${S.presets.map(p=>`<div class="card"><div class="row"><b class="grow">${esc(p.name)}</b><span class="badge b-blue">${esc(p.kind)}</span></div>
+   <div class="desc">${esc(p.description)}</div><div class="sm"><b>${p.required.length}</b> wajib${p.optional.length?`, <b>${p.optional.length}</b> opsional`:''}</div>
+   <div class="chips mt">${p.required.map(n=>`<span class="badge ${p.missing.includes(n)?'b-warn':'b-ok'}">${esc(n)}</span>`).join('')}${p.optional.map(n=>`<span class="badge">${esc(n)}</span>`).join('')}</div>
+   ${p.missing.length?`<div class="sm muted mt">Belum ada di repo: ${esc(p.missing.join(', '))}</div>`:''}
+   <div class="row mt"><button class="pri sm" data-ap="${esc(p.id)}">Terapkan…</button></div></div>`).join('')}</div>`;
+  m.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>applyPreset(b.dataset.ap));
+}
+function applyPreset(id){
+  const p=S.presets.find(x=>x.id===id);
+  modal(`<h2>Terapkan preset: ${esc(p.name)}</h2><label>AI agent</label><div class="col">${S.agents.map(g=>`<label class="ck"><input type="checkbox" class="pa" value="${esc(g.id)}">${esc(g.agents.join(' + '))} <span class="muted sm">${esc(g.dir)}</span></label>`).join('')}</div>
+   <div class="col mt"><label class="ck"><input type="radio" name="pm" value="add" checked>Tambahkan saja</label><label class="ck"><input type="radio" name="pm" value="only">Hanya preset ini (nonaktifkan skill repo ini yang lain)</label>
+   ${p.optional.length?'<label class="ck"><input type="checkbox" id="pa-opt">Sertakan skill opsional</label>':''}</div>
+   <div class="row mt"><button class="pri" id="pa-prev">Pratinjau</button><button id="m-no">Batal</button></div>`);
+  $('#m-no').onclick=closeModal;
+  $('#pa-prev').onclick=()=>guard(async()=>{const body={preset:id,agents:[...document.querySelectorAll('.pa:checked')].map(c=>c.value),mode:document.querySelector('[name=pm]:checked').value,include_optional:!!($('#pa-opt')&&$('#pa-opt').checked)};
+    const r=await api('/api/preset/apply',{...body,dry_run:true});
+    plan('Rencana penerapan',r.output,async()=>{const x=await api('/api/preset/apply',body);closeModal();info('Selesai',x.output);S.agents=await api('/api/agents');render()},'Terapkan')});
+}
+
+// ---------- Install & Backup ----------
+async function install(m){
+  const [vend,baks]=await Promise.all([api('/api/verify/vendor'),api('/api/backups')]);
+  m.innerHTML=`<h1>Install & Backup</h1>
+  <div class="card"><h2>Install skill dari Git atau folder lokal</h2><p class="muted sm">Disalin apa adanya ke <code>vendor/</code> dengan sha256 dan lisensi, dipindai keamanannya lebih dulu. Skill luar tidak pernah diubah.</p>
+   <div class="grid"><div><label>URL Git atau path lokal</label><input id="v-src" placeholder="https://github.com/org/repo.git  atau  C:\\path\\skill"></div>
+   <div><label>Subfolder skill (opsional)</label><input id="v-sub" placeholder="skills/nama-skill"></div><div><label>Branch/tag (opsional)</label><input id="v-ref"></div><div><label>Nama di vendor (opsional)</label><input id="v-name"></div></div>
+   <div class="row mt"><label class="ck"><input type="checkbox" id="v-risk">izinkan temuan HIGH</label><label class="ck"><input type="checkbox" id="v-force">timpa bila sudah ada</label><button class="pri" id="v-go">Pratinjau impor…</button></div></div>
+  <h2 class="mt">Skill vendor</h2><table><tr><th>Nama</th><th>Integritas</th><th>Lisensi</th><th>Sumber</th></tr>${vend.map(v=>`<tr><td>${esc(v.name)}</td><td><span class="badge ${v.ok?'b-ok':'b-bad'}">${v.ok?'utuh':'berubah'}</span></td><td>${esc(v.license)}</td><td class="sm">${esc(v.source)}</td></tr>`).join('')}</table>
+  <h2 class="mt">Backup</h2><div class="row"><button id="b-new">Buat backup sekarang</button><span class="muted sm">skills, vendor, roles, packages, archive, konfigurasi → backups/</span></div>
+  <table class="mt"><tr><th>Berkas</th><th>Waktu</th><th>Ukuran</th><th></th></tr>${baks.map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(b.time)}</td><td>${Math.round(b.size/1024)} KB</td><td><a class="btn sm" href="/backup/${esc(b.name)}">Unduh</a> <button class="sm" data-rs="${esc(b.name)}">Pulihkan…</button></td></tr>`).join('')||'<tr><td colspan=4 class="muted">Belum ada backup.</td></tr>'}</table>`;
+  const body=()=>({source:$('#v-src').value,subdir:$('#v-sub').value,ref:$('#v-ref').value,name:$('#v-name').value,allow_risky:$('#v-risk').checked,force:$('#v-force').checked});
+  $('#v-go').onclick=()=>guard(async()=>{const r=await api('/api/vendor/add',{...body(),dry_run:true});
+    if(!r.ok)return info('Tidak bisa diimpor',r.output);
+    plan('Impor skill ini?',r.output,async()=>{const x=await api('/api/vendor/add',body());closeModal();info(x.ok?'Selesai':'Gagal',x.output);await refresh()},'Impor')});
+  $('#b-new').onclick=()=>guard(async()=>{const r=await api('/api/backup',{});toast(r.output);install(m)});
+  m.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>guard(async()=>{const r=await api('/api/backup/restore',{name:b.dataset.rs,dry_run:true});
+    plan('Pulihkan dari '+b.dataset.rs+'?',r.output,async()=>{const x=await api('/api/backup/restore',{name:b.dataset.rs});closeModal();info('Selesai',x.output);await refresh()},'Pulihkan',true)}));
+}
+
+// ---------- Verifikasi ----------
+function verify(m){
+  m.innerHTML=`<h1>Verifikasi</h1><div class="row"><button class="pri" id="vf-pre">Preflight (GO/NO-GO)</button><button id="vf-std">Standar & paket</button><button id="vf-con">Keamanan & format isi</button><button id="vf-ven">Integritas vendor</button></div><div id="vf-out" class="mt"></div>`;
+  $('#vf-pre').onclick=runPreflight;
+  $('#vf-std').onclick=()=>guard(async()=>{const r=await api('/api/verify/standard');$('#vf-out').innerHTML=`<h2>Standar & paket: ${r.errors.length?'<span class="badge b-bad">'+r.errors.length+' error</span>':'<span class="badge b-ok">lulus</span>'} <span class="muted sm">${r.skills} skill</span></h2><pre>${esc([...r.errors.map(e=>'ERROR '+e),...r.warnings.map(w=>'WARN  '+w)].join('\n')||'Tidak ada error atau warning.')}</pre>`});
+  $('#vf-con').onclick=()=>guard(async()=>{$('#vf-out').innerHTML='<p class="muted">Memindai…</p>';const r=await api('/api/verify/content');const c=r.counts;
+    $('#vf-out').innerHTML=`<h2>Keamanan & format <span class="muted sm">${r.scanned} skill dipindai</span></h2><div class="row"><span class="badge b-bad">HIGH ${c.HIGH}</span><span class="badge b-warn">MEDIUM ${c.MEDIUM}</span><span class="badge">LOW ${c.LOW}</span><span class="badge">INFO ${c.INFO}</span></div>`+
+    (r.findings.length?`<table class="mt"><tr><th>Level</th><th>Skill</th><th>Aturan</th><th>Lokasi</th><th>Pesan</th></tr>${r.findings.map(f=>`<tr><td>${esc(f.severity)}</td><td>${esc(f.skill)}</td><td>${esc(f.rule)}</td><td>${esc(f.file)}:${esc(f.line)}</td><td>${esc(f.message)}</td></tr>`).join('')}</table>`:'<p><span class="badge b-ok">Bersih</span></p>')});
+  $('#vf-ven').onclick=()=>guard(async()=>{const r=await api('/api/verify/vendor');$('#vf-out').innerHTML=`<h2>Integritas vendor</h2><table><tr><th>Nama</th><th>Status</th><th>Lisensi</th></tr>${r.map(v=>`<tr><td>${esc(v.name)}</td><td><span class="badge ${v.ok?'b-ok':'b-bad'}">${v.ok?'utuh':'berubah'}</span></td><td>${esc(v.license)}</td></tr>`).join('')}</table>`});
+}
+async function runPreflight(){
+  const out=$('#vf-out'); if(!out)return; out.innerHTML='<p class="muted">Menjalankan preflight…</p>';
+  await guard(async()=>{const r=await api('/api/verify/preflight');const go=r.decision.startsWith('GO');
+    out.innerHTML=`<h2>Keputusan: <span class="badge ${go?(r.decision.includes('catatan')?'b-warn':'b-ok'):'b-bad'}">${esc(r.decision)}</span></h2><table><tr><th>Status</th><th>Pemeriksaan</th><th>Detail</th></tr>${r.rows.map(x=>`<tr><td><span class="badge ${x.status==='PASS'?'b-ok':x.status==='WARN'?'b-warn':'b-bad'}">${esc(x.status)}</span></td><td>${esc(x.check)}</td><td>${esc(x.detail)}</td></tr>`).join('')}</table>`});
+}
+
+// ---------- Arsip ----------
+async function archive(m){
+  const a=await api('/api/archive');
+  m.innerHTML=`<h1>Arsip</h1><p class="muted">Skill yang diarsipkan (folder archive/). Pulihkan untuk mengembalikannya ke skills/.</p>`+
+   (a.length?`<div class="grid">${a.map(x=>`<div class="card"><b>${esc(x.name)}</b><div class="desc">${esc(x.description)}</div><button class="sm" data-rs="${esc(x.name)}">Pulihkan…</button></div>`).join('')}</div>`:'<p class="muted">Arsip kosong.</p>');
+  m.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>guard(async()=>{const r=await api('/api/skill/restore',{name:b.dataset.rs,dry_run:true});
+    plan('Pulihkan '+b.dataset.rs+'?',r.output,async()=>{const x=await api('/api/skill/restore',{name:b.dataset.rs});closeModal();info('Selesai',x.output);await refresh()},'Pulihkan')}));
+}
+
+// ---------- Laporan ----------
+function reports(m){
+  m.innerHTML=`<h1>Laporan</h1><div class="row"><a class="btn pri" href="/report/_all" target="_blank">Laporan repo (lihat)</a><a class="btn" href="/report/_all?download=1">Unduh HTML</a></div>
+  <h2 class="mt">Laporan per skill</h2><div class="grid">${S.skills.filter(e=>e.source==='repo').map(e=>`<div class="card row"><b class="grow">${esc(e.name)}</b><a class="btn sm" href="/report/${esc(e.name)}" target="_blank">Lihat</a><a class="btn sm" href="/report/${esc(e.name)}?download=1">Unduh</a></div>`).join('')}</div>`;
+}
+
+refresh();
+</script>
+</body>
+</html>

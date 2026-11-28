@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: no-tool-explain-connection
+expected_outcome: |
+  The agent does not claim to have drawn anything. It says the FigCraft MCP tools are unavailable, explains
+  how to connect (open FigCraft with a control port, register figcraft-cli mcp --attach <port> in the client,
+  reconnect), and offers a useful alternative that does not need the tool (e.g. refine the spec or make an HTML mockup).
+context:
+  scaffold_script: place-files.sh
