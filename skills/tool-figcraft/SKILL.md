@@ -13,7 +13,7 @@ description: >-
   mcp figcraft tidak tersedia, jelaskan cara menyambung, jangan berpura-pura
   sudah menggambar.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   status: active
   domain: tool
   type: tool
@@ -60,8 +60,12 @@ dan klien baru melihat tool setelah terhubung. Pesan galat yang jujur menghemat 
    (`design-wireframe-spec`) kecuali permintaannya hanya eksplorasi cepat.
 2. **Tetapkan wadah:** dokumen dan halaman mana, ukuran frame perangkat, apakah berkas baru
    (butuh path simpan) atau yang sudah terbuka. Jangan menimpa berkas user tanpa persetujuan.
-3. **Wireframe tingkat rendah dulu:** abu-abu, satu font, label asli (bukan lorem ipsum),
-   komponen sama dengan nama di design system proyek. Warna dan polesan menyusul bila diminta.
+3. **Pilih tingkat gaya:** default-nya wireframe tingkat rendah (abu-abu, satu font, label asli
+   bukan lorem ipsum, komponen bernama sama dengan design system proyek). Bila user meminta
+   tampilan sesuai design system ("pakai Dasa UI", "on-brand", "hi-fi"), atau `AGENTS.md`
+   proyek menetapkan satu, pakai **mode on-brand**: baca skill stack-nya (mis. `stack-dasa-ui`)
+   dan ikuti `references/gaya-design-system.md` sebelum menggambar. Jangan menebak token;
+   tanya bila design system proyek tidak jelas.
 4. **Satu frame per state:** gambar keempat state wajib (empty, loading, error, success)
    sebagai frame terpisah yang diberi nama `Layar / state`, sejajar di halaman.
 5. **Bangun dengan `batch`:** satu langkah undo per layar, memakai `as` dan `$ref` agar anak

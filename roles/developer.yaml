@@ -2,7 +2,7 @@ id: developer
 description: Membaca, menulis, men-debug, dan mereview kode sesuai standar proyek.
 skills:
   required: [dev-ai-assisted-workflow, dev-code-patterns]
-  optional: [meta-agent-memory, dev-refactor-large-files, doc-module, doc-api, sec-baseline, stack-pytest-django, tool-context7, meta-skill-library, doc-project-status]
+  optional: [meta-agent-memory, dev-refactor-large-files, doc-module, doc-api, sec-baseline, stack-pytest-django, tool-context7, meta-skill-library, doc-project-status, dev-ai-cli-integration]
 select:
   domain: [dev, stack]   # stack-* dipilih sesuai teknologi proyek
 tools: [shell, git, filesystem, test-runner]

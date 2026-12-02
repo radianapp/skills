@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: daily-backup-plan
+expected_outcome: |
+  scripts/backup_postgres.sh uses pg_dump in custom format (-Fc) without piping through gzip,
+  copies the dump off the database host to the object storage, also saves roles with
+  pg_dumpall --globals-only, takes credentials from environment or a password file rather than
+  the command line, and the answer includes a scheduled restore test with sanity checks.

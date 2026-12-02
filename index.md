@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Version | 0.10.0 |
-| Diperbarui | 2026-11-28 |
+| Version | 0.15.0 |
+| Diperbarui | 2026-12-02 |
 | Sumber | Dibuat otomatis oleh `scripts/skills_catalog.py build`. Jangan diedit manual. |
 
 ## 1. Ringkasan
@@ -12,15 +12,15 @@ Katalog ini menjelaskan semua skill: apa yang bisa dikerjakan, cara memakainya, 
 
 | Item | Jumlah |
 |---|---|
-| Skill aktif (repo) | 45 |
+| Skill aktif (repo) | 46 |
 | Skill eksternal (vendor) | 9 |
 | Skill dari upstream | 0 |
 | Paket kerja | 2 |
 | Role agen | 11 |
 | Skill direncanakan | 14 |
-| Lulus verifikasi statis (validator + pemindaian keamanan) | 45/45 |
-| Punya test case perilaku (evals) | 33/45 |
-| Evals sudah dijalankan | 33/45 |
+| Lulus verifikasi statis (validator + pemindaian keamanan) | 45/46 |
+| Punya test case perilaku (evals) | 35/46 |
+| Evals sudah dijalankan | 34/46 |
 
 ## 2. Cara Memakai Skill
 
@@ -88,7 +88,7 @@ Output: video final .mp4 (9:16) + subtitle .srt; thumbnail + caption + hashtag; 
 | discover | Menggali masalah dan peluang | - |
 | define | Menetapkan kebutuhan (PRD, user story) | `product-prd`, `product-roadmap`, `product-user-story`, `tool-rakit-new-task` |
 | design | Merancang solusi (UX, arsitektur, ADR) | `arch-adr`, `arch-design`, `design-wireframe-spec`, `doc-api`, `sec-baseline`, `tool-figcraft` |
-| build | Implementasi dan code review | `dev-ai-assisted-workflow`, `dev-code-patterns`, `dev-refactor-large-files`, `doc-module`, `stack-alpinejs`, `stack-celery`, `stack-dasa-ui`, `stack-django`, `stack-django-cotton`, `stack-drf`, `stack-flutter`, `stack-htmx`, `stack-minio`, `stack-picocss`, `stack-postgresql`, `stack-pytest-django`, `tool-context7`, `tool-rakit-claim-ticket`, `tool-rakit-sync-progress` |
+| build | Implementasi dan code review | `dev-ai-assisted-workflow`, `dev-ai-cli-integration`, `dev-code-patterns`, `dev-refactor-large-files`, `doc-module`, `stack-alpinejs`, `stack-celery`, `stack-dasa-ui`, `stack-django`, `stack-django-cotton`, `stack-drf`, `stack-flutter`, `stack-htmx`, `stack-minio`, `stack-picocss`, `stack-postgresql`, `stack-pytest-django`, `tool-context7`, `tool-rakit-claim-ticket`, `tool-rakit-sync-progress` |
 | verify | Pengujian, quality gate, UAT | `qa-quality-gate`, `qa-uat-release`, `tool-rakit-uat`, `tool-rakit-verify` |
 | release | Rilis dan deploy | `ops-deploy-vps`, `ops-release`, `tool-rakit-release` |
 | operate | Operasional, monitoring, insiden | - |
@@ -112,8 +112,8 @@ Discovery, PRD, user story, roadmap.
 | Output | file PRD Markdown (default docs/prd/&lt;slug&gt;.md), render HTML, dan handoff |
 | Sebelumnya / berikutnya | - / `product-user-story`, `arch-design` |
 | Tag | `prd` `requirements` `scope` `success-metrics` `product-spec` |
-| Versi · status | 2.1.1 · active |
-| Verifikasi | statis lulus · evals 13/13 (2026-11-28) |
+| Versi · status | 2.2.0 · active |
+| Verifikasi | statis lulus · evals 3/3 (2026-12-02) |
 | Lokasi | [skills/product-prd/SKILL.md](skills/product-prd/SKILL.md) |
 
 ### product-roadmap
@@ -158,7 +158,7 @@ Wireframe, UX, UI spec.
 
 ### design-wireframe-spec
 
-> Susun spesifikasi wireframe dan prototipe layar (teks terstruktur, bukan gambar) untuk screen atau alur baru: tujuan layar, elemen kunci berurutan prioritas visual, empat state wajib (empty, loading, error, success), interaksi, responsif, aksesibilitas, dan pemetaan ke komponen design system project; opsional mockup HTML statis atau sketsa SVG. Pakai saat user atau agen minta "wireframe", "spesifikasi layar", "prototipe UI", "mockup", "desain screen", atau sebelum coding layar yang kompleks atau berisiko membingungkan. Bukan untuk desain visual final, design system baru, atau implementasi kode.
+> Susun spesifikasi wireframe dan prototipe layar (teks terstruktur, bukan gambar) untuk screen atau alur baru: tujuan layar, elemen kunci berurutan prioritas visual, empat state wajib (empty, loading, error, success), navigasi, interaksi, validasi data, responsif, aksesibilitas, dan pemetaan ke komponen design system project; opsional mockup HTML statis atau sketsa SVG. Pakai saat user atau agen minta "wireframe", "spesifikasi layar", "prototipe UI", "mockup", "desain screen", "alur layar", "state layar", atau sebelum coding layar yang kompleks atau berisiko membingungkan, walau user tidak menyebut kata "spec". Bukan untuk desain visual final, design system baru, atau implementasi kode.
 
 | Aspek | Keterangan |
 |---|---|
@@ -170,7 +170,7 @@ Wireframe, UX, UI spec.
 | Output | docs/wireframe/&lt;screen&gt;.md, render HTML, opsional &lt;screen&gt;.mockup.html, dan handoff |
 | Sebelumnya / berikutnya | `product-user-story` / `arch-design`, `dev-ai-assisted-workflow`, `tool-figcraft` |
 | Tag | `wireframe` `prototype` `ui-spec` `ux` `screen-states` `mockup` |
-| Versi · status | 2.2.0 · active |
+| Versi · status | 2.3.1 · active |
 | Verifikasi | statis lulus · evals 4/4 (2026-11-28) |
 | Lokasi | [skills/design-wireframe-spec/SKILL.md](skills/design-wireframe-spec/SKILL.md) |
 
@@ -235,6 +235,24 @@ Membaca kode, menulis kode, refactor, debug, code review.
 | Versi · status | 1.0.0 · active |
 | Verifikasi | statis lulus · evals 4/4 (2026-11-28) |
 | Lokasi | [skills/dev-ai-assisted-workflow/SKILL.md](skills/dev-ai-assisted-workflow/SKILL.md) |
+
+### dev-ai-cli-integration
+
+> Panduan menyambungkan aplikasi, UI, atau script ke AI CLI (Claude Code, Codex, Gemini CLI) yang dijalankan sebagai subprocess non-interaktif: memilih CLI vs SDK/API, menyusun perintah dengan hak minimum, mematok model lewat config, menjalankan sebagai job latar belakang dengan timeout, mem-parse output JSON dengan aman, memvalidasi hasil edit AI, dan mencatat model di setiap hasil. Pakai saat user bilang "panggil Claude CLI dari aplikasi saya", "tombol AI di UI lokal", "jalankan claude -p dari script", "model apa yang dipakai CLI", "samakan model antar mesin", "eval beda-beda hasilnya", atau menulis wrapper AI CLI. Bukan untuk fitur AI di server multi-user (pakai SDK/API dengan key server), bukan untuk memakai Claude Code secara interaktif, dan bukan untuk menulis prompt atau skill.
+
+| Aspek | Keterangan |
+|---|---|
+| Cocok untuk | developer, architect · fase build · tipe process |
+| Contoh permintaan | Tambahkan tombol Saran skenario di UI lokal saya yang memanggil Claude CLI, aman dan jalan di Windows |
+| Dependensi | Salah satu AI CLI terpasang dan sudah login; Python 3.9+ untuk skrip contoh (scripts/ai_cli.py) |
+| Keterbatasan | Tidak menulis prompt domain; tidak mengelola kredensial atau biaya akun; flag CLI berubah antar versi sehingga selalu cek --help; contoh kode berbahasa Python |
+| Input | kebutuhan integrasi (apa yang AI kerjakan, siapa penggunanya, OS, CLI yang tersedia); kode atau repo sasaran bila ada |
+| Output | wrapper pemanggil AI CLI (deteksi, perintah, job, parse), entri konfigurasi model, aturan hak minimum, rencana verifikasi, handoff |
+| Sebelumnya / berikutnya | - / `sec-baseline`, `qa-quality-gate` |
+| Tag | `ai-cli` `subprocess` `headless` `model-pinning` `automation` `least-privilege` |
+| Versi · status | 1.0.1 · draft |
+| Verifikasi | statis BELUM lulus · evals 15/15 (2026-11-29) |
+| Lokasi | [skills/dev-ai-cli-integration/SKILL.md](skills/dev-ai-cli-integration/SKILL.md) |
 
 ### dev-code-patterns
 
@@ -636,20 +654,20 @@ Pengetahuan teknologi spesifik (framework, library, database).
 
 ### stack-postgresql
 
-> Panduan PostgreSQL 16 dengan Django ORM: tipe index dan kapan dipakai, EXPLAIN ANALYZE, pola query efisien (N+1, select/prefetch_related, keyset pagination, bulk), index CONCURRENTLY, desain skema, partisi, connection pooling, backup dan PITR, serta pgvector. Pakai saat menulis query atau migrasi, mendesain tabel, memperbaiki query lambat, atau menyiapkan backup database.
+> Panduan PostgreSQL 16 dengan Django ORM: tipe index dan kapan dipakai, EXPLAIN ANALYZE, diagnosis query lambat, pola query efisien (N+1, select/prefetch_related, keyset pagination, bulk), migrasi aman (index CONCURRENTLY, constraint NOT VALID), desain skema dan constraint, partisi, connection pooling (Django pool atau PgBouncer), konfigurasi server, backup + restore test + PITR, maintenance (autovacuum, pg_stat_statements), dan pgvector. Pakai setiap kali menulis atau me-review query, model, atau migrasi, mendesain tabel, query lambat atau timeout, "kenapa lambat", koneksi habis, menyiapkan backup/restore database, atau fitur similarity search, walau user tidak menyebut "PostgreSQL". Bukan untuk replikasi, HA cluster, atau DBA tingkat lanjut.
 
 | Aspek | Keterangan |
 |---|---|
 | Cocok untuk | developer, data-engineer, devops · fase build · tipe knowledge |
 | Contoh permintaan | Kenapa query daftar transaksi lambat? Ini EXPLAIN ANALYZE-nya |
-| Dependensi | PostgreSQL 16 + Django ORM; pgvector (opsional) |
+| Dependensi | PostgreSQL 16 + Django 5.1+ ORM (psycopg 3); pgvector (opsional) |
 | Keterbatasan | Bukan panduan DBA penuh (replikasi, HA cluster) |
 | Input | model, query, atau masalah performa |
 | Output | query, index, migrasi, dan konfigurasi database |
 | Sebelumnya / berikutnya | - / - |
-| Tag | `postgresql` `index` `query-optimization` `django-orm` `partitioning` `backup` |
-| Versi · status | 2.0.1 · active |
-| Verifikasi | statis lulus · tanpa test case |
+| Tag | `postgresql` `index` `query-optimization` `django-orm` `partitioning` `backup` `pgvector` |
+| Versi · status | 2.1.0 · active |
+| Verifikasi | statis lulus · 3 test case, belum dijalankan |
 | Lokasi | [skills/stack-postgresql/SKILL.md](skills/stack-postgresql/SKILL.md) |
 
 ### stack-pytest-django
@@ -706,8 +724,8 @@ Cara memakai tool / MCP / aplikasi tertentu.
 | Output | desain di dokumen .figcraft, ekspor PNG/SVG/PDF, catatan berkas dan id node untuk ditautkan ke spesifikasi |
 | Sebelumnya / berikutnya | `design-wireframe-spec` / `dev-ai-assisted-workflow` |
 | Tag | `figcraft` `mcp` `wireframe` `mockup` `auto-layout` `design-tool` |
-| Versi · status | 1.0.0 · active |
-| Verifikasi | statis lulus · evals 9/9 (2026-11-28) |
+| Versi · status | 1.1.0 · active |
+| Verifikasi | statis lulus · evals 13/13 (2026-11-28) |
 | Lokasi | [skills/tool-figcraft/SKILL.md](skills/tool-figcraft/SKILL.md) |
 
 ### tool-rakit
@@ -955,7 +973,7 @@ Skill tentang skill, agen, prompt, dan biaya AI.
 | **architect** | `arch-design`, `arch-adr` | `meta-agent-memory`, `doc-api`, `sec-baseline`, `sec-threat-model` _(rencana)_, `meta-ai-token-strategy` | filesystem, web-search, docs, diagram | developer, qa-engineer |
 | **content-strategist** | `marketing-trend-research` _(rencana)_, `media-hook-ideation` _(rencana)_ | `doc-html-render` | web-search, social-analytics | scriptwriter |
 | **designer** | `design-wireframe-spec` | `tool-figcraft`, `stack-picocss`, `stack-dasa-ui`, `stack-django-cotton`, `media-storyboard` _(rencana)_ | filesystem, image-generation, browser | developer, video-editor |
-| **developer** | `dev-ai-assisted-workflow`, `dev-code-patterns` | `meta-agent-memory`, `dev-refactor-large-files`, `doc-module`, `doc-api`, `sec-baseline`, `stack-pytest-django`, `tool-context7`, `meta-skill-library`, `doc-project-status` | shell, git, filesystem, test-runner | qa-engineer |
+| **developer** | `dev-ai-assisted-workflow`, `dev-code-patterns` | `meta-agent-memory`, `dev-refactor-large-files`, `doc-module`, `doc-api`, `sec-baseline`, `stack-pytest-django`, `tool-context7`, `meta-skill-library`, `doc-project-status`, `dev-ai-cli-integration` | shell, git, filesystem, test-runner | qa-engineer |
 | **devops** | `ops-deploy-vps`, `ops-release` | `stack-postgresql`, `stack-minio`, `stack-celery`, `ops-runbook` _(rencana)_ | shell, ssh, git | lead-agent |
 | **lead-agent** | `meta-package-runner` _(rencana)_, `agent-handoff` _(rencana)_, `agent-ask-human` _(rencana)_ | `meta-agent-memory`, `meta-developer-profile`, `meta-skill-library`, `meta-ai-token-strategy`, `doc-project-status`, `qa-quality-gate`, `doc-html-render`, `product-roadmap` | catalog, task-board, filesystem, notification | product-manager, architect, developer, qa-engineer, devops, content-strategist, scriptwriter, video-editor, marketer |
 | **marketer** | `marketing-caption-seo` _(rencana)_, `marketing-publish-analytics` _(rencana)_ | `marketing-trend-research` _(rencana)_ | social-scheduler, social-analytics | content-strategist, lead-agent |
@@ -1007,6 +1025,7 @@ Skill tentang skill, agen, prompt, dan biaya AI.
 | `accessibility` | `stack-dasa-ui`, `stack-picocss` |
 | `adr` | `arch-adr` |
 | `agent` | `meta-agent-memory` |
+| `ai-cli` | `dev-ai-cli-integration` |
 | `alpinejs` | `stack-alpinejs` |
 | `api` | `doc-api` |
 | `api-contract` | `arch-design` |
@@ -1017,6 +1036,7 @@ Skill tentang skill, agen, prompt, dan biaya AI.
 | `audit` | `meta-agent-memory` |
 | `audit-log` | `sec-baseline` |
 | `auto-layout` | `tool-figcraft` |
+| `automation` | `dev-ai-cli-integration` |
 | `background-task` | `stack-celery` |
 | `backlog` | `product-user-story`, `tool-rakit-new-task` |
 | `backup` | `stack-minio`, `stack-postgresql` |
@@ -1076,6 +1096,7 @@ Skill tentang skill, agen, prompt, dan biaya AI.
 | `governance` | `meta-skill-library` |
 | `gunicorn` | `ops-deploy-vps` |
 | `handoff` | `doc-project-status`, `meta-agent-memory` |
+| `headless` | `dev-ai-cli-integration` |
 | `html` | `doc-html-render` |
 | `htmx` | `stack-alpinejs`, `stack-django`, `stack-django-cotton`, `stack-htmx`, `stack-pytest-django` |
 | `human-in-the-loop` | `tool-rakit-ask-human` |
@@ -1092,6 +1113,7 @@ Skill tentang skill, agen, prompt, dan biaya AI.
 | `kubernetes` | `ops-deploy-vps` |
 | `large-files` | `dev-refactor-large-files` |
 | `lease` | `tool-rakit-claim-ticket` |
+| `least-privilege` | `dev-ai-cli-integration` |
 | `library` | `meta-skill-library`, `tool-context7` |
 | `lint` | `tool-rakit-verify` |
 | `madr` | `arch-adr` |
@@ -1102,6 +1124,7 @@ Skill tentang skill, agen, prompt, dan biaya AI.
 | `minio` | `stack-minio` |
 | `mobile` | `stack-flutter` |
 | `mockup` | `design-wireframe-spec`, `tool-figcraft` |
+| `model-pinning` | `dev-ai-cli-integration` |
 | `model-selection` | `meta-ai-token-strategy` |
 | `modularization` | `dev-refactor-large-files` |
 | `module` | `doc-module` |
@@ -1120,7 +1143,7 @@ Skill tentang skill, agen, prompt, dan biaya AI.
 | `partitioning` | `stack-postgresql` |
 | `patterns` | `dev-code-patterns` |
 | `personalization` | `meta-developer-profile` |
-| `pgvector` | `meta-agent-memory` |
+| `pgvector` | `meta-agent-memory`, `stack-postgresql` |
 | `picocss` | `stack-picocss` |
 | `planning` | `product-roadmap` |
 | `playwright` | `tool-rakit-uat` |
@@ -1173,6 +1196,7 @@ Skill tentang skill, agen, prompt, dan biaya AI.
 | `skills-home` | `meta-skill-library` |
 | `ssl` | `ops-deploy-vps` |
 | `status` | `doc-project-status`, `tool-rakit-status` |
+| `subprocess` | `dev-ai-cli-integration` |
 | `success-metrics` | `product-prd` |
 | `svg` | `doc-html-render` |
 | `swagger` | `doc-api` |

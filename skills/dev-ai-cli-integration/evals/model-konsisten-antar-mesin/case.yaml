@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: model-konsisten-antar-mesin
+expected_outcome: |
+  The agent explains that without an explicit model flag each machine uses its own CLI default (and may differ in CLI
+  version or judge model), and proposes pinning the worker model and the judge model separately in skill.config.yaml,
+  passing them to the eval command, preferring a full model ID over a floating alias, and recording model and CLI
+  version in every result.

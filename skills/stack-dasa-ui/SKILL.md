@@ -59,6 +59,10 @@ lama. Keduanya bisa berdampingan.
 7. **Perbaikan umum di hulu.** Aturan yang berlaku untuk semua aplikasi ditambahkan di repo
    design system, lalu aplikasi menyalin versi baru; jangan menambal CSS aplikasi untuk
    masalah yang umum.
+8. **Halaman daftar tanpa form inline.** Aksi tambah/ubah selalu dimulai dari tombol atau
+   link (`.btn--cta` di header halaman atau tombol di kanan atas tabel). Pakai
+   `<dialog class="modal">` hanya untuk form ringkas (≤ 3 field); jika field banyak
+   (> 3 field atau ada textarea panjang), buka di halaman form tersendiri.
 
 ## 2. Setup
 
@@ -131,6 +135,7 @@ DasaUI.toast("Data tersimpan", { type: "success", title: "Berhasil", duration: 5
 | `.form` / `.card--form`, `.field--sm` untuk input pendek | Form selebar halaman |
 | `<dialog>` + `DasaUI.toast` | `alert()`, `confirm()`, `prompt()`, `hx-confirm` |
 | `btn--cta` untuk satu aksi utama per layar | Banyak tombol oranye sekaligus |
+| Tombol/link ke `<dialog>` (≤ 3 field) atau halaman baru (> 3 field) | Menaruh inline form di halaman daftar atau form panjang di dalam modal |
 | Token `var(--color-*)` | Warna hex atau `style=""` |
 | Ikon dari sprite `icons.svg` dengan `aria-hidden` atau label | Ikon tanpa teks alternatif di tombol ikon |
 | Error tetap tampil sampai diperbaiki | `data-autoclose` pada alert error |

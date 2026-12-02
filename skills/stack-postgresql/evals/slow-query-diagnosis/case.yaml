@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: slow-query-diagnosis
+expected_outcome: |
+  The answer reads the plan (sequential scan removing almost every row, sort spilling to disk),
+  proposes a composite index with the equality column first and the range/order column next,
+  built CONCURRENTLY, replaces deep OFFSET pagination with keyset pagination, avoids SELECT *,
+  and says to re-run EXPLAIN (ANALYZE, BUFFERS) to confirm the new plan.

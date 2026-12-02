@@ -187,6 +187,19 @@ def validate(skills: list[dict], tax: dict) -> tuple[list[str], list[str]]:
 # ---------- katalog, paket, index ----------
 
 RENDERER = skills_repo.renderer() or SKILLS_DIR / "doc-html-render" / "scripts" / "render_html.py"
+FAVICON = Path(__file__).resolve().parent / "skill_ui_static" / "favicon.svg"
+
+
+def add_favicon(page: Path) -> None:
+    """Sisipkan favicon (data URI) ke halaman hasil render agar tetap satu berkas. Aman dijalankan berulang."""
+    if not (page.is_file() and FAVICON.is_file()):
+        return
+    html = page.read_text(encoding="utf-8")
+    if 'rel="icon"' in html or "</head>" not in html:
+        return
+    import base64
+    uri = "data:image/svg+xml;base64," + base64.b64encode(FAVICON.read_bytes()).decode("ascii")
+    page.write_text(html.replace("</head>", f'<link rel="icon" type="image/svg+xml" href="{uri}">\n</head>', 1), encoding="utf-8")
 EXTRA_FIELDS = ["dependencies", "limitations", "example", "replaced-by"]
 PHASE_ORDER = None  # diisi dari taxonomy
 
@@ -194,12 +207,12 @@ PHASE_ORDER = None  # diisi dari taxonomy
 def eval_info(skill_dir: Path) -> dict:
     ev = skill_dir / "evals"
     cases = sorted(d.name for d in ev.iterdir() if (d / "prompt.md").is_file()) if ev.is_dir() else []
-    info = {"cases": len(cases), "last_run": "", "passed": None, "total": None}
+    info = {"cases": len(cases), "last_run": "", "passed": None, "total": None, "status": "", "model": ""}
     last = ev / "last-run.json"
     if last.is_file():
         try:
             data = json.loads(last.read_text(encoding="utf-8"))
-            info.update(last_run=data.get("date", ""), passed=data.get("passed"), total=data.get("total"))
+            info.update(last_run=data.get("date", ""), passed=data.get("passed"), total=data.get("total"), status=data.get("status", ""), model=data.get("model", ""))
         except ValueError:
             pass
     return info
@@ -311,7 +324,7 @@ def verification_label(e: dict, static_ok: bool) -> str:
     if not ev["cases"]:
         parts.append("tanpa test case")
     elif ev["last_run"]:
-        result = f"{ev['passed']}/{ev['total']}" if ev["passed"] is not None else "dijalankan, lihat evals/results"
+        result = f"{ev['passed']}/{ev['total']}" if ev["passed"] is not None else f"{ev.get('status') or 'dijalankan'}, lihat evals/results"
         parts.append(f"evals {result} ({ev['last_run']})")
     else:
         parts.append(f"{ev['cases']} test case, belum dijalankan")
@@ -479,6 +492,7 @@ def build(skills: list[dict], tax: dict, errors: list[str]) -> list[dict]:
         res = subprocess.run([sys.executable, str(RENDERER), str(ROOT / "index.md"), "--logo-text", "SKILL"],
                              capture_output=True, text=True)
         print(res.stdout.strip() or res.stderr.strip())
+        add_favicon(ROOT / "index.html")
     return entries
 
 

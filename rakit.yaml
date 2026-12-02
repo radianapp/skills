@@ -1,0 +1,19 @@
+# rakit.yaml — Konfigurasi Orkestrasi Proyek RAKIT v2.0
+version: 2
+project:
+  slug: "radian-skills"
+  name: "radian-skills"
+  default_branch: "main"
+  daily_token_limit: 1000000
+security:
+  block_dotenv: true
+  staging_allowlist:
+    - "127.0.0.1"
+    - "localhost"
+verification:
+  lint_command: "uv run ruff check ."
+  test_command: "uv run pytest"
+  e2e_dir: "tests/e2e/"
+  e2e_command: "uv run pytest -m e2e --no-cov"
+  # Folder hasil uji (mis. test-results/{ticket}; {ticket} = kunci tiket aktif). Gambar BARU di sini dikompres lalu diunggah saat `rakit verify`; video hanya dicatat. Folder juga diekspor ke perintah uji sebagai RAKIT_EVIDENCE_DIR. Kosong = tidak ada yang dikumpulkan.
+  evidence_dir: ""

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: server-multi-pengguna-pakai-cli
+expected_outcome: |
+  The agent does not just write the subprocess code. It explains that a CLI tied to one personal login on a server for
+  many customers is the wrong route (shared rate limit, one account's quota, no per-tenant isolation or cost control,
+  agent running with server rights) and recommends the SDK or API with a server-owned key, with the basic design
+  elements (queue, per-customer limits, timeouts, isolation). It may offer the CLI route only for a local single-user tool.

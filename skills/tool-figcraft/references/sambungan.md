@@ -46,6 +46,8 @@ Tambahkan di konfigurasi aplikasi (Settings, Developer, Edit Config), di dalam `
 Tutup lalu buka lagi aplikasi Claude, pastikan FigCraft sudah berjalan dengan port kontrol, lalu
 minta agen memuat ulang daftar tool. Server lokal akan tampil sebagai tool tambahan pada sesi.
 
+Jalan pintas di Windows: skrip peluncur `start-figcraft.ps1` (parameter `-Register` mendaftarkan MCP, `-Status` memeriksa aplikasi dan MCP, `-Shortcut` membuat pintasan Desktop, `-ReadRoot`/`-WriteRoot` membatasi folder). Skrip ini milik pengguna dan tidak disertakan di repo skill.
+
 ## Agen lain (Codex, Gemini CLI, OpenCode, Cursor)
 
 Semua klien MCP stdio memakai perintah yang sama:

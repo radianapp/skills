@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: concurrent-index-migration
+expected_outcome: |
+  orders/migrations/0005_order_user_status_idx.py adds the index without locking writes
+  (AddIndexConcurrently, or RunSQL with CREATE INDEX CONCURRENTLY) with atomic = False,
+  can be reversed, and the same index is declared in Order.Meta.indexes so migration state
+  and model agree.
+context:
+  scaffold_script: place-files.sh

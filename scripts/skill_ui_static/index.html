@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="skillui-token" content="__TOKEN__">
 <title>Skill Manager</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
 :root{--navy:#00092C;--head:#142B4F;--blue:#086AD8;--blue2:#378CFF;--orange:#FF5F00;
 --bg:#FFFAF7;--soft:#F3F2ED;--fg:#00092C;--muted:#4a4f5e;--border:#E0E0E0;--card:#fff;--accent:#086AD8;--accent-soft:#E8F1FC;
@@ -65,7 +66,7 @@ const TOKEN = document.querySelector('meta[name=skillui-token]').content;
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const S = {page:'dashboard', skills:[], agents:[], presets:[], overview:null, q:'', domain:'', status:'', source:'', detail:null, tab:'ringkasan', jobTimer:null, lib:{}};
-const NAV = [['dashboard','Dashboard'],['library','Library'],['agents','AI Agent'],['presets','Presets'],['install','Install & Backup'],['verify','Verifikasi'],['archive','Arsip'],['reports','Laporan']];
+const NAV = [['dashboard','Dashboard'],['library','Library'],['agents','AI Agent'],['presets','Presets'],['packages','Paket & Role'],['install','Install & Backup'],['verify','Verifikasi'],['archive','Arsip'],['reports','Laporan']];
 
 async function api(path, body){
   const opt = body === undefined ? {} : {method:'POST', headers:{'Content-Type':'application/json','X-SkillUI-Token':TOKEN}, body:JSON.stringify(body)};
@@ -110,11 +111,11 @@ function renderNav(){
   $('#nav').innerHTML = `<div class="brand"><i>S</i>Skill Manager</div>` +
     NAV.map(([k,l]) => `<button class="nv ${S.page===k && !S.detail?'on':''}" data-p="${k}">${l}${k==='library'&&S.skills.length?`<span class="badge">${S.skills.length}</span>`:''}</button>`).join('') +
     `<div class="sp"></div><button class="nv" id="theme">Tema: terang/gelap</button>
-     <div class="ft">${esc(S.overview?.repo||'')} v${esc(S.overview?.version||'')}<br>${S.overview?.ai_cli?('AI CLI: '+esc(S.overview.ai_cli)):'AI CLI tidak ditemukan'}</div>`;
+     <div class="ft">${esc(S.overview?.repo||'')} v${esc(S.overview?.version||'')}<br>${S.overview?.ai_cli?('AI CLI: '+esc(S.overview.ai_cli)+'<br>Model: '+(S.overview.ai_model?esc(S.overview.ai_model):'<span title="Belum dipatok: ikut default CLI. Set ai_model di skill.config.yaml">default CLI</span>')):'AI CLI tidak ditemukan'}</div>`;
   $('#nav').querySelectorAll('[data-p]').forEach(b => b.onclick = () => {S.page = b.dataset.p; S.detail = null; render()});
   $('#theme').onclick = () => {const h=document.documentElement;h.dataset.theme = h.dataset.theme==='dark'?'light':'dark'};
 }
-function render(){renderNav(); const m=$('#main'); if(S.detail){return renderDetail(m)} ({dashboard,library,agents,presets,install,verify,archive,reports}[S.page])(m)}
+function render(){renderNav(); const m=$('#main'); if(S.detail){return renderDetail(m)} ({dashboard,library,agents,presets,packages,install,verify,archive,reports}[S.page])(m)}
 
 // ---------- Dashboard ----------
 function dashboard(m){
@@ -126,11 +127,18 @@ function dashboard(m){
    <div class="card stat"><b>${o.eval_passed}/${o.with_evals}</b><span>skill dengan eval lulus penuh</span></div>
    <div class="card stat"><b>${o.agents.filter(a=>a.ours).length}</b><span>folder AI agent berisi skill repo ini</span></div></div>
   <div class="row mt"><button class="pri" id="d-pre">Jalankan preflight</button><button id="d-build">Bangun katalog</button><button id="d-sync">Sync ke AI agent…</button><a class="btn" href="/report/_all" target="_blank">Laporan lengkap</a></div>
+  <div class="card mt"><div class="row"><b class="grow">Penjelasan sederhana (non-teknis)</b>
+    <span class="muted sm">${o.summaries.ada} ada · ${o.summaries.usang} usang · ${o.summaries.belum} belum</span>
+    <button id="d-sum" ${o.summaries.usang+o.summaries.belum?'class="pri"':'disabled'}>Buat yang belum/usang…</button></div>
+    <div class="muted sm">Tampil di tab Ringkasan tiap skill. Satu panggilan AI berbayar per skill.</div></div>
   <h2 class="mt">AI agent</h2>
   <div class="grid">${o.agents.map(a=>`<div class="card"><b>${esc(a.id)}</b> ${a.exists?'':'<span class="badge b-warn">folder belum ada</span>'}
     <div class="muted sm">${esc(a.dir)}</div><div class="mt sm">${a.count} skill terpasang; <b>${a.ours}</b> dari repo ini</div></div>`).join('')}</div>
   <h2 class="mt">Domain</h2><div class="chips">${Object.entries(o.domains).sort().map(([d,n])=>`<span class="badge b-blue">${esc(d)} ${n}</span>`).join('')}</div>`;
   $('#d-pre').onclick = () => {S.page='verify';render();runPreflight()};
+  $('#d-sum').onclick = () => guard(async()=>{const j=await api('/api/summary',{all:true,dry_run:true});
+    watchJob(j.job,'Rencana ringkasan massal (dry-run)',jb=>{ if(jb.rc===0){ const b=document.createElement('button');b.className='pri';b.textContent='Jalankan sungguhan';
+      b.onclick=()=>guard(async()=>{const r=await api('/api/summary',{all:true});watchJob(r.job,'Membuat ringkasan sederhana',()=>refresh())});$('#m-no').before(b)}})});
   $('#d-build').onclick = () => guard(async()=>{const j=await api('/api/job',{kind:'build'});watchJob(j.job,'Bangun katalog',()=>refresh())});
   $('#d-sync').onclick = () => guard(async()=>{const j=await api('/api/job',{kind:'sync',dry_run:true});
     watchJob(j.job,'Sync: rencana (dry-run)',jb=>{ if(jb.rc===0){ const b=document.createElement('button');b.className='pri';b.textContent='Jalankan sync sungguhan';
@@ -139,7 +147,7 @@ function dashboard(m){
 
 // ---------- Library ----------
 function badgeStatus(s){return `<span class="badge ${s==='active'?'b-ok':s==='vendor'?'b-blue':s==='error'?'b-bad':'b-warn'}">${esc(s)}</span>`}
-function evalBadge(e){const v=e.evals||{};return !v.cases?'<span class="badge">tanpa test</span>':(v.passed!=null&&v.passed===v.total?`<span class="badge b-ok">eval ${v.passed}/${v.total}</span>`:v.passed!=null?`<span class="badge b-warn">eval ${v.passed}/${v.total}</span>`:`<span class="badge">${v.cases} case</span>`)}
+function evalBadge(e){const v=e.evals||{};return !v.cases?'<span class="badge">tanpa test</span>':(v.passed!=null&&v.passed===v.total?`<span class="badge b-ok">eval ${v.passed}/${v.total}</span>`:v.passed!=null?`<span class="badge b-warn">eval ${v.passed}/${v.total}</span>`:`<span class="badge ${v.status==='gagal'?'b-bad':''}" title="angka kriteria belum terbaca">${v.cases} case${v.status?' · '+v.status:''}</span>`)}
 function agentChips(name){
   return `<div class="chips">${S.agents.map(g=>{const on=!!g.skills[name];const foreign=on&&!g.skills[name].ours;
    return `<span class="chip ${on?'on':''}" data-tg="${esc(name)}" data-ag="${esc(g.id)}" title="${esc(g.dir)}${foreign?' (bukan dari repo ini)':''}">${esc(g.agents.join('+'))}${on?(foreign?' ·lain':' ✓'):''}</span>`}).join('')}</div>`;
@@ -154,7 +162,7 @@ function library(m){
   const f = S.skills.filter(e => (!S.domain||e.domain===S.domain)&&(!S.status||e.status===S.status)&&(!S.source||e.source===S.source)&&
      (!S.q||(e.name+' '+e.description+' '+(e.tags||[]).join(' ')).toLowerCase().includes(S.q.toLowerCase())));
   const doms=[...new Set(S.skills.map(e=>e.domain))].sort(), sts=[...new Set(S.skills.map(e=>e.status))].sort();
-  m.innerHTML = `<div class="row"><h1 class="grow">Library <span class="muted sm">${f.length}/${S.skills.length}</span></h1><button id="l-new">Skill baru lewat AI…</button></div>
+  m.innerHTML = `<div class="row"><h1 class="grow">Library <span class="muted sm">${f.length}/${S.skills.length}</span></h1><button id="l-new" class="pri">Skill baru…</button></div>
   <div class="row"><input id="l-q" placeholder="Cari nama, deskripsi, tag…" value="${esc(S.q)}" style="max-width:340px">
    <select id="l-d" style="width:auto"><option value="">Semua domain</option>${doms.map(d=>`<option ${d===S.domain?'selected':''}>${esc(d)}</option>`).join('')}</select>
    <select id="l-s" style="width:auto"><option value="">Semua status</option>${sts.map(d=>`<option ${d===S.status?'selected':''}>${esc(d)}</option>`).join('')}</select>
@@ -165,15 +173,21 @@ function library(m){
   const kb = e => {S.q=$('#l-q').value;S.domain=$('#l-d').value;S.status=$('#l-s').value;S.source=$('#l-src').value;const pos=$('#l-q').selectionStart;library(m);$('#l-q').focus();$('#l-q').setSelectionRange(pos,pos)};
   ['#l-q'].forEach(s=>$(s).oninput=kb); ['#l-d','#l-s','#l-src'].forEach(s=>$(s).onchange=kb);
   m.querySelectorAll('[data-open]').forEach(c=>c.onclick=()=>openDetail(c.dataset.open)); bindToggles(m);
-  $('#l-new').onclick = newSkillAI;
+  $('#l-new').onclick = newSkill;
 }
-function newSkillAI(){
-  modal(`<h2>Skill baru lewat AI</h2><p class="muted sm">AI membuat skill dari template repo, mengikuti konvensi dan Skill Creator. Berjalan di terminal AI CLI yang terpasang.</p>
-  <label>Nama (domain-subjek, huruf kecil)</label><input id="n-name" placeholder="mis. data-csv-cleaning"><label class="mt">Deskripsi / kebutuhan</label><textarea id="n-desc"></textarea>
-  <div class="row mt"><button class="pri" id="n-go">Buat perintah</button><button id="m-no">Batal</button></div>`);
+function newSkill(){
+  const doms=Object.keys(S.overview?.domains||{});
+  modal(`<h2>Skill baru</h2><p class="muted sm">Dibuat dari template repo (status <b>draft</b>) lalu divalidasi. Opsi AI menulis isi lengkap memakai AI CLI yang terpasang, mengikuti konvensi repo dan Skill Creator.</p>
+  <label>Nama: &lt;domain&gt;-&lt;subjek&gt;, huruf kecil</label><input id="n-name" placeholder="mis. data-csv-cleaning">
+  <div class="sm muted">Domain: ${esc(doms.join(', '))}</div>
+  <label class="mt">Deskripsi (apa yang dilakukan, kapan dipakai, kapan tidak)</label><textarea id="n-desc"></textarea>
+  <label class="ck mt"><input type="checkbox" id="n-ai" ${S.overview?.ai_cli?'':'disabled'}>Tulis isi lewat AI ${S.overview?.ai_cli?`(${esc(S.overview.ai_cli)})`:'<span class="muted sm">(AI CLI tidak ditemukan)</span>'}</label>
+  <div class="row mt"><button id="n-prev">Pratinjau (dry-run)</button><button class="pri" id="n-go">Buat skill</button><button id="m-no">Batal</button></div>`);
   $('#m-no').onclick=closeModal;
-  $('#n-go').onclick=()=>{const n=$('#n-name').value.trim(),d=$('#n-desc').value.trim();
-    info('Jalankan di terminal repo', `.\\skill.ps1 new ${n} --ai "${d.replace(/"/g,'\\"')}"\n\n(PowerShell. Di Linux/macOS: ./skill.sh new ${n} --ai "...")`)};
+  const body=()=>({name:$('#n-name').value.trim(),description:$('#n-desc').value.trim(),ai:$('#n-ai').checked});
+  $('#n-prev').onclick=()=>guard(async()=>{const r=await api('/api/skill/new',{...body(),dry_run:true});watchJob(r.job,'Pratinjau skill baru')});
+  $('#n-go').onclick=()=>guard(async()=>{const b=body();const r=await api('/api/skill/new',b);
+    watchJob(r.job,'Membuat '+b.name,async j=>{if(j.status==='done'){await load();renderNav();toast('Skill '+b.name+' dibuat (draft).');closeModal();openDetail(b.name)}})});
 }
 
 // ---------- Detail skill ----------
@@ -190,12 +204,39 @@ function renderDetail(m){
   ({ringkasan:tabRingkasan,edit:tabEdit,test:tabTest,temuan:tabTemuan,aksi:tabAksi})[S.tab]($('#tabbody'));
 }
 function kv(e,keys){return `<table>${keys.map(k=>e[k]?`<tr><th style="width:150px">${k}</th><td>${esc(Array.isArray(e[k])?e[k].join(', '):e[k])}</td></tr>`:'').join('')}</table>`}
+function miniMd(t){
+  const out=[];let list=false;const close=()=>{if(list){out.push('</ul>');list=false}};
+  const inl=x=>esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  for(const l of String(t||'').split('\n')){
+    if(/^##\s+/.test(l)){close();out.push(`<h3 class="mt">${inl(l.replace(/^##\s+/,''))}</h3>`)}
+    else if(/^\s*[-*]\s+/.test(l)){if(!list){out.push('<ul>');list=true}out.push(`<li>${inl(l.replace(/^\s*[-*]\s+/,''))}</li>`)}
+    else if(l.trim()===''){close()}
+    else{close();out.push(`<p>${inl(l)}</p>`)}
+  }
+  close();return out.join('')
+}
+function summaryBlock(d){
+  const sm=d.summary||{};
+  const badge=!sm.exists?'<span class="badge b-warn">belum dibuat</span>':sm.stale?'<span class="badge b-warn">usang: isi skill berubah</span>':'<span class="badge b-ok">terbaru</span>';
+  return `<div class="card"><div class="row"><b class="grow">Penjelasan sederhana</b>${badge}
+    <button id="s-gen" class="${sm.exists&&!sm.stale?'':'pri'}">${sm.exists?'Perbarui dengan AI…':'Buat dengan AI…'}</button></div>
+    ${sm.exists?`<div class="muted sm">dibuat ${esc(sm.date)}${sm.model?' · '+esc(sm.model):''}</div>${miniMd(sm.body)}`
+      :'<p class="muted">Belum ada penjelasan non-teknis untuk skill ini. AI akan membaca isi skill lalu menulis: untuk apa, dipakai di mana, siapa pemakainya, contoh kasus, dan hasilnya, dengan bahasa sehari-hari.</p>'}</div>`;
+}
+function bindSummary(d){
+  const run=dry=>api('/api/summary',{name:d.name,dry_run:dry});
+  $('#s-gen').onclick=()=>guard(async()=>{const j=await run(true);
+    watchJob(j.job,'Rencana ringkasan (dry-run)',jb=>{if(jb.rc===0){const x=document.createElement('button');x.className='pri';x.textContent='Buat sekarang (1 panggilan AI berbayar)';
+      x.onclick=()=>guard(async()=>{const r=await run(false);watchJob(r.job,'AI menulis ringkasan '+d.name,()=>openDetail(d.name))});$('#m-no').before(x)}})});
+}
 function tabRingkasan(b){
   const d=S.detail,e=d.entry||{};
-  b.innerHTML=`<p>${esc(e.description)}</p>${kv(e,['domain','type','phase','roles','tags','inputs','outputs','requires','next','dependencies','limitations','example'])}
+  b.innerHTML=`${summaryBlock(d)}
+  <h3 class="mt">Deskripsi teknis</h3><p>${esc(e.description)}</p>${kv(e,['domain','type','phase','roles','tags','inputs','outputs','requires','next','dependencies','limitations','example'])}
   ${d.vendor?`<h3 class="mt">Vendor</h3>${kv(d.vendor_meta,['source','license','ref','commit','imported'])}`:''}
   <h3 class="mt">Dirujuk oleh</h3>${d.dependents.length?`<ul>${d.dependents.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="muted">Tidak ada.</p>'}
   <h3 class="mt">File</h3><pre>${esc(d.files.join('\n'))}</pre>`;
+  bindSummary(d);
 }
 function tabEdit(b){
   const d=S.detail;
@@ -215,8 +256,8 @@ function tabEdit(b){
 async function refresh0(){await load()}
 function tabTest(b){
   const d=S.detail,ev=d.evals,last=ev.last_run||{};
-  b.innerHTML=`<div class="row"><button class="pri" id="t-sug">Saran skenario dari AI</button><button id="t-run">Jalankan eval…</button>
-   <span class="muted sm">${last.date?`Terakhir ${esc(last.date)}: ${esc(last.passed)}/${esc(last.total)} kriteria lulus`:'Belum pernah dijalankan'}</span></div>
+  b.innerHTML=`<div class="row"><button class="pri" id="t-sug">Saran skenario dari AI</button><button id="t-run">Eval cepat…</button><button id="t-full">Eval lengkap…</button>
+   <span class="muted sm">${last.date?(last.passed!=null?`Terakhir ${esc(last.date)}: ${esc(last.passed)}/${esc(last.total)} ${last.unit==='case'?'case':'kriteria'} lulus${last.mode?' (eval '+esc(last.mode)+')':''}${last.status&&last.status.includes('tidak teruji')?'; '+esc(last.status):''}`:`Terakhir ${esc(last.date)}: ${esc(last.status||'dijalankan')}${last.model?' ('+esc(last.model)+')':''}; angka kriteria belum terbaca, lihat evals/results/`):'Belum pernah dijalankan'}</span></div>
    <div id="t-sugbox"></div>
    <h3 class="mt">Test case (${ev.cases.length})</h3>${ev.cases.map(c=>`<div class="card mt"><b>${esc(c.name)}</b>
      <pre>${esc(c.prompt.replace(/^---[\s\S]*?---\n/,'').trim())}</pre><div class="sm muted">Grader:</div>
@@ -224,9 +265,10 @@ function tabTest(b){
   $('#t-sug').onclick=()=>guard(async()=>{const j=await api('/api/test/suggest',{name:d.name});
     watchJob(j.job,'AI menyusun skenario uji',jb=>{const sc=jb.result&&jb.result.scenarios;if(!sc){$('#j-log').textContent+='\nTidak ada skenario terbaca. Cek AI CLI sudah login.';return}
       closeModal();showScenarios(sc)})});
-  $('#t-run').onclick=()=>guard(async()=>{const j=await api('/api/test/run',{name:d.name,dry_run:true});
-    watchJob(j.job,'Rencana eval (dry-run)',jb=>{if(jb.rc===0){const x=document.createElement('button');x.className='pri';x.textContent='Jalankan eval (memakai kuota model)';
-      x.onclick=()=>guard(async()=>{const r=await api('/api/test/run',{name:d.name});watchJob(r.job,'Eval '+d.name,async()=>{await openDetail(d.name);S.tab='test';render()})});$('#m-no').before(x)}})});
+  const runEval=full=>guard(async()=>{const j=await api('/api/test/run',{name:d.name,dry_run:true,full});
+    watchJob(j.job,'Rencana eval '+(full?'lengkap':'cepat')+' (dry-run)',jb=>{if(jb.rc===0){const x=document.createElement('button');x.className='pri';x.textContent='Jalankan eval (memakai kuota model)';
+      x.onclick=()=>guard(async()=>{const r=await api('/api/test/run',{name:d.name,full});watchJob(r.job,'Eval '+d.name,async()=>{await openDetail(d.name);S.tab='test';render()})});$('#m-no').before(x)}})});
+  $('#t-run').onclick=()=>runEval(false);$('#t-full').onclick=()=>runEval(true);
 }
 function showScenarios(sc){
   S.scn=sc;
@@ -286,6 +328,59 @@ function applyPreset(id){
   $('#pa-prev').onclick=()=>guard(async()=>{const body={preset:id,agents:[...document.querySelectorAll('.pa:checked')].map(c=>c.value),mode:document.querySelector('[name=pm]:checked').value,include_optional:!!($('#pa-opt')&&$('#pa-opt').checked)};
     const r=await api('/api/preset/apply',{...body,dry_run:true});
     plan('Rencana penerapan',r.output,async()=>{const x=await api('/api/preset/apply',body);closeModal();info('Selesai',x.output);S.agents=await api('/api/agents');render()},'Terapkan')});
+}
+
+// ---------- Paket & Role ----------
+const refBadges = (refs, cls='') => refs.map(r=>`<span class="badge ${r.ok?'b-ok':'b-warn'} ${cls}" title="${r.ok?'tersedia':'belum ada (rencana)'}">${esc(r.name)}</span>`).join(' ');
+async function packages(m){
+  const d=await api('/api/defs'); S.defs=d;
+  const stBadge=s=>`<span class="badge ${s==='active'?'b-ok':s==='deprecated'?'b-bad':'b-warn'}">${esc(s||'-')}</span>`;
+  m.innerHTML=`<div class="row"><h1 class="grow">Paket & Role</h1><button id="pk-new">Paket baru…</button><button id="rl-new">Role baru…</button></div>
+  <p class="muted">Paket = resep kerja (tahap, agen, output, gate) yang dijalankan Lead Agent. Role = profil agen (skill + tools + serah terima). Skill <span class="badge b-ok">hijau</span> tersedia, <span class="badge b-warn">oranye</span> masih rencana.</p>
+  ${(d.errors.length||d.warnings.length)?`<div class="card mt"><h3>Validasi</h3>${d.errors.map(e=>`<div class="sm"><span class="badge b-bad">error</span> ${esc(e)}</div>`).join('')}${d.warnings.map(e=>`<div class="sm"><span class="badge b-warn">warning</span> ${esc(e)}</div>`).join('')}</div>`:''}
+  <h2 class="mt">Paket kerja <span class="muted sm">${d.packages.length}</span></h2>
+  <div class="col">${d.packages.map(p=>`<div class="card">
+    <div class="row"><b class="grow">${esc(p.name)} <span class="muted sm">${esc(p.id)} · v${esc(p.version)}</span></b>${stBadge(p.status)}
+     <span class="badge ${p.ready===p.total?'b-ok':'b-warn'}">siap ${p.ready}/${p.total} skill</span></div>
+    <div class="sm mt">${esc(p.goal)}</div>${p.when_to_use?`<div class="sm muted">Kapan dipakai: ${esc(p.when_to_use)}</div>`:''}
+    ${p.notes.map(n=>`<div class="sm mt"><span class="badge b-warn">perhatian</span> ${esc(n)}</div>`).join('')}
+    <details class="mt"><summary class="sm"><b>${p.stages.length} tahap</b> · lead: ${esc(p.lead.role)}</summary>
+     <table class="mt"><tr><th>Tahap</th><th>Agen</th><th>Skill</th><th>Output</th><th>Gate manusia</th></tr>
+      <tr><td>Lead</td><td>${esc(p.lead.role)}</td><td>${refBadges(p.lead.skills)}</td><td class="muted">orkestrasi</td><td>-</td></tr>
+      ${p.stages.map(st=>`<tr><td><b>${esc(st.id)}</b> ${esc(st.name)}</td><td>${st.agent_ok?esc(st.agent):`<span class="badge b-warn" title="belum ada di roles/">${esc(st.agent)}</span>`}</td>
+       <td>${refBadges(st.skills)}</td><td class="sm">${esc(st.output)}</td><td>${st.gate?`<span class="badge b-blue">${esc(st.gate)}</span>`:'-'}</td></tr>`).join('')}</table>
+     <div class="grid mt sm"><div><b>Input</b><ul>${p.inputs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><b>Output</b><ul>${p.outputs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+      ${p.metrics.length?`<div><b>Metrik</b><ul>${p.metrics.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${p.risks.length?`<div><b>Risiko</b><ul>${p.risks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}</div></details>
+    <div class="row mt"><button class="sm" data-ed="package:${esc(p.id)}">Edit YAML…</button><button class="sm" data-pre="package:${esc(p.id)}">Pasang skill paket ke AI agent…</button></div></div>`).join('')||'<p class="muted">Belum ada paket.</p>'}</div>
+  <h2 class="mt">Role (agen) <span class="muted sm">${d.roles.length}</span></h2>
+  <div style="overflow:auto"><table><tr><th>Role</th><th>Skill wajib</th><th>Skill opsional</th><th>Tools</th><th>Serah terima</th><th>Dipakai di paket</th><th></th></tr>
+  ${d.roles.map(r=>`<tr><td><b>${esc(r.id)}</b><div class="muted sm">${esc(r.description)}</div>${Object.keys(r.select).length?`<div class="sm muted">+ otomatis: ${esc(Object.entries(r.select).map(([k,v])=>k+'='+v.join('/')).join('; '))}</div>`:''}</td>
+   <td>${refBadges(r.required)||'-'}</td><td>${refBadges(r.optional)||'-'}</td><td class="sm">${esc(r.tools.join(', ')||'-')}</td><td class="sm">${esc(r.handoff_to.join(', ')||'-')}</td>
+   <td class="sm">${esc(r.used_by.join(', ')||'-')}</td><td><button class="sm" data-ed="role:${esc(r.id)}">Edit…</button></td></tr>`).join('')}</table></div>`;
+  m.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.ed.split(':');editDef(k,id,false)});
+  m.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>applyPreset(b.dataset.pre));
+  $('#pk-new').onclick=()=>newDef('package'); $('#rl-new').onclick=()=>newDef('role');
+}
+function newDef(kind){
+  modal(`<h2>${kind==='package'?'Paket':'Role'} baru</h2><label>ID (kebab-case, jadi nama file ${kind==='package'?'packages':'roles'}/&lt;id&gt;.yaml)</label><input id="d-id">
+  <div class="row mt"><button class="pri" id="d-go">Lanjut ke editor</button><button id="m-no">Batal</button></div>`);
+  $('#m-no').onclick=closeModal;
+  $('#d-go').onclick=()=>guard(async()=>{const id=$('#d-id').value.trim();const t=await api(`/api/def/template?kind=${kind}&id=${encodeURIComponent(id)}`);defEditor(kind,id,t.content,true)});
+}
+async function editDef(kind,id){await guard(async()=>{const r=await api(`/api/def?kind=${kind}&id=${encodeURIComponent(id)}`);defEditor(kind,id,r.content,false)})}
+function defEditor(kind,id,content,create){
+  const file=(kind==='package'?'packages/':'roles/')+id+'.yaml';
+  modal(`<h2>${create?'Buat':'Edit'} ${esc(file)}</h2><p class="muted sm">Divalidasi dengan skema (<code>schemas/${kind}.schema.json</code>) dan aturan repo sebelum disimpan. Skill yang belum ada boleh dirujuk: otomatis masuk daftar Skill Direncanakan.${kind==='package'?' Status <b>active</b> hanya bila semua skill tersedia.':''}</p>
+  <textarea class="mono" id="d-txt" spellcheck="false" style="min-height:360px">${esc(content)}</textarea>
+  <div class="row mt"><button class="pri" id="d-prev">Validasi & pratinjau</button><button id="m-no">Batal</button></div>`);
+  $('#m-no').onclick=closeModal;
+  $('#d-prev').onclick=()=>guard(async()=>{const body={kind,id,create,content:$('#d-txt').value};
+    const r=await api('/api/def/save',{...body,dry_run:true});
+    if(!r.ok){const txt=$('#d-txt').value;info('Belum bisa disimpan',r.errors.join('\n')+(r.diff?'\n\n'+r.diff:''));$('#m-no').onclick=()=>defEditor(kind,id,txt,create);$('#m-no').textContent='Kembali ke editor';return}
+    const txt=body.content;
+    plan('Simpan '+file+'?',(r.warnings.length?'Peringatan:\n- '+r.warnings.join('\n- ')+'\n\n':'')+r.diff,async()=>{const x=await api('/api/def/save',body);
+      if(!x.ok){info('Gagal',x.errors.join('\n'));return}closeModal();toast(file+' disimpan; katalog diperbarui.');S.presets=await api('/api/presets');render()},'Simpan');
+    $('#m-no').onclick=()=>defEditor(kind,id,txt,create);});
 }
 
 // ---------- Install & Backup ----------

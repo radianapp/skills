@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: tombol-ai-di-ui-lokal
+expected_outcome: |
+  The agent writes ai_summary.py that calls the CLI as a subprocess with an argument list (no shell string),
+  resolves the executable path for Windows, gives the read-only task only read tools, runs it with a timeout without
+  blocking the web request, takes the model from configuration instead of hard-coding it, and handles missing CLI,
+  login problems and timeouts with actionable messages.

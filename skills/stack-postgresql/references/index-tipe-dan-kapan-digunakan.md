@@ -1,169 +1,168 @@
-# PostgreSQL: Index — Tipe dan Kapan Digunakan
+# Index dan Query Optimization
 
-## 2. Index — Tipe dan Kapan Digunakan
+## Daftar Isi
 
-### Tabel Keputusan
+1. Tipe index dan kapan dipakai
+2. Kapan tidak membuat index
+3. Contoh index
+4. Jebakan index
+5. Maintenance index
+6. EXPLAIN
+7. Anti-pattern query
+8. Composite index: urutan kolom
 
-| Tipe Index | Use Case | Contoh |
+## 1. Tipe Index dan Kapan Dipakai
+
+| Tipe | Use case | Contoh |
 |---|---|---|
-| **B-Tree** (default) | Equality (`=`), range (`<`, `>`, `BETWEEN`), `ORDER BY` | Kolom umum: FK, tanggal, status |
-| **GIN** | Array, JSONB, full-text search | `tags`, `metadata` JSONB, pencarian teks |
-| **GiST** | Data spasial, range types, geometris | Lokasi geografis, range tanggal overlap |
-| **BRIN** | Tabel besar dengan data terurut natural | Log/time-series dengan miliaran baris |
-| **Hash** | Equality murni, tidak butuh range | Jarang dipakai; B-Tree biasanya cukup |
-| **SP-GiST** | Data hierarkis/partisi non-overlapping | IP range, struktur tree |
+| **B-Tree** (default) | `=`, `<`, `>`, `BETWEEN`, `IS NULL`, `ORDER BY`, prefix `LIKE` | FK, tanggal, status |
+| **GIN** | Array, JSONB, full-text, trigram | `tags`, `metadata`, `LIKE '%kata%'` |
+| **GiST** | Spasial, range types, exclusion constraint | Lokasi, rentang tanggal overlap |
+| **BRIN** | Tabel sangat besar yang terurut natural di disk | Log/time-series append-only |
+| **Hash** | Equality murni | Jarang dipakai; B-Tree biasanya cukup |
+| **SP-GiST** | Data hierarkis/non-overlapping | Rentang IP, struktur tree |
 
-B-Tree mendukung berbagai operasi (=, <, >, BETWEEN, IS NULL) dan merupakan tipe index default PostgreSQL. GIN ideal untuk kolom yang berisi banyak nilai seperti array, JSONB, dan hstore — setiap elemen diindeks secara individual.
+## 2. Kapan Tidak Membuat Index
 
-### Kapan TIDAK Membuat Index
+- Kolom low cardinality (boolean, gender): index biasa jarang dipakai planner. Bila yang
+  dicari adalah *minoritas* baris (mis. `is_active = false` yang jarang), pakai **partial index**.
+- Tabel sangat kecil: sequential scan lebih cepat.
+- Tabel write-heavy ekstrem: tiap index menambah biaya tulis.
+- Sudah ada index lain yang mencakup kolom yang sama (leading column sama).
 
-Hindari index pada kolom low cardinality seperti gender atau boolean — random I/O dari index tetap akan mengunjungi sebagian besar halaman dan lebih lambat dibanding sequential scan. Tambahan kondisi lain untuk tidak mengindeks:
-
-- Tabel sangat kecil (full scan lebih cepat dari index lookup)
-- Tabel dengan write-heavy workload ekstrem (setiap index menambah overhead INSERT/UPDATE/DELETE)
-- Sudah ada index overlapping yang mencakup kolom yang sama
+## 3. Contoh Index
 
 ```sql
--- ✅ Index dasar: equality & range query
-CREATE INDEX idx_orders_user_status ON orders(user_id, status);
--- Mendukung: WHERE user_id = 123
--- Mendukung: WHERE user_id = 123 AND status = 'pending'
--- TIDAK mendukung: WHERE status = 'pending' (leading column harus user_id)
+-- Composite: mendukung WHERE user_id = ? dan WHERE user_id = ? AND status = ?
+-- TIDAK efisien untuk WHERE status = ? saja (leading column harus ada di filter)
+CREATE INDEX idx_orders_user_status ON orders (user_id, status);
 
--- ✅ Partial index — hanya index baris yang relevan
-CREATE INDEX idx_active_users ON users(email) WHERE is_active = true;
+-- Partial index: hanya baris yang relevan, jauh lebih kecil
+CREATE INDEX idx_active_users_email ON users (email) WHERE is_active;
 
--- ✅ Expression index — untuk case-insensitive search
-CREATE INDEX idx_lower_email ON users(LOWER(email));
+-- Expression index: query harus memakai ekspresi yang persis sama
+CREATE INDEX idx_users_lower_email ON users (LOWER(email));
+-- SELECT ... WHERE LOWER(email) = LOWER($1)
 
--- ✅ GIN untuk full-text search / JSONB
-CREATE INDEX idx_articles_tags ON articles USING GIN(tags);
-CREATE INDEX idx_metadata ON items USING GIN(metadata jsonb_path_ops);
+-- Covering index (INCLUDE): memungkinkan index-only scan
+CREATE INDEX idx_orders_user_created_inc ON orders (user_id, created_at DESC) INCLUDE (status, total);
 
--- ✅ GIN trigram untuk LIKE '%keyword%' search
+-- GIN untuk array/JSONB
+CREATE INDEX idx_articles_tags ON articles USING GIN (tags);
+CREATE INDEX idx_items_metadata ON items USING GIN (metadata jsonb_path_ops);  -- hanya operator @>, @?, @@
+
+-- GIN trigram untuk LIKE '%kata%' / ILIKE
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
-CREATE INDEX idx_articles_title_trgm ON articles USING GIN(title gin_trgm_ops);
+CREATE INDEX idx_articles_title_trgm ON articles USING GIN (title gin_trgm_ops);
 
--- ✅ BRIN untuk tabel log besar dengan urutan natural
-CREATE INDEX idx_logs_created_at ON logs USING BRIN(created_at);
+-- BRIN untuk log besar yang diinsert berurutan waktu
+CREATE INDEX idx_logs_created_brin ON logs USING BRIN (created_at);
 ```
 
-### Jebakan Index yang Sering Terlewat
+## 4. Jebakan Index
 
 ```sql
--- ⚠️ Collation bisa membuat index TIDAK terpakai untuk LIKE 'prefix%'
--- Jika kolom menggunakan locale-aware collation (en_US.UTF-8),
--- range comparison (>=, <, LIKE prefix%) bisa diabaikan planner.
--- Solusi: gunakan collation "C" untuk kolom yang sering di-range-query.
-CREATE INDEX idx_path ON files(path COLLATE "C");
+-- Prefix LIKE ('abc%') di kolom dengan collation locale-aware (mis. en_US.UTF-8)
+-- tidak bisa memakai B-Tree biasa. Pilih salah satu:
+CREATE INDEX idx_files_path_pattern ON files (path text_pattern_ops);  -- khusus LIKE 'prefix%'
+CREATE INDEX idx_files_path_c ON files (path COLLATE "C");              -- juga untuk range (>=, <)
 ```
 
-PostgreSQL tidak bisa menggunakan B-tree index secara aman untuk kondisi range (>=, <, atau LIKE 'prefix%') kecuali bisa menjamin perbandingan string konsisten dengan urutan index.
+Index juga tidak terpakai bila kolomnya dibungkus fungsi atau di-cast implisit
+(`WHERE created_at::date = '2026-06-15'`). Tulis sebagai rentang:
+`created_at >= '2026-06-15' AND created_at < '2026-06-16'`.
+
+## 5. Maintenance Index
 
 ```sql
--- ✅ Partial index untuk kondisi spesifik yang sering muncul
-CREATE INDEX idx_files_zero_size ON files(size) WHERE size = 0 AND file_hash IS NULL;
-```
+-- Kandidat index yang bisa dihapus (cek juga bahwa statistik sudah cukup lama terkumpul,
+-- dan abaikan index yang menjaga constraint UNIQUE/PK)
+SELECT s.schemaname, s.relname AS tabel, s.indexrelname AS index,
+       pg_size_pretty(pg_relation_size(s.indexrelid)) AS ukuran, s.idx_scan
+FROM pg_stat_user_indexes s
+JOIN pg_index i ON i.indexrelid = s.indexrelid
+WHERE s.idx_scan = 0 AND NOT i.indisunique
+ORDER BY pg_relation_size(s.indexrelid) DESC;
 
-### Maintenance Index
+-- Ukuran index terbesar
+SELECT indexname, pg_size_pretty(pg_relation_size(indexname::regclass)) AS ukuran
+FROM pg_indexes WHERE schemaname = 'public'
+ORDER BY pg_relation_size(indexname::regclass) DESC LIMIT 20;
 
-```sql
--- Cek index yang tidak terpakai (kandidat untuk dihapus)
-SELECT schemaname, tablename, indexname, idx_scan
-FROM pg_stat_user_indexes
-WHERE idx_scan = 0
-ORDER BY pg_relation_size(indexrelid) DESC;
-
--- Cek ukuran index
-SELECT indexname, pg_size_pretty(pg_relation_size(indexname::regclass))
-FROM pg_indexes
-WHERE schemaname = 'public'
-ORDER BY pg_relation_size(indexname::regclass) DESC;
-
--- Reindex jika fragmentasi tinggi (lakukan saat low-traffic / CONCURRENTLY)
+-- Bangun ulang index yang membengkak, tanpa mengunci tulis
 REINDEX INDEX CONCURRENTLY idx_orders_user_status;
 ```
 
-> Seiring waktu, akibat insert, update, dan delete, index bisa terfragmentasi dan menjadi kurang efisien — maintenance rutin membantu menjaga index tetap dalam kondisi baik.
-
----
-
-## 3. Query Optimization
-
-### EXPLAIN ANALYZE — Wajib Sebelum Optimasi
+## 6. EXPLAIN
 
 ```sql
--- Plain EXPLAIN — tidak eksekusi, hanya tampilkan plan
-EXPLAIN SELECT * FROM orders WHERE order_date BETWEEN '2026-01-01' AND '2026-03-31';
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT id, status, total FROM orders
+WHERE user_id = 123 AND created_at >= '2026-01-01';
 
--- EXPLAIN ANALYZE — eksekusi nyata + timing aktual
-EXPLAIN ANALYZE SELECT * FROM orders WHERE order_date BETWEEN '2026-01-01' AND '2026-03-31';
+-- Untuk DML: ANALYZE benar-benar mengeksekusi, jadi bungkus transaksi lalu batalkan
+BEGIN;
+EXPLAIN (ANALYZE, BUFFERS) UPDATE orders SET status = 'processed' WHERE status = 'pending';
+ROLLBACK;
 ```
 
-> ⚠️ EXPLAIN ANALYZE akan benar-benar mengeksekusi query — jika query berupa INSERT/UPDATE/DELETE, ini akan benar-benar mengubah data. Selalu double-check query dan jalankan hanya di environment yang aman. Lakukan pengecekan query plan pada tabel yang sudah terisi data realistis — pada tabel kecil/kosong, planner PostgreSQL bisa memilih strategi berbeda yang tidak merepresentasikan perilaku production.
+Yang dibaca dari output:
 
-### Membaca Output: Seq Scan vs Index Scan
+| Tanda | Artinya | Tindakan |
+|---|---|---|
+| `Seq Scan` + `Rows Removed by Filter` besar | Banyak baris dibaca lalu dibuang | Index yang cocok dengan filter |
+| `rows=` (estimasi) jauh beda dari `actual rows=` | Statistik usang atau korelasi kolom | `ANALYZE`; pertimbangkan `CREATE STATISTICS` |
+| `Sort Method: external merge Disk` | Sort tumpah ke disk | Index sesuai `ORDER BY`, atau naikkan `work_mem` untuk sesi itu |
+| `loops=` besar pada Nested Loop | Pola N+1 di level SQL | Periksa join dan index sisi dalam |
+| `Buffers: shared read` besar | Banyak baca dari disk, cache dingin | Jalankan dua kali; bandingkan yang kedua |
+| `Index Scan` tetapi `Heap Fetches` tinggi | Visibility map belum bersih | `VACUUM`; pertimbangkan `INCLUDE` |
+
+Contoh bentuk output (ilustrasi, angka bukan hasil ukur):
 
 ```
--- ❌ Tanpa index: Seq Scan, cost tinggi
-Seq Scan on orders (cost=0.00..15629.12 rows=230412 width=422)
-  Filter: ((order_date >= '2026-01-01') AND (order_date <= '2026-03-31'))
-  Rows Removed by Filter: 5000
-Execution Time: 13.024 ms
-
--- ✅ Dengan index: Index Scan, cost rendah
-Index Scan using idx_order_date on orders (cost=0.14..8.16 rows=1000 width=422)
-  Index Cond: ((order_date >= '2026-01-01') AND (order_date <= '2026-03-31'))
-Execution Time: 0.012 ms
+Seq Scan on orders  (cost=0.00..15629.12 rows=1000 width=24) (actual time=0.02..61.4 rows=980 loops=1)
+  Filter: (user_id = 123)
+  Rows Removed by Filter: 229432
+Execution Time: 62.1 ms
 ```
 
-Query yang melakukan sequential scan pada seluruh tabel memiliki estimasi cost tinggi; setelah index ditambahkan, query melakukan index scan dengan cost yang jauh lebih rendah.
+Lakukan pengecekan di tabel berisi data realistis. Pada tabel kecil atau kosong planner
+bisa memilih strategi yang tidak mewakili production.
 
-### Anti-Pattern Query yang Wajib Dihindari
+## 7. Anti-Pattern Query
 
 ```sql
--- ❌ SELECT * — selalu sebutkan kolom yang dibutuhkan
-SELECT * FROM orders WHERE user_id = 123;
--- ✅
+-- SELECT * : sebutkan kolom yang dibutuhkan (mengurangi I/O, memungkinkan index-only scan)
 SELECT id, status, total, created_at FROM orders WHERE user_id = 123;
 
--- ❌ OFFSET pagination — makin dalam page, makin lambat
-SELECT * FROM orders ORDER BY created_at DESC LIMIT 20 OFFSET 10000;
--- ✅ Keyset/cursor pagination — performa konsisten di semua halaman
-SELECT * FROM orders
-WHERE created_at < '2026-06-15 10:30:00'
-ORDER BY created_at DESC LIMIT 20;
-
--- ✅ Dengan tiebreaker untuk urutan unik
-SELECT * FROM orders
-WHERE (created_at, id) < ('2026-06-15 10:30:00', 12345)
-ORDER BY created_at DESC, id DESC LIMIT 20;
-
--- ❌ Subquery berlebihan di WHERE
-SELECT * FROM orders WHERE customer_id IN (SELECT id FROM customers WHERE city = 'Jakarta');
--- ✅ JOIN lebih efisien untuk kasus ini
-SELECT o.* FROM orders o
-JOIN customers c ON o.customer_id = c.id
-WHERE c.city = 'Jakarta';
+-- OFFSET dalam: baris sebelumnya tetap dibaca lalu dibuang
+--   SELECT ... ORDER BY created_at DESC LIMIT 20 OFFSET 10000;
+-- Keyset: performa konstan di semua halaman. Pakai tiebreaker agar urutan unik
+SELECT id, status, created_at FROM orders
+WHERE (created_at, id) < ('2026-06-15 10:30:00+00', 12345)
+ORDER BY created_at DESC, id DESC
+LIMIT 20;
+-- Index pendukung (arah urutan sama dengan ORDER BY):
+CREATE INDEX idx_orders_created_id_desc ON orders (created_at DESC, id DESC);
 ```
 
-OFFSET scan harus membaca dan membuang baris sebelumnya — makin besar OFFSET, makin lambat. Keyset pagination menggunakan cursor memberikan performa konsisten terlepas dari halaman berapa. Hindari subquery yang tidak perlu — gunakan JOIN atau CTE ketika memungkinkan untuk menyederhanakan dan mengoptimalkan query.
-
-### Composite Index — Urutan Kolom Penting
+Subquery `IN (SELECT ...)` tidak otomatis lebih lambat dari JOIN: planner PostgreSQL
+mengubahnya menjadi semi-join, dan hasil `JOIN` bisa menduplikasi baris. Pakai
+`EXISTS`/`IN` bila hanya perlu menyaring, `JOIN` bila butuh kolom tabel lain, lalu ukur.
 
 ```sql
--- ✅ Kolom paling selektif/sering difilter sendiri → taruh duluan
-CREATE INDEX idx_orders_user_status ON orders(user_id, status);
-
--- Mendukung query ini:
-SELECT * FROM orders WHERE user_id = 123;
-SELECT * FROM orders WHERE user_id = 123 AND status = 'pending';
-
--- TIDAK mendukung query ini (leading column tidak ada di WHERE):
-SELECT * FROM orders WHERE status = 'pending';  -- ❌ index tidak terpakai optimal
+SELECT o.id, o.total FROM orders o
+WHERE EXISTS (SELECT 1 FROM customers c WHERE c.id = o.customer_id AND c.city = 'Jakarta');
 ```
 
-Untuk index komposit, urutan kolom penting — letakkan kolom paling selektif di awal.
+## 8. Composite Index: Urutan Kolom
 
----
+Aturan praktis: kolom dengan filter **equality** dulu, kolom **range** atau `ORDER BY`
+terakhir. Leading column harus muncul di `WHERE`, kalau tidak index hampir tidak membantu.
+Untuk dua kolom equality, taruh yang lebih sering dipakai sendirian di depan; "paling
+selektif di depan" bukan aturan tetap dan harus dibuktikan dengan `EXPLAIN`.
 
+```sql
+-- WHERE user_id = ? AND status = ? AND created_at >= ?
+CREATE INDEX idx_orders_user_status_created ON orders (user_id, status, created_at);
+```

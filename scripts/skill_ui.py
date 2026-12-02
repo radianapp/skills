@@ -4,7 +4,7 @@
   skill ui                    buka di browser (http://127.0.0.1:8765)
   skill ui --port 9000 --no-browser
 
-Fitur: Library + detail, verifikasi/preflight, toggle skill per AI agent, preset (role/paket),
+Fitur: Library + detail, skill baru (template/AI), paket & role (lihat kesiapan, edit tervalidasi), verifikasi/preflight, toggle skill per AI agent, preset (role/paket),
 install dari Git/lokal (vendor), edit/arsip/hapus skill, skenario uji yang disarankan AI, laporan.
 
 Keamanan: hanya mendengarkan 127.0.0.1; setiap aksi yang mengubah data butuh token sesi dan
@@ -42,6 +42,7 @@ sys.path.insert(0, str(SCRIPTS))
 
 import install_skills as ins  # noqa: E402
 import skill_cli as sc  # noqa: E402
+import skill_summary as ss  # noqa: E402
 import skills_catalog as cat  # noqa: E402
 import skills_check as chk  # noqa: E402
 import skills_repo  # noqa: E402
@@ -92,12 +93,21 @@ def skill_path(name: str, allow_vendor: bool = False) -> Path:
     raise ApiError(f"Skill '{name}' tidak ditemukan.", 404)
 
 
+def resolve(cmd: list[str]) -> list[str]:
+    """Windows: pakai path lengkap agar .cmd (npx, claude) bisa dijalankan CreateProcess."""
+    exe = shutil.which(cmd[0])
+    return [exe, *cmd[1:]] if exe else cmd
+
+
 def sh(cmd: list[str], cwd: Path = ROOT, timeout: int = 600) -> tuple[int, str]:
+    cmd = resolve(cmd)
     try:
         p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, encoding="utf-8", errors="replace")
         return p.returncode, (p.stdout or "") + (p.stderr or "")
     except subprocess.TimeoutExpired:
         return 124, f"Waktu habis setelah {timeout} detik."
+    except FileNotFoundError:
+        return 127, f"Perintah tidak ditemukan: {cmd[0]}"
     except FileNotFoundError as exc:
         return 127, f"Perintah tidak ditemukan: {exc}"
 
@@ -109,7 +119,7 @@ def start_job(title: str, cmd: list[str], cwd: Path = ROOT, then=None) -> dict:
 
     def work():
         try:
-            proc = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+            proc = subprocess.Popen(resolve(cmd), cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                                     encoding="utf-8", errors="replace")
             for line in proc.stdout:  # type: ignore[union-attr]
                 job["log"] += line
@@ -210,7 +220,7 @@ def overview() -> dict:
             "with_evals": len(ev), "eval_passed": sum(1 for e in ev if e["evals"].get("passed") and e["evals"].get("passed") == e["evals"].get("total")),
             "agents": [{"id": g["id"], "dir": g["dir"], "exists": g["exists"], "count": len(g["skills"]),
                         "ours": sum(1 for v in g["skills"].values() if v["ours"])} for g in groups],
-            "ai_cli": sc.detect_ai(sc.load_config()), "upstream": str(skills_repo.upstream_root() or "")}
+            "summaries": ss.counts(), "ai_cli": sc.detect_ai(sc.load_config()), "ai_model": sc.load_config().get("ai_model") or "", "upstream": str(skills_repo.upstream_root() or "")}
 
 
 def eval_detail(d: Path) -> dict:
@@ -244,7 +254,7 @@ def skill_detail(name: str) -> dict:
     return {"name": d.name, "vendor": vendor, "entry": entry, "raw": (d / "SKILL.md").read_text(encoding="utf-8"),
             "files": files, "findings": findings, "installed": installed,
             "dependents": [] if vendor else cat.dependents(d.name, cat.load_skills()),
-            "evals": eval_detail(d), "vendor_meta": sv.read_meta(d) if vendor else {}}
+            "evals": eval_detail(d), "summary": ss.read_summary(d.name), "vendor_meta": sv.read_meta(d) if vendor else {}}
 
 
 # ---------- verifikasi ----------
@@ -461,13 +471,7 @@ def ai_command(prompt: str) -> list[str]:
     agent = sc.detect_ai(cfg)
     if not agent:
         raise ApiError("Tidak ada AI CLI (claude, codex, gemini) di PATH.")
-    if cfg.get("ai_command"):
-        template = shlex.split(cfg["ai_command"])
-    elif agent == "claude":
-        template = ["claude", "-p", "{prompt}", "--allowedTools", "Read,Glob,Grep"]  # hanya baca
-    else:
-        template = sc.AI_COMMANDS[agent]
-    return [p.replace("{prompt}", prompt) for p in template]
+    return sc.ai_command_for(agent, cfg, prompt, readonly=True)  # claude: hanya baca; model sesuai ai_model
 
 
 def suggest_prompt(name: str) -> str:
@@ -545,8 +549,21 @@ def act_save_cases(body: dict) -> dict:
 def act_run_eval(body: dict) -> dict:
     name = need_name(body.get("name", ""))
     skill_path(name)
-    cmd = [PY, str(SCRIPTS / "skill_cli.py"), "eval", name] + (["--dry-run"] if body.get("dry_run") else ["--yes"])
+    cmd = [PY, str(SCRIPTS / "skill_cli.py"), "eval", name] + (["--full"] if body.get("full") else []) + (["--dry-run"] if body.get("dry_run") else ["--yes"])
     return start_job(f"Eval {name}" + (" (dry-run)" if body.get("dry_run") else ""), cmd)
+
+
+def act_summary(body: dict) -> dict:
+    """Buat/perbarui ringkasan bahasa sederhana: satu skill (name) atau semua yang belum/usang (all)."""
+    cli = [PY, str(SCRIPTS / "skill_cli.py"), "summarize"]
+    if body.get("all"):
+        cmd, title = cli + ["--all"], "Ringkasan sederhana: semua yang belum/usang"
+    else:
+        name = need_name(body.get("name", ""))
+        src_dir(name)  # skill sendiri maupun vendor
+        cmd, title = cli + [name], f"Ringkasan sederhana: {name}"
+    cmd += ["--dry-run"] if body.get("dry_run") else ["--yes"]
+    return start_job(title + (" (dry-run)" if body.get("dry_run") else ""), cmd)
 
 
 def act_ai_edit(body: dict) -> dict:
@@ -557,6 +574,179 @@ def act_ai_edit(body: dict) -> dict:
         raise ApiError("Tulis instruksi untuk AI.")
     cmd = [PY, str(SCRIPTS / "skill_cli.py"), "ai", name, instruction] + (["--dry-run"] if body.get("dry_run") else [])
     return start_job(f"AI edit {name}" + (" (dry-run)" if body.get("dry_run") else ""), cmd)
+
+
+# ---------- paket & role ----------
+
+DEF_DIRS = {"package": ROOT / "packages", "role": ROOT / "roles"}
+DEF_TEMPLATES = {
+    "package": """id: {id}
+name: Nama Paket yang Mudah Dibaca
+version: "0.1.0"
+status: draft             # draft | active | deprecated
+goal: Hasil akhir yang diharapkan
+when_to_use: Kapan paket ini dipilih
+inputs:
+  - Input dari manusia
+outputs:
+  - Artefak akhir
+lead:
+  role: lead-agent
+  skills: [meta-package-runner, agent-handoff, agent-ask-human]
+stages:
+  - id: S1
+    name: Nama tahap
+    agent: developer
+    skills: [dev-code-patterns]
+    output: artefak-tahap-1.md
+    gate: Persetujuan manusia (opsional)
+metrics:
+  - Ukuran keberhasilan
+risks:
+  - Risiko → mitigasi
+""",
+    "role": """id: {id}
+description: Apa yang dikerjakan agen ini.
+skills:
+  required: []
+  optional: []
+tools: [filesystem]
+handoff_to: []
+""",
+}
+
+
+def def_path(kind: str, ident: str) -> Path:
+    if kind not in DEF_DIRS:
+        raise ApiError("Jenis definisi tidak dikenal (package/role).")
+    if not isinstance(ident, str) or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", ident):
+        raise ApiError("ID tidak valid (kebab-case, huruf kecil).")
+    return DEF_DIRS[kind] / f"{ident}.yaml"
+
+
+def skill_refs(refs, names) -> list[dict]:
+    return [{"name": r, "ok": r in names} for r in (refs or [])]
+
+
+def definitions() -> dict:
+    names = {e["name"] for e in all_entries() if e.get("status") != "error"}
+    roles, pkgs = cat.load_roles(), cat.load_packages()
+    errors, warnings = cat.validate_packages(pkgs, roles)
+    role_ids = {r.get("id") for r in roles}
+    used_by: dict[str, list[str]] = {}
+    out_p = []
+    for p in pkgs:
+        ready, total = cat.package_readiness(p, names)
+        lead = p.get("lead") or {}
+        used_by.setdefault(lead.get("role"), []).append(p.get("id"))
+        stages = []
+        for st in p.get("stages") or []:
+            used_by.setdefault(st.get("agent"), []).append(p.get("id"))
+            stages.append({"id": st.get("id"), "name": st.get("name"), "agent": st.get("agent"),
+                           "agent_ok": st.get("agent") in role_ids, "skills": skill_refs(st.get("skills"), names),
+                           "output": st.get("output"), "gate": st.get("gate"), "depends_on": st.get("depends_on") or []})
+        notes = []
+        if p.get("status") == "active" and ready < total:
+            notes.append("Status active, tetapi ada skill yang belum tersedia (checklist docs/PACKAGES.md §7).")
+        if not any(st.get("gate") for st in p.get("stages") or []):
+            notes.append("Tidak ada gate manusia di tahap mana pun.")
+        out_p.append({"id": p.get("id"), "file": p["_file"], "name": p.get("name"), "version": p.get("version"),
+                      "status": p.get("status"), "goal": p.get("goal"), "when_to_use": p.get("when_to_use"),
+                      "inputs": p.get("inputs") or [], "outputs": p.get("outputs") or [],
+                      "lead": {"role": lead.get("role"), "skills": skill_refs(lead.get("skills"), names)},
+                      "stages": stages, "ready": ready, "total": total, "notes": notes,
+                      "metrics": p.get("metrics") or [], "risks": p.get("risks") or []})
+    out_r = []
+    for r in roles:
+        sk = r.get("skills") or {}
+        out_r.append({"id": r.get("id"), "file": r["_file"], "description": r.get("description"),
+                      "required": skill_refs(sk.get("required"), names), "optional": skill_refs(sk.get("optional"), names),
+                      "select": r.get("select") or {}, "tools": r.get("tools") or [], "handoff_to": r.get("handoff_to") or [],
+                      "used_by": sorted({x for x in used_by.get(r.get("id"), []) if x})})
+    return {"packages": out_p, "roles": out_r, "errors": errors, "warnings": warnings}
+
+
+def def_source(q: dict) -> dict:
+    kind, ident = (q.get("kind") or [""])[0], (q.get("id") or [""])[0]
+    path = def_path(kind, ident)
+    if not path.is_file():
+        raise ApiError("Definisi tidak ditemukan.", 404)
+    return {"kind": kind, "id": ident, "content": path.read_text(encoding="utf-8")}
+
+
+def def_template(q: dict) -> dict:
+    kind, ident = (q.get("kind") or [""])[0], (q.get("id") or [""])[0]
+    path = def_path(kind, ident)
+    if path.exists():
+        raise ApiError(f"{path.parent.name}/{path.name} sudah ada.")
+    return {"kind": kind, "id": ident, "content": DEF_TEMPLATES[kind].format(id=ident)}
+
+
+def act_def_save(body: dict) -> dict:
+    """Simpan paket/role: YAML harus valid, lolos skema, dan tidak menambah error validasi."""
+    import yaml
+    kind, ident, create = body.get("kind"), body.get("id"), bool(body.get("create"))
+    path = def_path(kind, ident)
+    if create and path.exists():
+        raise ApiError(f"{path.parent.name}/{path.name} sudah ada.")
+    if not create and not path.is_file():
+        raise ApiError("Definisi tidak ditemukan.", 404)
+    text = str(body.get("content", "")).replace("\r\n", "\n")
+    old = "" if create else path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    diff = "".join(difflib.unified_diff(old.splitlines(True), text.splitlines(True), f"{path.name} (sekarang)", f"{path.name} (baru)", n=2))
+    try:
+        data = yaml.safe_load(text)
+    except yaml.YAMLError as exc:
+        return {"ok": False, "errors": [f"YAML tidak valid: {exc}"], "diff": diff}
+    if not isinstance(data, dict):
+        return {"ok": False, "errors": ["Isi harus berupa objek YAML (key: value)."], "diff": diff}
+    if data.get("id") != ident:
+        return {"ok": False, "errors": [f"Field id harus '{ident}' (sama dengan nama file)."], "diff": diff}
+    roles, pkgs = cat.load_roles(), cat.load_packages()
+    before = set(cat.validate_packages(pkgs, roles)[0])
+    item = data | {"_file": path.name}
+    if kind == "package":
+        pkgs = [p for p in pkgs if p["_file"] != path.name] + [item]
+    else:
+        roles = [r for r in roles if r["_file"] != path.name] + [item]
+    errors, warnings = cat.validate_packages(pkgs, roles)
+    new = [e for e in errors if e not in before]
+    if new:
+        return {"ok": False, "errors": new, "diff": diff}
+    names = {e["name"] for e in all_entries()}
+    refs = list((data.get("skills") or {}).get("required") or []) + list((data.get("skills") or {}).get("optional") or []) \
+        if kind == "role" else list((data.get("lead") or {}).get("skills") or []) + [s for st in data.get("stages") or [] for s in st.get("skills") or []]
+    missing = sorted({r for r in refs if r not in names})
+    mine = [w for w in warnings if f"{kind} {ident}" in w]
+    if missing:
+        mine.append("Skill belum ada (akan tercatat sebagai Skill Direncanakan): " + ", ".join(missing))
+    if body.get("dry_run"):
+        return {"ok": True, "dry_run": True, "diff": diff or "(tidak ada perubahan)", "warnings": mine}
+    if text == old:
+        return {"ok": True, "diff": "(tidak ada perubahan)", "warnings": mine}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    return {"ok": True, "diff": diff, "warnings": mine, "note": rebuild_catalog().strip().splitlines()[-1:]}
+
+
+def act_new_skill(body: dict) -> dict:
+    name = need_name(body.get("name", ""))
+    domains = tax().get("domains") or {}
+    if name.split("-")[0] not in domains or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)+", name):
+        raise ApiError("Nama harus <domain>-<subjek>. Domain: " + ", ".join(domains))
+    if (ROOT / "skills" / name).exists() or (ROOT / "vendor" / name).exists():
+        raise ApiError(f"Skill '{name}' sudah ada.")
+    desc = str(body.get("description", "")).strip()
+    if len(desc) < 20:
+        raise ApiError("Tulis deskripsi minimal 20 karakter: apa yang dilakukan, kapan dipakai, kapan tidak.")
+    cmd = [PY, str(SCRIPTS / "skill_cli.py"), "new", name, "--yes", "--description", desc]
+    if body.get("ai"):
+        cmd += ["--ai", desc]
+    if body.get("dry_run"):
+        cmd.append("--dry-run")
+        return start_job(f"Skill baru {name} (dry-run)", cmd)
+    return start_job(f"Skill baru {name}" + (" lewat AI" if body.get("ai") else ""), cmd,
+                     then=lambda job: rebuild_catalog().strip().splitlines()[-1:])
 
 
 # ---------- job umum ----------
@@ -597,7 +787,7 @@ def list_backups() -> list[dict]:
             for f in sorted(BACKUP_DIR.glob("skills-*.zip"), reverse=True)]
 
 
-BACKUP_PARTS = ("skills", "vendor", "roles", "packages", "archive", "taxonomy.yaml", "VERSION", "CHANGELOG.md", "skill.config.yaml")
+BACKUP_PARTS = ("skills", "vendor", "summaries", "roles", "packages", "archive", "taxonomy.yaml", "VERSION", "CHANGELOG.md", "skill.config.yaml")
 
 
 def act_backup(body: dict) -> dict:
@@ -665,7 +855,8 @@ def report_skill(name: str) -> str:
                     for f in det["findings"] if f["severity"] != "INFO") or "<tr><td colspan=4 class=ok>Tidak ada temuan.</td></tr>"
     inst = "".join(f"<tr><td>{esc(k)}</td><td>{'terpasang (' + esc(v['owner']) + ')' if v else 'tidak'}</td></tr>" for k, v in det["installed"].items())
     cases = "".join(f"<tr><td>{esc(c['name'])}</td><td>{len(c['graders'])} grader</td></tr>" for c in det["evals"]["cases"]) or "<tr><td colspan=2>Belum ada test case.</td></tr>"
-    last = (f"{esc(ev.get('passed'))}/{esc(ev.get('total'))} kriteria lulus pada {esc(ev.get('date'))}" if ev else "Belum pernah dijalankan.")
+    last = ((f"{esc(ev.get('passed'))}/{esc(ev.get('total'))} kriteria lulus pada {esc(ev.get('date'))}" if ev.get("passed") is not None
+            else f"{esc(ev.get('status') or 'dijalankan')} pada {esc(ev.get('date'))} (angka kriteria belum terbaca)") if ev else "Belum pernah dijalankan.")
     deps = "".join(f"<li>{esc(x)}</li>" for x in det["dependents"]) or "<li>Tidak ada.</li>"
     return (f"<!doctype html><html lang=id><meta charset=utf-8><title>Laporan skill {esc(name)}</title><style>{CSS}</style><main>"
             f"<h1>Laporan skill: {esc(name)}</h1><p class=meta>{esc(skills_repo.repo_id())} · dibuat {dt.datetime.now():%Y-%m-%d %H:%M}</p>"
@@ -707,13 +898,17 @@ GET_ROUTES = {
     "/api/verify/vendor": lambda q: verify_vendor(),
     "/api/archive": lambda q: list_archive(),
     "/api/backups": lambda q: list_backups(),
+    "/api/defs": lambda q: definitions(),
+    "/api/def": def_source,
+    "/api/def/template": def_template,
 }
 POST_ROUTES = {
     "/api/toggle": act_toggle, "/api/preset/apply": act_preset, "/api/vendor/add": act_vendor,
     "/api/skill/save": act_save, "/api/skill/retire": act_retire, "/api/skill/restore": act_restore,
     "/api/skill/delete": act_delete, "/api/test/suggest": act_suggest, "/api/test/save": act_save_cases,
-    "/api/test/run": act_run_eval, "/api/skill/ai": act_ai_edit, "/api/job": act_job,
+    "/api/test/run": act_run_eval, "/api/skill/ai": act_ai_edit, "/api/summary": act_summary, "/api/job": act_job,
     "/api/backup": act_backup, "/api/backup/restore": act_restore_backup,
+    "/api/def/save": act_def_save, "/api/skill/new": act_new_skill,
 }
 
 
@@ -751,6 +946,8 @@ class Handler(BaseHTTPRequestHandler):
             if u.path in ("/", "/index.html"):
                 page = (STATIC / "index.html").read_text(encoding="utf-8").replace("__TOKEN__", TOKEN)
                 return self.send(200, page.encode("utf-8"), "text/html; charset=utf-8")
+            if u.path == "/favicon.svg":
+                return self.send(200, (STATIC / "favicon.svg").read_bytes(), "image/svg+xml")
             if u.path in GET_ROUTES:
                 return self.json(GET_ROUTES[u.path](q))
             m = re.match(r"^/api/skill/([a-z0-9-]+)$", u.path)

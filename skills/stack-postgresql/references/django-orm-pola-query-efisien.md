@@ -1,229 +1,184 @@
-# PostgreSQL: Django ORM — Pola Query Efisien
+# Django ORM: Query Efisien dan Migrasi Aman
 
-## 4. Django ORM — Pola Query Efisien
+Berlaku untuk Django 5.1+ dengan psycopg 3.
+
+## Daftar Isi
+
+1. Pola query efisien
+2. Keyset pagination
+3. Raw SQL yang aman
+4. Index lewat `Meta.indexes` dan migrasi CONCURRENTLY
+5. Migrasi aman di production
+6. Reversibility
+
+## 1. Pola Query Efisien
 
 ```python
-# ❌ N+1 query — setiap iterasi memicu query baru
-orders = Order.objects.all()
-for o in orders:
-    print(o.customer.name)  # query per baris
+from django.db.models import Count, F, Prefetch
 
-# ✅ select_related — untuk ForeignKey / OneToOneField (JOIN)
-orders = Order.objects.select_related("customer").all()
+# N+1: tiap iterasi memicu query baru
+for o in Order.objects.all():
+    print(o.customer.name)
 
-# ✅ prefetch_related — untuk ManyToMany / reverse FK (query terpisah, di-cache)
-orders = Order.objects.prefetch_related("items", "items__product").all()
+# select_related: ForeignKey / OneToOne (JOIN, satu query)
+orders = Order.objects.select_related("customer")
 
-# ✅ only() — ambil kolom yang dibutuhkan saja
+# prefetch_related: M2M / reverse FK (query terpisah lalu digabung di Python)
+orders = Order.objects.prefetch_related("items__product")
+
+# Prefetch dengan filter atau urutan khusus
+orders = Order.objects.prefetch_related(
+    Prefetch("items", queryset=OrderItem.objects.filter(quantity__gt=0).select_related("product"))
+)
+
+# only()/defer(): ambil kolom yang dibutuhkan
 orders = Order.objects.only("id", "status", "total", "created_at")
 
-# ✅ values() / values_list() — untuk data non-model (export, dropdown)
-data = Order.objects.values("status").annotate(count=Count("id"))
+# values()/values_list(): data non-model (export, dropdown, agregasi)
+stats = Order.objects.values("status").annotate(total=Count("id"))
 
-# ✅ Keyset pagination dengan Django ORM
-from django.db.models import Q
-
-def get_next_page(last_created_at, last_id, page_size=20):
-    return (
-        Order.objects
-        .filter(
-            Q(created_at__lt=last_created_at) |
-            Q(created_at=last_created_at, id__lt=last_id)
-        )
-        .order_by("-created_at", "-id")[:page_size]
-    )
-
-# ✅ Bulk operations — hindari save() di loop
-Order.objects.bulk_create([Order(...) for _ in range(1000)])
-Order.objects.filter(status="pending").update(status="processed")  # 1 query, bukan N
-
-# ✅ exists() lebih cepat dari len() / count() untuk cek keberadaan
-if Order.objects.filter(user=user, status="pending").exists():
+# Tabel besar: stream, jangan muat semua ke memori
+for o in Order.objects.filter(status="pending").iterator(chunk_size=2000):
     ...
 
-# ✅ Raw SQL hanya jika ORM tidak cukup — tetap parameterized
-from django.db import connection
+# Bulk: hindari save() di dalam loop
+Order.objects.bulk_create([Order(...) for _ in range(1000)], batch_size=500)
+Order.objects.bulk_update(objs, ["status"], batch_size=500)
+Order.objects.filter(status="pending").update(status="processed")   # satu query
 
-def get_monthly_revenue(year):
-    with connection.cursor() as cursor:
-        cursor.execute(
-            "SELECT date_trunc('month', created_at) AS month, SUM(total) "
-            "FROM orders WHERE EXTRACT(YEAR FROM created_at) = %s "
-            "GROUP BY month ORDER BY month",
-            [year],
-        )
-        return cursor.fetchall()
+# Counter atomik: hindari read-modify-write yang race
+Article.objects.filter(pk=pk).update(comment_count=F("comment_count") + 1)
+
+# Cek keberadaan
+Order.objects.filter(user=user, status="pending").exists()          # bukan count() > 0
 ```
 
-### Index via Django Migration
+Uji N+1 di test dengan `self.assertNumQueries(n)` agar regresi tertangkap otomatis.
+
+## 2. Keyset Pagination
 
 ```python
-# models.py
+from django.db.models import Q
+
+def next_page(last_created_at, last_id, size=20):
+    return (
+        Order.objects
+        .filter(Q(created_at__lt=last_created_at) | Q(created_at=last_created_at, id__lt=last_id))
+        .order_by("-created_at", "-id")[:size]
+    )
+```
+
+Pasangkan dengan index `(created_at DESC, id DESC)`:
+`models.Index(fields=["-created_at", "-id"], name="idx_order_created_id_desc")`.
+
+## 3. Raw SQL yang Aman
+
+Raw SQL hanya bila ORM tidak cukup, dan selalu berparameter. Jaga agar kondisi tetap
+dapat memakai index (jangan bungkus kolom dengan fungsi):
+
+```python
+from django.db import connection
+
+def monthly_revenue(year: int):
+    with connection.cursor() as cur:
+        cur.execute(
+            """
+            SELECT date_trunc('month', created_at) AS month, SUM(total)
+            FROM orders
+            WHERE created_at >= make_date(%s, 1, 1) AND created_at < make_date(%s + 1, 1, 1)
+            GROUP BY month ORDER BY month
+            """,
+            [year, year],
+        )
+        return cur.fetchall()
+```
+
+Bentuk `WHERE EXTRACT(YEAR FROM created_at) = %s` terlihat setara tetapi tidak bisa
+memakai index pada `created_at`.
+
+## 4. Index lewat `Meta.indexes` dan Migrasi CONCURRENTLY
+
+```python
 class Order(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
-    status = models.CharField(max_length=20, db_index=True)
+    status = models.CharField(max_length=20)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         indexes = [
             models.Index(fields=["user", "status"], name="idx_order_user_status"),
-            models.Index(fields=["-created_at"], name="idx_order_created_desc"),
-            # Partial index (Django 5+)
-            models.Index(
-                fields=["email"],
-                name="idx_active_email",
-                condition=models.Q(is_active=True),
-            ),
+            models.Index(fields=["-created_at", "-id"], name="idx_order_created_id_desc"),
+            # Partial index
+            models.Index(fields=["user"], name="idx_order_pending_user",
+                         condition=models.Q(status="pending")),
         ]
 ```
 
-```bash
-# Buat index secara CONCURRENTLY agar tidak lock tabel production
-uv run python manage.py makemigrations
-# Edit migration: tambahkan atomic = False + CONCURRENTLY
-```
+`makemigrations` menghasilkan `AddIndex` yang mengunci tabel saat dibuat. Di production
+ganti dengan `AddIndexConcurrently` dan matikan transaksi migrasi:
 
 ```python
-# migrations/0005_add_concurrent_index.py
-from django.db import migrations
+from django.contrib.postgres.operations import AddIndexConcurrently
+from django.db import migrations, models
 
 class Migration(migrations.Migration):
-    atomic = False  # WAJIB untuk CONCURRENTLY
+    atomic = False                     # wajib untuk CONCURRENTLY
 
     dependencies = [("orders", "0004_previous")]
 
     operations = [
-        migrations.RunSQL(
-            sql="CREATE INDEX CONCURRENTLY idx_orders_status ON orders(status);",
-            reverse_sql="DROP INDEX CONCURRENTLY idx_orders_status;",
+        AddIndexConcurrently(
+            "order",
+            models.Index(fields=["user", "status"], name="idx_order_user_status"),
         ),
     ]
 ```
 
----
+`AddIndexConcurrently` otomatis reversible (`RemoveIndexConcurrently`). `RunSQL`
+dengan `CREATE INDEX CONCURRENTLY` hanya perlu bila ekspresi index tidak bisa
+dinyatakan lewat `models.Index`. Jika `CREATE INDEX CONCURRENTLY` gagal di tengah jalan,
+ia meninggalkan index `INVALID`: hapus (`DROP INDEX CONCURRENTLY`) lalu ulangi.
 
-## 5. Schema Design
+## 5. Migrasi Aman di Production
 
-### Tipe Data yang Tepat
-
-```python
-# ✅ Gunakan tipe spesifik, bukan generic
-class Product(models.Model):
-    price = models.DecimalField(max_digits=12, decimal_places=2)  # ✅ uang: Decimal
-    # price = models.FloatField()  # ❌ floating point error untuk uang
-
-    quantity = models.PositiveIntegerField()  # ✅ tidak bisa negatif
-    sku = models.CharField(max_length=50, unique=True, db_index=True)
-    metadata = models.JSONField(default=dict, blank=True)  # JSONB di Postgres
-```
-
-### Normalisasi vs Denormalisasi
+Atur batas tunggu kunci supaya migrasi gagal cepat, tidak membuat antrean query lain
+menunggu di belakangnya:
 
 ```python
-# ✅ Normalized — single source of truth
-class OrderItem(models.Model):
-    order = models.ForeignKey(Order, on_delete=models.CASCADE)
-    product = models.ForeignKey(Product, on_delete=models.PROTECT)
-    quantity = models.PositiveIntegerField()
-    unit_price = models.DecimalField(max_digits=12, decimal_places=2)
-    # unit_price disimpan (snapshot), bukan diambil ulang dari product.price
-    # → ini denormalisasi yang DISENGAJA untuk historical accuracy
-
-# ✅ Denormalisasi terukur — kolom agregat untuk hindari COUNT() berulang
-class Article(models.Model):
-    comment_count = models.PositiveIntegerField(default=0)  # update via signal/service
+migrations.RunSQL("SET lock_timeout = '5s'", reverse_sql=migrations.RunSQL.noop)
 ```
 
-### Constraint di Level Database
+Menambah kolom NOT NULL ke tabel besar, tiga tahap (deploy terpisah bila perlu):
+
+1. Tambah kolom `null=True` (instan di PostgreSQL 11+ bila default konstan).
+2. Isi data lama secara batch lewat job atau `RunPython` per rentang id.
+3. Tambah constraint tanpa memindai penuh sambil mengunci, lalu validasi:
 
 ```python
-class Reservation(models.Model):
-    room = models.ForeignKey(Room, on_delete=models.CASCADE)
-    start_date = models.DateField()
-    end_date = models.DateField()
+from django.contrib.postgres.operations import AddConstraintNotValid, ValidateConstraint
+from django.db import migrations, models
 
-    class Meta:
-        constraints = [
-            models.CheckConstraint(
-                check=models.Q(end_date__gt=models.F("start_date")),
-                name="end_date_after_start_date",
-            ),
-            models.UniqueConstraint(
-                fields=["room", "start_date"], name="unique_room_booking_per_date"
-            ),
-        ]
+class Migration(migrations.Migration):
+    dependencies = [("orders", "0006_backfill")]
+
+    operations = [
+        AddConstraintNotValid(
+            "order",
+            models.CheckConstraint(condition=models.Q(shipped_at__isnull=False),
+                                   name="order_shipped_at_not_null"),
+        ),
+        ValidateConstraint("order", name="order_shipped_at_not_null"),
+    ]
 ```
 
----
+`AddConstraintNotValid` hanya menerima `CheckConstraint`. Pada Django 5.1+ argumen
+`CheckConstraint(check=...)` sudah deprecated; pakai `condition=`.
 
-## 6. Partitioning
+## 6. Reversibility
 
-### Kapan Butuh Partitioning
-
-Gunakan partitioning jika:
-- Tabel >50-100 juta baris dan terus bertumbuh
-- Data punya dimensi waktu natural (log, transaksi, sensor data)
-- Query mayoritas hanya menyentuh rentang waktu tertentu (bulan ini, tahun ini)
-- Butuh hapus data lama secara efisien (drop partition vs DELETE massal)
-
-### Range Partitioning (Paling Umum — by Date)
-
-```sql
--- Tabel induk (partitioned table)
-CREATE TABLE events (
-    id BIGSERIAL,
-    event_type VARCHAR(50) NOT NULL,
-    payload JSONB,
-    created_at TIMESTAMPTZ NOT NULL,
-    PRIMARY KEY (id, created_at)
-) PARTITION BY RANGE (created_at);
-
--- Partisi per bulan
-CREATE TABLE events_2026_01 PARTITION OF events
-    FOR VALUES FROM ('2026-01-01') TO ('2026-02-01');
-
-CREATE TABLE events_2026_02 PARTITION OF events
-    FOR VALUES FROM ('2026-02-01') TO ('2026-03-01');
-
--- Index dibuat per partisi (otomatis inherit jika dibuat di parent)
-CREATE INDEX idx_events_type ON events(event_type);
-```
-
-### Otomasi Partisi dengan Django + Celery Beat
-
-```python
-# tasks.py
-from celery import shared_task
-from django.db import connection
-from dateutil.relativedelta import relativedelta
-from datetime import date
-
-@shared_task
-def create_next_month_partition():
-    """Dijalankan via Celery Beat setiap akhir bulan."""
-    today = date.today()
-    next_month = today.replace(day=1) + relativedelta(months=1)
-    month_after = next_month + relativedelta(months=1)
-    partition_name = f"events_{next_month.strftime('%Y_%m')}"
-
-    with connection.cursor() as cursor:
-        cursor.execute(f"""
-            CREATE TABLE IF NOT EXISTS {partition_name} PARTITION OF events
-            FOR VALUES FROM ('{next_month}') TO ('{month_after}');
-        """)
-```
-
-### Drop Partisi Lama (Lebih Cepat dari DELETE)
-
-```sql
--- ✅ Drop partisi: instant, tidak perlu VACUUM
-DROP TABLE events_2025_01;
-
--- ❌ DELETE massal: lambat, bloat, butuh VACUUM
-DELETE FROM events WHERE created_at < '2025-02-01';
-```
-
-> Pertimbangkan partitioning sebagai solusi terakhir setelah indexing dan query optimization tidak cukup — kompleksitas operasional bertambah (migration, backup, query planner behavior berbeda).
-
----
-
+- `RunPython(forward, backward)`: selalu beri fungsi mundur (atau `migrations.RunPython.noop`
+  bila memang aman diabaikan, dan tulis alasannya di komentar).
+- `RunSQL(sql, reverse_sql=...)`: sama.
+- Uji `migrate app 0005` lalu `migrate app` di database salinan sebelum rilis.
+- Migrasi yang menghapus kolom/tabel: pisahkan dari deploy kode yang berhenti memakainya
+  (dua rilis), agar rollback aplikasi tidak menabrak skema.

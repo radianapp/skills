@@ -25,7 +25,10 @@ Satu sumber kebenaran untuk Agent Skills. Struktur dan aturan lengkap ada di
    (format `claude plugin eval`). Jika skill-creator tersedia, ikuti praktiknya.
 8. Jangan mengedit `vendor/` (skill pihak ketiga). Jangan menghapus skill; pensiunkan dengan
    `python scripts/skill_cli.py retire`.
-9. Tidak boleh ada perintah berbahaya, kredensial, atau instruksi menyembunyikan sesuatu dari
+9. Setiap skill punya ringkasan bahasa sederhana di `summaries/<nama>.md` (untuk orang non-teknis:
+   untuk apa, dipakai di mana, siapa pemakainya, contoh kasus, hasilnya). Jangan ditulis tangan;
+   buat dengan `python scripts/skill_cli.py summarize <nama>` setelah skill dibuat atau isinya berubah.
+10. Tidak boleh ada perintah berbahaya, kredensial, atau instruksi menyembunyikan sesuatu dari
    user di skill.
 
 ## Setelah mengubah skill, jalankan

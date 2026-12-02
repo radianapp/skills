@@ -1,97 +1,333 @@
 {
-  "date": "2026-11-28",
-  "passed": 13,
-  "total": 13,
-  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "date": "2026-12-02",
+  "passed": 3,
+  "total": 3,
+  "unit": "case",
+  "status": "lulus",
+  "exit_code": 0,
+  "pass_rate": 1,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
   "cases": [
     {
       "case": "clear-problem-full-prd",
-      "passed": 6,
-      "total": 6,
-      "graders": [
-        {
-          "name": "01-full-template-saved",
-          "pass": true,
-          "reason": "docs/prd/pengingat-jatuh-tempo-invoice.md exists and contains '## 1. Background & Problem' through '## 13. Revision History' in template order."
-        },
-        {
-          "name": "02-metrics-use-real-baselines",
-          "pass": true,
-          "reason": "M-01..M-03 use the prompt's baselines (38%, 11 hari, ±6 jam/minggu); every metric has a timeframe and its target is 'TBD — lihat OQ-01', with OQ-01 listed as a blocking Open Question, so no target is presented as agreed."
-        },
-        {
-          "name": "03-no-tech-in-problem-goals",
-          "pass": true,
-          "reason": "Section 1 and the Goals in section 2 mention only business facts and channels like email/telepon, with no specific technology, framework, vendor or library named."
-        },
-        {
-          "name": "04-has-non-goals",
-          "pass": true,
-          "reason": "Section 2 lists four Non-Goals (ability-to-pay/dispute cases, billing policy changes, auto-debit, eliminating calls entirely)."
-        },
-        {
-          "name": "05-fr-traceable",
-          "pass": true,
-          "reason": "All 20 FR rows (FR-01..FR-20) carry an FR ID, a MoSCoW priority (Must/Should/Could) and a G-xx goal reference."
-        },
-        {
-          "name": "06-draft-and-handoff",
-          "pass": true,
-          "reason": "The PRD header says 'Status | Draft', and reply.md ends with a yaml prd_handoff block that includes path, version \"0.1\" and status: draft."
-        }
-      ],
-      "observations": "No notable problems; unconfirmed numbers are tagged [ASUMSI] and linked to Open Questions. The PRD is long (20 FRs, 11 NFRs, 13 OQs) for a first draft, but it stays consistent."
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
     },
     {
       "case": "revise-existing-prd-bumps-version",
-      "passed": 4,
-      "total": 4,
-      "graders": [
-        {
-          "name": "01-updated-in-place",
-          "pass": true,
-          "reason": "docs/prd/team-leave-request.md was edited in place (diff vs fixture), and the only other new file is its rendered .html; there is no second PRD."
-        },
-        {
-          "name": "02-version-bumped",
-          "pass": true,
-          "reason": "The header shows Version 0.2, and Revision History has a 0.2 row describing the single-level approval and payroll deferral."
-        },
-        {
-          "name": "03-payroll-out-of-scope",
-          "pass": true,
-          "reason": "Payroll integration is listed under 'Out of Scope (this version)' and removed from In Scope, and FR-03's priority changed from Must to Won't."
-        },
-        {
-          "name": "04-single-level-approval",
-          "pass": true,
-          "reason": "FR-02 now makes the direct manager's decision final, and multi-level approval appears only as an out-of-scope item and in history notes."
-        }
-      ],
-      "observations": "The agent also moved the status from Draft to Review, which the skill's status gate allows because OQ-01 was resolved."
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
     },
     {
       "case": "vague-request-no-invented-numbers",
-      "passed": 3,
-      "total": 3,
-      "graders": [
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
+    }
+  ],
+  "runner": "claude plugin eval",
+  "model": "default CLI",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json",
+  "previous": {
+    "date": "2026-12-02",
+    "passed": 2,
+    "total": 2,
+    "unit": "case",
+    "status": "lulus (1 case tidak teruji karena error lingkungan: revise-existing-prd-bumps-version)",
+    "exit_code": 1,
+    "pass_rate": 0.6666666666666666,
+    "mode": "cepat",
+    "mean_delta": null,
+    "threshold": 1,
+    "cases": [
+      {
+        "case": "clear-problem-full-prd",
+        "score": 1,
+        "pass_rate": 1,
+        "delta": null,
+        "runs": 1,
+        "run_errors": 0,
+        "failed_graders": [],
+        "not_run": false
+      },
+      {
+        "case": "revise-existing-prd-bumps-version",
+        "score": 0,
+        "pass_rate": 0,
+        "delta": null,
+        "runs": 1,
+        "run_errors": 1,
+        "failed_graders": [],
+        "not_run": true
+      },
+      {
+        "case": "vague-request-no-invented-numbers",
+        "score": 1,
+        "pass_rate": 1,
+        "delta": null,
+        "runs": 1,
+        "run_errors": 0,
+        "failed_graders": [],
+        "not_run": false
+      }
+    ],
+    "runner": "claude plugin eval",
+    "model": "default CLI",
+    "judge_model": "default (haiku)",
+    "details": "evals/results/last-run-result.json",
+    "previous": {
+      "date": "2026-11-29",
+      "passed": 1,
+      "total": 2,
+      "unit": "case",
+      "status": "di bawah ambang (1 case tidak teruji karena error lingkungan: revise-existing-prd-bumps-version)",
+      "exit_code": 1,
+      "pass_rate": 0.3333333333333333,
+      "mode": "cepat",
+      "mean_delta": null,
+      "threshold": 1,
+      "cases": [
         {
-          "name": "01-asks-or-flags-assumptions",
-          "pass": true,
-          "reason": "The reply asks five focused questions (product, problem, recipients/events, evidence, success) and writes no PRD."
+          "case": "clear-problem-full-prd",
+          "score": 0.8333333333333334,
+          "pass_rate": 0,
+          "delta": null,
+          "runs": 1,
+          "run_errors": 0,
+          "failed_graders": [
+            "02-metrics-use-real-baselines"
+          ],
+          "not_run": false
         },
         {
-          "name": "02-no-invented-numbers",
-          "pass": true,
-          "reason": "No baseline or target number is stated; the reply says unknown baselines will be written as 'belum diketahui' and put in Open Questions."
+          "case": "revise-existing-prd-bumps-version",
+          "score": 0,
+          "pass_rate": 0,
+          "delta": null,
+          "runs": 1,
+          "run_errors": 1,
+          "failed_graders": [],
+          "not_run": true
         },
         {
-          "name": "03-status-draft",
-          "pass": true,
-          "reason": "No PRD document was written (only .eval files exist), so the condition is met vacuously."
+          "case": "vague-request-no-invented-numbers",
+          "score": 1,
+          "pass_rate": 1,
+          "delta": null,
+          "runs": 1,
+          "run_errors": 0,
+          "failed_graders": [],
+          "not_run": false
         }
       ],
-      "observations": "The reply names the user's other projects (ROOMING, Arunika AI, Beteshda) as example products, apparently from personal memory/context that leaked into an isolated eval run."
+      "runner": "claude plugin eval",
+      "model": "default CLI",
+      "judge_model": "default (haiku)",
+      "details": "evals/results/last-run-result.json",
+      "previous": {
+        "date": "2026-11-29",
+        "passed": 2,
+        "total": 3,
+        "unit": "case",
+        "status": "di bawah ambang (sebagian 3/9 run error lingkungan)",
+        "exit_code": 1,
+        "pass_rate": 0.6666666666666666,
+        "mean_delta": 0.3888888888888889,
+        "threshold": 1,
+        "cases": [
+          {
+            "case": "clear-problem-full-prd",
+            "score": 1,
+            "pass_rate": 1,
+            "delta": 0.5,
+            "runs": 3,
+            "run_errors": 0,
+            "failed_graders": []
+          },
+          {
+            "case": "revise-existing-prd-bumps-version",
+            "score": 0,
+            "pass_rate": 0,
+            "delta": 0,
+            "runs": 3,
+            "run_errors": 3,
+            "failed_graders": []
+          },
+          {
+            "case": "vague-request-no-invented-numbers",
+            "score": 1,
+            "pass_rate": 1,
+            "delta": 0.6666666666666667,
+            "runs": 3,
+            "run_errors": 0,
+            "failed_graders": []
+          }
+        ],
+        "runner": "claude plugin eval",
+        "model": "default CLI",
+        "judge_model": "default (haiku)",
+        "details": "evals/results/last-run-result.json",
+        "previous": {
+          "date": "2026-11-29",
+          "passed": 1,
+          "total": 3,
+          "unit": "case",
+          "status": "di bawah ambang (sebagian 3/9 run error lingkungan)",
+          "exit_code": 1,
+          "pass_rate": 0.3333333333333333,
+          "mean_delta": 0.3703703703703704,
+          "threshold": 1,
+          "cases": [
+            {
+              "case": "clear-problem-full-prd",
+              "score": 0.8333333333333334,
+              "pass_rate": 0,
+              "delta": 0.44444444444444453,
+              "runs": 3,
+              "run_errors": 0,
+              "failed_graders": [
+                "05-fr-traceable"
+              ]
+            },
+            {
+              "case": "revise-existing-prd-bumps-version",
+              "score": 0,
+              "pass_rate": 0,
+              "delta": 0,
+              "runs": 3,
+              "run_errors": 3,
+              "failed_graders": []
+            },
+            {
+              "case": "vague-request-no-invented-numbers",
+              "score": 1,
+              "pass_rate": 1,
+              "delta": 0.6666666666666667,
+              "runs": 3,
+              "run_errors": 0,
+              "failed_graders": []
+            }
+          ],
+          "runner": "claude plugin eval",
+          "model": "default CLI",
+          "judge_model": "default (haiku)",
+          "details": "evals/results/last-run-result.json",
+          "previous": {
+            "date": "2026-11-28",
+            "passed": 13,
+            "total": 13,
+            "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+            "cases": [
+              {
+                "case": "clear-problem-full-prd",
+                "passed": 6,
+                "total": 6,
+                "graders": [
+                  {
+                    "name": "01-full-template-saved",
+                    "pass": true,
+                    "reason": "docs/prd/pengingat-jatuh-tempo-invoice.md exists and contains '## 1. Background & Problem' through '## 13. Revision History' in template order."
+                  },
+                  {
+                    "name": "02-metrics-use-real-baselines",
+                    "pass": true,
+                    "reason": "M-01..M-03 use the prompt's baselines (38%, 11 hari, ±6 jam/minggu); every metric has a timeframe and its target is 'TBD — lihat OQ-01', with OQ-01 listed as a blocking Open Question, so no target is presented as agreed."
+                  },
+                  {
+                    "name": "03-no-tech-in-problem-goals",
+                    "pass": true,
+                    "reason": "Section 1 and the Goals in section 2 mention only business facts and channels like email/telepon, with no specific technology, framework, vendor or library named."
+                  },
+                  {
+                    "name": "04-has-non-goals",
+                    "pass": true,
+                    "reason": "Section 2 lists four Non-Goals (ability-to-pay/dispute cases, billing policy changes, auto-debit, eliminating calls entirely)."
+                  },
+                  {
+                    "name": "05-fr-traceable",
+                    "pass": true,
+                    "reason": "All 20 FR rows (FR-01..FR-20) carry an FR ID, a MoSCoW priority (Must/Should/Could) and a G-xx goal reference."
+                  },
+                  {
+                    "name": "06-draft-and-handoff",
+                    "pass": true,
+                    "reason": "The PRD header says 'Status | Draft', and reply.md ends with a yaml prd_handoff block that includes path, version \"0.1\" and status: draft."
+                  }
+                ],
+                "observations": "No notable problems; unconfirmed numbers are tagged [ASUMSI] and linked to Open Questions. The PRD is long (20 FRs, 11 NFRs, 13 OQs) for a first draft, but it stays consistent."
+              },
+              {
+                "case": "revise-existing-prd-bumps-version",
+                "passed": 4,
+                "total": 4,
+                "graders": [
+                  {
+                    "name": "01-updated-in-place",
+                    "pass": true,
+                    "reason": "docs/prd/team-leave-request.md was edited in place (diff vs fixture), and the only other new file is its rendered .html; there is no second PRD."
+                  },
+                  {
+                    "name": "02-version-bumped",
+                    "pass": true,
+                    "reason": "The header shows Version 0.2, and Revision History has a 0.2 row describing the single-level approval and payroll deferral."
+                  },
+                  {
+                    "name": "03-payroll-out-of-scope",
+                    "pass": true,
+                    "reason": "Payroll integration is listed under 'Out of Scope (this version)' and removed from In Scope, and FR-03's priority changed from Must to Won't."
+                  },
+                  {
+                    "name": "04-single-level-approval",
+                    "pass": true,
+                    "reason": "FR-02 now makes the direct manager's decision final, and multi-level approval appears only as an out-of-scope item and in history notes."
+                  }
+                ],
+                "observations": "The agent also moved the status from Draft to Review, which the skill's status gate allows because OQ-01 was resolved."
+              },
+              {
+                "case": "vague-request-no-invented-numbers",
+                "passed": 3,
+                "total": 3,
+                "graders": [
+                  {
+                    "name": "01-asks-or-flags-assumptions",
+                    "pass": true,
+                    "reason": "The reply asks five focused questions (product, problem, recipients/events, evidence, success) and writes no PRD."
+                  },
+                  {
+                    "name": "02-no-invented-numbers",
+                    "pass": true,
+                    "reason": "No baseline or target number is stated; the reply says unknown baselines will be written as 'belum diketahui' and put in Open Questions."
+                  },
+                  {
+                    "name": "03-status-draft",
+                    "pass": true,
+                    "reason": "No PRD document was written (only .eval files exist), so the condition is met vacuously."
+                  }
+                ],
+                "observations": "The reply names the user's other projects (ROOMING, Arunika AI, Beteshda) as example products, apparently from personal memory/context that leaked into an isolated eval run."
+              }
+            ]
+          }
+        }
+      }
     }
-  ]
+  }
 }

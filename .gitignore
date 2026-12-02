@@ -1,2 +1,9 @@
 local/
 .upstream/
+
+results/
+
+# >>> RAKIT: video bukti uji tetap di proyek, jangan di-commit
+*.mp4
+*.webm
+# <<< RAKIT

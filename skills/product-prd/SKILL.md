@@ -10,7 +10,7 @@ description: >-
   dimulai, termasuk memperbarui atau menaikkan versi PRD yang sudah ada. Bukan
   untuk desain teknis (ADR/arsitektur), user story, atau tugas coding biasa.
 metadata:
-  version: "2.1.1"
+  version: "2.2.0"
   status: active
   domain: product
   type: process
@@ -23,7 +23,7 @@ metadata:
   dependencies: "Tidak ada; opsional doc-html-render untuk HTML"
   limitations: "Tidak memutuskan solusi teknis; metric butuh data baseline dari user; tidak menyetujui PRD sendiri"
   example: "Buatkan PRD fitur pengingat jatuh tempo invoice, 38% invoice telat bayar"
-  last-reviewed: "2026-11-28"
+  last-reviewed: "2026-12-02"
 ---
 
 # Product PRD
@@ -42,6 +42,12 @@ kejelasan dan keterlacakan lebih penting daripada panjang dokumen.
   metric, pertajam goal-nya. Jika data baseline atau target belum ada, catat di
   Open Questions, jangan dikarang: target karangan terlihat meyakinkan dan nantinya
   diperlakukan sebagai komitmen.
+- **Setiap angka punya asal.** Angka di PRD (baseline, target, ambang guardrail,
+  target metric leading, NFR) berasal dari user atau data yang dirujuk. Angka usulan
+  boleh ditulis supaya diskusi lebih cepat, tetapi **setiap** angka usulan ditandai
+  `[ASUMSI]` di sel yang sama dan dirujuk dari satu Open Question yang memblokir,
+  misalnya "OQ-xx: Apakah target M-01..M-04 disepakati?". Satu angka usulan tanpa
+  tanda sudah cukup membuat seluruh tabel terbaca sebagai komitmen.
 - **Non-goals mencegah scope creep.** Bagian ini paling sering dilewati padahal
   paling banyak menghemat pekerjaan ulang.
 - **ID yang bisa dilacak.** Setiap FR merujuk ke goal (G-xx), setiap goal punya
@@ -113,8 +119,12 @@ bahasa Inggris.
 - [ ] Background dan Goals bebas dari pilihan teknologi, vendor, atau implementasi
 - [ ] Setiap goal punya minimal satu metric dengan baseline, target, timeframe, dan
       sumber data, atau Open Question yang menjelaskan data apa yang kurang
+- [ ] Setiap angka yang bukan dari user atau data (termasuk target metric leading
+      dan ambang guardrail) bertanda `[ASUMSI]` dan dirujuk dari Open Question
 - [ ] Ada minimal satu Non-Goal
-- [ ] Setiap FR punya ID, prioritas MoSCoW, dan rujukan goal
+- [ ] Setiap FR punya ID, prioritas MoSCoW, dan rujukan goal (baris `Won't` boleh
+      memakai `-`)
+- [ ] Setiap item In Scope terpetakan ke minimal satu FR
 - [ ] NFR terukur sebisa mungkin ("p95 < 500 ms", bukan "cepat")
 - [ ] Setiap `[ASUMSI]` juga tercantum di Open Questions
 - [ ] Tidak ada teks placeholder template yang tertinggal
@@ -217,8 +227,8 @@ Rujuk persona hasil discovery bila ada.>
 |---|---|---|---|---|
 | FR-01 | Sistem harus ... | Must | G-01 | |
 
-Prioritas memakai MoSCoW: Must / Should / Could / Won't. User story dan acceptance
-criteria dibuat kemudian dan merujuk ID ini.
+Prioritas memakai MoSCoW: Must / Should / Could / Won't. Baris Won't boleh berisi
+`-` di kolom Goal. User story dan acceptance criteria dibuat kemudian dan merujuk ID ini.
 
 ## 8. Non-Functional Requirements
 | ID | Category | Requirement (terukur) |

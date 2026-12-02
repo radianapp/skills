@@ -55,6 +55,16 @@ misalnya "tingkat unsubscribe email tagihan tetap < 2%".
 Belum ada baseline? Jangan dikarang. Tulis "belum diketahui" di tabel dan tambahkan
 Open Question: "OQ-02: Berapa persentase keterlambatan saat ini? Pemilik: Finance."
 
+Target belum disebut user? Boleh mengusulkan angka, asal setiap angka usulan diberi
+tanda di sel yang sama dan dikumpulkan di satu Open Question yang memblokir:
+
+- Buruk: `M-04 | Pengingat terkirim | G-01 | belum ada | ≥ 95% | 30 hari | log kirim`
+  (angka usulan tanpa tanda, terbaca sebagai target yang sudah disepakati)
+- Baik: `M-04 | Pengingat terkirim | G-01 | belum ada | ≥ 95% [ASUMSI] | 30 hari | log kirim`
+  plus "OQ-09: Apakah target M-01..M-04 disepakati? Pemilik: Head of Finance. Blocking: Yes."
+
+Aturan yang sama berlaku untuk ambang guardrail dan angka di NFR.
+
 ## 4. Users & Personas
 Jelaskan konteks dan job-to-be-done, bukan demografi.
 - Baik: "Staf finance yang merekonsiliasi 300+ invoice per bulan dan menagih yang

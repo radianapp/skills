@@ -14,6 +14,7 @@ roles/<role>.yaml              # profil agen: skill + tools + serah terima
 packages/<id>.yaml             # paket kerja: tahapan, agen, gate
 schemas/                       # JSON Schema untuk role, paket, catalog.json
 taxonomy.yaml                  # kosakata baku (domain, type, phase, role)
+summaries/                     # ringkasan bahasa sederhana per skill (dibuat AI)
 scripts/                       # katalog, cek, instal, vendor, skill_ui (Skill Manager web)
 docs/                          # INSTALL, PACKAGES, SKILL-AUDIT, NAKHODA (+ HTML)
 index.md / index.html          # katalog (generated)
@@ -43,6 +44,7 @@ skill find <kata>                    # cari di katalog lokal + ekosistem skills.
 skill eval <nama>                    # jalankan test case (claude plugin eval)
 skill wireframe docs/wireframe/x.md    # spesifikasi wireframe → HTML low-fi
 skill ui                             # Skill Manager lokal di browser (lihat bagian di bawah)
+skill summarize --all                  # ringkasan bahasa sederhana (non-teknis) tiap skill -> summaries/
 skill hooks install                  # git hook: validasi sebelum commit, sync setelah pull
 skill home --apply                   # set SKILLS_HOME agar AI di project lain menemukan CLI ini
 skill init <folder> [--name X]       # buat repo skill overlay baru (mis. runs-skills)
@@ -52,7 +54,7 @@ skill tooling update                 # (repo overlay) salin script/CLI terbaru d
 
 Perintah yang mengubah file atau folder AI agent selalu menampilkan rencana (dry-run) dan
 meminta konfirmasi; tambahkan `--dry-run` untuk hanya melihat rencana, `--yes` untuk
-otomatisasi. Pengaturan default ada di `skill.config.yaml`. Aturan untuk AI yang mengedit
+otomatisasi. Pengaturan default ada di `skill.config.yaml`, termasuk `ai_model` (patok model AI agar hasil konsisten antar mesin). Aturan untuk AI yang mengedit
 repo ini ada di `AGENTS.md` (dibaca otomatis oleh Claude Code, Codex, Gemini, dll.).
 
 ### Dipakai dari project lain
@@ -83,10 +85,11 @@ skill ui --port 9000 --no-browser
 | Halaman | Fungsi |
 |---|---|
 | Dashboard | Ringkasan, status folder tiap AI agent, bangun katalog, sync (dry-run lalu konfirmasi) |
-| Library | Cari/filter skill, detail, toggle aktif per AI agent |
+| Library | Cari/filter skill, detail, toggle aktif per AI agent, **buat skill baru** (template atau ditulis AI, dengan dry-run) |
 | Detail skill | Ringkasan, edit SKILL.md (divalidasi, otomatis dikembalikan bila gagal), edit lewat AI, test case + saran skenario dari AI, temuan keamanan, arsip/hapus, laporan |
 | AI Agent | Matriks skill x AI agent |
 | Presets | Terapkan role atau paket ke AI agent (tambah atau hanya preset) |
+| Paket & Role | Tahapan paket, kesiapan skill (tersedia vs rencana), gate, peringatan; buat/edit YAML paket dan role dengan validasi skema + pratinjau diff |
 | Install & Backup | Impor skill dari Git/lokal (vendor: sha256, lisensi, pemindaian), backup dan pulihkan |
 | Verifikasi | Preflight GO/NO-GO, standar, keamanan, integritas vendor |
 | Arsip, Laporan | Pulihkan skill terarsip; laporan HTML per skill dan seluruh repo |

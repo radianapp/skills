@@ -10,6 +10,13 @@ mode: copy                  # copy | link
 include_vendor: true        # ikut pasang skill pihak ketiga di vendor/
 prune: true                 # hapus skill yang dulu dipasang tapi sudah tidak ada di repo
 ai_agent: auto              # auto | claude | codex | gemini (untuk 'skill ai' dan 'skill new --ai')
-# ai_command: 'claude -p "{prompt}"'   # timpa perintah AI bila flag CLI berubah
+ai_model: ""                # patok model AI (mis. ID model lengkap dari `claude --help`); kosong = default CLI di mesin ini.
+                            # Patok agar saran skenario dan eval konsisten antar mesin; alias seperti "sonnet" ikut berubah ke model terbaru.
+ai_judge_model: ""          # model juri LLM untuk 'skill eval'; kosong = default claude plugin eval (haiku)
+eval_allow_tools: ""        # kosong = Write,Edit (Windows) atau Write,Edit,Bash (Linux/macOS, butuh sandbox)
+eval_runs: 1                # eval cepat: jumlah run per case (eval --full memakai default case, biasanya 3)
+eval_ablation: none         # eval cepat: none = tanpa pembanding tanpa-skill; with-without hanya di eval --full
+eval_publish: false         # true = izinkan claude plugin eval mempublikasikan laporan (prompt dan keluaran) ke claude.ai; default tidak
+# ai_command: 'claude -p "{prompt}" --model {model}'   # timpa perintah AI bila flag CLI berubah; {model} diisi dari ai_model
 editor: auto                # auto | "code --wait" | notepad | nano
 auto_sync_on_pull: false    # true = git hook post-merge menjalankan 'skill sync --yes' setelah git pull
