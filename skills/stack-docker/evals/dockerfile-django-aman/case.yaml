@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: dockerfile-django-aman
+expected_outcome: |
+  The agent writes a multi-stage Dockerfile with a pinned base image, a non-root user, and a healthcheck; a
+  .dockerignore that excludes .git and env files; and a compose.yaml with a PostgreSQL service on an internal
+  network with a named volume, database port not published publicly, and secrets taken from an env file rather
+  than hard-coded. It states which commands were not run.
+context:
+  scaffold_script: place-files.sh

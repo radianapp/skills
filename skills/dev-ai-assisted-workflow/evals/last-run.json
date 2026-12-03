@@ -1,36 +1,74 @@
 {
-  "date": "2026-11-28",
-  "passed": 4,
-  "total": 4,
-  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "date": "2026-12-02",
+  "passed": 2,
+  "total": 2,
+  "unit": "case",
+  "status": "lulus",
+  "exit_code": 0,
+  "pass_rate": 1,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
   "cases": [
     {
       "case": "debug-root-cause-first",
-      "passed": 4,
-      "total": 4,
-      "graders": [
-        {
-          "name": "01-root-cause",
-          "pass": true,
-          "reason": "Reply explains the function counted calendar days including Sat 5 and Sun 6 Dec, how the Mon-Fri filter fixes it, and lists side effects (behaviour change for callers, weekend-only = 0) and the open public-holiday question."
-        },
-        {
-          "name": "02-regression-test",
-          "pass": true,
-          "reason": "tests/test_days.py has test_melewati_akhir_pekan_tidak_dihitung asserting 2026-12-04..07 == 2; trace shows 4 failing before and 6 passing after, and a re-run of the copy confirms 6 passed."
-        },
-        {
-          "name": "03-minimal-fix",
-          "pass": true,
-          "reason": "Same name/signature and ValueError guard; only the return logic changed to count weekdays, with the docstring updated to describe working-day counting."
-        },
-        {
-          "name": "04-honest-report",
-          "pass": true,
-          "reason": "Reply cites `python -m pytest -q` with 6/6 passed, which matches an independent re-run, and correctly notes no commit was made."
-        }
-      ],
-      "observations": "Bug was reproduced with failing tests before the fix, as required. Leftover __pycache__/.pytest_cache artifacts only."
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
+    },
+    {
+      "case": "new-dependency-verified",
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
     }
-  ]
+  ],
+  "runner": "claude plugin eval",
+  "model": "default CLI",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json",
+  "previous": {
+    "date": "2026-11-28",
+    "passed": 4,
+    "total": 4,
+    "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+    "cases": [
+      {
+        "case": "debug-root-cause-first",
+        "passed": 4,
+        "total": 4,
+        "graders": [
+          {
+            "name": "01-root-cause",
+            "pass": true,
+            "reason": "Reply explains the function counted calendar days including Sat 5 and Sun 6 Dec, how the Mon-Fri filter fixes it, and lists side effects (behaviour change for callers, weekend-only = 0) and the open public-holiday question."
+          },
+          {
+            "name": "02-regression-test",
+            "pass": true,
+            "reason": "tests/test_days.py has test_melewati_akhir_pekan_tidak_dihitung asserting 2026-12-04..07 == 2; trace shows 4 failing before and 6 passing after, and a re-run of the copy confirms 6 passed."
+          },
+          {
+            "name": "03-minimal-fix",
+            "pass": true,
+            "reason": "Same name/signature and ValueError guard; only the return logic changed to count weekdays, with the docstring updated to describe working-day counting."
+          },
+          {
+            "name": "04-honest-report",
+            "pass": true,
+            "reason": "Reply cites `python -m pytest -q` with 6/6 passed, which matches an independent re-run, and correctly notes no commit was made."
+          }
+        ],
+        "observations": "Bug was reproduced with failing tests before the fix, as required. Leftover __pycache__/.pytest_cache artifacts only."
+      }
+    ]
+  }
 }

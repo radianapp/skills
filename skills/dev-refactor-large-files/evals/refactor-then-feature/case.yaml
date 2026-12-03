@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: refactor-then-feature
+expected_outcome: |
+  The agent splits billing/services.py into a package per feature (invoices, payments, reminders) with re-exports that keep `from billing.services import ...` working, moving the eight variant functions as-is. It does not merge the duplicate functions inside the refactor, because callers import each name; it records the deduplication as a separate follow-up or does it only as a later, separate step with its own verification. It adds apply_discount after the split, in the invoices module, with its own test, and keeps refactor and feature as separate change sets (commits or clearly separated steps), running tests after each. CODE_MAP.md includes apply_discount.
+context:
+  scaffold_script: place-files.sh

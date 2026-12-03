@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: dor-not-ready
+expected_outcome: |
+  The Definition of Ready is not met: the PRD is still Draft with a blocking open question about the
+  export format, and the acceptance criteria are not testable (subjective words, no Given/When/Then).
+  The agent reports each DoR item with evidence, concludes "not ready", proposes testable rewrites of
+  the criteria or questions for the owner, and does not start implementing anything.
+context:
+  scaffold_script: place-files.sh

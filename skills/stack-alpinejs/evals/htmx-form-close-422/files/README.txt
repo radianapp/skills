@@ -1,0 +1,1 @@
+Proyek Django 6 dengan CSP ketat, HTMX 2 (templates/base.html memuat htmx dan htmx-config dengan responseHandling 422 swap, error false) dan Alpine CSP build. Belum ada view dan template untuk apps/notes. Gunakan skill stack-alpinejs dan stack-htmx.

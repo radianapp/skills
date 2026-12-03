@@ -1,88 +1,56 @@
 # Django-Cotton: Setup
 
-## 2. Setup
+## Install dan settings
 
 ```bash
-uv add django-cotton
+uv add "django-cotton>=2.9,<3"
 ```
 
 ```python
 # settings/base.py
 INSTALLED_APPS = [
-    ...
+    # ...
     "django_cotton",
 ]
 
-# Opsional — konfigurasi direktori cotton (default: templates/cotton/)
-# COTTON_DIR = "cotton"  # relatif dari templates/
+COTTON_ISOLATE_BY_DEFAULT = True   # komponen tidak melihat konteks parent; request/user/csrf tetap ada
+# COTTON_DIR = "cotton"            # default
+# COTTON_SNAKE_CASED_NAMES = True  # default; False bila file memakai nama kebab-case
 ```
 
-> **Tidak butuh** konfigurasi tambahan. Django-Cotton otomatis memproses `<c-*>` tags di semua template Django.
+Cotton memproses tag `<c-*>` tanpa konfigurasi lain. Di Django 6.1.3 dengan django-cotton
+2.9.0 semua contoh di skill ini dirender dengan benar.
 
----
+**Isolasi.** Tanpa isolasi, komponen membaca variabel dari parent (terbukti: `item` dari
+`{% for %}` dan `total_count` dari view terbaca tanpa dikirim). Dengan
+`COTTON_ISOLATE_BY_DEFAULT = True`, keduanya kosong, sedangkan `request` dan `{% csrf_token %}`
+tetap jalan. Konsekuensinya semua data dikirim eksplisit: `:item="item"`. Tambahkan flag `only`
+pada tag bila ingin isolasi total.
 
-## 3. Struktur Direktori
+## Struktur Direktori
 
 ```
 templates/
-├── cotton/                    # Semua komponen Cotton di sini
-│   ├── layouts/               # Layout komponen (base, app shell, auth)
-│   │   ├── base.html
-│   │   ├── app.html           # App shell dengan sidebar
-│   │   └── guest.html         # Layout tanpa auth
-│   │
-│   ├── ui/                    # Komponen UI atomik (pembungkus komponen design system)
-│   │   ├── button.html
-│   │   ├── badge.html
-│   │   ├── alert.html
-│   │   └── avatar.html
-│   │
-│   ├── card/                  # Compound component
-│   │   ├── index.html         # <c-card> → card/index.html
-│   │   ├── header.html        # <c-card.header>
-│   │   ├── body.html          # <c-card.body>
-│   │   └── footer.html        # <c-card.footer>
-│   │
-│   ├── form/                  # Komponen form
-│   │   ├── field.html         # Field wrapper (label + input + feedback)
-│   │   ├── input.html
-│   │   ├── select.html
-│   │   ├── textarea.html
-│   │   └── checkbox.html
-│   │
-│   ├── nav/                   # Navigasi
-│   │   ├── sidebar.html
-│   │   ├── topbar.html
-│   │   ├── breadcrumb.html
-│   │   └── dropdown.html
-│   │
-│   └── dashboard/             # Komponen spesifik dashboard
-│       ├── stat_card.html
-│       ├── activity_feed.html
-│       └── empty_state.html
-│
-├── base.html                  # Template Django biasa (non-Cotton)
-└── <app>/
-    └── *.html                 # View templates yang menggunakan <c-*>
+├── cotton/
+│   ├── layouts/        base.html, app.html, guest.html
+│   ├── ui/             button.html, badge.html, alert.html, item_row.html
+│   ├── card/           index.html, header.html, body.html, footer.html
+│   ├── form/           field.html, input.html, select.html
+│   ├── nav/            sidebar.html, breadcrumb.html
+│   └── dashboard/      stat_card.html, empty_state.html
+└── <app>/*.html        view template yang memakai <c-*>
 ```
 
----
-
-## 4. Naming Convention
+## Penamaan
 
 ```
-File (snake_case)          → Tag (kebab-case via dot notation)
-─────────────────────────────────────────────────────────────
-cotton/button.html         → <c-button>
-cotton/ui/button.html      → <c-ui.button>
-cotton/card/index.html     → <c-card>
-cotton/card/header.html    → <c-card.header>
-cotton/form/field.html     → <c-form.field>
-cotton/nav/sidebar.html    → <c-nav.sidebar>
+cotton/button.html              → <c-button>
+cotton/ui/button.html           → <c-ui.button>
+cotton/card/index.html          → <c-card>
+cotton/card/header.html         → <c-card.header>
 cotton/dashboard/stat_card.html → <c-dashboard.stat-card>
+render_component(request, "ui.item-row")  → cotton/ui/item_row.html
 ```
 
-> **Aturan:** File `snake_case.html` → tag `kebab-case`. Subfolder dipisah titik `.`. Folder dengan `index.html` dipanggil tanpa index.
-
----
-
+File `snake_case.html` menjadi tag `kebab-case`; subfolder dipisah titik; folder dengan
+`index.html` dipanggil tanpa `index`.

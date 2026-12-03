@@ -1,0 +1,1 @@
+Proyek Django 6 dengan CSP ketat (config/settings/base.py: script-src self plus nonce, tanpa unsafe-eval; style-src self). Belum ada view dan template untuk apps/profiles. Gunakan skill stack-alpinejs.

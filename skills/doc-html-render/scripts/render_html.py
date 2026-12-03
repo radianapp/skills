@@ -8,6 +8,9 @@ Fitur render:
   - Tema visual (--theme atau `theme:` di .doc-html-render.yaml), mis. dasa-ui-v2
   - Gambar lokal disematkan: SVG di-inline (animasi & warna tema ikut), lainnya data URI
   - Blok ```mermaid dirender ke SVG jika `mmdc` (Mermaid CLI) tersedia
+  - Konten aktif dari Markdown dibuang (<script>, atribut on*, URL javascript:, iframe, meta, base)
+    dan halaman membawa CSP sendiri: hanya script viewer (hash sha256) yang boleh berjalan
+  - SOURCE_DATE_EPOCH (detik) dipakai sebagai waktu render agar hasil bisa direproduksi
 
 Pemakaian:
   python render_html.py docs/prd/cuti.md                       # -> docs/prd/cuti.html
@@ -24,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import datetime as dt
 import html
 import mimetypes
@@ -35,13 +39,13 @@ import sys
 import tempfile
 from pathlib import Path
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 SKILL_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_TEMPLATE = SKILL_DIR / "assets" / "template.html"
 THEMES_DIR = SKILL_DIR / "assets" / "themes"
 CONFIG_NAMES = (".doc-html-render.yaml", ".doc-html-render.yml")
 REQUIRED = ("LANG", "TITLE", "LOGO", "SOURCE", "GENERATED", "VERSION")
-OPTIONAL = ("HEAD_EXTRA", "THEME_CSS", "PROJECT_INFO", "PROJECT_LINE")
+OPTIONAL = ("HEAD_EXTRA", "THEME_CSS", "PROJECT_INFO", "PROJECT_LINE", "CSP")
 
 
 # ---------- konfigurasi ----------
@@ -123,9 +127,11 @@ def embed_images(body: str, base: Path, notes: list[str]) -> str:
         src = attr(attrs, "src")
         if not src or src.startswith("data:"):
             return m.group(0)
-        if re.match(r"^[a-z]+://", src):
-            notes.append(f"gambar eksternal tidak disematkan (butuh internet): {src}")
-            return m.group(0)
+        if re.match(r"^[a-z]+://", src, re.I):
+            # tidak dimuat (tanpa tracker, CSP img-src data:); diganti tautan yang bisa dibuka pembaca
+            notes.append(f"gambar eksternal diganti tautan (tidak dimuat): {src}")
+            label = attr(attrs, "alt") or src
+            return f'<a class="external-image" href="{html.escape(src)}" rel="noopener noreferrer">[gambar: {html.escape(label)}]</a>'
         path = (base / src).resolve()
         if not path.is_file():
             notes.append(f"gambar tidak ditemukan: {src}")
@@ -136,6 +142,42 @@ def embed_images(body: str, base: Path, notes: list[str]) -> str:
         data = base64.b64encode(path.read_bytes()).decode("ascii")
         return "<img " + re.sub(r'\bsrc="[^"]*"', lambda _: f'src="data:{mime};base64,{data}"', attrs) + ">"
     return re.sub(r"<img\s+([^>]*?)\s*/?>", repl, body)
+
+
+ACTIVE_TAGS = re.compile(r"<(script|iframe|object|embed|base|meta|link|form)\b.*?(</\1\s*>|/?>)", re.S | re.I)
+EVENT_ATTR = re.compile(r"\s+on[a-z]+\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s>]+)", re.I)
+BAD_URL = re.compile(r"""(\s(?:href|src|xlink:href|action|formaction)\s*=\s*)(["']?)\s*(?:javascript|vbscript|data:text/html)[^"'>\s]*\2""", re.I)
+
+
+def sanitize_html(body: str, notes: list[str]) -> str:
+    """Buang konten aktif dari HTML hasil Markdown. CSP halaman adalah lapis kedua."""
+    removed = 0
+
+    def count(pattern, repl, text):
+        nonlocal removed
+        new, n = pattern.subn(repl, text)
+        removed += n
+        return new
+
+    body = count(ACTIVE_TAGS, "", body)
+    body = count(EVENT_ATTR, "", body)
+    body = count(BAD_URL, lambda m: f'{m.group(1)}"#"', body)
+    if removed:
+        notes.append(f"{removed} konten aktif (script, on*, javascript:, iframe/meta/base/form) dibuang dari dokumen")
+    return body
+
+
+def csp_meta(page_without_content: str, web_fonts: bool) -> str:
+    """CSP untuk berkas mandiri: hanya script inline milik template (di-hash) yang boleh jalan."""
+    hashes = []
+    for code in re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", page_without_content, re.S | re.I):
+        digest = base64.b64encode(hashlib.sha256(code.encode("utf-8")).digest()).decode("ascii")
+        hashes.append(f"'sha256-{digest}'")
+    style = "'unsafe-inline'" + (" https://fonts.googleapis.com" if web_fonts else "")
+    font = " https://fonts.gstatic.com" if web_fonts else ""
+    policy = (f"default-src 'none'; script-src {' '.join(hashes) or chr(39) + 'none' + chr(39)}; style-src {style}; "
+              f"img-src data:; font-src 'self'{font}; base-uri 'none'; form-action 'none'")
+    return f'<meta http-equiv="Content-Security-Policy" content="{policy}">'
 
 
 MERMAID_RE = re.compile(r'<pre><code class="language-mermaid">(.*?)</code></pre>', re.S)
@@ -245,7 +287,7 @@ def logo_html(logo: Path | None, logo_text: str) -> str:
 
 # ---------- render ----------
 
-def render(src: Path, out: Path, template: str, args: argparse.Namespace) -> None:
+def render(src: Path, out: Path, template: str, args: argparse.Namespace) -> bool:
     cfg, cfg_dir = find_config(src.resolve().parent)
     pick = lambda opt, key, default=None: opt if opt is not None else cfg.get(key, default)
 
@@ -259,10 +301,13 @@ def render(src: Path, out: Path, template: str, args: argparse.Namespace) -> Non
     notes: list[str] = []
     text = src.read_text(encoding="utf-8")
     body = md_to_html(text)
+    body = sanitize_html(body, notes)
     body = embed_images(body, src.resolve().parent, notes)
     body = render_mermaid(body, cfg, notes)
 
-    generated = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+    epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    now = dt.datetime.fromtimestamp(int(epoch), dt.timezone.utc) if epoch and epoch.isdigit() else dt.datetime.now()
+    generated = now.strftime("%Y-%m-%d %H:%M")
     info_block, info_line = project_info(src, cfg, cfg_dir, text, generated)
     values = {
         "LANG": str(pick(args.lang, "lang", "id")),
@@ -279,18 +324,30 @@ def render(src: Path, out: Path, template: str, args: argparse.Namespace) -> Non
     page = template
     for key, value in values.items():
         page = page.replace("{{" + key + "}}", value)
+    meta = csp_meta(page.replace("{{CONTENT}}", ""), bool(head))   # hash dihitung sebelum isi dokumen masuk
+    if "{{CSP}}" in page:
+        page = page.replace("{{CSP}}", meta)
+    else:
+        page = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + "\n" + meta, page, count=1)
     page = page.replace("{{CONTENT}}", body)   # terakhir: isi dokumen tidak ikut tersubstitusi
+    theme_name = pick(args.theme, "theme") or "default"
+    if args.check:
+        stamp = re.compile(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}")
+        old = out.read_text(encoding="utf-8") if out.is_file() else ""
+        fresh = bool(old) and stamp.sub("T", old) == stamp.sub("T", page)
+        print(f"{'OK  ' if fresh else 'BASI'} {out}" + ("" if fresh else f"  (render ulang dari {src})"))
+        return fresh
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
-    theme_name = pick(args.theme, "theme") or "default"
     print(f"OK  {src} -> {out}  [tema: {theme_name}]")
     for note in notes:
         print(f"    catatan: {note}")
+    return True
 
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("inputs", nargs="*", type=Path, help="file Markdown")
+    p.add_argument("inputs", nargs="*", type=Path, help="file Markdown atau folder (semua .md di dalamnya)")
     p.add_argument("-o", "--output", type=Path, help="file HTML tujuan (hanya untuk satu input)")
     p.add_argument("--theme", help="nama tema (lihat --list-themes) atau path file .css")
     p.add_argument("--logo", type=Path, help="file logo (svg/png)")
@@ -299,6 +356,7 @@ def main() -> int:
     p.add_argument("--web-fonts", action="store_true", default=None, help="muat font web milik tema")
     p.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE, help="template HTML alternatif")
     p.add_argument("--list-themes", action="store_true", help="tampilkan tema yang tersedia")
+    p.add_argument("--check", action="store_true", help="jangan menulis; keluar 1 bila HTML basi atau belum ada (untuk CI)")
     args = p.parse_args()
 
     if args.list_themes:
@@ -306,19 +364,29 @@ def main() -> int:
         return 0
     if not args.inputs:
         p.error("butuh minimal satu file Markdown")
-    if args.output and len(args.inputs) > 1:
+    files: list[Path] = []
+    for item in args.inputs:
+        if item.is_dir():
+            files += sorted(f for f in item.rglob("*.md")
+                            if not set(f.parts) & {".git", "node_modules", ".venv", "venv", "vendor"})
+        else:
+            files.append(item)
+    if args.output and len(files) > 1:
         p.error("--output hanya bisa dipakai dengan satu file input")
     template = args.template.read_text(encoding="utf-8")
     missing = [k for k in REQUIRED + ("CONTENT",) if "{{" + k + "}}" not in template]
     if missing:
         p.error(f"template tidak memiliki placeholder wajib: {', '.join(missing)}")
 
-    for src in args.inputs:
+    failed = 0
+    for src in files:
         if not src.is_file():
-            print(f"SKIP {src} (file tidak ditemukan)")
+            print(f"GAGAL {src} (file tidak ditemukan)")
+            failed += 1
             continue
-        render(src, args.output or src.with_suffix(".html"), template, args)
-    return 0
+        if not render(src, args.output or src.with_suffix(".html"), template, args):
+            failed += 1
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

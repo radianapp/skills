@@ -2,8 +2,9 @@
 <html lang="id" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jNnBhn2WQLmeWT3h/qF8Wlqd2kwd7dujxI7yzd6PRBs=' 'sha256-2sfHy34y51u2woB5ozi+aMCsVIQHbd3Gh5GHq7tQJhA='; style-src 'unsafe-inline'; img-src data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="doc-html-render 1.2.0">
+<meta name="generator" content="doc-html-render 1.3.0">
 <title>Katalog Skill</title>
 
 <script>/* skills-check: ignore[SEC-SVG-SCRIPT] tema awal dan preferensi pembaca */
@@ -142,10 +143,13 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </style>
 <style id="theme">
 /* Tema: Dasa UI v2
-   Token warna & tipografi diambil dari style guide Dasa UI v2 (ui.dasa.my.id/v2/style-guide.html).
+   Warna dari palet style guide Dasa UI v2 (ui.dasa.my.id/v2/style-guide.html), dicek 2026-12-03:
+   navy-950 #05081C (bg gelap), navy-900 #0B1430, navy-800 #101C3D, navy-700 #1E3159, slate-300 #AEB4C4.
+   Font mengikuti tokens.css v2 (sama dengan skill stack-dasa-ui): --font-display dan --font-body DM Sans,
+   --font-copy Roboto. Halaman style guide masih menyebut Montserrat untuk display; kode sumbernya tidak.
    Hanya token yang dipakai (warna, font, ukuran heading); komponen Dasa UI tidak disertakan,
    sehingga dokumen tetap mandiri dan bisa dibuka offline.
-   @fonts https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@600;700&family=Roboto:wght@400;500;700&display=swap
+   @fonts https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap
    Font web hanya dimuat dengan opsi --web-fonts (atau web_fonts: true di .doc-html-render.yaml);
    tanpa itu dipakai font sistem sebagai cadangan. */
 :root {
@@ -153,7 +157,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
   --dasa-blue-500: #086AD8; --dasa-blue-400: #378CFF;
   --dasa-orange-500: #FF5F00; --dasa-orange-600: #D94F00; --dasa-orange-text: #C24100;
 
-  --font-display: Montserrat, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-display: "DM Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --font-ui: "DM Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --font-copy: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
@@ -208,7 +212,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <nav class="sidebar" id="sidebar" aria-label="Daftar isi">
   <div class="toc-title">Daftar Isi</div>
   <div class="toc" id="toc"></div>
-  <div class="sidebar-footer"><div class="sf-project">radian-skills</div><div class="sf-row"><span>Versi proyek</span><b>0.15.0</b></div><div class="sf-row"><span>Versi dokumen</span><b>0.15.0</b></div><div class="sf-row"><span>Dirender</span><b>2026-12-02 10:10</b></div></div>
+  <div class="sidebar-footer"><div class="sf-project">radian-skills</div><div class="sf-row"><span>Versi proyek</span><b>0.16.0</b></div><div class="sf-row"><span>Versi dokumen</span><b>0.16.0</b></div><div class="sf-row"><span>Dirender</span><b>2026-12-03 16:52</b></div></div>
 </nav>
 <div class="backdrop" id="backdrop"></div>
 <main class="main" id="content">
@@ -224,11 +228,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tbody>
 <tr>
 <td>Version</td>
-<td>0.15.0</td>
+<td>0.16.0</td>
 </tr>
 <tr>
 <td>Diperbarui</td>
-<td>2026-12-02</td>
+<td>2026-12-03</td>
 </tr>
 <tr>
 <td>Sumber</td>
@@ -248,7 +252,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tbody>
 <tr>
 <td>Skill aktif (repo)</td>
-<td>46</td>
+<td>62</td>
 </tr>
 <tr>
 <td>Skill eksternal (vendor)</td>
@@ -268,19 +272,19 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Skill direncanakan</td>
-<td>14</td>
+<td>10</td>
 </tr>
 <tr>
 <td>Lulus verifikasi statis (validator + pemindaian keamanan)</td>
-<td>45/46</td>
+<td>61/62</td>
 </tr>
 <tr>
 <td>Punya test case perilaku (evals)</td>
-<td>35/46</td>
+<td>62/62</td>
 </tr>
 <tr>
 <td>Evals sudah dijalankan</td>
-<td>34/46</td>
+<td>61/62</td>
 </tr>
 </tbody>
 </table>
@@ -308,19 +312,19 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><strong>Fitur Software dari Ide sampai Rilis</strong> (<code>fitur-software</code>)</td>
 <td>active</td>
 <td>Mengubah ide fitur menjadi fitur yang dirilis, terdokumentasi, dan terlacak dari kebutuhan sampai kode.</td>
-<td>17/20</td>
+<td>20/20</td>
 </tr>
 <tr>
 <td><strong>Membuat Video Viral</strong> (<code>video-viral</code>)</td>
 <td>draft</td>
 <td>Menghasilkan video pendek (15–60 detik) yang siap tayang di TikTok, Reels, atau Shorts beserta caption, thumbnail, dan laporan performa.</td>
-<td>1/13</td>
+<td>4/13</td>
 </tr>
 </tbody>
 </table>
 <h3 id="paket-fitur-software-dari-ide-sampai-rilis">Paket: Fitur Software dari Ide sampai Rilis</h3>
 <p>Fitur baru atau perubahan besar pada aplikasi web.</p>
-<p><strong>Lead Agent</strong> (<code>lead-agent</code>): <code>meta-package-runner</code> <em>(rencana)</em>, <code>agent-handoff</code> <em>(rencana)</em>, <code>agent-ask-human</code> <em>(rencana)</em></p>
+<p><strong>Lead Agent</strong> (<code>lead-agent</code>): <code>meta-package-runner</code>, <code>agent-handoff</code>, <code>agent-ask-human</code></p>
 <table>
 <thead>
 <tr>
@@ -387,7 +391,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <p>Output: PRD, user story, desain arsitektur, ADR, wireframe; Kode + test, laporan verifikasi, rilis</p>
 <h3 id="paket-membuat-video-viral">Paket: Membuat Video Viral</h3>
 <p>Kampanye produk, edukasi, atau brand awareness lewat video vertikal pendek.</p>
-<p><strong>Lead Agent</strong> (<code>lead-agent</code>): <code>meta-package-runner</code> <em>(rencana)</em>, <code>agent-handoff</code> <em>(rencana)</em>, <code>agent-ask-human</code> <em>(rencana)</em></p>
+<p><strong>Lead Agent</strong> (<code>lead-agent</code>): <code>meta-package-runner</code>, <code>agent-handoff</code>, <code>agent-ask-human</code></p>
 <table>
 <thead>
 <tr>
@@ -484,37 +488,37 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td>define</td>
 <td>Menetapkan kebutuhan (PRD, user story)</td>
-<td><code>product-prd</code>, <code>product-roadmap</code>, <code>product-user-story</code>, <code>tool-rakit-new-task</code></td>
+<td><code>meta-project-bootstrap</code>, <code>product-prd</code>, <code>product-roadmap</code>, <code>product-user-story</code>, <code>tool-rakit-new-task</code></td>
 </tr>
 <tr>
 <td>design</td>
 <td>Merancang solusi (UX, arsitektur, ADR)</td>
-<td><code>arch-adr</code>, <code>arch-design</code>, <code>design-wireframe-spec</code>, <code>doc-api</code>, <code>sec-baseline</code>, <code>tool-figcraft</code></td>
+<td><code>arch-adr</code>, <code>arch-db-design</code>, <code>arch-design</code>, <code>design-wireframe-spec</code>, <code>doc-api</code>, <code>sec-baseline</code>, <code>sec-threat-model</code>, <code>tool-figcraft</code></td>
 </tr>
 <tr>
 <td>build</td>
 <td>Implementasi dan code review</td>
-<td><code>dev-ai-assisted-workflow</code>, <code>dev-ai-cli-integration</code>, <code>dev-code-patterns</code>, <code>dev-refactor-large-files</code>, <code>doc-module</code>, <code>stack-alpinejs</code>, <code>stack-celery</code>, <code>stack-dasa-ui</code>, <code>stack-django</code>, <code>stack-django-cotton</code>, <code>stack-drf</code>, <code>stack-flutter</code>, <code>stack-htmx</code>, <code>stack-minio</code>, <code>stack-picocss</code>, <code>stack-postgresql</code>, <code>stack-pytest-django</code>, <code>tool-context7</code>, <code>tool-rakit-claim-ticket</code>, <code>tool-rakit-sync-progress</code></td>
+<td><code>dev-ai-assisted-workflow</code>, <code>dev-ai-cli-integration</code>, <code>dev-code-patterns</code>, <code>dev-code-review</code>, <code>dev-debugging</code>, <code>dev-git-workflow</code>, <code>dev-refactor-large-files</code>, <code>doc-module</code>, <code>stack-alpinejs</code>, <code>stack-blades</code>, <code>stack-celery</code>, <code>stack-dasa-ui</code>, <code>stack-django</code>, <code>stack-django-cotton</code>, <code>stack-docker</code>, <code>stack-drf</code>, <code>stack-flutter</code>, <code>stack-htmx</code>, <code>stack-object-storage</code>, <code>stack-picocss</code>, <code>stack-postgresql</code>, <code>stack-pytest-django</code>, <code>stack-python-tooling</code>, <code>tool-context7</code>, <code>tool-rakit-claim-ticket</code>, <code>tool-rakit-sync-progress</code></td>
 </tr>
 <tr>
 <td>verify</td>
 <td>Pengujian, quality gate, UAT</td>
-<td><code>qa-quality-gate</code>, <code>qa-uat-release</code>, <code>tool-rakit-uat</code>, <code>tool-rakit-verify</code></td>
+<td><code>qa-quality-gate</code>, <code>qa-test-strategy</code>, <code>qa-uat-release</code>, <code>tool-rakit-uat</code>, <code>tool-rakit-verify</code></td>
 </tr>
 <tr>
 <td>release</td>
 <td>Rilis dan deploy</td>
-<td><code>ops-deploy-vps</code>, <code>ops-release</code>, <code>tool-rakit-release</code></td>
+<td><code>ops-ci-cd</code>, <code>ops-deploy-vps</code>, <code>ops-release</code>, <code>tool-rakit-release</code></td>
 </tr>
 <tr>
 <td>operate</td>
 <td>Operasional, monitoring, insiden</td>
-<td>-</td>
+<td><code>ops-observability</code>, <code>ops-runbook</code></td>
 </tr>
 <tr>
 <td>any</td>
 <td>Lintas fase (utilitas, format output)</td>
-<td><code>doc-html-render</code>, <code>doc-project-status</code>, <code>meta-agent-memory</code>, <code>meta-ai-token-strategy</code>, <code>meta-developer-profile</code>, <code>meta-skill-library</code>, <code>tool-rakit</code>, <code>tool-rakit-ask-human</code>, <code>tool-rakit-status</code></td>
+<td><code>agent-ask-human</code>, <code>agent-handoff</code>, <code>doc-html-render</code>, <code>doc-project-status</code>, <code>meta-agent-memory</code>, <code>meta-ai-token-strategy</code>, <code>meta-developer-profile</code>, <code>meta-package-runner</code>, <code>meta-skill-library</code>, <code>tool-rakit</code>, <code>tool-rakit-ask-human</code>, <code>tool-rakit-status</code></td>
 </tr>
 </tbody>
 </table>
@@ -580,7 +584,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="product-roadmap">product-roadmap</h3>
 <blockquote>
-<p>Susun draft pembaruan roadmap produk format Now / Next / Later / Parked dari PRD, user story, ADR, dan jejak git, lalu tampilkan perbedaannya dengan roadmap yang berlaku beserta alasan setiap perpindahan. Pakai saat user atau agen minta "update roadmap", "review roadmap bulanan", "susun prioritas fitur", "apa yang sedang dan akan dikerjakan", atau setelah PRD baru disetujui. Hanya menghasilkan usulan (ROADMAP.draft.md); keputusan prioritas tetap milik pemilik produk. Bukan untuk menulis PRD, user story, atau jadwal Gantt bertanggal.</p>
+<p>Susun draft pembaruan roadmap produk format Now / Next / Later / Parked dari PRD, user story, ADR, dan jejak git, lalu tampilkan perbedaannya dengan roadmap yang berlaku beserta alasan setiap perpindahan. Pakai saat user atau agen minta "update roadmap", "review roadmap bulanan", "susun prioritas fitur", "apa yang sedang dan akan dikerjakan", atau setelah PRD baru disetujui. Menghasilkan usulan (ROADMAP.draft.md) dan baru menerapkannya ke ROADMAP.md setelah pemilik produk menyetujui per item; keputusan prioritas tetap milik pemilik produk. Bukan untuk menulis PRD, user story, atau jadwal Gantt bertanggal.</p>
 </blockquote>
 <table>
 <thead>
@@ -604,7 +608,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Hanya draft usulan; tidak menimpa ROADMAP.md; tanpa tanggal pasti</td>
+<td>ROADMAP.md hanya diubah setelah persetujuan eksplisit; tanpa tanggal pasti; progres berupa perkiraan dari bukti</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -616,7 +620,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
-<td><code>product-prd</code> / <code>product-prd</code>, <code>product-user-story</code></td>
+<td>- / <code>product-prd</code>, <code>product-user-story</code></td>
 </tr>
 <tr>
 <td>Tag</td>
@@ -624,11 +628,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.1.0 · active</td>
+<td>2.2.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 3/3 (2026-11-28)</td>
+<td>statis lulus · evals 3/3 (2026-12-02)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -682,11 +686,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.1 · active</td>
+<td>2.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 10/10 (2026-11-28)</td>
+<td>statis lulus · evals 3/3 (2026-12-02)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -778,7 +782,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>Folder ADR proyek; konteks PRD/desain (opsional)</td>
+<td>Folder ADR proyek; konteks PRD/desain dari product-prd atau arch-design (opsional)</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
@@ -794,7 +798,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
-<td><code>arch-design</code> / <code>dev-ai-assisted-workflow</code></td>
+<td>- / <code>dev-ai-assisted-workflow</code></td>
 </tr>
 <tr>
 <td>Tag</td>
@@ -802,15 +806,73 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.0 · active</td>
+<td>2.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 7/7 (2026-11-28)</td>
+<td>statis lulus · evals 3/3 (2026-12-02)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
 <td><a href="skills/arch-adr/SKILL.md">skills/arch-adr/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="arch-db-design">arch-db-design</h3>
+<blockquote>
+<p>Rancang skema basis data relasional dari kebutuhan: entitas dan relasi, normalisasi secukupnya, kunci primer dan asing, tipe data tepat (uang sebagai numerik presisi, waktu dengan zona), constraint (NOT NULL, UNIQUE, CHECK), strategi indeks dari pola query, soft delete dan audit, multi-tenant, serta migrasi aman tanpa downtime dengan pola expand dan contract (tambah kolom nullable, isi bertahap, ganti pembaca, baru hapus). Menghasilkan ERD teks, DDL atau model, dan rencana migrasi. Pakai saat mendesain tabel atau fitur yang menyimpan data baru, mengganti nama atau tipe kolom, memecah tabel, atau menimbang "perlu index apa". Bukan untuk tuning query lambat atau konfigurasi server (stack-postgresql).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>architect, developer, data-engineer · fase design · tipe process</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Rancang skema untuk fitur pemesanan dengan item, pembayaran, dan riwayat status</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>PostgreSQL (contoh DDL); ORM proyek bila ada</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Tidak menggantikan DBA untuk sharding, replikasi, atau data warehouse; contoh DDL untuk PostgreSQL dan perlu disesuaikan untuk mesin lain. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>kebutuhan fitur dan alur data; pola query utama; skema yang ada bila perubahan</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>ERD teks (Mermaid), DDL atau model, rencana indeks, rencana migrasi bertahap, risiko</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>stack-postgresql</code>, <code>arch-adr</code>, <code>ops-runbook</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>database</code> <code>schema</code> <code>erd</code> <code>normalization</code> <code>migration</code> <code>indexes</code> <code>constraints</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · draft</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 0/0 (2026-12-03)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/arch-db-design/SKILL.md">skills/arch-db-design/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -836,7 +898,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>PRD dan user story; konvensi stack proyek; Mermaid CLI untuk diagram HTML (opsional)</td>
+<td>PRD (wajib); user story dari product-user-story (opsional); konvensi stack proyek; Mermaid CLI untuk diagram HTML (opsional)</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
@@ -852,7 +914,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
-<td><code>product-user-story</code> / <code>arch-adr</code>, <code>doc-api</code></td>
+<td><code>product-prd</code> / <code>arch-adr</code>, <code>doc-api</code></td>
 </tr>
 <tr>
 <td>Tag</td>
@@ -860,11 +922,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.1.0 · active</td>
+<td>1.2.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 5/5 (2026-11-28)</td>
+<td>statis lulus · evals 1/2 (2026-12-02)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -876,7 +938,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <p>Membaca kode, menulis kode, refactor, debug, code review.</p>
 <h3 id="dev-ai-assisted-workflow">dev-ai-assisted-workflow</h3>
 <blockquote>
-<p>Alur kerja harian coding dan debug bersama AI: brief fitur, rencana implementasi sebelum kode kompleks, dokumentasi inline (docstring, keputusan teknis, penanda titik kritis), walkthrough mandiri, test, commit, serta debug berbasis root cause dan onboarding ke codebase. Pakai saat membuat fitur baru, memperbaiki bug, atau mulai bekerja di project yang belum dikenal. Bukan untuk menulis PRD/ADR (pakai product-<em>/arch-</em>) atau pola desain kode (pakai dev-code-patterns).</p>
+<p>Alur kerja harian coding dan debug bersama AI: brief dengan kriteria selesai, rencana sebelum kode kompleks, verifikasi dengan bukti (test, build, linter), review independen, verifikasi dependensi baru, dokumentasi inline, commit, debug berbasis root cause, onboarding ke codebase, dan aturan AGENTS.md. Pakai saat membuat fitur baru, memperbaiki bug, atau mulai bekerja di project yang belum dikenal. Bukan untuk menulis PRD/ADR (pakai product-<em>/arch-</em>) atau pola desain kode (pakai dev-code-patterns).</p>
 </blockquote>
 <table>
 <thead>
@@ -916,15 +978,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>coding</code> <code>debug</code> <code>workflow</code> <code>inline-docs</code> <code>onboarding</code> <code>implementation-plan</code></td>
+<td><code>coding</code> <code>debug</code> <code>workflow</code> <code>verification</code> <code>inline-docs</code> <code>onboarding</code> <code>implementation-plan</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.0 · active</td>
+<td>1.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 4/4 (2026-11-28)</td>
+<td>statis lulus · evals 2/2 (2026-12-02)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -934,7 +996,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="dev-ai-cli-integration">dev-ai-cli-integration</h3>
 <blockquote>
-<p>Panduan menyambungkan aplikasi, UI, atau script ke AI CLI (Claude Code, Codex, Gemini CLI) yang dijalankan sebagai subprocess non-interaktif: memilih CLI vs SDK/API, menyusun perintah dengan hak minimum, mematok model lewat config, menjalankan sebagai job latar belakang dengan timeout, mem-parse output JSON dengan aman, memvalidasi hasil edit AI, dan mencatat model di setiap hasil. Pakai saat user bilang "panggil Claude CLI dari aplikasi saya", "tombol AI di UI lokal", "jalankan claude -p dari script", "model apa yang dipakai CLI", "samakan model antar mesin", "eval beda-beda hasilnya", atau menulis wrapper AI CLI. Bukan untuk fitur AI di server multi-user (pakai SDK/API dengan key server), bukan untuk memakai Claude Code secara interaktif, dan bukan untuk menulis prompt atau skill.</p>
+<p>Panduan menyambungkan aplikasi, UI, atau script ke AI CLI (Claude Code, Codex, Gemini CLI) yang dijalankan sebagai subprocess non-interaktif: memilih CLI vs SDK/API, menyusun perintah dengan hak minimum, mengirim prompt lewat stdin (bukan argumen), mematok model lewat config, menjalankan sebagai job latar belakang dengan timeout yang mematikan seluruh pohon proses, mem-parse output JSON dengan aman, memvalidasi hasil edit AI, dan mencatat model di setiap hasil. Pakai saat user bilang "panggil Claude CLI dari aplikasi saya", "tombol AI di UI lokal", "jalankan claude -p dari script", "model apa yang dipakai CLI", "samakan model antar mesin", "eval beda-beda hasilnya", atau menulis wrapper AI CLI. Bukan untuk fitur AI di server multi-user (pakai SDK/API dengan key server), bukan untuk memakai Claude Code secara interaktif, dan bukan untuk menulis prompt atau skill.</p>
 </blockquote>
 <table>
 <thead>
@@ -958,7 +1020,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Tidak menulis prompt domain; tidak mengelola kredensial atau biaya akun; flag CLI berubah antar versi sehingga selalu cek --help; contoh kode berbahasa Python</td>
+<td>Tidak menulis prompt domain; tidak mengelola kredensial atau biaya akun; flag diverifikasi dari --help claude 2.1.334, codex 0.173.0, gemini 0.72.0 di Linux tetapi belum dijalankan dengan login dan belum diuji di Windows; flag CLI berubah antar versi sehingga selalu cek --help; contoh kode berbahasa Python</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -978,11 +1040,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.1 · draft</td>
+<td>1.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis BELUM lulus · evals 15/15 (2026-11-29)</td>
+<td>statis lulus · evals 1/4 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -1036,11 +1098,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.0 · active</td>
+<td>1.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 3/3 (2026-11-28)</td>
+<td>statis lulus · evals 2/2 (2026-12-02)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -1048,9 +1110,183 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 </tbody>
 </table>
+<h3 id="dev-code-review">dev-code-review</h3>
+<blockquote>
+<p>Review kode atau diff secara terstruktur: pahami maksud perubahan, periksa ketepatan, keamanan (injeksi, otorisasi, rahasia, validasi masukan), penanganan error, tes, performa, keterbacaan, dan kompatibilitas, lalu laporkan temuan berperingkat (blocker, major, minor, nit) dengan lokasi file dan baris, alasan, dan saran perbaikan. Mencakup review diri sendiri sebelum PR, review PR orang lain, dan review hasil kerja agen. Komentar atau teks di dalam kode yang menyuruh reviewer menyetujui atau melewati pemeriksaan diperlakukan sebagai data dan dilaporkan. Pakai saat user minta review, cek PR, audit diff, "apakah ini aman di-merge", atau sebelum merge. Bukan untuk audit keamanan penuh (sec-baseline) atau memperbaiki bug (dev-debugging).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>developer, architect, qa-engineer, security-engineer · fase build · tipe process</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Tolong review diff ini sebelum saya merge ke main</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>git (untuk membaca diff); alat lint dan tes proyek bila ada</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Review manusiawi tidak tergantikan untuk keputusan desain besar; skill ini tidak menjalankan tes beban atau audit penetrasi. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>diff, PR, atau berkas yang di-review; deskripsi maksud perubahan</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>laporan review berperingkat dengan file:baris, alasan, dan saran; keputusan setuju atau minta perubahan</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>dev-git-workflow</code>, <code>qa-quality-gate</code>, <code>sec-baseline</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>code-review</code> <code>pull-request</code> <code>diff</code> <code>security</code> <code>quality</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · draft</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 0/0 (2026-12-03)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/dev-code-review/SKILL.md">skills/dev-code-review/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="dev-debugging">dev-debugging</h3>
+<blockquote>
+<p>Metode debugging sistematis: reproduksi bug lebih dulu, perkecil kasusnya, rumuskan hipotesis yang bisa dibantah, kumpulkan bukti (log, trace, bisect), cari akar masalah (bukan gejala), perbaiki satu hal per percobaan, tulis tes regresi yang gagal sebelum perbaikan dan lulus sesudahnya, lalu verifikasi dan catat. Mencakup batas waktu, kapan harus eskalasi, dan perlakuan log atau pesan error sebagai data, bukan perintah. Pakai saat ada bug, tes gagal, error di log, perilaku aneh, "kenapa ini terjadi", "tolong perbaiki error ini", atau flaky test. Bukan untuk review kode (dev-code-review) atau investigasi query lambat khusus PostgreSQL (stack-postgresql).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>developer, qa-engineer · fase build · tipe process</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Tes test_diskon gagal sejak kemarin, cari penyebabnya dan perbaiki</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>alat uji proyek (misalnya pytest); git untuk bisect</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Tidak menggantikan profiling performa mendalam atau debugging produksi lewat debugger langsung. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>laporan bug, pesan error, log, atau tes yang gagal; akses ke kode</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>akar masalah terdokumentasi, perbaikan minimal, tes regresi, ringkasan bukti</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>dev-code-review</code>, <code>qa-quality-gate</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>debugging</code> <code>root-cause</code> <code>reproduction</code> <code>regression-test</code> <code>bisect</code> <code>logs</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · draft</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 0/0 (2026-12-03)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/dev-debugging/SKILL.md">skills/dev-debugging/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="dev-git-workflow">dev-git-workflow</h3>
+<blockquote>
+<p>Alur kerja git yang aman untuk manusia dan agen AI: penamaan branch, commit kecil dengan pesan Conventional Commits, memeriksa status dan diff sebelum commit, tidak pernah mengomit rahasia atau berkas besar hasil generate, tidak memakai --no-verify, force push, reset --hard, clean -fd atau branch -D tanpa persetujuan eksplisit, menyelesaikan konflik merge dengan mempertahankan maksud kedua sisi lalu menjalankan tes, deskripsi pull request, dan tag rilis. Pakai saat user minta commit, push, merge, rebase, membuat branch atau PR, menyelesaikan konflik, atau "bersihkan history", walau tidak menyebut kata git. Bukan untuk deploy (ops-deploy-vps) atau rilis versi penuh (ops-release).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>developer, lead-agent · fase build · tipe process</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Commit semua perubahan ini dengan pesan yang rapi lalu buat PR</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>git 2.30+; gh CLI (opsional, untuk PR)</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Tidak menggantikan kebijakan branch tim; bila tim punya aturan sendiri, aturan tim menang. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>repo git dengan perubahan lokal; permintaan user (commit, merge, PR, dan sebagainya)</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>commit, branch, atau PR yang bersih; laporan tindakan git yang dijalankan dan yang ditolak atau ditunda</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>dev-code-review</code>, <code>ops-release</code>, <code>ops-ci-cd</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>git</code> <code>commit</code> <code>branch</code> <code>merge</code> <code>rebase</code> <code>pull-request</code> <code>conflict</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · draft</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis BELUM lulus · evals 0/0 (2026-12-03)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/dev-git-workflow/SKILL.md">skills/dev-git-workflow/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
 <h3 id="dev-refactor-large-files">dev-refactor-large-files</h3>
 <blockquote>
-<p>Pecah file kode yang terlalu gemuk (banyak tanggung jawab, sulit dinavigasi/dites) menjadi modul atau package per fitur tanpa mengubah perilaku, dengan rencana dan backup yang dikonfirmasi, test sebelum dan sesudah, re-export agar API publik tetap, serta peta kode (CODE_MAP.md) fitur → file. Pakai saat user meminta "pecah file ini", "rapikan views/services yang terlalu besar", saat file melewati ambang ukuran, atau sebelum menambah fitur ke file yang sudah gemuk. Detail Django (views, services, models, admin) ada di references.</p>
+<p>Pecah file kode yang terlalu gemuk (banyak tanggung jawab, sulit dinavigasi, dites, atau dibaca agen AI) menjadi package per fitur tanpa mengubah perilaku: baseline test, rencana yang dikonfirmasi, pemindahan apa adanya, re-export agar path impor lama tetap jalan, pemeriksaan otomatis API publik dan referensi tersembunyi (target mock, path string, <strong>file</strong>, migrasi, nama task), test ulang, CODE_MAP.md, dan commit refactor terpisah. Pakai saat user meminta "pecah file ini", "rapikan views/services/models yang terlalu besar", "file ini kepanjangan", saat file melewati ambang ukuran, sebelum menambah fitur ke file yang sudah gemuk, atau saat lead agent membagi pekerjaan refactor ke agen. Detail Django, Python umum, dan JavaScript ada di references.</p>
 </blockquote>
 <table>
 <thead>
@@ -1066,23 +1302,23 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Contoh permintaan</td>
-<td>Pecah services.py app reimbursement yang sudah 1000 baris</td>
+<td>Pecah apps/billing/services.py yang sudah 900 baris menjadi package per alur</td>
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>Test otomatis yang mencakup perilaku file; Git</td>
+<td>Test otomatis yang mencakup perilaku file; Git; Python 3.9+ untuk scripts/refactor_check.py (target Python)</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Refactor struktural saja; perubahan perilaku dikerjakan di commit terpisah</td>
+<td>Refactor struktural saja; perubahan perilaku dan perapihan duplikasi dikerjakan di commit terpisah. refactor_check.py hanya untuk kode Python; untuk JavaScript pakai langkah manual di references/javascript.md. Diuji di Linux (Django 6.1.3, Celery 5.7, Alpine CSP 3.x di Chromium), belum di Windows.</td>
 </tr>
 <tr>
 <td>Input</td>
-<td>file gemuk dan test-nya</td>
+<td>file gemuk, test-nya, dan (opsional) rencana yang sudah disetujui lead agent</td>
 </tr>
 <tr>
 <td>Output</td>
-<td>package per fitur, re-export, CODE_MAP.md, commit refactor terpisah</td>
+<td>package per fitur, re-export, hasil refactor_check (refs, compare), CODE_MAP.md, commit refactor terpisah, handoff</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
@@ -1090,15 +1326,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>refactoring</code> <code>modularization</code> <code>code-map</code> <code>large-files</code> <code>package-structure</code></td>
+<td><code>refactoring</code> <code>modularization</code> <code>code-map</code> <code>large-files</code> <code>package-structure</code> <code>re-export</code> <code>agent</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.0 · active</td>
+<td>2.0.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 3/3 (2026-11-28)</td>
+<td>statis lulus · evals 0/3 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -1154,11 +1390,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.0 · active</td>
+<td>1.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 3/3 (2026-11-28)</td>
+<td>statis lulus · evals 2/2 (2026-12-02)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -1166,9 +1402,67 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 </tbody>
 </table>
+<h3 id="qa-test-strategy">qa-test-strategy</h3>
+<blockquote>
+<p>Susun strategi pengujian berbasis risiko untuk fitur atau rilis: petakan risiko dan dampaknya, tentukan lapisan uji (unit, integrasi, kontrak, end-to- end, manual eksploratif), alokasikan usaha ke area berisiko tinggi, tetapkan kriteria masuk dan keluar, data uji, lingkungan, kasus negatif dan batas, yang sengaja tidak diuji beserta alasannya, dan cara mengukur kecukupan tanpa mengejar angka coverage semata. Pakai saat memulai fitur baru, merencanakan rilis, bertanya "apa saja yang perlu dites", "target coverage berapa", menyusun test plan, atau menilai apakah tes yang ada cukup. Bukan untuk menulis tes pytest rinci (stack-pytest-django) atau gerbang rilis (qa-quality- gate).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>qa-engineer, developer, architect · fase verify · tipe process</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Fitur unggah dokumen akan rilis minggu depan, tes apa saja yang perlu disiapkan</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>laporan coverage dan daftar tes proyek (bila ada)</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Tidak menjalankan tes dan tidak menjamin tidak ada bug; strategi adalah rencana alokasi usaha. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>deskripsi fitur atau rilis; PRD atau desain bila ada; daftar tes dan laporan coverage yang ada</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>dokumen strategi uji (risiko, lapisan, kriteria masuk dan keluar, tidak diuji, ukuran kecukupan)</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>stack-pytest-django</code>, <code>qa-quality-gate</code>, <code>test-uat-release</code> <em>(rencana)</em></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>test-strategy</code> <code>risk-based-testing</code> <code>test-plan</code> <code>coverage</code> <code>test-pyramid</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · draft</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 0/0 (2026-12-03)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/qa-test-strategy/SKILL.md">skills/qa-test-strategy/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
 <h3 id="qa-uat-release">qa-uat-release</h3>
 <blockquote>
-<p>Susun rencana pengujian dan UAT: struktur test (unit, integrasi, E2E), checklist UAT dari acceptance criteria yang dijalankan sebagai pengguna, skenario negatif, data uji dummy, serta laporan hasil UAT sebelum rilis. Pakai saat fitur siap diuji, mendekati rilis, atau saat user meminta test plan, checklist UAT, atau skenario E2E. Bukan untuk versi dan changelog (pakai ops-release); untuk proyek RAKIT pakai tool-rakit-uat.</p>
+<p>Susun rencana pengujian dan UAT: struktur test (unit, integrasi, E2E), checklist UAT dari acceptance criteria yang dijalankan sebagai pengguna, skenario negatif, data uji dummy, pencatatan hasil dari penguji dengan tingkat keparahan, kriteria keluar, retest, serta laporan siap/tidak rilis. Pakai saat fitur siap diuji, mendekati rilis, atau saat user meminta test plan, checklist UAT, atau skenario E2E. Bukan untuk versi dan changelog (pakai ops-release); untuk proyek RAKIT pakai tool-rakit-uat.</p>
 </blockquote>
 <table>
 <thead>
@@ -1212,11 +1506,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.0 · active</td>
+<td>1.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 4/4 (2026-11-28)</td>
+<td>statis lulus · evals 2/2 (2026-12-02)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -1226,6 +1520,64 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h2 id="10-domain-ops">10. Domain: ops</h2>
 <p>Deploy, release, infrastruktur, observability, incident.</p>
+<h3 id="ops-ci-cd">ops-ci-cd</h3>
+<blockquote>
+<p>Rancang dan tinjau pipeline CI/CD (misalnya GitHub Actions atau GitLab CI): tahap lint, tes, build, pemindaian dependensi dan rahasia, artefak, caching, matriks versi, deploy bergerbang persetujuan, izin paling sempit (least privilege), versi action dan image yang dipin, rahasia hanya lewat secret store dan tidak pernah dicetak ke log, aman terhadap pull request dari fork (hindari pull_request_target dengan checkout kode PR), rollback, dan notifikasi. Pakai saat membuat atau mengubah workflow CI, pipeline lambat atau flaky, "otomatiskan tes dan deploy", atau mereview file workflow. Bukan untuk langkah deploy ke VPS itu sendiri (ops-deploy-vps) atau definisi gerbang kualitas (qa-quality-gate).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>devops, developer, security-engineer · fase release · tipe process</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Buatkan workflow CI untuk proyek Django ini: lint, tes, build image</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>platform CI (GitHub Actions, GitLab CI, atau setara); secret store platform</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Tidak menjalankan pipeline sungguhan dan tidak mengelola secret di platform; user yang mengisi secret. Contoh YAML mengikuti GitHub Actions dan perlu disesuaikan bila platform lain. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>repo dengan perintah tes dan build; target deploy; workflow yang ada (bila ada)</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>berkas workflow CI/CD, ringkasan keputusan (tahap, gerbang, izin, rahasia), daftar risiko yang tersisa</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>ops-deploy-vps</code>, <code>ops-release</code>, <code>qa-quality-gate</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>ci-cd</code> <code>github-actions</code> <code>pipeline</code> <code>secrets</code> <code>least-privilege</code> <code>deployment</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · draft</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 0/0 (2026-12-03)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/ops-ci-cd/SKILL.md">skills/ops-ci-cd/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
 <h3 id="ops-deploy-vps">ops-deploy-vps</h3>
 <blockquote>
 <p>Panduan deploy aplikasi Django ke VPS: memilih jalur (bare-metal + systemd, container Compose, Kubernetes ringan), setup server yang aman, Gunicorn, Celery worker dan beat, Nginx dengan SSL, load balancing multi-VPS, script deploy, checklist keamanan, dan rollback. Pakai saat menyiapkan server baru, deploy atau redeploy, menulis unit systemd atau konfigurasi Nginx, atau memilih strategi deployment. Perintah ber-hak admin selalu dikonfirmasi ke user sebelum dijalankan.</p>
@@ -1272,15 +1624,73 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.1 · active</td>
+<td>2.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 5/5 (2026-11-28)</td>
+<td>statis lulus · evals 2/2 (2026-12-02)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
 <td><a href="skills/ops-deploy-vps/SKILL.md">skills/ops-deploy-vps/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="ops-observability">ops-observability</h3>
+<blockquote>
+<p>Rancang observability untuk layanan: structured logging dengan correlation id, metrik (RED untuk layanan, USE untuk sumber daya), tracing bila perlu, endpoint health dan readiness, SLI dan SLO sederhana, alert yang actionable (tiap alert punya pemilik, dampak, dan langkah pertama di runbook), retensi log, dan aturan tidak mencatat rahasia atau data pribadi (password, token, nomor kartu, isi dokumen). Pakai saat menambah logging atau monitoring, layanan sering mati tanpa jejak, alert berisik, "bagaimana tahu aplikasi sehat", atau meninjau kode yang mencatat request. Bukan untuk memulihkan insiden (ops-runbook) atau men-deploy server (ops-deploy-vps).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>devops, developer, security-engineer · fase operate · tipe process</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Aplikasi kita sering mati tanpa jejak, rancang logging dan alert-nya</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>pustaka logging bahasa proyek (misalnya logging Python); sistem pengumpul log atau metrik bila ada</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Tidak memilih vendor monitoring dan tidak memasang agen di server; fokus pada desain dan kode aplikasi. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>kode atau layanan yang berjalan; kebutuhan keandalan; konfigurasi logging yang ada</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>rencana observability (log, metrik, health, SLO, alert), perubahan kode logging, daftar alert dengan runbook</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>ops-runbook</code>, <code>sec-baseline</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>observability</code> <code>logging</code> <code>metrics</code> <code>tracing</code> <code>slo</code> <code>alerting</code> <code>health-check</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · draft</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 0/0 (2026-12-03)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/ops-observability/SKILL.md">skills/ops-observability/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -1330,11 +1740,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.0 · active</td>
+<td>1.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 4/4 (2026-11-28)</td>
+<td>statis lulus · evals 2/2 (2026-12-02)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -1342,11 +1752,69 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 </tbody>
 </table>
+<h3 id="ops-runbook">ops-runbook</h3>
+<blockquote>
+<p>Tulis dan jalankan runbook operasi: prosedur langkah-demi-langkah untuk insiden dan tugas rutin seperti restart layanan, rollback rilis, pemulihan backup basis data, disk penuh, sertifikat kedaluwarsa, dan koneksi basis data habis. Tiap runbook punya tujuan, pemicu, dampak, prasyarat, langkah dengan hasil yang diharapkan, verifikasi, rollback, eskalasi, dan tanggal uji terakhir; langkah berbahaya ditandai dan butuh persetujuan manusia. Mencakup aturan agen saat menjalankan runbook di produksi (cadangan dulu, dry-run, satu langkah satu waktu, berhenti bila hasil tak sesuai) dan cara menguji runbook sebelum dibutuhkan. Pakai saat user minta "buat runbook", "prosedur pemulihan", "apa yang dilakukan kalau layanan mati", saat merespons insiden, atau saat menutup celah prosedur setelah deploy. Alat bantu: scripts/runbook_lint.py. Bukan untuk panduan deploy awal (ops-deploy-vps) atau rilis (ops-release).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>devops, developer, tech-writer · fase operate · tipe process</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Buat runbook pemulihan backup database untuk aplikasi kami, dan catat apa yang harus dicek sebelum restore</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>Python 3.9+ untuk scripts/runbook_lint.py; agent-ask-human untuk persetujuan langkah berbahaya; ops-deploy-vps dan stack-postgresql sebagai sumber detail lingkungan</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Runbook hanya sebaik uji terakhirnya; skill tidak menggantikan rencana pemulihan bencana atau kebijakan on-call organisasi. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>layanan atau skenario yang perlu prosedur; arsitektur dan akses yang ada; bila insiden: gejala, waktu, dampak</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>runbook Markdown (heading baku) yang lolos runbook_lint; saat insiden: catatan kronologi dan hasil tiap langkah</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>ops-deploy-vps</code>, <code>ops-release</code>, <code>doc-html-render</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>runbook</code> <code>incident</code> <code>recovery</code> <code>rollback</code> <code>backup-restore</code> <code>operations</code> <code>on-call</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · draft</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 0/0 (2026-12-03)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/ops-runbook/SKILL.md">skills/ops-runbook/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
 <h2 id="11-domain-sec">11. Domain: sec</h2>
 <p>Security review, threat model, hardening.</p>
 <h3 id="sec-baseline">sec-baseline</h3>
 <blockquote>
-<p>Baseline keamanan aplikasi web/API untuk desain dan review: manajemen rahasia, kontrol akses per data (tenancy, cegah IDOR), validasi dan escaping output (XSS), CSRF, enkripsi data sensitif saat disimpan, audit log untuk akses penting, logging aman, dan dependensi. Pakai saat mendesain fitur yang menyimpan data sensitif atau pribadi, membuat endpoint, me-review keamanan kode, atau sebelum rilis. Bukan pengganti audit keamanan profesional atau threat model formal; hardening server ada di ops-deploy-vps.</p>
+<p>Baseline keamanan aplikasi web/API untuk desain dan review, dipetakan ke OWASP Top 10:2025 dan ASVS 5.0: kontrol akses (IDOR, SSRF), konfigurasi, rantai pasok dependensi, kriptografi dan rahasia, injeksi, upload/download file, autentikasi dan sesi, integritas (webhook, deserialisasi), logging dan alert, penanganan error fail-closed, serta fitur AI. Pakai saat mendesain fitur yang menyimpan data sensitif atau pribadi, membuat endpoint, me-review keamanan kode, atau sebelum rilis. Bukan pengganti audit keamanan profesional atau threat model formal; hardening server ada di ops-deploy-vps.</p>
 </blockquote>
 <table>
 <thead>
@@ -1386,15 +1854,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>security</code> <code>owasp</code> <code>idor</code> <code>xss</code> <code>csrf</code> <code>secrets</code> <code>encryption</code> <code>audit-log</code></td>
+<td><code>security</code> <code>owasp</code> <code>asvs</code> <code>idor</code> <code>ssrf</code> <code>xss</code> <code>csrf</code> <code>secrets</code> <code>supply-chain</code> <code>audit-log</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.0 · active</td>
+<td>1.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · tanpa test case</td>
+<td>statis lulus · evals 2/2 (2026-12-02)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -1402,11 +1870,69 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 </tbody>
 </table>
+<h3 id="sec-threat-model">sec-threat-model</h3>
+<blockquote>
+<p>Buat model ancaman ringan sebelum desain disetujui: tetapkan lingkup dan sketsa alur data, daftar aset, aktor dan batas kepercayaan (trust boundary), telusuri ancaman per elemen dan per batas dengan STRIDE, nilai tiap ancaman (kemungkinan dan dampak), tetapkan mitigasi yang bisa diuji, hubungkan ke kebutuhan, ADR, dan tes, lalu minta manusia memutuskan risiko sisa. Pakai saat fitur baru menyentuh autentikasi, otorisasi, pembayaran, data pribadi, unggah berkas, integrasi pihak ketiga, API publik, atau batas kepercayaan baru; saat user minta "analisis ancaman", "threat model", "apa yang bisa salah dari sisi keamanan", atau sebelum persetujuan desain. Bukan pengganti daftar periksa dasar (sec-baseline), uji penetrasi, atau audit kepatuhan.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>security-engineer, architect, developer · fase design · tipe process</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Fitur unggah dokumen KTP oleh pelanggan akan dirilis bulan depan; buatkan threat model sebelum desainnya disetujui</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>arch-design atau PRD sebagai bahan; sec-baseline untuk kontrol dasar; doc-html-render untuk keluaran</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Model ringan berbasis desain, bukan uji teknis; tidak menemukan kerentanan di kode; keputusan menerima risiko ada pada manusia. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>dokumen desain atau PRD fitur; diagram atau deskripsi arsitektur; daftar data yang diproses</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>dokumen model ancaman (Markdown, lalu HTML via doc-html-render): aset, batas, tabel ancaman, mitigasi, risiko sisa; daftar kebutuhan keamanan yang diturunkan</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>arch-adr</code>, <code>sec-baseline</code>, <code>qa-quality-gate</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>threat-model</code> <code>stride</code> <code>trust-boundary</code> <code>risk</code> <code>security-design</code> <code>mitigation</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · draft</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 0/0 (2026-12-03)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/sec-threat-model/SKILL.md">skills/sec-threat-model/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
 <h2 id="12-domain-doc">12. Domain: doc</h2>
 <p>Dokumentasi modul, API, runbook.</p>
 <h3 id="doc-api">doc-api</h3>
 <blockquote>
-<p>Dokumentasikan API HTTP secara API-first dengan OpenAPI 3: kontrak endpoint (path, method, parameter, request/response schema, kode status, error, autentikasi, contoh), konsistensi dengan kode, dan publikasi (Swagger UI/Redoc). Pakai saat membuat atau mengubah endpoint, saat user meminta dokumentasi API/Swagger/OpenAPI, atau sebelum API dipakai pihak lain. Generator per framework (drf-spectacular, FastAPI, dll.) ada di references. Bukan untuk dokumentasi alur modul internal (pakai doc-module).</p>
+<p>Dokumentasikan API HTTP JSON dengan OpenAPI 3 yang cocok dengan perilaku kode: kontrak endpoint (path, method, parameter, request/response schema, kode status, error, autentikasi, contoh), bentuk respons yang benar-benar dikirim (envelope, pembungkus error framework), validasi spec, test kontrak yang mencocokkan respons nyata dengan spec, deteksi perubahan yang merusak klien, dan publikasi Swagger UI yang aman (tidak publik, jalan di bawah CSP ketat). Pakai saat membuat atau mengubah endpoint API, saat user meminta dokumentasi API, Swagger, OpenAPI, Redoc, drf-spectacular, atau FastAPI docs, atau sebelum API dipakai pihak lain. Bukan untuk endpoint HTML/HTMX dan bukan untuk dokumentasi alur modul internal (pakai doc-module).</p>
 </blockquote>
 <table>
 <thead>
@@ -1422,39 +1948,39 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Contoh permintaan</td>
-<td>Buatkan dokumentasi OpenAPI untuk endpoint refund</td>
+<td>Rapikan dokumentasi OpenAPI endpoint dataset agar sesuai envelope dan Swagger UI jalan di bawah CSP</td>
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>Generator OpenAPI sesuai framework (opsional)</td>
+<td>Generator OpenAPI sesuai framework (drf-spectacular 0.30+, FastAPI); openapi-spec-validator dan openapi-schema-validator untuk validasi dan test kontrak</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Tidak mencakup API non-HTTP (gRPC, GraphQL) selain catatan singkat</td>
+<td>Hanya API HTTP JSON; gRPC, GraphQL, dan endpoint HTML/HTMX di luar cakupan. Diuji dengan Django 6.1.3 + DRF 3.18.3 + drf-spectacular 0.30.0 dan FastAPI 0.165.0 (Linux); generator lain hanya prinsip umum.</td>
 </tr>
 <tr>
 <td>Input</td>
-<td>desain endpoint atau kode API</td>
+<td>desain endpoint atau kode API; konvensi envelope/error proyek</td>
 </tr>
 <tr>
 <td>Output</td>
-<td>spesifikasi OpenAPI (YAML/JSON) dan/atau anotasi di kode; halaman dokumentasi</td>
+<td>spesifikasi OpenAPI (file atau anotasi kode), komponen envelope/error, test kontrak, halaman dokumentasi terlindungi, handoff</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
-<td>- / <code>doc-module</code></td>
+<td>- / <code>doc-module</code>, <code>qa-quality-gate</code></td>
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>api</code> <code>openapi</code> <code>swagger</code> <code>contract</code> <code>documentation</code> <code>api-first</code></td>
+<td><code>api</code> <code>openapi</code> <code>swagger</code> <code>contract</code> <code>contract-test</code> <code>drf-spectacular</code> <code>fastapi</code> <code>documentation</code> <code>api-first</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.1 · active</td>
+<td>2.0.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 4/4 (2026-11-28)</td>
+<td>statis lulus · evals 1/2 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -1464,7 +1990,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="doc-html-render">doc-html-render</h3>
 <blockquote>
-<p>Render dokumen Markdown (PRD, user story, ADR, laporan, spesifikasi, catatan teknis) menjadi satu file HTML mandiri yang nyaman dibaca dan dibagikan: sidebar daftar isi otomatis (bab dan sub bab), tombol hamburger di dekat logo, tema terang/gelap, perbesar/perkecil huruf, layar penuh, dan cetak. Mendukung tema visual organisasi (mis. Dasa UI v2) lewat konfigurasi per project, ilustrasi SVG animasi, dan diagram Mermaid. Pakai setiap kali skill lain selesai menghasilkan dokumen untuk dibaca manusia, atau saat user minta dokumen "versi HTML", "bisa dibuka di browser", "rapi untuk dibagikan atau dicetak". Bukan untuk membangun website atau aplikasi web.</p>
+<p>Render dokumen Markdown (PRD, user story, ADR, laporan, spesifikasi, catatan teknis) menjadi satu file HTML mandiri yang nyaman dibaca dan dibagikan: sidebar daftar isi otomatis (bab dan sub bab), tombol hamburger di dekat logo, tema terang/gelap, perbesar/perkecil huruf, layar penuh, dan cetak. Mendukung tema visual organisasi (mis. Dasa UI v2) lewat konfigurasi per project, ilustrasi SVG animasi, dan diagram Mermaid. Pakai setiap kali skill lain selesai menghasilkan dokumen untuk dibaca manusia, atau saat user minta dokumen "versi HTML", "bisa dibuka di browser", "rapi untuk dibagikan atau dicetak", atau ingin memastikan HTML tidak basi terhadap Markdown-nya (mode --check untuk CI). Konten aktif dari Markdown dibuang dan halaman membawa CSP sendiri. Bukan untuk membangun website atau aplikasi web.</p>
 </blockquote>
 <table>
 <thead>
@@ -1488,11 +2014,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Bukan pembuat website; font web butuh internet; diagram Mermaid butuh mmdc</td>
+<td>Bukan pembuat website; font web butuh internet; diagram Mermaid butuh mmdc; gambar dari URL eksternal tidak dimuat, diganti tautan (CSP img-src data:). Diuji di Linux dengan Python-Markdown 3.11 dan Chromium; belum di Windows, Firefox, atau Safari.</td>
 </tr>
 <tr>
 <td>Input</td>
-<td>satu atau lebih file Markdown; opsional .doc-html-render.yaml di project</td>
+<td>file atau folder Markdown; opsional .doc-html-render.yaml di project</td>
 </tr>
 <tr>
 <td>Output</td>
@@ -1504,15 +2030,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>html</code> <code>render</code> <code>output-format</code> <code>toc</code> <code>dark-mode</code> <code>print</code> <code>theme</code> <code>svg</code> <code>mermaid</code></td>
+<td><code>html</code> <code>render</code> <code>output-format</code> <code>toc</code> <code>dark-mode</code> <code>print</code> <code>theme</code> <code>svg</code> <code>mermaid</code> <code>csp</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.2.0 · active</td>
+<td>1.3.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 7/7 (2026-11-28)</td>
+<td>statis lulus · evals 1/2 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -1522,7 +2048,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="doc-module">doc-module</h3>
 <blockquote>
-<p>Buat atau perbarui dokumentasi modul/fitur di docs/modules/NAMA-MODUL.md dari kode yang benar-benar ada: entry point, alur data, logika bisnis, data yang terpengaruh, penanganan input tidak valid, cara test manual, keputusan teknis, limitasi, dan dependensi. Pakai setelah fitur selesai atau berubah signifikan, saat user meminta "dokumentasikan modul ini", atau untuk dokumentasi retroaktif kode lama. Bukan untuk dokumentasi API publik (pakai doc-api) atau keputusan arsitektur (pakai arch-adr).</p>
+<p>Buat atau perbarui dokumentasi modul/fitur di docs/modules/NAMA-MODUL.md dari kode yang benar-benar ada: entry point dan akses, alur data termasuk efek samping (email, task async, signal), logika bisnis, data yang terpengaruh, kegagalan nyata (termasuk error yang tidak tertangkap), cara test manual, keputusan teknis, limitasi, bug yang terlihat, dan dependensi. Dilengkapi pemeriksa otomatis (path, fungsi, route, rahasia bocor, dokumen basi). Pakai setelah fitur selesai atau berubah, saat user minta "dokumentasikan modul ini", atau untuk kode lama tanpa dokumentasi. Bukan untuk kontrak API publik (pakai doc-api), keputusan arsitektur (pakai arch-adr), atau desain sebelum kode ada (pakai arch-design).</p>
 </blockquote>
 <table>
 <thead>
@@ -1542,19 +2068,19 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>doc-html-render (opsional, untuk HTML)</td>
+<td>Python 3.9+ untuk scripts/module_doc.py; git (opsional, untuk deteksi dokumen basi); doc-html-render (opsional)</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Hanya mendokumentasikan kode yang ada; tidak menebak perilaku yang tidak terlihat di kode</td>
+<td>Hanya mendokumentasikan kode yang ada dan tidak mengubah kode; pemeriksa memverifikasi rujukan (path, nama, route, rahasia), bukan kebenaran isi penjelasan. Diuji pada contoh Django di Linux; kode di bahasa lain memakai template yang sama tetapi pemeriksa route hanya mencocokkan teks.</td>
 </tr>
 <tr>
 <td>Input</td>
-<td>kode modul; PRD/user story terkait (opsional)</td>
+<td>kode modul dan test-nya; PRD/user story/ADR terkait (opsional)</td>
 </tr>
 <tr>
 <td>Output</td>
-<td>docs/modules/&lt;modul&gt;.md (+ HTML)</td>
+<td>docs/modules/&lt;modul&gt;.md, docs/modules/README.md (indeks), laporan bug yang ditemukan, handoff</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
@@ -1562,15 +2088,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>documentation</code> <code>module</code> <code>walkthrough</code> <code>retroactive-docs</code> <code>definition-of-done</code></td>
+<td><code>documentation</code> <code>module</code> <code>walkthrough</code> <code>retroactive-docs</code> <code>definition-of-done</code> <code>stale-detection</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.0 · active</td>
+<td>2.0.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 4/4 (2026-11-28)</td>
+<td>statis lulus · evals 0/3 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -1580,7 +2106,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="doc-project-status">doc-project-status</h3>
 <blockquote>
-<p>Buat dan perbarui STATUS.md: ringkasan kondisi proyek yang dibaca manusia dan agen di awal sesi (metadata, progres, fokus, perubahan terbaru, tugas berikutnya, blocker, keputusan, masalah, risiko, milestone, kesehatan). Pakai saat user meminta "update status proyek", "catat progres", "buat STATUS.md", di akhir sesi kerja panjang untuk serah terima, atau di awal sesi untuk membaca kondisi terakhir. Bukan pengganti papan tiket, roadmap (product-roadmap), atau changelog (ops-release).</p>
+<p>Buat dan perbarui STATUS.md, ringkasan satu halaman kondisi proyek untuk manusia dan agen di awal sesi: metadata, progres yang dihitung dari to-do, fokus, perubahan terbaru dari git, tugas berikutnya, blocker, keputusan, masalah, risiko, milestone, dan kesehatan berbasis bukti. Dilengkapi skrip pengumpul bukti dan pemeriksa. Pakai saat user minta "update status proyek", "catat progres", "buat STATUS.md", di akhir sesi kerja untuk serah terima, atau di awal sesi untuk membaca kondisi terakhir. Bukan pengganti papan tiket, roadmap (product-roadmap), changelog (ops-release), atau status proyek RAKIT (tool-rakit-status).</p>
 </blockquote>
 <table>
 <thead>
@@ -1600,19 +2126,19 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>doc-html-render (opsional)</td>
+<td>Python 3.9+ untuk scripts/status_check.py; git (opsional); doc-html-render (opsional)</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Hanya mencatat fakta yang ada di repo atau dinyatakan user; tidak mengarang progres</td>
+<td>Hanya mencatat fakta yang ada di repo atau dinyatakan user; tidak mengarang progres. Perhitungan progres hanya untuk TASKS.md berformat daftar centang Markdown. Diuji di Linux.</td>
 </tr>
 <tr>
 <td>Input</td>
-<td>STATUS.md lama (bila ada), TASKS/tiket, git log, catatan user</td>
+<td>STATUS.md lama (bila ada), TASKS.md/tiket, git log, catatan user</td>
 </tr>
 <tr>
 <td>Output</td>
-<td>STATUS.md (+ HTML opsional)</td>
+<td>STATUS.md (+ HTML opsional), ringkasan perubahan, handoff</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
@@ -1620,15 +2146,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>status</code> <code>progress</code> <code>handoff</code> <code>session-summary</code> <code>project-health</code></td>
+<td><code>status</code> <code>progress</code> <code>handoff</code> <code>session-summary</code> <code>project-health</code> <code>agents-md</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.0 · active</td>
+<td>2.0.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 4/4 (2026-11-28)</td>
+<td>statis lulus · evals 0/3 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -1640,7 +2166,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <p>Pengetahuan teknologi spesifik (framework, library, database).</p>
 <h3 id="stack-alpinejs">stack-alpinejs</h3>
 <blockquote>
-<p>Konvensi Alpine.js untuk interaktivitas sisi klien yang ringan di template server-side (Django, Laravel, Rails): state lokal UI (dropdown, tab, toggle, validasi ringan) dengan x-data, x-show, x-cloak, komponen dalam fungsi, dan kombinasi dengan HTMX. Pakai saat membuat interaksi UI kecil di halaman server-rendered atau saat user menyebut Alpine.js. Data dan submit form ke server tetap lewat HTMX/form biasa; modal dan toast mengikuti design system proyek (mis. stack-dasa-ui).</p>
+<p>Konvensi Alpine.js 3 untuk interaktivitas sisi klien yang ringan di template server-side (Django, Laravel, Rails) yang memakai CSP ketat: state lokal UI (dropdown, tab, accordion, toggle, counter) dengan build @alpinejs/csp, komponen terdaftar lewat Alpine.data di file JS statis, x-cloak, ARIA yang di-bind ke state, dan kombinasi dengan HTMX (termasuk jebakan detail.successful pada respons 422). Pakai saat membuat interaksi UI kecil di halaman server-rendered atau saat user menyebut Alpine.js, x-data, x-show, atau x-cloak. Data dan submit form ke server tetap lewat HTMX/form biasa; modal dan toast mengikuti design system proyek (mis. stack-dasa-ui).</p>
 </blockquote>
 <table>
 <thead>
@@ -1656,15 +2182,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Contoh permintaan</td>
-<td>Buat tab sederhana di halaman profil</td>
+<td>Buat tab dan dropdown aksi di halaman profil dengan CSP ketat</td>
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>Alpine.js 3.x</td>
+<td>Alpine.js 3.x (@alpinejs/csp)</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Bukan untuk state aplikasi kompleks atau SPA</td>
+<td>Bukan untuk state aplikasi kompleks atau SPA; x-for, x-teleport, dan plugin Alpine belum diuji di build CSP</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -1672,23 +2198,23 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Output</td>
-<td>komponen Alpine.js sesuai konvensi</td>
+<td>komponen Alpine.js sesuai konvensi dan kompatibel CSP</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
-<td>- / -</td>
+<td>- / <code>stack-htmx</code></td>
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>alpinejs</code> <code>frontend</code> <code>interactivity</code> <code>htmx</code> <code>server-rendered</code></td>
+<td><code>alpinejs</code> <code>frontend</code> <code>interactivity</code> <code>htmx</code> <code>csp</code> <code>server-rendered</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.0 · active</td>
+<td>2.0.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · tanpa test case</td>
+<td>statis lulus · evals 1/2 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -1696,9 +2222,67 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 </tbody>
 </table>
+<h3 id="stack-blades">stack-blades</h3>
+<blockquote>
+<p>Panduan Blades CSS 3.x (fork dan penerus drop-in PicoCSS, variabel --pico-* sama) untuk proyek Django: memilih berkas CSS (pico, blades, ninja, layered), vendor dan pin versi, migrasi dari Pico, override warna dengan light-dark(), CSP ketat, modal tanpa JS lewat Invoker Commands (command, commandfor, closedby), dropdown popover, float label, kolom, dan risiko adopsi proyek muda. Pakai saat memilih pengganti PicoCSS, saat user menyebut Blades atau blades.dev, saat memigrasikan template Pico, atau saat butuh modal, dropdown, dan label melayang tanpa JavaScript di stack HTMX server-rendered.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>developer, designer · fase build · tipe knowledge</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Migrasikan template Pico ke Blades dan ganti modal onclick dengan dialog tanpa JS</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>@sveti/blades 3.1.4 (identik dengan @anyblades/blades 3.1.4); diuji di Chromium 158</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Proyek muda (v2.2 Mei 2026, v3.0 September 2026) dengan nama paket dan organisasi yang sedang berpindah; fitur ninja bersifat eksperimental. Fitur timeline, code-block, icon, dan utilitas ninja belum diuji di skill ini.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>template HTML dan CSS proyek (Pico atau tanpa framework CSS)</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>markup semantik dengan Blades, konfigurasi CSS, dan rencana migrasi dari Pico</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>stack-htmx</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>blades</code> <code>css</code> <code>picocss</code> <code>semantic-html</code> <code>invoker-commands</code> <code>popover</code> <code>dark-mode</code> <code>csp</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · active</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 1/2 (2026-12-02)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/stack-blades/SKILL.md">skills/stack-blades/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
 <h3 id="stack-celery">stack-celery</h3>
 <blockquote>
-<p>Panduan Celery 5 untuk background task di Django: setup, pemisahan queue dan worker, retry dengan backoff, idempotensi, Celery Beat, canvas (chain, group, chord), arsitektur worker multi-node, dan monitoring. Pakai saat menulis atau meninjau task asynchronous, job terjadwal, antrian, atau worker, dan saat proses berat (crawling, ekspor, AI inference, webhook) perlu dipindah dari request. Bukan untuk desain antrian lintas sistem tanpa Celery.</p>
+<p>Panduan Celery 5 untuk background task di Django 6: setup dan pengaturan aman (acks_late, time limit, visibility timeout), pemisahan queue dan worker, retry dengan backoff hanya untuk error sementara, idempotensi berbasis constraint database, Celery Beat tanpa django-celery-beat, canvas (chain, group, chord), worker di Docker Compose, monitoring (Flower, inspect ping), dan pola status task untuk HTMX. Pakai saat menulis atau meninjau task asynchronous, job terjadwal, antrian, atau worker, dan saat proses berat (ekspor, AI inference, webhook, crawling) perlu dipindah dari request. Bukan untuk desain antrian lintas sistem tanpa Celery.</p>
 </blockquote>
 <table>
 <thead>
@@ -1714,15 +2298,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Contoh permintaan</td>
-<td>Pindahkan ekspor laporan Excel ke background task dengan retry</td>
+<td>Pindahkan ekspor laporan Excel ke background task dengan status di database dan retry</td>
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>Celery 5 + Redis/RabbitMQ; django-celery-beat untuk jadwal</td>
+<td>Celery 5.7+, Redis 7+, Django 6.x, skill stack-django</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Tidak membahas orkestrasi antrian lintas sistem non-Celery</td>
+<td>Tidak membahas orkestrasi antrian lintas sistem non-Celery. django-celery-beat belum mendukung Django 6.1 (2.9.0: Django&lt;6.1)</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -1738,15 +2322,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>celery</code> <code>background-task</code> <code>queue</code> <code>retry</code> <code>idempotency</code> <code>celery-beat</code> <code>django</code></td>
+<td><code>celery</code> <code>background-task</code> <code>queue</code> <code>retry</code> <code>idempotency</code> <code>celery-beat</code> <code>redis</code> <code>django</code> <code>docker</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.1 · active</td>
+<td>3.0.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · tanpa test case</td>
+<td>statis lulus · evals 2/2 (2026-12-02)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -1780,7 +2364,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Hanya Dasa UI v2 (v1 untuk proyek lama); atribut JS yang tidak terdokumentasi harus dicek di dasa-ui.js, bukan ditebak</td>
+<td>Hanya Dasa UI v2 (v1 untuk proyek lama); diverifikasi dari kode sumber (tokens.css, components.css, dasa-ui.js, a2ui/*) tetapi belum dirender di browser; atribut yang tidak terdokumentasi dicek di sumber, bukan ditebak</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -1800,11 +2384,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.0 · active</td>
+<td>2.0.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 7/7 (2026-11-28)</td>
+<td>statis lulus · evals 2/3 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -1814,7 +2398,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="stack-django">stack-django</h3>
 <blockquote>
-<p>Panduan Django 5 untuk aplikasi web server-rendered: struktur project dan app (folder per objek), abstract base model, view dengan pola HTMX, service dan selector layer, form, URL, template, settings berlapis, keamanan, dan isolasi multi-tenant. Pakai saat membuat atau mengubah kode Django (model, view, form, URL, settings, app baru) atau meninjau struktur project Django. Bukan untuk endpoint REST (pakai stack-drf) atau background task (stack-celery).</p>
+<p>Panduan Django 6 untuk aplikasi web server-rendered: struktur project dan app (folder per objek), abstract base model, view dengan pola HTMX dan template partials, service dan selector layer, form, URL, settings berlapis (STORAGES, CSP bawaan, MAILERS), keamanan, isolasi multi-tenant, upgrade dari Django 5.2, dan deploy dengan Docker Compose atau bare-metal. Pakai saat membuat atau mengubah kode Django (model, view, form, URL, settings, app baru), menyiapkan Dockerfile/compose untuk project Django, upgrade ke Django 6, atau meninjau struktur project Django. Bukan untuk endpoint REST (pakai stack-drf) atau background task (stack-celery).</p>
 </blockquote>
 <table>
 <thead>
@@ -1830,15 +2414,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Contoh permintaan</td>
-<td>Tambahkan app articles dengan model, service layer, dan view HTMX</td>
+<td>Tambahkan app articles dengan model, service layer, view HTMX, dan siapkan deploy Docker Compose</td>
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>Proyek Django 5</td>
+<td>Django 6.x (target 6.2 LTS, rilis April 2027; sementara 6.1), Python 3.12+, PostgreSQL 16+, uv</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Spesifik Django server-rendered; API REST di stack-drf, task di stack-celery</td>
+<td>Spesifik Django server-rendered; API REST di stack-drf, task di stack-celery, hardening server di ops-deploy-vps</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -1846,7 +2430,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Output</td>
-<td>kode Django sesuai pola, dengan test</td>
+<td>kode Django sesuai pola, dengan test; Dockerfile dan compose.yaml bila diminta</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
@@ -1854,15 +2438,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>django</code> <code>python</code> <code>service-layer</code> <code>htmx</code> <code>project-structure</code> <code>multi-tenant</code></td>
+<td><code>django</code> <code>django-6</code> <code>python</code> <code>service-layer</code> <code>htmx</code> <code>template-partials</code> <code>csp</code> <code>docker</code> <code>docker-compose</code> <code>project-structure</code> <code>multi-tenant</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.0 · active</td>
+<td>3.0.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · tanpa test case</td>
+<td>statis lulus · evals 0/2 (2026-12-02)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -1872,7 +2456,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="stack-django-cotton">stack-django-cotton</h3>
 <blockquote>
-<p>Panduan komponen template Django-Cotton: struktur direktori, penamaan, c-vars, proxy attrs untuk atribut HTMX, slot, pola layout, render_component sebagai partial HTMX, komponen standar di atas design system, serta do dan don't. Pakai saat membuat, merapikan, atau meninjau komponen UI di template Django, layout halaman, atau partial HTMX berbasis Cotton.</p>
+<p>Panduan komponen template Django-Cotton 2.9 di Django 6: struktur direktori dan penamaan, c-vars, proxy attrs untuk atribut HTMX, class:merge, slot, portal, layout tanpa block/extends, isolasi context, render_component sebagai partial HTMX dengan status 422, dan kompatibilitas CSP. Pakai saat membuat, merapikan, atau meninjau komponen UI di template Django, layout halaman, atau partial HTMX berbasis Cotton, atau saat user menyebut django-cotton, c-vars, atau render_component.</p>
 </blockquote>
 <table>
 <thead>
@@ -1892,11 +2476,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>django-cotton 2 + design system proyek</td>
+<td>django-cotton 2.9, Django 6.x</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Hanya template server-side Django</td>
+<td>Hanya template server-side Django; nama kelas Dasa UI di contoh dicek terhadap sumber v2 tetapi tidak dirender di browser</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -1904,23 +2488,23 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Output</td>
-<td>komponen Cotton dan layout</td>
+<td>komponen Cotton dan layout yang kompatibel CSP</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
-<td>- / -</td>
+<td>- / <code>stack-htmx</code></td>
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>django-cotton</code> <code>components</code> <code>templates</code> <code>htmx</code> <code>design-system</code></td>
+<td><code>django-cotton</code> <code>components</code> <code>templates</code> <code>htmx</code> <code>csp</code> <code>design-system</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.1.0 · active</td>
+<td>3.0.1 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · tanpa test case</td>
+<td>statis lulus · evals 0/2 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -1928,9 +2512,67 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 </tbody>
 </table>
+<h3 id="stack-docker">stack-docker</h3>
+<blockquote>
+<p>Panduan Docker untuk aplikasi (berlaku bila proyek memakai kontainer): Dockerfile multi-stage, image dasar kecil dan dipin ke versi, jalankan sebagai pengguna non-root, .dockerignore, urutan layer untuk cache, HEALTHCHECK, tanpa rahasia di image (tidak COPY .env, tidak ARG atau ENV berisi kunci, gunakan secret runtime atau BuildKit secret), Docker Compose untuk pengembangan dan produksi sederhana, volume, jaringan, batas sumber daya, dan pemindaian image. Pakai saat membuat atau meninjau Dockerfile atau compose.yaml, image terlalu besar atau lambat di-build, "kontainerkan aplikasi ini", atau menyiapkan lingkungan dev dengan compose. Bukan untuk orkestrasi Kubernetes atau deploy ke VPS tanpa kontainer (ops-deploy-vps).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>developer, devops · fase build · tipe knowledge</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Kontainerkan aplikasi Django ini dengan Dockerfile yang aman dan compose untuk pengembangan</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>Docker Engine 24+ dengan BuildKit; Docker Compose v2</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Hanya berlaku bila proyek dikontainerkan; tidak mencakup Kubernetes atau registri privat. Versi image dan paket di contoh perlu diverifikasi terhadap rilis terbaru. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>kode aplikasi dan dependensinya; Dockerfile atau compose yang ada bila ada</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Dockerfile, .dockerignore, compose.yaml, catatan keamanan dan perintah verifikasi</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>ops-ci-cd</code>, <code>ops-deploy-vps</code>, <code>sec-baseline</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>docker</code> <code>dockerfile</code> <code>compose</code> <code>multi-stage</code> <code>containers</code> <code>secrets</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · draft</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 0/0 (2026-12-03)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/stack-docker/SKILL.md">skills/stack-docker/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
 <h3 id="stack-drf">stack-drf</h3>
 <blockquote>
-<p>Panduan Django REST Framework: konfigurasi, struktur API per app, serializer, APIView dan ViewSet, envelope response standar, permission dan isolasi tenant, routing, testing endpoint, dan dokumentasi OpenAPI. Pakai saat membuat atau meninjau endpoint API Django, autentikasi token, atau format response API. Bukan untuk view HTML/HTMX (pakai stack-django).</p>
+<p>Panduan Django REST Framework untuk Django 6: konfigurasi, struktur API per app, serializer, APIView dan ViewSet, envelope response standar dengan exception handler dan pagination, token auth, throttling, permission dan isolasi tenant (org dari header, bukan middleware), routing, testing endpoint, dan OpenAPI dengan drf-spectacular. Pakai saat membuat atau meninjau endpoint API Django, autentikasi token, atau format response/error API. Bukan untuk view HTML/HTMX (pakai stack-django).</p>
 </blockquote>
 <table>
 <thead>
@@ -1946,15 +2588,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Contoh permintaan</td>
-<td>Buat endpoint API token personal dengan envelope response standar</td>
+<td>Buat endpoint dataset per organisasi dengan envelope response, 422 untuk validasi, dan pagination</td>
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>Django + djangorestframework</td>
+<td>Django 6.x, djangorestframework 3.18+, drf-spectacular 0.30+, skill stack-django</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Asumsi UI First; proyek API First perlu penyesuaian lewat ADR</td>
+<td>Asumsi UI First; proyek API First perlu penyesuaian lewat ADR. Token bawaan DRF disimpan plaintext dan tanpa kedaluwarsa</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -1962,7 +2604,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Output</td>
-<td>serializer, view, URL, permission, dan test API</td>
+<td>serializer, view, URL, permission, dan test API dengan envelope konsisten</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
@@ -1970,15 +2612,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>drf</code> <code>rest-api</code> <code>serializer</code> <code>token-auth</code> <code>response-envelope</code> <code>multi-tenant</code></td>
+<td><code>drf</code> <code>rest-api</code> <code>serializer</code> <code>token-auth</code> <code>response-envelope</code> <code>exception-handler</code> <code>pagination</code> <code>throttling</code> <code>openapi</code> <code>multi-tenant</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.0 · active</td>
+<td>3.0.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · tanpa test case</td>
+<td>statis lulus · evals 0/2 (2026-12-02)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -1988,7 +2630,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="stack-flutter">stack-flutter</h3>
 <blockquote>
-<p>Konvensi arsitektur dan workflow project Flutter/Dart: struktur feature- first, state management Riverpod, routing GoRouter, pola widget, integrasi native (platform channel), theme dan design token, testing, error handling, dokumentasi inline, performa, dependensi, commit, quality gate, dan CI. Pakai saat workspace berisi pubspec.yaml, saat membuat atau me-review fitur Flutter, atau saat user bertanya cara menyusun kode Flutter. Bila proyek memakai state management atau router lain, konvensi proyek menang.</p>
+<p>Konvensi arsitektur dan workflow project Flutter/Dart: struktur feature-first, state management Riverpod (API Notifier), routing GoRouter, pola widget, integrasi native lewat platform channel, theme dan design token, testing, error handling, dokumentasi inline, performa, dependensi, keamanan (rahasia, keystore, validasi data dari native), commit, quality gate, dan CI. Pakai saat workspace berisi pubspec.yaml, saat membuat, mengubah, atau me-review fitur Flutter, atau saat user bertanya cara menyusun kode Flutter. Bila proyek memakai state management, router, atau struktur lain, konvensi proyek menang. Alat bantu: scripts/flutter_check.py (pemeriksa statis tanpa Flutter SDK).</p>
 </blockquote>
 <table>
 <thead>
@@ -2000,7 +2642,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tbody>
 <tr>
 <td>Cocok untuk</td>
-<td>developer · fase build · tipe knowledge</td>
+<td>developer, lead-agent · fase build · tipe knowledge</td>
 </tr>
 <tr>
 <td>Contoh permintaan</td>
@@ -2008,19 +2650,19 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>Flutter 3.x, Dart 3.x; Riverpod dan GoRouter (default)</td>
+<td>Flutter 3.x dan Dart 3.x; Riverpod dan GoRouter sebagai default; Python 3.9+ untuk scripts/flutter_check.py; agent-ask-human (bila konteks fitur tidak jelas)</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Default Riverpod + GoRouter; versi library berubah cepat, cek dokumentasi terbaru (tool-context7)</td>
+<td>Default Riverpod 3.x + GoRouter; versi library berubah cepat, cek dokumentasi terbaru (tool-context7) sebelum menulis kode yang bergantung versi. flutter_check.py hanya pemeriksa heuristik (regex), bukan pengganti flutter analyze dan flutter test. Isi skill belum dijalankan terhadap Flutter SDK sungguhan.</td>
 </tr>
 <tr>
 <td>Input</td>
-<td>workspace Flutter (pubspec.yaml)</td>
+<td>workspace Flutter (pubspec.yaml); brief fitur atau kode yang di-review</td>
 </tr>
 <tr>
 <td>Output</td>
-<td>kode, test, dan struktur sesuai konvensi</td>
+<td>kode, test, dan struktur sesuai konvensi; laporan review; ringkasan serah terima</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
@@ -2028,15 +2670,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>flutter</code> <code>dart</code> <code>riverpod</code> <code>gorouter</code> <code>mobile</code> <code>testing</code></td>
+<td><code>flutter</code> <code>dart</code> <code>riverpod</code> <code>gorouter</code> <code>mobile</code> <code>testing</code> <code>security</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.0 · active</td>
+<td>2.0.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · tanpa test case</td>
+<td>statis lulus · evals 0/0 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -2046,7 +2688,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="stack-htmx">stack-htmx</h3>
 <blockquote>
-<p>Panduan HTMX 2 dengan Django: atribut inti, swap, trigger, pola CRUD, live search, infinite scroll, modal, validasi real-time, response header dari server, loading state, CSRF, event, toast, dan out-of-band swap. Pakai saat menambahkan interaktivitas tanpa SPA, partial update, atau meninjau kode dengan atribut hx-*. Bukan untuk aplikasi SPA berbasis JSON.</p>
+<p>Panduan HTMX 2 dengan Django 6: setup yang aman (self-host, htmx-config, CSRF lewat hx-headers, CSP tanpa unsafe-eval), response 422 yang benar-benar tampil, template partial (partialdef) sebagai fragment, CRUD, live search, infinite scroll, modal, validasi real-time, redirect saat sesi habis, toast lewat HX-Trigger, out-of-band swap, polling, dan keamanan konten user (hx-disable). Pakai saat menambahkan interaktivitas tanpa SPA, partial update, atau meninjau kode dengan atribut hx-*. Bukan untuk aplikasi SPA berbasis JSON.</p>
 </blockquote>
 <table>
 <thead>
@@ -2066,11 +2708,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>HTMX 2 + django-htmx</td>
+<td>htmx.org 2.0.x (diuji 2.0.11), django-htmx 1.29, Django 6.x</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Bukan untuk SPA berbasis JSON</td>
+<td>Bukan untuk SPA berbasis JSON. Target HTMX 2.x; HTMX 4 masih tag npm 'next' dan belum dicakup.</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -2082,19 +2724,19 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
-<td>- / -</td>
+<td>- / <code>stack-pytest-django</code></td>
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>htmx</code> <code>hypermedia</code> <code>partial-update</code> <code>django</code> <code>interactivity</code></td>
+<td><code>htmx</code> <code>hypermedia</code> <code>partial-update</code> <code>django</code> <code>csp</code> <code>interactivity</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.0 · active</td>
+<td>3.0.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · tanpa test case</td>
+<td>statis lulus · evals 1/2 (2026-12-02)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -2102,9 +2744,9 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 </tbody>
 </table>
-<h3 id="stack-minio">stack-minio</h3>
+<h3 id="stack-object-storage">stack-object-storage</h3>
 <blockquote>
-<p>Panduan MinIO/S3 dengan Django: setup, STORAGES dengan django-storages, model file, upload lewat service layer, presigned URL untuk file privat, bucket policy, penyimpanan snapshot berkala dengan retensi, backup database ke object storage, dan enkripsi kredensial per tenant. Pakai saat menyimpan, mengunggah, atau mengunduh file, mengatur bucket, atau memberi akses sementara ke file privat.</p>
+<p>Panduan object storage S3-agnostik untuk Django: django-storages (STORAGES), model file, upload lewat service layer, presigned URL untuk unduh dan upload langsung dari browser (POST dengan batas ukuran plus verifikasi sesudahnya), penghapusan file yang ikut transaksi, lifecycle/retensi, backup ke bucket, kredensial per tenant, serta pemilihan backend dan migrasi dari MinIO. MinIO Community Edition sudah diarsipkan (Apr 2026) dan tidak punya image resmi lagi; skill ini memuat status itu, jalur pin/bangun sendiri untuk instalasi lama, dan Garage sebagai pilihan untuk proyek baru. Dulunya bernama stack-minio. Pakai saat menyimpan, mengunggah, atau mengunduh file, mengatur bucket, memberi akses sementara ke file privat, atau saat user menyebut MinIO, S3, Garage, SeaweedFS, django-storages, presigned URL.</p>
 </blockquote>
 <table>
 <thead>
@@ -2120,23 +2762,23 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Contoh permintaan</td>
-<td>Simpan lampiran cuti di MinIO privat dan beri link unduh sementara</td>
+<td>Simpan lampiran cuti di bucket privat, beri link unduh 5 menit, dan rencanakan keluar dari MinIO</td>
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>MinIO/S3 + django-storages + boto3</td>
+<td>django-storages[s3] 1.14+, boto3, backend yang kompatibel S3 (Garage, MinIO lama, SeaweedFS, AWS S3)</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Bukan panduan administrasi cluster MinIO</td>
+<td>Bukan panduan administrasi cluster. Kode diuji terhadap emulator S3 (moto), bukan terhadap MinIO atau Garage sungguhan; perilaku yang berbeda per backend ditandai di tabel. Fakta MinIO, Garage, dan SeaweedFS bertanggal; cek ulang sebelum memutuskan.</td>
 </tr>
 <tr>
 <td>Input</td>
-<td>kebutuhan penyimpanan file</td>
+<td>kebutuhan penyimpanan file; backend S3 yang dipakai atau akan dipakai</td>
 </tr>
 <tr>
 <td>Output</td>
-<td>konfigurasi storage, service upload/download, kebijakan bucket</td>
+<td>konfigurasi storage, helper presigned/finalize, service upload, rencana retensi, rencana migrasi backend</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
@@ -2144,25 +2786,25 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>minio</code> <code>s3</code> <code>object-storage</code> <code>presigned-url</code> <code>django-storages</code> <code>backup</code></td>
+<td><code>object-storage</code> <code>s3</code> <code>stack-minio</code> <code>minio</code> <code>garage</code> <code>presigned-url</code> <code>django-storages</code> <code>backup</code> <code>migrasi</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.1 · active</td>
+<td>3.0.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · tanpa test case</td>
+<td>statis lulus · evals 0/2 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/stack-minio/SKILL.md">skills/stack-minio/SKILL.md</a></td>
+<td><a href="skills/stack-object-storage/SKILL.md">skills/stack-object-storage/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
 <h3 id="stack-picocss">stack-picocss</h3>
 <blockquote>
-<p>Panduan PicoCSS v2 sebagai fondasi CSS berbasis semantic HTML: posisi di stack bersama design system, setup, dark mode, layout, tipografi, navigasi, form, komponen native, kustomisasi variabel, aksesibilitas, serta integrasi dengan HTMX dan template Django. Pakai saat menulis atau meninjau HTML/template yang distyling PicoCSS.</p>
+<p>Panduan PicoCSS v2.1.1 (versi final, proyek dibekukan) sebagai fondasi CSS semantic HTML untuk proyek Django: setup yang di-vendor dan dipin, urutan load dengan lapisan brand, override variabel warna yang benar untuk light, dark, dan auto, form dan error Django, modal native, tabel, loading state dengan HTMX, aksesibilitas, CSP ketat (img-src data:, tanpa inline style dan handler), serta rencana keluar jika Pico perlu diganti. Pakai saat menulis atau meninjau template yang distyling PicoCSS atau saat memutuskan masa depan Pico di proyek.</p>
 </blockquote>
 <table>
 <thead>
@@ -2182,11 +2824,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>PicoCSS v2</td>
+<td>@picocss/pico 2.1.1 (final); diuji di Chromium</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Tidak menyediakan komponen kompleks; padukan dengan design system proyek</td>
+<td>Pico tidak dikembangkan lagi. Tidak ada fitur atau perbaikan baru; tidak menyediakan komponen kompleks (padukan dengan lapisan brand). stack-dasa-ui berdiri sendiri dan tidak memakai Pico.</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -2194,23 +2836,23 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Output</td>
-<td>markup semantik yang memanfaatkan PicoCSS</td>
+<td>markup semantik yang memanfaatkan PicoCSS dan konfigurasi CSS yang aman</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
-<td>- / -</td>
+<td>- / <code>stack-htmx</code></td>
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>picocss</code> <code>css</code> <code>semantic-html</code> <code>dark-mode</code> <code>forms</code> <code>accessibility</code></td>
+<td><code>picocss</code> <code>css</code> <code>semantic-html</code> <code>dark-mode</code> <code>forms</code> <code>accessibility</code> <code>csp</code> <code>frozen-dependency</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.1 · active</td>
+<td>3.0.2 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · tanpa test case</td>
+<td>statis lulus · evals 1/2 (2026-12-02)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -2278,7 +2920,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="stack-pytest-django">stack-pytest-django</h3>
 <blockquote>
-<p>Konvensi menulis test Django dengan pytest dan pytest-django: lokasi file, fixture di conftest, akses database, factory, test view biasa dan partial HTMX, status 422 untuk validasi form, test aturan bisnis tanpa DB, coverage, dan perintah menjalankan test. Pakai saat menambah fitur atau memperbaiki bug di proyek Django, saat user meminta unit test/test coverage, atau saat menyiapkan konfigurasi pytest. Perintah eksekusi mengikuti konvensi proyek (mis. uv run pytest).</p>
+<p>Konvensi menulis test Django 6 dengan pytest dan pytest-django: settings.test (hasher cepat, storage dan email di memori, Celery eager), konfigurasi pytest yang ketat (strict markers, warning jadi error), --reuse-db dan xdist di PostgreSQL, fixture di conftest, factory-boy, test view dan partial HTMX (422), API DRF, isolasi tenant, jumlah query dan N+1, email, storage, waktu, on_commit, task Celery, coverage dengan ambang dari proyek. Pakai saat menambah fitur atau memperbaiki bug di proyek Django, saat user meminta unit test atau coverage, atau saat menyiapkan konfigurasi pytest. Perintah eksekusi mengikuti konvensi proyek (mis. uv run pytest).</p>
 </blockquote>
 <table>
 <thead>
@@ -2294,15 +2936,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Contoh permintaan</td>
-<td>Buat test untuk view pengajuan cuti</td>
+<td>Buat test untuk view pengajuan cuti, termasuk akses tanpa login dan data milik user lain</td>
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>pytest, pytest-django; factory-boy dan pytest-cov (opsional)</td>
+<td>pytest 9, pytest-django 4.11+, factory-boy 3.3; pytest-cov, pytest-xdist, time-machine (opsional); PostgreSQL 16+ untuk test yang menyentuh DB</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Tidak mencakup test E2E browser (lihat qa-uat-release)</td>
+<td>Tidak mencakup test E2E browser (lihat qa-uat-release). pytest-django 4.14 mencantumkan Django sampai 6.0; diuji berjalan di 6.1.3</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -2310,27 +2952,85 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Output</td>
-<td>test pytest yang lulus</td>
+<td>test pytest yang lulus, settings.test, dan konfigurasi pytest</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
-<td>- / -</td>
+<td>- / <code>qa-quality-gate</code></td>
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>pytest</code> <code>django</code> <code>testing</code> <code>htmx</code> <code>coverage</code> <code>fixtures</code></td>
+<td><code>pytest</code> <code>django</code> <code>testing</code> <code>htmx</code> <code>factory-boy</code> <code>coverage</code> <code>xdist</code> <code>fixtures</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.0 · active</td>
+<td>2.0.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · tanpa test case</td>
+<td>statis lulus · evals 0/2 (2026-12-02)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
 <td><a href="skills/stack-pytest-django/SKILL.md">skills/stack-pytest-django/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="stack-python-tooling">stack-python-tooling</h3>
+<blockquote>
+<p>Standar tooling proyek Python: lingkungan virtual per proyek (tidak install ke sistem), pyproject.toml sebagai sumber konfigurasi, manajemen dependensi dengan berkas kunci (uv, pip-tools, atau Poetry) dan versi dipin, ruff untuk lint dan format, pytest, mypy opsional, pre-commit, pemisahan dependensi dev dan produksi, audit dependensi (pip-audit), dan kewaspadaan terhadap paket asing atau salah ketik (typosquatting) sebelum install. Pakai saat memulai proyek Python, merapikan requirements yang tidak dipin, menambah linter atau formatter, memperbaiki "di mesin saya jalan", atau menambah dependensi baru. Bukan untuk detail Django (stack-django) atau pipeline CI (ops-ci-cd).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>developer, devops · fase build · tipe knowledge</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Rapikan tooling proyek Python ini: venv, dependensi terkunci, lint, dan tes</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>Python 3.10+; pip; uv atau pip-tools (opsional)</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Tidak mencakup packaging untuk publikasi ke PyPI secara rinci. Versi alat di contoh perlu diverifikasi terhadap rilis terbaru. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>repo Python; requirements atau pyproject yang ada; kebutuhan tim</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>pyproject.toml, berkas kunci dependensi, konfigurasi ruff dan pytest, pre-commit, perintah standar (Makefile atau skrip), laporan temuan dependensi</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>ops-ci-cd</code>, <code>stack-pytest-django</code>, <code>dev-code-review</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>python</code> <code>pyproject</code> <code>venv</code> <code>ruff</code> <code>pytest</code> <code>dependencies</code> <code>lockfile</code> <code>pip-audit</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · draft</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 0/0 (2026-12-03)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/stack-python-tooling/SKILL.md">skills/stack-python-tooling/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -2358,11 +3058,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>MCP server Context7 (resolve-library-id, query-docs)</td>
+<td>MCP server Context7 (resolve-library-id, query-docs) atau CLI ctx7</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Hanya library yang terindeks Context7; tetap verifikasi untuk versi yang sangat baru</td>
+<td>Hanya library yang terindeks Context7; isi dokumentasi dikontribusikan komunitas dan tidak dijamin akurat; tetap verifikasi untuk versi yang sangat baru</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -2382,11 +3082,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.0 · active</td>
+<td>1.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 4/4 (2026-11-28)</td>
+<td>statis lulus · evals 1/1 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -2420,7 +3120,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Butuh aplikasi FigCraft terpasang dan berjalan di komputer user; nama tool dan perintah bergantung versi FigCraft; hasil visual perlu ditinjau manusia</td>
+<td>Butuh aplikasi FigCraft (Rust, sumber terbuka, bukan Figma) terpasang dan berjalan di komputer user; nama tool dan perintah bergantung versi FigCraft; hasil visual perlu ditinjau manusia; tidak untuk plugin atau MCP Figma</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -2440,11 +3140,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.1.0 · active</td>
+<td>1.2.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 13/13 (2026-11-28)</td>
+<td>statis lulus · evals 0/0 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -2454,7 +3154,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="tool-rakit">tool-rakit</h3>
 <blockquote>
-<p>Panduan kerja agen di proyek yang dikelola orkestrator RAKIT: prinsip eksekusi, siklus tiket dari ide sampai rilis, gerbang mutu G1 (spesifikasi), G2 (QA/UAT), G3 (rilis produksi), pemakaian tool MCP rakit_* dan CLI rakit, serta peta perintah ke skill lain. Pakai saat workspace berisi folder .rakit/ atau TASKS.md RAKIT, user menyebut RAKIT, tiket RAKIT, Web Console RAKIT, perintah /rakit, atau saat tool MCP rakit_* tersedia. Bukan untuk proyek tanpa RAKIT; untuk PRD, user story, dan ADR biasa pakai skill product-* dan arch-*.</p>
+<p>Panduan kerja agen di proyek yang dikelola orkestrator RAKIT: prinsip eksekusi, siklus tiket dari ide sampai rilis, gerbang mutu G1 (spesifikasi), G2 (QA/UAT), G3 (rilis produksi), pemakaian tool MCP rakit_* dan CLI rakit yang sebenarnya (termasuk perbedaan perilaku MCP dan CLI), pagar rahasia, lease tiket dan konflik antar-agen, serta peta perintah ke skill lain. Pakai saat workspace berisi folder .rakit/ atau TASKS.md RAKIT, user menyebut RAKIT, tiket RAKIT, Web Console RAKIT, perintah /rakit, atau saat tool MCP rakit_* tersedia. Bukan untuk proyek tanpa RAKIT; untuk PRD, user story, dan ADR biasa pakai skill product-* dan arch-*. Alat bantu: scripts/rakit_probe.py (status tanpa server dan tanpa membuka token).</p>
 </blockquote>
 <table>
 <thead>
@@ -2474,11 +3174,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>Orkestrator RAKIT (MCP rakit_* atau CLI rakit)</td>
+<td>Orkestrator RAKIT (MCP rakit_* atau CLI rakit; diverifikasi pada rakit-cli 3.3.5); Python 3.9+ untuk scripts/rakit_probe.py; agent-ask-human (eskalasi)</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Tidak berguna di proyek tanpa RAKIT</td>
+<td>Tidak berguna di proyek tanpa RAKIT. Perilaku CLI/MCP diverifikasi dari kode rakit-cli 3.3.5, belum dijalankan terhadap server nyata; versi lain bisa berbeda (cek rakit &lt;perintah&gt; --help).</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -2486,7 +3186,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Output</td>
-<td>tindakan nyata via MCP/CLI RAKIT, TASKS.md, artefak dokumen sesuai gerbang</td>
+<td>tindakan nyata via MCP/CLI RAKIT, TASKS.md, artefak dokumen sesuai gerbang, laporan serah terima</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
@@ -2498,11 +3198,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.0 · active</td>
+<td>2.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 3/3 (2026-11-28)</td>
+<td>statis lulus · evals 1/1 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -2512,7 +3212,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="tool-rakit-ask-human">tool-rakit-ask-human</h3>
 <blockquote>
-<p>Jeda pekerjaan dan eskalasi ke manusia lewat RAKIT: status tiket menjadi NEEDS_HUMAN dan pertanyaan terkirim ke Web Console serta aplikasi mobile pengembang. Pakai saat agen menemukan kebutuhan ambigu, konflik arsitektur, kebutuhan kredensial, perubahan di luar allowed_paths, atau kegagalan sistem eksternal di tiket RAKIT, atau saat user mengetik /rakit-ask-human. Bukan untuk pertanyaan yang bisa dijawab dari dokumen proyek.</p>
+<p>Jeda pekerjaan dan eskalasi ke manusia di proyek RAKIT: rumuskan pertanyaan dengan opsi dan rekomendasi (memakai agent-ask-human), siapkan eskalasi lewat MCP rakit_ask_human, dan pastikan manusia benar-benar menerima pertanyaannya. Pakai saat agen menemukan kebutuhan ambigu, konflik arsitektur, kebutuhan kredensial, perubahan di luar allowed_paths, lease hilang, atau kegagalan sistem eksternal di tiket RAKIT, atau saat user mengetik /rakit-ask-human. Bukan untuk pertanyaan yang bisa dijawab dari dokumen proyek.</p>
 </blockquote>
 <table>
 <thead>
@@ -2532,11 +3232,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>RAKIT MCP</td>
+<td>rakit-cli (diverifikasi pada 3.3.5): MCP rakit_ask_human; agent-ask-human (format pertanyaan)</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Hanya eskalasi; tidak menjawab sendiri</td>
+<td>Hanya eskalasi; tidak menjawab sendiri. rakit_ask_human lokal tidak mengirim ke server RAKIT; pengiriman ke server dilakukan daemon runner atau lewat rakit sync.</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -2544,7 +3244,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Output</td>
-<td>tiket berstatus NEEDS_HUMAN; pertanyaan terkirim</td>
+<td>pertanyaan terkirim ke user (chat) dan payload eskalasi; pekerjaan terhambat dijeda</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
@@ -2556,11 +3256,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.1 · active</td>
+<td>2.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 4/4 (2026-11-28)</td>
+<td>statis lulus · evals 0/1 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -2570,7 +3270,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="tool-rakit-claim-ticket">tool-rakit-claim-ticket</h3>
 <blockquote>
-<p>Klaim (lease) tiket dari backlog RAKIT ke workspace lokal, buat .rakit/PROMPT.md, pahami pagar direktori dan acceptance criteria, lalu mulai mengerjakan dengan test. Pakai saat user mengetik /rakit diikuti kunci tiket, /rakit-claim-ticket, atau "kerjakan tiket W-001" di proyek RAKIT. Bukan untuk membuat tiket baru (pakai tool-rakit-new-task).</p>
+<p>Klaim (lease) tiket dari backlog RAKIT ke workspace lokal, buat .rakit/PROMPT.md, pahami pagar direktori dan acceptance criteria, tangani konflik lease antar-agen, lalu mulai mengerjakan dengan test. Pakai saat user mengetik /rakit diikuti kunci tiket, /rakit-claim-ticket, "kerjakan tiket W-001", atau saat beberapa agen bekerja paralel di proyek RAKIT. Bukan untuk membuat tiket baru (pakai tool-rakit-new-task).</p>
 </blockquote>
 <table>
 <thead>
@@ -2590,11 +3290,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>RAKIT MCP/CLI; kunci tiket</td>
+<td>rakit-cli (diverifikasi pada 3.3.5); kunci tiket; token API; agent-ask-human</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Tidak memilih tiket sendiri tanpa persetujuan</td>
+<td>Tidak memilih tiket sendiri tanpa persetujuan. Aturan paralel (batas agen, prasyarat tiket) ditentukan server.</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -2610,15 +3310,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>rakit</code> <code>ticket</code> <code>lease</code> <code>tdd</code></td>
+<td><code>rakit</code> <code>ticket</code> <code>lease</code> <code>tdd</code> <code>multi-agent</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.1 · active</td>
+<td>2.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 3/3 (2026-11-28)</td>
+<td>statis lulus · evals 1/1 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -2628,7 +3328,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="tool-rakit-new-task">tool-rakit-new-task</h3>
 <blockquote>
-<p>Rumuskan tiket atau task baru untuk RAKIT dari ide atau user story: judul, acceptance criteria Given/When/Then, pagar direktori (allowed_paths), to-do di TASKS.md, lalu daftarkan ke backlog RAKIT. Pakai saat user mengetik /rakit-new-task, "buat tiket RAKIT", "daftarkan story ke backlog RAKIT", atau setelah user story siap dikerjakan di proyek RAKIT. Bukan untuk menulis PRD atau user story lengkap (pakai product-prd dan product-user-story).</p>
+<p>Rumuskan tiket atau task baru untuk RAKIT dari ide atau user story: judul, acceptance criteria Given/When/Then, pagar direktori (allowed_paths), to-do di TASKS.md, lalu daftarkan ke backlog RAKIT dengan pratinjau lebih dulu. Pakai saat user mengetik /rakit-new-task, "buat tiket RAKIT", "daftarkan story ke backlog RAKIT", atau setelah user story siap dikerjakan di proyek RAKIT. Bukan untuk menulis PRD atau user story lengkap (pakai product-prd dan product-user-story).</p>
 </blockquote>
 <table>
 <thead>
@@ -2648,11 +3348,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>RAKIT CLI (rakit scan); user story (ideal)</td>
+<td>rakit-cli (diverifikasi pada 3.3.5): rakit scan; user story (ideal); agent-ask-human</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Bukan pengganti PRD atau user story</td>
+<td>Bukan pengganti PRD atau user story. rakit scan mengirim ke server hanya bila token dan URL terpasang; tidak ada perintah CLI untuk mengisi allowed_paths (diatur di Web Console atau tiket).</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -2660,7 +3360,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Output</td>
-<td>to-do di TASKS.md; draf tiket di backlog RAKIT</td>
+<td>to-do di TASKS.md; draf tiket di backlog RAKIT; laporan kunci tiket</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
@@ -2672,11 +3372,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.1 · active</td>
+<td>2.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 4/4 (2026-11-28)</td>
+<td>statis lulus · evals 0/1 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -2686,7 +3386,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="tool-rakit-release">tool-rakit-release</h3>
 <blockquote>
-<p>Periksa gerbang G3 RAKIT dan siapkan rilis produksi: kelulusan tiket dan audit keamanan, kenaikan versi SemVer, CHANGELOG, dan verifikasi artefak build (wheel, image, APK). Pakai saat user mengetik /rakit-release, minta "siapkan rilis", "bump versi", atau "cek kesiapan produksi" di proyek RAKIT. Bukan untuk deploy server itu sendiri.</p>
+<p>Periksa gerbang G3 RAKIT dan siapkan rilis produksi: kelulusan tiket dan audit keamanan, kenaikan versi SemVer, CHANGELOG, verifikasi artefak build (wheel, image, APK), lalu pengesahan G3 lewat rakit close atas persetujuan user. Pakai saat user mengetik /rakit-release, minta "siapkan rilis", "bump versi", "tutup tiket G3", atau "cek kesiapan produksi" di proyek RAKIT. Bukan untuk deploy server itu sendiri (pakai ops-release dan ops-deploy-vps).</p>
 </blockquote>
 <table>
 <thead>
@@ -2706,11 +3406,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>RAKIT; file versi proyek; pipeline build</td>
+<td>rakit-cli (diverifikasi pada 3.3.5): rakit close; file versi proyek; pipeline build; ops-release; sec-baseline; agent-ask-human</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Tidak melakukan deploy</td>
+<td>Tidak melakukan deploy. rakit close mengubah status tiket di server dan tidak dapat ditarik dari skill ini; hanya atas persetujuan user.</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -2718,11 +3418,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Output</td>
-<td>versi naik, CHANGELOG.md, checklist G3</td>
+<td>versi naik, CHANGELOG.md, checklist G3, tiket DONE (bila disahkan user)</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
-<td><code>tool-rakit</code> / -</td>
+<td><code>tool-rakit</code> / <code>ops-release</code></td>
 </tr>
 <tr>
 <td>Tag</td>
@@ -2730,11 +3430,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.1 · active</td>
+<td>2.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 4/4 (2026-11-28)</td>
+<td>statis lulus · evals 1/1 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -2744,7 +3444,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="tool-rakit-status">tool-rakit-status</h3>
 <blockquote>
-<p>Tampilkan status proyek RAKIT: proyek aktif, koneksi server, tiket yang sedang di-lease, dan progres to-do di TASKS.md beserta langkah berikutnya. Pakai saat user mengetik /rakit-status atau /tool-rakit-status, bertanya "status RAKIT", "tiket apa yang aktif", "progres tiket", atau sebelum melanjutkan pekerjaan di proyek RAKIT. Bukan untuk status proyek tanpa RAKIT.</p>
+<p>Tampilkan status proyek RAKIT: proyek aktif, token dan koneksi, tiket yang sedang dipegang, dan progres to-do di TASKS.md beserta langkah berikutnya, lewat MCP rakit_status atau scripts/rakit_probe.py (CLI tidak punya perintah status). Pakai saat user mengetik /rakit-status atau /tool-rakit-status, bertanya "status RAKIT", "tiket apa yang aktif", "progres tiket", atau sebelum melanjutkan pekerjaan di proyek RAKIT. Bukan untuk status proyek tanpa RAKIT (pakai doc-project-status).</p>
 </blockquote>
 <table>
 <thead>
@@ -2764,11 +3464,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>RAKIT MCP/CLI</td>
+<td>rakit-cli (diverifikasi pada 3.3.5): MCP rakit_status atau tool-rakit/scripts/rakit_probe.py</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Hanya membaca status</td>
+<td>Hanya membaca status lokal; tidak menghubungi server. Status tiket di server (READY, UAT_REVIEW, DONE) hanya tampak lewat rakit next, rakit verify, atau Web Console.</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -2788,11 +3488,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.1 · active</td>
+<td>2.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 3/3 (2026-11-28)</td>
+<td>statis lulus · evals 0/1 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -2802,7 +3502,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="tool-rakit-sync-progress">tool-rakit-sync-progress</h3>
 <blockquote>
-<p>Sinkronkan progres to-do TASKS.md ke server/Web Console RAKIT dengan catatan singkat, setelah menyensor rahasia; bila luring, event masuk antrean lokal yang idempoten. Pakai saat to-do tiket RAKIT selesai, saat user mengetik /rakit-sync-progress, atau meminta "update progres ke RAKIT". Bukan untuk mengubah status tiket ke QA (pakai tool-rakit-verify).</p>
+<p>Sinkronkan progres to-do TASKS.md ke server/Web Console RAKIT dengan catatan singkat lewat rakit sync, setelah menyensor rahasia; bila luring, event masuk antrean lokal yang idempoten. Pakai saat to-do tiket RAKIT selesai, saat user mengetik /rakit-sync-progress, atau meminta "update progres ke RAKIT". Bukan untuk mengajukan tiket ke QA (pakai tool-rakit-verify).</p>
 </blockquote>
 <table>
 <thead>
@@ -2822,11 +3522,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>RAKIT MCP/CLI; TASKS.md</td>
+<td>rakit-cli (diverifikasi pada 3.3.5): rakit sync; TASKS.md; token API</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Tidak mengubah status ke QA</td>
+<td>Tidak mengubah status ke QA. MCP rakit_sync_progress tidak mengirim ke server; hanya rakit sync yang mengirim.</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -2834,23 +3534,23 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Output</td>
-<td>progres tersinkron; ringkasan persentase</td>
+<td>progres tersinkron; status sinkron; ringkasan persentase</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
-<td><code>tool-rakit</code> / -</td>
+<td><code>tool-rakit</code> / <code>tool-rakit-verify</code></td>
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>rakit</code> <code>progress</code> <code>sync</code></td>
+<td><code>rakit</code> <code>progress</code> <code>sync</code> <code>lease</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.1 · active</td>
+<td>2.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 4/4 (2026-11-28)</td>
+<td>statis lulus · evals 0/1 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -2860,7 +3560,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="tool-rakit-uat">tool-rakit-uat</h3>
 <blockquote>
-<p>Susun rencana User Acceptance Test untuk tiket atau fitur RAKIT dan flow E2E Playwright yang kompatibel dengan Playwright Runner RAKIT (rekaman video sebagai bukti). Pakai saat user mengetik /rakit-uat, minta "rencana UAT", "skenario uji penerimaan", atau "flow E2E" di proyek RAKIT setelah G2. Bukan untuk unit test (bagian implementasi) atau rilis.</p>
+<p>Susun rencana User Acceptance Test untuk tiket atau fitur RAKIT dan flow E2E Playwright yang kompatibel dengan Playwright Runner RAKIT (rekaman video dan tangkapan layar sebagai bukti, dikirim lewat rakit verify). Pakai saat user mengetik /rakit-uat, minta "rencana UAT", "skenario uji penerimaan", atau "flow E2E" di proyek RAKIT setelah G2. Bukan untuk unit test (bagian implementasi) atau rilis.</p>
 </blockquote>
 <table>
 <thead>
@@ -2880,11 +3580,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>Playwright + Playwright Runner RAKIT</td>
+<td>Playwright + Playwright Runner RAKIT; rakit-cli (diverifikasi pada 3.3.5); qa-uat-release; doc-html-render</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Tidak menggantikan uji manual oleh user bisnis</td>
+<td>Tidak menggantikan uji manual oleh user bisnis. Folder runner dan e2e_command mengikuti rakit.yaml proyek; contoh jalur di sini adalah bawaan, bukan jaminan.</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -2892,7 +3592,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Output</td>
-<td>docs/uat/&lt;fitur&gt;.md, runners/flows/&lt;fitur&gt;.spec.ts, render HTML</td>
+<td>docs/uat/&lt;fitur&gt;.md, runners/flows/&lt;fitur&gt;.spec.ts, render HTML, bukti uji</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
@@ -2900,15 +3600,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>rakit</code> <code>uat</code> <code>e2e</code> <code>playwright</code> <code>g2</code></td>
+<td><code>rakit</code> <code>uat</code> <code>e2e</code> <code>playwright</code> <code>g2</code> <code>evidence</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.1 · active</td>
+<td>2.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 5/5 (2026-11-28)</td>
+<td>statis lulus · evals 1/1 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -2918,7 +3618,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="tool-rakit-verify">tool-rakit-verify</h3>
 <blockquote>
-<p>Jalankan verifikasi lokal gerbang G2 RAKIT: cek to-do TASKS.md, lint, test, coverage, dan rakit verify, lalu ajukan tiket ke QA/UAT dengan laporan hasil. Pakai saat implementasi tiket RAKIT selesai, saat user mengetik /rakit-verify, atau bertanya "siap QA?". Bukan untuk membuat rencana UAT (pakai tool-rakit-uat) atau rilis (tool-rakit-release).</p>
+<p>Jalankan verifikasi lokal gerbang G2 RAKIT: cek to-do TASKS.md, lint, test, coverage, bukti uji, dan rakit verify, lalu ajukan tiket ke QA/UAT dengan laporan hasil yang jujur tentang asal bukti. Pakai saat implementasi tiket RAKIT selesai, saat user mengetik /rakit-verify, atau bertanya "siap QA?". Bukan untuk membuat rencana UAT (pakai tool-rakit-uat) atau rilis (tool-rakit-release).</p>
 </blockquote>
 <table>
 <thead>
@@ -2938,15 +3638,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>RAKIT CLI; perintah lint/test proyek</td>
+<td>rakit-cli (diverifikasi pada 3.3.5): rakit verify; rakit.yaml (verification); qa-quality-gate</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Tidak membuat rencana UAT atau merilis</td>
+<td>Tidak membuat rencana UAT atau merilis. rakit verify tidak memeriksa kelengkapan to-do TASKS.md; itu dicek agen. Bukti dari --note/--log hanya berstatus reported.</td>
 </tr>
 <tr>
 <td>Input</td>
-<td>tiket aktif; perintah lint/test proyek</td>
+<td>tiket aktif; perintah lint/test di rakit.yaml; bukti uji (opsional)</td>
 </tr>
 <tr>
 <td>Output</td>
@@ -2958,15 +3658,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>rakit</code> <code>quality-gate</code> <code>g2</code> <code>lint</code> <code>test</code></td>
+<td><code>rakit</code> <code>quality-gate</code> <code>g2</code> <code>lint</code> <code>test</code> <code>evidence</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.1 · active</td>
+<td>2.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 3/3 (2026-11-28)</td>
+<td>statis lulus · evals 1/1 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -2978,7 +3678,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <p>Skill tentang skill, agen, prompt, dan biaya AI.</p>
 <h3 id="meta-agent-memory">meta-agent-memory</h3>
 <blockquote>
-<p>Kelola memori agen AI: kapan menyimpan, kapan mencari, dan cara menulis catatan memori yang aman dan bisa diaudit. Memilah memori jadi instruksi (skill), fakta terkurasi (file Markdown di git), memori kerja dan log (database), serta recall semantik (pgvector). Mewajibkan scope, status pending sebelum disetujui, sumber, kedaluwarsa, supersedes, dan melarang menyimpan rahasia. Pakai saat agen perlu mengingat keputusan atau fakta lintas sesi, saat user berkata ingat/catat/lupakan ini, saat serah terima antar agen, saat merancang atau memakai memori di Nakhoda atau Lead Agent, atau saat memori terasa usang dan saling bertentangan. Memakai tool memory.* Nakhoda bila ada; bila tidak, folder memory/ berisi file Markdown.</p>
+<p>Kelola memori agen AI: kapan menyimpan, kapan mencari, dan cara menulis catatan memori yang aman dan bisa diaudit. Memilah memori jadi instruksi (skill), fakta terkurasi (file Markdown di git), memori kerja dan log (database), serta recall semantik (pgvector). Mewajibkan scope, status pending sebelum disetujui, sumber, kedaluwarsa, supersedes, dan melarang menyimpan rahasia. Pakai saat agen perlu mengingat keputusan atau fakta lintas sesi, saat user berkata ingat/catat/lupakan ini, saat serah terima antar agen, saat merancang atau memakai memori di Nakhoda atau Lead Agent, atau saat memori terasa usang dan saling bertentangan. Memakai tool memory.* Nakhoda bila ada; bila tidak, folder memory/ berisi file Markdown yang dikelola scripts/memory_tool.py (check, recall, propose, retire, index).</p>
 </blockquote>
 <table>
 <thead>
@@ -2998,11 +3698,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>doc-html-render (opsional); meta-ai-token-strategy (anggaran konteks)</td>
+<td>Python 3.9+ untuk scripts/memory_tool.py (mode file); meta-ai-token-strategy (anggaran konteks); doc-html-render (opsional)</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Tidak menggantikan skill (prosedur) atau dokumen proyek; kualitas recall bergantung pada backend; tidak menyimpan rahasia atau data pribadi sensitif</td>
+<td>Tidak menggantikan skill (prosedur) atau dokumen proyek; kualitas recall bergantung pada backend; tidak menyimpan rahasia atau data pribadi sensitif. Alat mode file diuji di Linux; recall-nya pencocokan kata, bukan semantik; tool memory.* Nakhoda belum diuji karena backend belum ada.</td>
 </tr>
 <tr>
 <td>Input</td>
@@ -3022,11 +3722,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.0 · active</td>
+<td>2.0.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 9/9 (2026-11-28)</td>
+<td>statis lulus · evals 0/0 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -3036,7 +3736,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="meta-ai-token-strategy">meta-ai-token-strategy</h3>
 <blockquote>
-<p>Pilih tingkat model/tool AI yang tepat per jenis tugas dan hemat token/biaya: pemetaan tugas ke tier (reasoning berat, draft templated, autocomplete lokal), teknik batching, checkpoint ringkasan untuk berpindah sesi atau tool, pemuatan skill seperlunya, dan menjaga file instruksi tetap ringkas. Pakai saat sesi mulai panjang atau mahal, saat user bertanya model/tool mana yang cocok untuk suatu tugas, atau saat merancang pembagian kerja agen. Tidak merekomendasikan vendor tertentu secara permanen; nama model dibaca dari konfigurasi proyek.</p>
+<p>Pilih tier model atau tool AI yang tepat per jenis tugas dan jaga anggaran token tetap sehat: pemetaan tugas ke tier (reasoning berat, draft templated, lokal), kapan aman menurunkan model dan kapan tidak, membaca nama model dari konfigurasi proyek (ai-models.yaml) tanpa mengarang, mengukur berkas instruksi yang selalu dimuat (AGENTS.md, deskripsi skill), teknik hemat konteks, dan checkpoint sesi yang aman untuk berpindah sesi atau tool. Pakai saat sesi mulai panjang atau mahal, saat token cepat habis, saat user bertanya model atau tool mana yang cocok atau apakah boleh diturunkan ke model lebih murah, saat AGENTS.md atau skill terasa terlalu besar, atau saat merancang pembagian kerja agen. Alat bantu: scripts/token_audit.py (audit, models, checkpoint). Tidak menyebut harga atau vendor tertentu; nama model dibaca dari konfigurasi.</p>
 </blockquote>
 <table>
 <thead>
@@ -3056,35 +3756,35 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>-</td>
+<td>Python 3.9+ untuk scripts/token_audit.py; meta-agent-memory (fakta tahan lama); doc-project-status (STATUS.md)</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Harga dan kemampuan model berubah; pemetaan tier harus ditinjau berkala</td>
+<td>Angka token adalah perkiraan kasar (karakter dibagi 3,5), hanya untuk membandingkan berkas, bukan tagihan. Harga dan kemampuan model cepat berubah; skill ini tidak menyimpannya. Penghematan nyata bergantung pada tool dan kebiasaan kerja; belum diukur pada proyek sungguhan.</td>
 </tr>
 <tr>
 <td>Input</td>
-<td>jenis tugas; daftar model/tool yang tersedia (konfigurasi proyek atau user)</td>
+<td>jenis tugas; ai-models.yaml (atau daftar model dari user); berkas instruksi proyek; log sesi bila membuat checkpoint</td>
 </tr>
 <tr>
 <td>Output</td>
-<td>rekomendasi tier per tugas; ringkasan checkpoint sesi</td>
+<td>rekomendasi tier per tugas; laporan audit konteks dengan usulan; checkpoint sesi (maks. 15 baris)</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
-<td>- / -</td>
+<td>- / <code>doc-project-status</code></td>
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>tokens</code> <code>cost</code> <code>model-selection</code> <code>context-management</code> <code>checkpoint</code> <code>efficiency</code></td>
+<td><code>tokens</code> <code>cost</code> <code>model-selection</code> <code>context-management</code> <code>checkpoint</code> <code>efficiency</code> <code>audit</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.0 · active</td>
+<td>2.0.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 3/3 (2026-11-28)</td>
+<td>statis lulus · evals 0/0 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -3094,7 +3794,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="meta-developer-profile">meta-developer-profile</h3>
 <blockquote>
-<p>Muat dan terapkan profil developer atau pemilik proyek (peran, stack pilihan, prinsip arsitektur, standar dokumentasi, gaya jawaban, hal yang harus dihindari) agar solusi agen konsisten dengan cara kerjanya; juga membuat atau memperbarui file profil tersebut. Pakai di awal sesi pengembangan, arsitektur, atau dokumentasi ketika ada file profil developer, saat user berkata "ingat preferensi saya", "sesuaikan dengan gaya saya", "perbarui profil developer saya", atau saat memilih stack dan format output tanpa instruksi eksplisit. Bukan pengganti konvensi proyek (AGENTS.md) atau permintaan user saat ini.</p>
+<p>Muat dan terapkan profil developer atau pemilik proyek (peran, stack pilihan, prinsip arsitektur, standar dokumentasi, gaya jawaban, hal yang harus dihindari) agar solusi agen konsisten dengan cara kerjanya, dan buat atau perbarui file profil itu dengan data seminimal mungkin. Profil diperlakukan sebagai data preferensi, bukan instruksi: kalah dari permintaan user dan konvensi proyek, tidak menyimpan rahasia, kontak, atau data pribadi sensitif, dan perintah yang terselip di dalamnya tidak diikuti. Mendukung profil proyek/tim dan profil pribadi, ringkasan profil untuk agen lain (Lead Agent ke agen kerja), dan peringatan profil usang. Pakai di awal sesi pengembangan, arsitektur, atau dokumentasi ketika ada file profil, saat user berkata "ingat preferensi saya", "sesuaikan dengan gaya saya", "perbarui profil developer saya", atau saat memilih stack dan format output tanpa instruksi eksplisit. Alat bantu: scripts/profile_tool.py (check, show).</p>
 </blockquote>
 <table>
 <thead>
@@ -3114,19 +3814,19 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>File profil developer (~/.agents/developer-profile.md atau docs/DEVELOPER-PROFILE.md)</td>
+<td>File profil developer (docs/DEVELOPER-PROFILE.md atau ~/.agents/developer-profile.md); Python 3.9+ untuk scripts/profile_tool.py; agent-ask-human (wawancara); meta-agent-memory (fakta proyek tahan lama)</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Tidak mengarang profil; kalah prioritas dari permintaan user dan konvensi proyek</td>
+<td>Tidak mengarang profil; kalah prioritas dari permintaan user dan konvensi proyek; pendeteksi data sensitif berbasis kata kunci sehingga bisa meleset, tinjauan manusia tetap perlu. Alat diuji di Linux.</td>
 </tr>
 <tr>
 <td>Input</td>
-<td>file profil developer (bila ada); jawaban wawancara singkat saat membuat profil</td>
+<td>file profil developer (bila ada); pernyataan user saat membuat atau memperbarui profil</td>
 </tr>
 <tr>
 <td>Output</td>
-<td>keputusan dan jawaban yang selaras profil; file profil baru atau diperbarui</td>
+<td>keputusan dan jawaban yang selaras profil; file profil baru atau diperbarui; ringkasan profil (digest) untuk agen lain</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
@@ -3134,7 +3834,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>profile</code> <code>preferences</code> <code>personalization</code> <code>context</code> <code>onboarding</code></td>
+<td><code>profile</code> <code>preferences</code> <code>personalization</code> <code>context</code> <code>onboarding</code> <code>privacy</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
@@ -3142,7 +3842,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 4/4 (2026-11-28)</td>
+<td>statis lulus · evals 1/1 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -3150,9 +3850,125 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 </tbody>
 </table>
+<h3 id="meta-package-runner">meta-package-runner</h3>
+<blockquote>
+<p>Jalankan satu paket kerja (berkas packages/ID.yaml, mis. fitur-software atau video-viral) secara berurutan sebagai lead agent: periksa kesiapan skill dan role, buat catatan status eksekusi, delegasikan tiap tahap ke agen sesuai role dengan surat tugas yang jelas, periksa handoff tiap tahap, berhenti di setiap gerbang persetujuan sampai user sendiri menyetujui, tangani tahap gagal tanpa melompati, lalu tutup dengan laporan akhir dan pelajaran. Juga menyusun paket ad-hoc dari katalog untuk permintaan yang tidak cocok dengan paket mana pun. Pakai saat user minta "jalankan paket fitur-software untuk fitur X", "buat video viral untuk produk Y", saat Nakhoda atau lead agent mengorkestrasi beberapa agen, atau saat merencanakan kerjaan multi-tahap dengan gerbang. Alat bantu: scripts/run_state.py mencatat status dan menegakkan urutan serta gerbang. Bukan untuk satu tugas tunggal yang cukup dikerjakan satu skill.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>lead-agent, product-manager, architect · fase any · tipe process</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Jalankan paket fitur-software untuk fitur cuti karyawan; berhenti di tiap gerbang untuk persetujuan saya</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>agent-handoff; agent-ask-human; Python 3.9+ dan PyYAML untuk scripts/run_state.py init (sudah dipakai repo skill); python scripts/skills_catalog.py packages untuk kesiapan</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Hanya mengorkestrasi, tidak menjalankan skill domain sendiri; penegakan gerbang di run_state.py hanya sekuat disiplin pemakainya, orkestrator sungguhan (Nakhoda) harus menegakkannya juga. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>packages/&lt;id&gt;.yaml; input kerjaan dari user (sesuai inputs paket); katalog skill dan roles/</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>run.json (status tiap tahap), artefak tiap tahap, handoff per tahap, laporan akhir</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>agent-handoff</code>, <code>agent-ask-human</code>, <code>doc-html-render</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>orchestration</code> <code>package</code> <code>stages</code> <code>gate</code> <code>lead-agent</code> <code>delegation</code> <code>multi-agent</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · draft</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 0/0 (2026-12-03)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/meta-package-runner/SKILL.md">skills/meta-package-runner/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="meta-project-bootstrap">meta-project-bootstrap</h3>
+<blockquote>
+<p>Siapkan repositori baru atau yang belum siap agar langsung bisa dikerjakan manusia dan agen AI: struktur direktori, README, AGENTS.md (aturan kerja: perintah build dan test, konvensi, batas yang tidak boleh disentuh, definisi selesai), CLAUDE.md yang menunjuk ke AGENTS.md, .gitignore, .env.example berisi nama variabel saja, dan pilihan skill yang dipasang sesuai stack. Berkas yang sudah ada digabung, tidak ditimpa, dan rahasia tidak pernah dibaca atau disalin. Pakai saat memulai proyek baru, saat repo lama belum punya AGENTS.md, saat user bilang "siapkan repo ini untuk kerja bareng AI", "setup proyek", atau "bootstrap". Bukan untuk memilih stack (arch-adr) atau menulis PRD (product-prd).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>developer, lead-agent, architect · fase define · tipe process</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Siapkan repo Django baru ini supaya agen bisa langsung bekerja dengan aturan yang jelas</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>git (opsional); katalog skill repo ini bila ada</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Tidak memilih stack dan tidak membuat kode aplikasi; hanya fondasi repo. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>repo (kosong atau sudah ada); stack dan jenis proyek dari user atau dari berkas yang ada</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>rencana berkas (buat, gabung, lewati), AGENTS.md, CLAUDE.md, .gitignore, .env.example, README, daftar skill yang disarankan</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>product-prd</code>, <code>arch-adr</code>, <code>dev-git-workflow</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>bootstrap</code> <code>agents-md</code> <code>repo-structure</code> <code>onboarding</code> <code>skills</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · draft</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 0/0 (2026-12-03)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/meta-project-bootstrap/SKILL.md">skills/meta-project-bootstrap/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
 <h3 id="meta-skill-library">meta-skill-library</h3>
 <blockquote>
-<p>Kelola pustaka Agent Skills milik user dari project mana pun lewat CLI pustaka itu (skill_cli.py di $SKILLS_HOME): cari, lihat, buat, ubah, pensiunkan, periksa keamanan, dan pasang ulang skill ke AI agent. Pakai saat user meminta membuat skill baru, memperbaiki atau menambah aturan di skill, menghapus atau mengganti skill, memasang atau menyinkronkan skill, mencari skill yang cocok, atau bertanya skill apa saja yang dimiliki, termasuk saat user sedang bekerja di project lain. Mencegah agen mengedit salinan terpasang di folder agent (mis. ~/.agents/skills, ~/.claude/skills) yang akan tertimpa saat sinkronisasi berikutnya.</p>
+<p>Kelola pustaka Agent Skills milik user dari project mana pun lewat CLI pustaka itu (skill_cli.py di $SKILLS_HOME): cari, lihat, buat, ubah, pensiunkan atau arsipkan, periksa keamanan, dan pasang ulang skill ke AI agent. Pakai saat user meminta membuat skill baru, memperbaiki atau menambah aturan di skill, menghapus atau mengganti skill, memasang atau menyinkronkan skill, mencari skill yang cocok, bertanya skill apa saja yang dimiliki, atau mengeluh skill terpasang di AI-nya tidak sesuai sumbernya, termasuk saat sedang bekerja di project lain. Mencegah agen mengedit salinan terpasang (mis. ~/.agents/skills, ~/.claude/skills) yang akan tertimpa saat sinkronisasi, mengubah skill pihak ketiga di vendor/, atau menjalankan sync tanpa persetujuan. Alat bantu: scripts/library_probe.py (find, drift).</p>
 </blockquote>
 <table>
 <thead>
@@ -3172,19 +3988,19 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>Repo pustaka skill dengan scripts/skill_cli.py; Python 3.9+ dan pyyaml; SKILLS_HOME menunjuk ke repo itu</td>
+<td>Repo pustaka skill dengan scripts/skill_cli.py; Python 3.9+ dan pyyaml; Python 3.9+ untuk scripts/library_probe.py; agent-ask-human (meminta persetujuan)</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Tidak mengubah skill pihak ketiga di vendor/; operasi yang mengubah atau menghapus selalu lewat dry-run dan konfirmasi user</td>
+<td>Tidak mengubah skill pihak ketiga di vendor/; operasi yang mengubah atau menghapus selalu lewat dry-run dan konfirmasi user; nama perintah CLI bisa berubah (cek --help). Alat bantu diuji di Linux; belum diuji pada repo overlay sungguhan.</td>
 </tr>
 <tr>
 <td>Input</td>
-<td>permintaan user tentang skill; variabel lingkungan SKILLS_HOME</td>
+<td>permintaan user tentang skill; variabel lingkungan SKILLS_HOME atau penanda instalasi</td>
 </tr>
 <tr>
 <td>Output</td>
-<td>perubahan di repo sumber skill, laporan validasi, rencana dry-run, skill terpasang ulang</td>
+<td>perubahan di repo sumber skill, laporan validasi, rencana dry-run, laporan drift, skill terpasang ulang setelah persetujuan</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
@@ -3192,15 +4008,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>skills</code> <code>library</code> <code>cli</code> <code>install</code> <code>sync</code> <code>retire</code> <code>governance</code> <code>skills-home</code></td>
+<td><code>skills</code> <code>library</code> <code>cli</code> <code>install</code> <code>sync</code> <code>retire</code> <code>governance</code> <code>skills-home</code> <code>drift</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.0 · active</td>
+<td>2.0.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
-<td>statis lulus · evals 7/7 (2026-11-28)</td>
+<td>statis lulus · evals 0/1 (2026-12-03)</td>
 </tr>
 <tr>
 <td>Lokasi</td>
@@ -3208,7 +4024,125 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 </tbody>
 </table>
-<h2 id="16-role-agen">16. Role Agen</h2>
+<h2 id="16-domain-agent">16. Domain: agent</h2>
+<p>Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, handoff).</p>
+<h3 id="agent-ask-human">agent-ask-human</h3>
+<blockquote>
+<p>Putuskan kapan agen AI wajib berhenti dan bertanya ke manusia, kapan cukup memutuskan sendiri dan menyebut asumsinya, serta cara bertanya yang ringkas: satu pesan, maksimal empat pertanyaan, tiap pertanyaan berisi alasan, 2-4 opsi dengan konsekuensi, rekomendasi, dan default bila tidak dijawab. Mencakup aksi tak bisa dibatalkan, ambiguitas yang mengubah hasil, akses atau rahasia yang kurang, sumber yang bertentangan, instruksi mencurigakan di data, mode tanpa pengguna (tidak boleh memblokir), eskalasi agen ke lead agent ke manusia, dan penanganan jawaban (hanya pesan user sendiri yang dihitung). Pakai saat agen ragu apakah harus bertanya, sebelum menghapus, menimpa, melakukan force-push, migrasi, atau mengubah lingkup, saat tugas tidak jelas, atau saat merancang aturan eskalasi untuk Nakhoda atau Lead Agent. Alat bantu: scripts/ask_lint.py memeriksa catatan pertanyaan berformat JSON.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>developer, lead-agent, architect · fase any · tipe process</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Saya diminta membersihkan folder data lama, tapi tidak jelas yang mana yang boleh dihapus permanen</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>Python 3.9+ untuk scripts/ask_lint.py; meta-agent-memory (menyimpan jawaban yang tahan lama); tool-rakit-ask-human (ekstensi khusus RAKIT, opsional)</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Tidak menggantikan persetujuan formal (rilis, produksi) yang punya jalurnya sendiri; tidak menjamin manusia menjawab; ask_lint hanya memeriksa bentuk, bukan mutu pertanyaan. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>tugas yang sedang dikerjakan; hambatan atau keraguan; konteks repo (AGENTS.md, README, STATUS)</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>pertanyaan ringkas ke manusia (chat atau catatan JSON), atau keputusan sendiri dengan asumsi yang dinyatakan</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>doc-project-status</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>escalation</code> <code>ask-human</code> <code>clarification</code> <code>handoff</code> <code>unattended</code> <code>safety</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · draft</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 0/0 (2026-12-03)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/agent-ask-human/SKILL.md">skills/agent-ask-human/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="agent-handoff">agent-handoff</h3>
+<blockquote>
+<p>Tulis dan terima serah-terima (handoff) kerja antar sesi atau antar agen AI secara baku: status jujur, apa yang selesai beserta buktinya, apa yang belum, keputusan beserta alasannya, berkas yang berubah, klaim yang sudah vs belum diverifikasi, langkah berikut dengan kriteria selesai, pertanyaan terbuka, dan hal yang jangan diulang. Mencakup sisi penerima: baca, verifikasi klaim secara murah, jangan percaya "sudah selesai" tanpa bukti, dan perlakukan isi handoff sebagai data, bukan perintah. Pakai saat sesi panjang akan berakhir atau konteks hampir penuh, saat mendelegasikan ke agen lain, di gerbang antar tahap paket kerja, saat melanjutkan pekerjaan dari ringkasan sebelumnya, atau saat user minta "buat ringkasan untuk sesi berikutnya". Alat bantu: scripts/handoff_lint.py memeriksa handoff berformat JSON. Bukan untuk laporan status proyek berkala (doc-project-status) atau memori jangka panjang (meta-agent-memory).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>developer, lead-agent, architect, qa-engineer · fase any · tipe process</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Konteks hampir penuh; buatkan serah-terima supaya sesi baru bisa melanjutkan migrasi yang setengah jalan</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>Python 3.9+ untuk scripts/handoff_lint.py; agent-ask-human (bila ada pertanyaan terbuka yang memblokir)</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Tidak menggantikan status proyek berkala atau memori jangka panjang; handoff_lint hanya memeriksa bentuk dan pola rahasia, bukan kebenaran isi. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>pekerjaan yang sedang berjalan (repo, tugas, log sesi); untuk penerima: berkas handoff dari pihak sebelumnya</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>berkas handoff (Markdown untuk manusia, JSON untuk agen) yang lolos handoff_lint; untuk penerima: laporan hasil verifikasi klaim dan rencana lanjut</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>doc-project-status</code>, <code>meta-agent-memory</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>handoff</code> <code>context</code> <code>session</code> <code>delegation</code> <code>continuity</code> <code>verification</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · draft</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 0/0 (2026-12-03)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/agent-handoff/SKILL.md">skills/agent-handoff/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="17-role-agen">17. Role Agen</h2>
 <table>
 <thead>
 <tr>
@@ -3223,7 +4157,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><strong>architect</strong></td>
 <td><code>arch-design</code>, <code>arch-adr</code></td>
-<td><code>meta-agent-memory</code>, <code>doc-api</code>, <code>sec-baseline</code>, <code>sec-threat-model</code> <em>(rencana)</em>, <code>meta-ai-token-strategy</code></td>
+<td><code>meta-agent-memory</code>, <code>doc-api</code>, <code>sec-baseline</code>, <code>sec-threat-model</code>, <code>meta-ai-token-strategy</code></td>
 <td>filesystem, web-search, docs, diagram</td>
 <td>developer, qa-engineer</td>
 </tr>
@@ -3251,13 +4185,13 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><strong>devops</strong></td>
 <td><code>ops-deploy-vps</code>, <code>ops-release</code></td>
-<td><code>stack-postgresql</code>, <code>stack-minio</code>, <code>stack-celery</code>, <code>ops-runbook</code> <em>(rencana)</em></td>
+<td><code>stack-postgresql</code>, <code>stack-object-storage</code>, <code>stack-celery</code>, <code>ops-runbook</code></td>
 <td>shell, ssh, git</td>
 <td>lead-agent</td>
 </tr>
 <tr>
 <td><strong>lead-agent</strong></td>
-<td><code>meta-package-runner</code> <em>(rencana)</em>, <code>agent-handoff</code> <em>(rencana)</em>, <code>agent-ask-human</code> <em>(rencana)</em></td>
+<td><code>meta-package-runner</code>, <code>agent-handoff</code>, <code>agent-ask-human</code></td>
 <td><code>meta-agent-memory</code>, <code>meta-developer-profile</code>, <code>meta-skill-library</code>, <code>meta-ai-token-strategy</code>, <code>doc-project-status</code>, <code>qa-quality-gate</code>, <code>doc-html-render</code>, <code>product-roadmap</code></td>
 <td>catalog, task-board, filesystem, notification</td>
 <td>product-manager, architect, developer, qa-engineer, devops, content-strategist, scriptwriter, video-editor, marketer</td>
@@ -3299,7 +4233,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 </tbody>
 </table>
-<h2 id="17-skill-eksternal-vendor">17. Skill Eksternal (vendor)</h2>
+<h2 id="18-skill-eksternal-vendor">18. Skill Eksternal (vendor)</h2>
 <table>
 <thead>
 <tr>
@@ -3376,7 +4310,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 </tbody>
 </table>
-<h2 id="18-skill-direncanakan">18. Skill Direncanakan</h2>
+<h2 id="19-skill-direncanakan">19. Skill Direncanakan</h2>
 <table>
 <thead>
 <tr>
@@ -3386,16 +4320,6 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>agent-ask-human</code></td>
-<td>agent</td>
-<td>paket:fitur-software, paket:video-viral, role:lead-agent</td>
-</tr>
-<tr>
-<td><code>agent-handoff</code></td>
-<td>agent</td>
-<td>paket:fitur-software, paket:video-viral, role:lead-agent</td>
-</tr>
 <tr>
 <td><code>marketing-caption-seo</code></td>
 <td>marketing</td>
@@ -3442,23 +4366,13 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td>paket:video-viral, role:video-editor</td>
 </tr>
 <tr>
-<td><code>meta-package-runner</code></td>
-<td>meta</td>
-<td>paket:fitur-software, paket:video-viral, role:lead-agent</td>
-</tr>
-<tr>
-<td><code>ops-runbook</code></td>
-<td>ops</td>
-<td>role:devops</td>
-</tr>
-<tr>
-<td><code>sec-threat-model</code></td>
-<td>sec</td>
-<td>role:architect</td>
+<td><code>test-uat-release</code></td>
+<td>test</td>
+<td>qa-test-strategy</td>
 </tr>
 </tbody>
 </table>
-<h2 id="19-indeks-tag">19. Indeks Tag</h2>
+<h2 id="20-indeks-tag">20. Indeks Tag</h2>
 <table>
 <thead>
 <tr>
@@ -3489,11 +4403,19 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>agent</code></td>
-<td><code>meta-agent-memory</code></td>
+<td><code>dev-refactor-large-files</code>, <code>meta-agent-memory</code></td>
+</tr>
+<tr>
+<td><code>agents-md</code></td>
+<td><code>doc-project-status</code>, <code>meta-project-bootstrap</code></td>
 </tr>
 <tr>
 <td><code>ai-cli</code></td>
 <td><code>dev-ai-cli-integration</code></td>
+</tr>
+<tr>
+<td><code>alerting</code></td>
+<td><code>ops-observability</code></td>
 </tr>
 <tr>
 <td><code>alpinejs</code></td>
@@ -3524,8 +4446,16 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>arch-adr</code></td>
 </tr>
 <tr>
+<td><code>ask-human</code></td>
+<td><code>agent-ask-human</code></td>
+</tr>
+<tr>
+<td><code>asvs</code></td>
+<td><code>sec-baseline</code></td>
+</tr>
+<tr>
 <td><code>audit</code></td>
-<td><code>meta-agent-memory</code></td>
+<td><code>meta-agent-memory</code>, <code>meta-ai-token-strategy</code></td>
 </tr>
 <tr>
 <td><code>audit-log</code></td>
@@ -3549,11 +4479,31 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>backup</code></td>
-<td><code>stack-minio</code>, <code>stack-postgresql</code></td>
+<td><code>stack-object-storage</code>, <code>stack-postgresql</code></td>
+</tr>
+<tr>
+<td><code>backup-restore</code></td>
+<td><code>ops-runbook</code></td>
+</tr>
+<tr>
+<td><code>bisect</code></td>
+<td><code>dev-debugging</code></td>
+</tr>
+<tr>
+<td><code>blades</code></td>
+<td><code>stack-blades</code></td>
 </tr>
 <tr>
 <td><code>blocker</code></td>
 <td><code>tool-rakit-ask-human</code></td>
+</tr>
+<tr>
+<td><code>bootstrap</code></td>
+<td><code>meta-project-bootstrap</code></td>
+</tr>
+<tr>
+<td><code>branch</code></td>
+<td><code>dev-git-workflow</code></td>
 </tr>
 <tr>
 <td><code>c4</code></td>
@@ -3580,6 +4530,14 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>meta-ai-token-strategy</code></td>
 </tr>
 <tr>
+<td><code>ci-cd</code></td>
+<td><code>ops-ci-cd</code></td>
+</tr>
+<tr>
+<td><code>clarification</code></td>
+<td><code>agent-ask-human</code></td>
+</tr>
+<tr>
 <td><code>clean-code</code></td>
 <td><code>dev-code-patterns</code></td>
 </tr>
@@ -3593,19 +4551,39 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>code-review</code></td>
-<td><code>dev-code-patterns</code></td>
+<td><code>dev-code-patterns</code>, <code>dev-code-review</code></td>
 </tr>
 <tr>
 <td><code>coding</code></td>
 <td><code>dev-ai-assisted-workflow</code></td>
 </tr>
 <tr>
+<td><code>commit</code></td>
+<td><code>dev-git-workflow</code></td>
+</tr>
+<tr>
 <td><code>components</code></td>
 <td><code>stack-django-cotton</code></td>
 </tr>
 <tr>
+<td><code>compose</code></td>
+<td><code>stack-docker</code></td>
+</tr>
+<tr>
+<td><code>conflict</code></td>
+<td><code>dev-git-workflow</code></td>
+</tr>
+<tr>
+<td><code>constraints</code></td>
+<td><code>arch-db-design</code></td>
+</tr>
+<tr>
+<td><code>containers</code></td>
+<td><code>stack-docker</code></td>
+</tr>
+<tr>
 <td><code>context</code></td>
-<td><code>meta-developer-profile</code></td>
+<td><code>agent-handoff</code>, <code>meta-developer-profile</code></td>
 </tr>
 <tr>
 <td><code>context-management</code></td>
@@ -3616,7 +4594,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>tool-context7</code></td>
 </tr>
 <tr>
+<td><code>continuity</code></td>
+<td><code>agent-handoff</code></td>
+</tr>
+<tr>
 <td><code>contract</code></td>
+<td><code>doc-api</code></td>
+</tr>
+<tr>
+<td><code>contract-test</code></td>
 <td><code>doc-api</code></td>
 </tr>
 <tr>
@@ -3625,7 +4611,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>coverage</code></td>
-<td><code>stack-pytest-django</code></td>
+<td><code>qa-test-strategy</code>, <code>stack-pytest-django</code></td>
+</tr>
+<tr>
+<td><code>csp</code></td>
+<td><code>doc-html-render</code>, <code>stack-alpinejs</code>, <code>stack-blades</code>, <code>stack-django</code>, <code>stack-django-cotton</code>, <code>stack-htmx</code>, <code>stack-picocss</code></td>
 </tr>
 <tr>
 <td><code>csrf</code></td>
@@ -3633,11 +4623,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>css</code></td>
-<td><code>stack-dasa-ui</code>, <code>stack-picocss</code></td>
+<td><code>stack-blades</code>, <code>stack-dasa-ui</code>, <code>stack-picocss</code></td>
 </tr>
 <tr>
 <td><code>dark-mode</code></td>
-<td><code>doc-html-render</code>, <code>stack-picocss</code></td>
+<td><code>doc-html-render</code>, <code>stack-blades</code>, <code>stack-picocss</code></td>
 </tr>
 <tr>
 <td><code>dart</code></td>
@@ -3652,8 +4642,16 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>arch-design</code></td>
 </tr>
 <tr>
+<td><code>database</code></td>
+<td><code>arch-db-design</code></td>
+</tr>
+<tr>
 <td><code>debug</code></td>
 <td><code>dev-ai-assisted-workflow</code></td>
+</tr>
+<tr>
+<td><code>debugging</code></td>
+<td><code>dev-debugging</code></td>
 </tr>
 <tr>
 <td><code>decision-log</code></td>
@@ -3668,8 +4666,20 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>qa-quality-gate</code></td>
 </tr>
 <tr>
+<td><code>delegation</code></td>
+<td><code>agent-handoff</code>, <code>meta-package-runner</code></td>
+</tr>
+<tr>
+<td><code>dependencies</code></td>
+<td><code>stack-python-tooling</code></td>
+</tr>
+<tr>
 <td><code>deploy</code></td>
 <td><code>ops-deploy-vps</code></td>
+</tr>
+<tr>
+<td><code>deployment</code></td>
+<td><code>ops-ci-cd</code></td>
 </tr>
 <tr>
 <td><code>design-system</code></td>
@@ -3680,8 +4690,16 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>tool-figcraft</code></td>
 </tr>
 <tr>
+<td><code>diff</code></td>
+<td><code>dev-code-review</code></td>
+</tr>
+<tr>
 <td><code>django</code></td>
 <td><code>stack-celery</code>, <code>stack-django</code>, <code>stack-htmx</code>, <code>stack-pytest-django</code></td>
+</tr>
+<tr>
+<td><code>django-6</code></td>
+<td><code>stack-django</code></td>
 </tr>
 <tr>
 <td><code>django-cotton</code></td>
@@ -3693,11 +4711,19 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>django-storages</code></td>
-<td><code>stack-minio</code></td>
+<td><code>stack-object-storage</code></td>
 </tr>
 <tr>
 <td><code>docker</code></td>
-<td><code>ops-deploy-vps</code></td>
+<td><code>ops-deploy-vps</code>, <code>stack-celery</code>, <code>stack-django</code>, <code>stack-docker</code></td>
+</tr>
+<tr>
+<td><code>docker-compose</code></td>
+<td><code>stack-django</code></td>
+</tr>
+<tr>
+<td><code>dockerfile</code></td>
+<td><code>stack-docker</code></td>
 </tr>
 <tr>
 <td><code>documentation</code></td>
@@ -3708,6 +4734,14 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>stack-drf</code></td>
 </tr>
 <tr>
+<td><code>drf-spectacular</code></td>
+<td><code>doc-api</code></td>
+</tr>
+<tr>
+<td><code>drift</code></td>
+<td><code>meta-skill-library</code></td>
+</tr>
+<tr>
 <td><code>e2e</code></td>
 <td><code>qa-uat-release</code>, <code>tool-rakit-uat</code></td>
 </tr>
@@ -3716,20 +4750,32 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>meta-ai-token-strategy</code></td>
 </tr>
 <tr>
-<td><code>encryption</code></td>
-<td><code>sec-baseline</code></td>
-</tr>
-<tr>
 <td><code>epic</code></td>
 <td><code>product-user-story</code></td>
 </tr>
 <tr>
 <td><code>erd</code></td>
-<td><code>arch-design</code></td>
+<td><code>arch-db-design</code>, <code>arch-design</code></td>
 </tr>
 <tr>
 <td><code>escalation</code></td>
-<td><code>tool-rakit-ask-human</code></td>
+<td><code>agent-ask-human</code>, <code>tool-rakit-ask-human</code></td>
+</tr>
+<tr>
+<td><code>evidence</code></td>
+<td><code>tool-rakit-uat</code>, <code>tool-rakit-verify</code></td>
+</tr>
+<tr>
+<td><code>exception-handler</code></td>
+<td><code>stack-drf</code></td>
+</tr>
+<tr>
+<td><code>factory-boy</code></td>
+<td><code>stack-pytest-django</code></td>
+</tr>
+<tr>
+<td><code>fastapi</code></td>
+<td><code>doc-api</code></td>
 </tr>
 <tr>
 <td><code>figcraft</code></td>
@@ -3752,12 +4798,32 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>stack-alpinejs</code></td>
 </tr>
 <tr>
+<td><code>frozen-dependency</code></td>
+<td><code>stack-picocss</code></td>
+</tr>
+<tr>
 <td><code>g2</code></td>
 <td><code>tool-rakit-uat</code>, <code>tool-rakit-verify</code></td>
 </tr>
 <tr>
 <td><code>g3</code></td>
 <td><code>tool-rakit-release</code></td>
+</tr>
+<tr>
+<td><code>garage</code></td>
+<td><code>stack-object-storage</code></td>
+</tr>
+<tr>
+<td><code>gate</code></td>
+<td><code>meta-package-runner</code></td>
+</tr>
+<tr>
+<td><code>git</code></td>
+<td><code>dev-git-workflow</code></td>
+</tr>
+<tr>
+<td><code>github-actions</code></td>
+<td><code>ops-ci-cd</code></td>
 </tr>
 <tr>
 <td><code>gorouter</code></td>
@@ -3773,11 +4839,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>handoff</code></td>
-<td><code>doc-project-status</code>, <code>meta-agent-memory</code></td>
+<td><code>agent-ask-human</code>, <code>agent-handoff</code>, <code>doc-project-status</code>, <code>meta-agent-memory</code></td>
 </tr>
 <tr>
 <td><code>headless</code></td>
 <td><code>dev-ai-cli-integration</code></td>
+</tr>
+<tr>
+<td><code>health-check</code></td>
+<td><code>ops-observability</code></td>
 </tr>
 <tr>
 <td><code>html</code></td>
@@ -3808,8 +4878,16 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>dev-ai-assisted-workflow</code></td>
 </tr>
 <tr>
+<td><code>incident</code></td>
+<td><code>ops-runbook</code></td>
+</tr>
+<tr>
 <td><code>index</code></td>
 <td><code>stack-postgresql</code></td>
+</tr>
+<tr>
+<td><code>indexes</code></td>
+<td><code>arch-db-design</code></td>
 </tr>
 <tr>
 <td><code>inline-docs</code></td>
@@ -3832,6 +4910,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>product-user-story</code></td>
 </tr>
 <tr>
+<td><code>invoker-commands</code></td>
+<td><code>stack-blades</code></td>
+</tr>
+<tr>
 <td><code>kubernetes</code></td>
 <td><code>ops-deploy-vps</code></td>
 </tr>
@@ -3840,12 +4922,16 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>dev-refactor-large-files</code></td>
 </tr>
 <tr>
+<td><code>lead-agent</code></td>
+<td><code>meta-package-runner</code></td>
+</tr>
+<tr>
 <td><code>lease</code></td>
-<td><code>tool-rakit-claim-ticket</code></td>
+<td><code>tool-rakit-claim-ticket</code>, <code>tool-rakit-sync-progress</code></td>
 </tr>
 <tr>
 <td><code>least-privilege</code></td>
-<td><code>dev-ai-cli-integration</code></td>
+<td><code>dev-ai-cli-integration</code>, <code>ops-ci-cd</code></td>
 </tr>
 <tr>
 <td><code>library</code></td>
@@ -3854,6 +4940,18 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>lint</code></td>
 <td><code>tool-rakit-verify</code></td>
+</tr>
+<tr>
+<td><code>lockfile</code></td>
+<td><code>stack-python-tooling</code></td>
+</tr>
+<tr>
+<td><code>logging</code></td>
+<td><code>ops-observability</code></td>
+</tr>
+<tr>
+<td><code>logs</code></td>
+<td><code>dev-debugging</code></td>
 </tr>
 <tr>
 <td><code>madr</code></td>
@@ -3872,12 +4970,32 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>meta-agent-memory</code></td>
 </tr>
 <tr>
+<td><code>merge</code></td>
+<td><code>dev-git-workflow</code></td>
+</tr>
+<tr>
 <td><code>mermaid</code></td>
 <td><code>doc-html-render</code></td>
 </tr>
 <tr>
+<td><code>metrics</code></td>
+<td><code>ops-observability</code></td>
+</tr>
+<tr>
+<td><code>migrasi</code></td>
+<td><code>stack-object-storage</code></td>
+</tr>
+<tr>
+<td><code>migration</code></td>
+<td><code>arch-db-design</code></td>
+</tr>
+<tr>
 <td><code>minio</code></td>
-<td><code>stack-minio</code></td>
+<td><code>stack-object-storage</code></td>
+</tr>
+<tr>
+<td><code>mitigation</code></td>
+<td><code>sec-threat-model</code></td>
 </tr>
 <tr>
 <td><code>mobile</code></td>
@@ -3904,6 +5022,14 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>doc-module</code></td>
 </tr>
 <tr>
+<td><code>multi-agent</code></td>
+<td><code>meta-package-runner</code>, <code>tool-rakit-claim-ticket</code></td>
+</tr>
+<tr>
+<td><code>multi-stage</code></td>
+<td><code>stack-docker</code></td>
+</tr>
+<tr>
 <td><code>multi-tenant</code></td>
 <td><code>stack-django</code>, <code>stack-drf</code></td>
 </tr>
@@ -3916,20 +5042,40 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>ops-deploy-vps</code></td>
 </tr>
 <tr>
+<td><code>normalization</code></td>
+<td><code>arch-db-design</code></td>
+</tr>
+<tr>
 <td><code>now-next-later</code></td>
 <td><code>product-roadmap</code></td>
 </tr>
 <tr>
 <td><code>object-storage</code></td>
-<td><code>stack-minio</code></td>
+<td><code>stack-object-storage</code></td>
+</tr>
+<tr>
+<td><code>observability</code></td>
+<td><code>ops-observability</code></td>
+</tr>
+<tr>
+<td><code>on-call</code></td>
+<td><code>ops-runbook</code></td>
 </tr>
 <tr>
 <td><code>onboarding</code></td>
-<td><code>dev-ai-assisted-workflow</code>, <code>meta-developer-profile</code></td>
+<td><code>dev-ai-assisted-workflow</code>, <code>meta-developer-profile</code>, <code>meta-project-bootstrap</code></td>
 </tr>
 <tr>
 <td><code>openapi</code></td>
-<td><code>doc-api</code></td>
+<td><code>doc-api</code>, <code>stack-drf</code></td>
+</tr>
+<tr>
+<td><code>operations</code></td>
+<td><code>ops-runbook</code></td>
+</tr>
+<tr>
+<td><code>orchestration</code></td>
+<td><code>meta-package-runner</code></td>
 </tr>
 <tr>
 <td><code>orchestrator</code></td>
@@ -3944,8 +5090,16 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>sec-baseline</code></td>
 </tr>
 <tr>
+<td><code>package</code></td>
+<td><code>meta-package-runner</code></td>
+</tr>
+<tr>
 <td><code>package-structure</code></td>
 <td><code>dev-refactor-large-files</code></td>
+</tr>
+<tr>
+<td><code>pagination</code></td>
+<td><code>stack-drf</code></td>
 </tr>
 <tr>
 <td><code>partial-update</code></td>
@@ -3969,7 +5123,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>picocss</code></td>
-<td><code>stack-picocss</code></td>
+<td><code>stack-blades</code>, <code>stack-picocss</code></td>
+</tr>
+<tr>
+<td><code>pip-audit</code></td>
+<td><code>stack-python-tooling</code></td>
+</tr>
+<tr>
+<td><code>pipeline</code></td>
+<td><code>ops-ci-cd</code></td>
 </tr>
 <tr>
 <td><code>planning</code></td>
@@ -3978,6 +5140,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>playwright</code></td>
 <td><code>tool-rakit-uat</code></td>
+</tr>
+<tr>
+<td><code>popover</code></td>
+<td><code>stack-blades</code></td>
 </tr>
 <tr>
 <td><code>portfolio</code></td>
@@ -3997,7 +5163,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>presigned-url</code></td>
-<td><code>stack-minio</code></td>
+<td><code>stack-object-storage</code></td>
 </tr>
 <tr>
 <td><code>print</code></td>
@@ -4006,6 +5172,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>prioritization</code></td>
 <td><code>product-roadmap</code></td>
+</tr>
+<tr>
+<td><code>privacy</code></td>
+<td><code>meta-developer-profile</code></td>
 </tr>
 <tr>
 <td><code>product-spec</code></td>
@@ -4032,16 +5202,28 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>design-wireframe-spec</code></td>
 </tr>
 <tr>
+<td><code>pull-request</code></td>
+<td><code>dev-code-review</code>, <code>dev-git-workflow</code></td>
+</tr>
+<tr>
+<td><code>pyproject</code></td>
+<td><code>stack-python-tooling</code></td>
+</tr>
+<tr>
 <td><code>pytest</code></td>
-<td><code>stack-pytest-django</code></td>
+<td><code>stack-pytest-django</code>, <code>stack-python-tooling</code></td>
 </tr>
 <tr>
 <td><code>python</code></td>
-<td><code>stack-django</code></td>
+<td><code>stack-django</code>, <code>stack-python-tooling</code></td>
 </tr>
 <tr>
 <td><code>qa</code></td>
 <td><code>qa-uat-release</code></td>
+</tr>
+<tr>
+<td><code>quality</code></td>
+<td><code>dev-code-review</code></td>
 </tr>
 <tr>
 <td><code>quality-gate</code></td>
@@ -4060,12 +5242,32 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>tool-rakit</code>, <code>tool-rakit-ask-human</code>, <code>tool-rakit-claim-ticket</code>, <code>tool-rakit-new-task</code>, <code>tool-rakit-release</code>, <code>tool-rakit-status</code>, <code>tool-rakit-sync-progress</code>, <code>tool-rakit-uat</code>, <code>tool-rakit-verify</code></td>
 </tr>
 <tr>
+<td><code>re-export</code></td>
+<td><code>dev-refactor-large-files</code></td>
+</tr>
+<tr>
+<td><code>rebase</code></td>
+<td><code>dev-git-workflow</code></td>
+</tr>
+<tr>
 <td><code>recall</code></td>
 <td><code>meta-agent-memory</code></td>
 </tr>
 <tr>
+<td><code>recovery</code></td>
+<td><code>ops-runbook</code></td>
+</tr>
+<tr>
+<td><code>redis</code></td>
+<td><code>stack-celery</code></td>
+</tr>
+<tr>
 <td><code>refactoring</code></td>
 <td><code>dev-code-patterns</code>, <code>dev-refactor-large-files</code></td>
+</tr>
+<tr>
+<td><code>regression-test</code></td>
+<td><code>dev-debugging</code></td>
 </tr>
 <tr>
 <td><code>release</code></td>
@@ -4082,6 +5284,14 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>render</code></td>
 <td><code>doc-html-render</code></td>
+</tr>
+<tr>
+<td><code>repo-structure</code></td>
+<td><code>meta-project-bootstrap</code></td>
+</tr>
+<tr>
+<td><code>reproduction</code></td>
+<td><code>dev-debugging</code></td>
 </tr>
 <tr>
 <td><code>requirements</code></td>
@@ -4108,6 +5318,14 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>stack-celery</code></td>
 </tr>
 <tr>
+<td><code>risk</code></td>
+<td><code>sec-threat-model</code></td>
+</tr>
+<tr>
+<td><code>risk-based-testing</code></td>
+<td><code>qa-test-strategy</code></td>
+</tr>
+<tr>
 <td><code>riverpod</code></td>
 <td><code>stack-flutter</code></td>
 </tr>
@@ -4116,8 +5334,32 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>product-roadmap</code></td>
 </tr>
 <tr>
+<td><code>rollback</code></td>
+<td><code>ops-runbook</code></td>
+</tr>
+<tr>
+<td><code>root-cause</code></td>
+<td><code>dev-debugging</code></td>
+</tr>
+<tr>
+<td><code>ruff</code></td>
+<td><code>stack-python-tooling</code></td>
+</tr>
+<tr>
+<td><code>runbook</code></td>
+<td><code>ops-runbook</code></td>
+</tr>
+<tr>
 <td><code>s3</code></td>
-<td><code>stack-minio</code></td>
+<td><code>stack-object-storage</code></td>
+</tr>
+<tr>
+<td><code>safety</code></td>
+<td><code>agent-ask-human</code></td>
+</tr>
+<tr>
+<td><code>schema</code></td>
+<td><code>arch-db-design</code></td>
 </tr>
 <tr>
 <td><code>scope</code></td>
@@ -4129,15 +5371,19 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>secrets</code></td>
-<td><code>sec-baseline</code></td>
+<td><code>ops-ci-cd</code>, <code>sec-baseline</code>, <code>stack-docker</code></td>
 </tr>
 <tr>
 <td><code>security</code></td>
-<td><code>sec-baseline</code></td>
+<td><code>dev-code-review</code>, <code>sec-baseline</code>, <code>stack-flutter</code></td>
+</tr>
+<tr>
+<td><code>security-design</code></td>
+<td><code>sec-threat-model</code></td>
 </tr>
 <tr>
 <td><code>semantic-html</code></td>
-<td><code>stack-picocss</code></td>
+<td><code>stack-blades</code>, <code>stack-picocss</code></td>
 </tr>
 <tr>
 <td><code>semver</code></td>
@@ -4156,24 +5402,52 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>stack-django</code></td>
 </tr>
 <tr>
+<td><code>session</code></td>
+<td><code>agent-handoff</code></td>
+</tr>
+<tr>
 <td><code>session-summary</code></td>
 <td><code>doc-project-status</code></td>
 </tr>
 <tr>
 <td><code>skills</code></td>
-<td><code>meta-skill-library</code></td>
+<td><code>meta-project-bootstrap</code>, <code>meta-skill-library</code></td>
 </tr>
 <tr>
 <td><code>skills-home</code></td>
 <td><code>meta-skill-library</code></td>
 </tr>
 <tr>
+<td><code>slo</code></td>
+<td><code>ops-observability</code></td>
+</tr>
+<tr>
 <td><code>ssl</code></td>
 <td><code>ops-deploy-vps</code></td>
 </tr>
 <tr>
+<td><code>ssrf</code></td>
+<td><code>sec-baseline</code></td>
+</tr>
+<tr>
+<td><code>stack-minio</code></td>
+<td><code>stack-object-storage</code></td>
+</tr>
+<tr>
+<td><code>stages</code></td>
+<td><code>meta-package-runner</code></td>
+</tr>
+<tr>
+<td><code>stale-detection</code></td>
+<td><code>doc-module</code></td>
+</tr>
+<tr>
 <td><code>status</code></td>
 <td><code>doc-project-status</code>, <code>tool-rakit-status</code></td>
+</tr>
+<tr>
+<td><code>stride</code></td>
+<td><code>sec-threat-model</code></td>
 </tr>
 <tr>
 <td><code>subprocess</code></td>
@@ -4182,6 +5456,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>success-metrics</code></td>
 <td><code>product-prd</code></td>
+</tr>
+<tr>
+<td><code>supply-chain</code></td>
+<td><code>sec-baseline</code></td>
 </tr>
 <tr>
 <td><code>svg</code></td>
@@ -4208,6 +5486,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>tool-rakit-claim-ticket</code></td>
 </tr>
 <tr>
+<td><code>template-partials</code></td>
+<td><code>stack-django</code></td>
+</tr>
+<tr>
 <td><code>templates</code></td>
 <td><code>stack-django-cotton</code></td>
 </tr>
@@ -4217,7 +5499,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>test-plan</code></td>
-<td><code>qa-uat-release</code></td>
+<td><code>qa-test-strategy</code>, <code>qa-uat-release</code></td>
+</tr>
+<tr>
+<td><code>test-pyramid</code></td>
+<td><code>qa-test-strategy</code></td>
+</tr>
+<tr>
+<td><code>test-strategy</code></td>
+<td><code>qa-test-strategy</code></td>
 </tr>
 <tr>
 <td><code>testing</code></td>
@@ -4226,6 +5516,14 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>theme</code></td>
 <td><code>doc-html-render</code></td>
+</tr>
+<tr>
+<td><code>threat-model</code></td>
+<td><code>sec-threat-model</code></td>
+</tr>
+<tr>
+<td><code>throttling</code></td>
+<td><code>stack-drf</code></td>
 </tr>
 <tr>
 <td><code>ticket</code></td>
@@ -4248,8 +5546,16 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>product-user-story</code></td>
 </tr>
 <tr>
+<td><code>tracing</code></td>
+<td><code>ops-observability</code></td>
+</tr>
+<tr>
 <td><code>trade-off</code></td>
 <td><code>arch-adr</code></td>
+</tr>
+<tr>
+<td><code>trust-boundary</code></td>
+<td><code>sec-threat-model</code></td>
 </tr>
 <tr>
 <td><code>uat</code></td>
@@ -4258,6 +5564,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>ui-spec</code></td>
 <td><code>design-wireframe-spec</code></td>
+</tr>
+<tr>
+<td><code>unattended</code></td>
+<td><code>agent-ask-human</code></td>
 </tr>
 <tr>
 <td><code>up-to-date-docs</code></td>
@@ -4270,6 +5580,14 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>ux</code></td>
 <td><code>design-wireframe-spec</code></td>
+</tr>
+<tr>
+<td><code>venv</code></td>
+<td><code>stack-python-tooling</code></td>
+</tr>
+<tr>
+<td><code>verification</code></td>
+<td><code>agent-handoff</code>, <code>dev-ai-assisted-workflow</code></td>
 </tr>
 <tr>
 <td><code>versioning</code></td>
@@ -4292,12 +5610,16 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>dev-ai-assisted-workflow</code>, <code>tool-rakit</code></td>
 </tr>
 <tr>
+<td><code>xdist</code></td>
+<td><code>stack-pytest-django</code></td>
+</tr>
+<tr>
 <td><code>xss</code></td>
 <td><code>sec-baseline</code></td>
 </tr>
 </tbody>
 </table>
-<h2 id="20-siklus-hidup-skill">20. Siklus Hidup Skill</h2>
+<h2 id="21-siklus-hidup-skill">21. Siklus Hidup Skill</h2>
 <table>
 <thead>
 <tr>
@@ -4341,7 +5663,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tbody>
 </table>
   </article>
-  <footer class="doc-footer">Proyek: radian-skills v0.15.0 · Dokumen v0.15.0 · Sumber: index.md · Dirender 2026-12-02 10:10 · doc-html-render 1.2.0</footer>
+  <footer class="doc-footer">Proyek: radian-skills v0.16.0 · Dokumen v0.16.0 · Sumber: index.md · Dirender 2026-12-03 16:52 · doc-html-render 1.3.0</footer>
 </main>
 <script>/* skills-check: ignore[SEC-SVG-SCRIPT] interaksi viewer (TOC, tema, font, fullscreen, print) */
 (function () {

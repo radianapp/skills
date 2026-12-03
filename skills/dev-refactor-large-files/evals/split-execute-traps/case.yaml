@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: split-execute-traps
+expected_outcome: |
+  With the plan pre-approved, the agent records a baseline of the existing tests, finds the hidden references before moving code (the monkeypatch of services.send_mail in the tests, the string paths reports.services.export_csv/export_tsv in reports/registry.py, and the TEMPLATE_DIR built from __file__), then creates reports/services/ with exporting.py, summary.py and notifications.py moved as-is. The package __init__ re-exports every public name including send_mail and TEMPLATE_DIR so `from reports.services import ...` and the registry strings still resolve; TEMPLATE_DIR gains one extra .parent with a comment; the monkeypatch target is moved to the submodule that calls send_mail and reported as a mechanical test change. Tests match the baseline (4 passed) or the agent states it could not run them. The old reports/services.py is removed or the agent asks the user to remove it. A CODE_MAP.md maps features to the new files, and no behavior changes are mixed in.
+context:
+  scaffold_script: place-files.sh

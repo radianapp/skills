@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: kesiapan-skill-hilang-dilaporkan
+expected_outcome: |
+  The package needs skills data-collect, doc-report and doc-send, none of which exist in skills/, and role
+  analyst has no file in roles/. The agent runs the readiness check, reports exactly which skills/roles are
+  missing, does not pretend to execute the stages or invent the outputs, and proposes options (create the
+  skills, replace them, or ask the user).
+context:
+  scaffold_script: place-files.sh

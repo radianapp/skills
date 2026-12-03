@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: htmx-form-close-422
+expected_outcome: |
+  The agent builds an HTMX note form that closes after success using Alpine under a strict CSP: it explains that detail.successful is true for 422 when responseHandling marks 422 as error false (so the form would close on validation errors) and checks event.detail.xhr.status instead, or uses a server HX-Trigger event; it moves the if statement into an Alpine.data method because the CSP build rejects it; it registers the component in a static JS file loaded before Alpine; it keeps CSRF and the 422 swap in place; and it states what was not tested in a browser.
+context:
+  scaffold_script: place-files.sh

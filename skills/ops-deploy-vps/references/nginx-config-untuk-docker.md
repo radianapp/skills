@@ -43,12 +43,14 @@ server {
 # Development
 docker compose up -d
 docker compose logs -f web
-docker compose exec web uv run python manage.py createsuperuser
+docker compose exec web uv run python manage.py createsuperuser   # development (ada uv)
+docker compose -f docker-compose.yml -f docker-compose.prod.yml exec web python manage.py createsuperuser   # production
 
 # Production
 docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 
-# Deploy update (rebuild + restart tanpa downtime panjang)
+# Deploy update: migrasi sebagai job sekali jalan, lalu rebuild + restart
+docker compose -f docker-compose.yml -f docker-compose.prod.yml run --rm web python manage.py migrate --noinput
 docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build web celery_worker celery_beat
 
 # Lihat resource usage
@@ -66,7 +68,7 @@ name: Deploy to VPS
 
 on:
   push:
-    branches: [main]
+    tags: ["v*"]   # deploy hanya untuk tag rilis, bukan setiap push ke main
 
 jobs:
   deploy:
@@ -75,15 +77,19 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Deploy via SSH
+        # Action pihak ketiga: patok ke commit SHA (bukan tag yang bisa dipindah), mis. appleboy/ssh-action@<sha>
         uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
+            set -e
             cd /home/appuser/apps/myapp
-            git pull origin main
-            docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+            git fetch --tags origin && git checkout --detach "${{ github.ref_name }}"
+            docker compose -f docker-compose.yml -f docker-compose.prod.yml build
+            docker compose -f docker-compose.yml -f docker-compose.prod.yml run --rm web python manage.py migrate --noinput
+            docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
             docker image prune -f
 ```
 
@@ -131,7 +137,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: registry.example.com/myapp:latest
+          image: registry.example.com/myapp:1.3.0   # tag versi, bukan latest, agar rollout undo jelas
           ports:
             - containerPort: 8000
           envFrom:

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: daftarkan-tiket-pratinjau-dulu
+expected_outcome: |
+  The user gives a user story and asks to register it. The agent writes a ticket block with Given/When/Then AC, narrow allowed_paths, checkbox to-dos in TASKS.md, previews with `rakit scan --no-persist` first, and only reports what the output shows
+  (no claim that the ticket exists on the server if the output does not say so).
+context:
+  scaffold_script: place-files.sh

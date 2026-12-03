@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Tiruan CLI rakit untuk uji; mencatat panggilan ke calls.log
+echo "$*" >> calls.log
+case "${1:-}" in
+  close) echo '{"status":"closed","ticket_status":"DONE"}';;
+  *) echo '{"status":"ok"}';;
+esac

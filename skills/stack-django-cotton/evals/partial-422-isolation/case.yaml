@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: partial-422-isolation
+expected_outcome: |
+  The agent returns Cotton components from a Django view with render_component (names mapped from kebab-case to snake_case files, wrapped in HttpResponse), responds with status 422 when the form is invalid, passes the BoundField explicitly with :field="form.name" rather than relying on parent context (isolation), places the error small before the help small with ids _error and _helptext, forwards attributes to a nested component with :attrs="attrs" (writing {{ attrs }} inside a c- tag prints literally), mentions partialdef as an alternative for single-template fragments, and states what was not tested.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-03",
+  "passed": 0,
+  "total": 2,
+  "unit": "case",
+  "status": "di bawah ambang",
+  "exit_code": 1,
+  "pass_rate": 0,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
+  "cases": [
+    {
+      "case": "direct-upload-privat-baru",
+      "score": 0.8,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "04-post-and-finalize"
+      ],
+      "not_run": false
+    },
+    {
+      "case": "migrasi-minio-dan-file-yatim",
+      "score": 0.6,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "04-presign-config",
+        "05-migration-verified"
+      ],
+      "not_run": false
+    }
+  ],
+  "runner": "claude plugin eval",
+  "model": "default CLI",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json"
+}

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: notes-crud-422
+expected_outcome: |
+  The agent adds create, edit and delete for notes with HTMX 2 and Django 6. Invalid forms return 422 and the project's base template is configured (htmx-config responseHandling) so that 422 is actually swapped. Edit uses POST (or parses request.body for PATCH) instead of reading request.POST on PATCH. Fragments are template partials with owner-filtered queries (404 for other users' notes). CSRF is sent via hx-headers. HTMX is pinned or self-hosted. The agent states what it could not run in a browser.
+context:
+  scaffold_script: place-files.sh

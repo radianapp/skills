@@ -1,0 +1,6 @@
+domains:
+  stack: Pengetahuan teknologi spesifik
+  doc: Dokumentasi modul, API, runbook
+  meta: Skill tentang skill, agen, prompt, dan biaya AI
+  agent: Protokol kerja agen
+  dev: Membaca kode, menulis kode, refactor

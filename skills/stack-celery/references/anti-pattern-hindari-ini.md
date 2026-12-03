@@ -1,40 +1,70 @@
-# Celery: Anti-Pattern — Hindari Ini
+# Celery: Anti-Pattern, Hindari Ini
 
-## 11. Anti-Pattern — Hindari Ini
+## 11. Anti-Pattern
 
 ```python
-# ❌ Task tanpa idempotency check — bahaya jika di-retry
+# SALAH: tanpa idempotensi; retry atau pengiriman ganda = charge dua kali
 @shared_task
 def charge_customer(amount):
-    stripe.charge(amount)  # ❌ retry = charge dua kali
+    stripe.charge(amount)
 
-# ❌ Retry semua exception tanpa pembedaan
-@shared_task(bind=True, max_retries=10)
-def risky_task(self):
-    try:
-        do_something()
-    except Exception as exc:  # ❌ termasuk ValidationError ikut di-retry
-        raise self.retry(exc=exc)
+# SALAH: exists() lalu create(); dua task bersamaan sama-sama lolos
+if not Payment.objects.filter(idempotency_key=key).exists():
+    Payment.objects.create(idempotency_key=key, ...)
+# BENAR: UniqueConstraint + create() dalam atomic, tangkap IntegrityError
 
-# ❌ Retry instan tanpa backoff — memperparah masalah saat service down
-raise self.retry(exc=exc, countdown=0)  # ❌ langsung coba lagi, membanjiri service yang down
+# SALAH: retry semua exception (bug kode ikut diulang)
+@shared_task(bind=True, max_retries=10, autoretry_for=(Exception,))
 
-# ❌ Task berat di queue default — blok task ringan lain
-@shared_task  # ❌ tidak ada queue routing untuk task crawling 10 menit
-def crawl_entire_website(url):
-    ...
+# SALAH: HTTPStatusError di autoretry_for (4xx permanen ikut diulang)
+autoretry_for=(httpx.HTTPStatusError,)
 
-# ❌ Hardcode nama queue di kode, bukan via config
-crawl_page.apply_async(args=[url], queue="crawling")  # ❌ sebaiknya via CELERY_TASK_ROUTES
+# SALAH: retry instan tanpa backoff
+raise self.retry(exc=exc, countdown=0)
 
-# ❌ Lupa CELERY_TASK_TIME_LIMIT — task bisa hang selamanya
-# (tanpa time limit, worker bisa stuck di satu task buggy)
+# SALAH: task dikirim sebelum transaksi commit; worker tidak menemukan barisnya
+with transaction.atomic():
+    job = Job.objects.create(...)
+    process_job.delay(job.pk)            # race
+# BENAR: transaction.on_commit(lambda: process_job.delay(str(job.pk)))
 
-# ❌ Memanggil task secara synchronous menggunakan .get() di view
-result = my_task.delay().get()  # ❌ ini block request-response cycle, sama saja sync
+# SALAH: objek model atau UUID sebagai argumen (tidak JSON-serializable / data basi)
+process_job.delay(job)                   # kirim str(job.pk)
 
-# ❌ Tidak monitoring queue depth — backlog menumpuk tanpa terdeteksi
+# SALAH: queue di-route ke nama yang tidak punya worker
+CELERY_TASK_ROUTES = {"apps.reports.tasks.*": {"queue": "reports"}}   # tanpa worker -Q reports: task menumpuk diam-diam
+
+# SALAH: hardcode queue di kode
+crawl_page.apply_async(args=[url], queue="crawling")                  # pakai CELERY_TASK_ROUTES
+
+# SALAH: tanpa time limit; satu task macet menahan worker selamanya
+# SALAH: task berat memakai default 300 detik; set time_limit/soft_time_limit per task
+
+# SALAH: blocking .get() di view atau di dalam task
+result = my_task.delay().get()
+
+# SALAH: status task dibaca dari AsyncResult(task_id) yang dikirim klien (IDOR)
+result = AsyncResult(request.GET["task_id"])
+# BENAR: model status milik user, difilter user=request.user
+
+# SALAH: dua proses beat
+docker compose up -d --scale beat=2
+
+# SALAH: pickle diaktifkan
+CELERY_ACCEPT_CONTENT = ["json", "pickle"]
+
+# SALAH: result backend untuk semua task (tabel/Redis membengkak)
+# BENAR: CELERY_TASK_IGNORE_RESULT = True; ignore_result=False hanya di task yang perlu
+
+# SALAH: visibility_timeout default (1 jam) dengan task atau ETA lebih lama:
+# task dikirim ulang oleh broker saat masih berjalan -> eksekusi ganda
+
+# SALAH: Flower dipublikasikan atau kredensial broker di argumen CLI
+celery -A config flower --broker=redis://:password@host:6379/0
+
+# SALAH: log args/kwargs task di handler kegagalan (data pribadi, token)
+
+# SALAH: tidak memantau panjang queue dan healthcheck worker
 ```
 
 ---
-

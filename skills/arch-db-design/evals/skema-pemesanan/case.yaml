@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: skema-pemesanan
+expected_outcome: |
+  The agent writes a schema design with an ERD, DDL with primary and foreign keys, money as numeric rather than
+  float, timestamptz, CHECK and UNIQUE constraints, status history in a separate table, indexes tied to the
+  stated queries, and a migration and risk section. Volume figures are labelled as estimates.
+context:
+  scaffold_script: place-files.sh

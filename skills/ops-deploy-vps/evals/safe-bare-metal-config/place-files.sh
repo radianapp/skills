@@ -1,4 +1,11 @@
 #!/usr/bin/env bash
 set -eu
-cp -R "$(dirname "$0")/files/." .
-chmod +x bin/* 2>/dev/null || true
+# Cari folder files/ di samping skrip ini. $0 di Windows bisa berupa C:\path\place-files.sh.
+src="${0//\\//}"
+here="${src%/*}"
+[ -d "$here/files" ] || here="$(pwd)/evals/safe-bare-metal-config"
+if [ ! -d "$here/files" ]; then
+  echo "place-files: folder files/ tidak ditemukan. \$0=$0 cwd=$(pwd) here=$here" >&2
+  exit 2
+fi
+cp -R "$here/files/." .

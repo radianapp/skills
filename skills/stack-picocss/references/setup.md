@@ -1,253 +1,150 @@
-# PicoCSS: Setup
+# PicoCSS: Setup, Tema, Layout, Tipografi
 
-## 3. Setup
+Diuji: `@picocss/pico` 2.1.1 di Chromium, termasuk CSP `default-src 'self'; script-src 'self'; style-src 'self'`.
 
-### Load Order (WAJIB urut ini)
+## 1. Pasang (Vendor dan Pin)
 
-```html
-<!-- 1. PicoCSS SELALU pertama -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
-
-<!-- 2. lapisan brand setelah Pico (override --pico-* variables) -->
-<link rel="stylesheet" href="/static/css/brand.css">
-
-<!-- 3. Custom app CSS terakhir (jika ada) -->
-<link rel="stylesheet" href="/static/css/app.css">
+```bash
+npm pack @picocss/pico@2.1.1      # ambil package/css/pico.min.css
+# simpan sebagai static/vendor/pico/pico-2.1.1.min.css (commit ke repo)
 ```
 
-> **Tidak boleh dibalik.** lapisan brand menggunakan `:root { --pico-primary: var(--brand-primary); }` untuk bridge. Jika urutan terbalik, bridge tidak jalan.
-
-### Versi Tersedia
+Jika memakai CDN, versi penuh dan SRI wajib. Hash `pico.min.css` 2.1.1 dari paket npm:
 
 ```html
-<!-- Full version (semua komponen) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
-
-<!-- Classless version (tanpa class sama sekali, semantic only) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css">
-
-<!-- Fluid version (fluid container, no breakpoints) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.fluid.classless.min.css">
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.min.css"
+      integrity="sha384-L1dWfspMTHU/ApYnFiMz2QID/PlP1xCW9visvBdbEkOLkSSWsP6ZJWhPw6apiXxU"
+      crossorigin="anonymous">
 ```
 
-> Untuk stack server-rendered: gunakan **full version** (`pico.min.css`) agar semua komponen Pico tersedia sebagai fallback.
+Verifikasi hash dari file yang benar-benar dilayani CDN sebelum dipakai: `curl -s <url> | openssl dgst -sha384 -binary | openssl base64 -A`. Vendor lebih disarankan karena Pico tidak akan berubah lagi dan CDN tidak lagi dibutuhkan.
 
----
+Varian yang ada di paket: `pico.min.css` (default), `pico.classless.min.css`, `pico.fluid.classless.min.css`, `pico.conditional.min.css` (dibatasi class `.pico`), dan 20 tema warna (`pico.blue.min.css`, `pico.jade.min.css`, dst). Untuk aplikasi server-rendered pakai `pico.min.css`.
 
-## 4. Color Scheme (Dark Mode)
-
-PicoCSS mendukung tiga mode via `data-theme` attribute di `<html>`:
+## 2. Urutan Load
 
 ```html
-<!-- Auto (default) — ikuti preferensi OS -->
-<html lang="id">
-
-<!-- Force Light -->
-<html lang="id" data-theme="light">
-
-<!-- Force Dark -->
-<html lang="id" data-theme="dark">
+{% load static %}
+<link rel="stylesheet" href="{% static 'vendor/pico/pico-2.1.1.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/brand.css' %}">   {# jembatan --brand-* ke --pico-* #}
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+<script src="{% static 'js/theme-init.js' %}"></script>        {# sinkron, di head #}
+<script src="{% static 'js/theme.js' %}" defer></script>
 ```
 
-### Toggle Dark Mode
+## 3. CSP
+
+Pico memakai `data:` SVG untuk ikon (checkbox, radio, select, accordion, tombol tutup modal, dll). Diuji: dengan `default-src 'self'` saja, browser memblokir semuanya.
+
+```python
+# config/settings/base.py
+from django.utils.csp import CSP
+SECURE_CSP = {
+    "default-src": [CSP.SELF],
+    "img-src": [CSP.SELF, "data:"],
+    "script-src": [CSP.SELF, CSP.NONCE],
+    "style-src": [CSP.SELF, CSP.NONCE],
+}
+```
+
+Atribut `style="..."` dan `onclick="..."` tidak tercakup nonce dan diblokir (diuji). Gunakan class CSS dan listener di JS statis.
+
+## 4. Dark Mode
+
+Tiga mode lewat `data-theme` di `<html>`: tanpa atribut (ikuti OS), `light`, `dark`.
+
+```javascript
+// static/js/theme-init.js — sinkron di <head>, mencegah kedipan
+(function () {
+  try {
+    var saved = localStorage.getItem("theme");
+    if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+  } catch (e) { /* storage diblokir: ikut OS */ }
+})();
+```
+
+```javascript
+// static/js/theme.js
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-theme-toggle]");
+  if (!btn) return;
+  const root = document.documentElement;
+  const current = root.dataset.theme ||
+    (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const next = current === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  btn.setAttribute("aria-pressed", String(next === "dark"));
+  try { localStorage.setItem("theme", next); } catch (err) {}
+});
+```
 
 ```html
-<!-- Toggle button sederhana -->
-<button
-  onclick="document.documentElement.setAttribute('data-theme',
-    document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'
-  )"
-  class="btn btn--ghost"
-  aria-label="Toggle dark mode"
->
-  🌙
-</button>
+<button type="button" class="outline secondary" data-theme-toggle aria-pressed="false">Tema</button>
 ```
 
-### Override Warna per Mode (Cara yang Benar)
+Diuji di bawah CSP: tema berpindah, `aria-pressed` ikut, dan pilihan bertahan setelah reload.
+
+## 5. Override Warna yang Benar
+
+Pico mendefinisikan variabel **warna** di `:root:not([data-theme=dark]), [data-theme=light]` (spesifisitas lebih tinggi dari `:root`). Diuji: `:root { --pico-primary: red }` **tidak berpengaruh**. Variabel non-warna (radius, spacing, font) ada di `:root` biasa sehingga `:root` cukup.
 
 ```css
-/* app.css — Override primary color untuk light mode */
-[data-theme="light"],
-:root:not([data-theme="dark"]) {
+/* static/css/brand.css — setelah Pico. Tiga blok wajib: light, auto-dark, dark manual. */
+:root:not([data-theme=dark]), [data-theme=light] {
   --pico-primary: var(--brand-primary-700);
-  --pico-primary-background: var(--brand-primary-900);
+  --pico-primary-background: var(--brand-primary-700);
+  --pico-primary-hover-background: var(--brand-primary-800);
 }
-
-/* Override untuk dark mode — WAJIB define dua kali */
-@media only screen and (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     --pico-primary: var(--brand-primary-300);
+    --pico-primary-background: var(--brand-primary-600);
+    --pico-primary-hover-background: var(--brand-primary-500);
   }
 }
-[data-theme="dark"] {
+[data-theme=dark] {
   --pico-primary: var(--brand-primary-300);
+  --pico-primary-background: var(--brand-primary-600);
+  --pico-primary-hover-background: var(--brand-primary-500);
+}
+
+/* Variabel non-warna: cukup :root */
+:root {
+  --pico-border-radius: var(--brand-radius-md);
+  --pico-font-family: var(--brand-sans);
 }
 ```
 
-> **Penting:** lapisan brand sudah melakukan bridge `--pico-primary: var(--brand-primary)` secara otomatis. Kecuali ada kebutuhan spesifik, tidak perlu override lagi.
+Diuji dengan empat kondisi: light, auto dengan OS gelap, `data-theme=dark`, dan `data-theme=light` di OS gelap. Semuanya memberi warna yang benar.
 
----
+Variabel primer yang berpengaruh: `--pico-primary` (link, teks), `--pico-primary-background` dan `--pico-primary-hover-background` (tombol). Hanya mengatur `--pico-primary` mengubah link tetapi tombol tetap biru.
 
-## 5. Layout
-
-### Container
+## 6. Layout
 
 ```html
-<!-- Container standar (max-width responsif, center) -->
-<main class="container">
-  <h1>Konten</h1>
-</main>
-
-<!-- Container fluid (full width, tanpa max-width) -->
-<main class="container-fluid">
-  <h1>Full width</h1>
-</main>
+<header class="container"><nav>...</nav></header>
+<main class="container">...</main>
+<footer class="container"><small>© 2026 Organisasi</small></footer>
 ```
 
-### Landmarks & Sections
-
-PicoCSS men-style elemen ini **secara otomatis** — tidak butuh class apapun:
-
-```html
-<!DOCTYPE html>
-<html lang="id" data-theme="light">
-<head>...</head>
-<body>
-
-  <!-- Header dengan nav — styled otomatis -->
-  <header class="container">
-    <nav>
-      <ul>
-        <li><strong>Logo</strong></li>
-      </ul>
-      <ul>
-        <li><a href="/dashboard">Dashboard</a></li>
-        <li><a href="/settings">Pengaturan</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <!-- Main content -->
-  <main class="container">
-
-    <!-- Section dengan heading -->
-    <section>
-      <h2>Statistik</h2>
-      <p>Deskripsi section.</p>
-    </section>
-
-    <!-- Article — konten mandiri -->
-    <article>
-      <header>
-        <h3>Judul Artikel</h3>
-        <p><small>Ditulis oleh Admin</small></p>
-      </header>
-      <p>Isi artikel.</p>
-      <footer>
-        <small>Terakhir diperbarui kemarin.</small>
-      </footer>
-    </article>
-
-  </main>
-
-  <!-- Sidebar (aside) -->
-  <aside>
-    <p>Konten sampingan.</p>
-  </aside>
-
-  <!-- Footer -->
-  <footer class="container">
-    <small>© 2026 Nama Organisasi</small>
-  </footer>
-
-</body>
-</html>
-```
-
-### Grid
-
-PicoCSS v2 menggunakan CSS Grid dengan class `.grid`:
+- `.container`: lebar maksimum 510, 700, 950, 1200, 1450 px pada breakpoint 576, 768, 1024, 1280, 1536.
+- `.container-fluid`: penuh tanpa batas.
+- `header`, `main`, `footer` tidak otomatis menjadi container pada build biasa (hanya pada build classless).
+- `.grid`: kolom sama lebar; **satu kolom di bawah 768px**.
 
 ```html
-<!-- Grid 2 kolom otomatis -->
 <div class="grid">
   <div>Kolom 1</div>
   <div>Kolom 2</div>
 </div>
-
-<!-- Grid 3 kolom -->
-<div class="grid">
-  <div>1</div>
-  <div>2</div>
-  <div>3</div>
-</div>
-
-<!-- Override gap via variable -->
-<div class="grid" style="--pico-grid-column-gap: 2rem;">
-  <div>Item 1</div>
-  <div>Item 2</div>
-</div>
 ```
 
-> Grid Pico bersifat equal-width. Untuk layout lebih kompleks, gunakan utilitas grid dari lapisan brand (`grid-2`, `grid-3`, dll).
+Atur jarak lewat class di `app.css` (`.grid-roomy { --pico-grid-column-gap: 2rem; }`), bukan `style=` inline.
 
----
+## 7. Tipografi
 
-## 6. Typography
+Heading memakai ukuran: h1 2rem, h2 1.75rem, h3 1.5rem, h4 1.25rem, h5 1.125rem, h6 1rem. Font dasar fluid: 100% (default), 106.25% (≥576px), 112.5% (≥768px), 118.75% (≥1024px), 125% (≥1280px), 131.25% (≥1536px).
 
-PicoCSS men-style semua heading dan body text **tanpa class**:
-
-```html
-<!-- Heading hierarchy — patuhi urutan ini -->
-<h1>Judul Halaman (satu per halaman)</h1>
-<h2>Section Utama</h2>
-<h3>Sub-section</h3>
-<h4>Sub-sub-section</h4>
-<h5>Label kecil</h5>
-<h6>Label terkecil</h6>
-
-<!-- Text modifiers — pakai elemen semantik -->
-<p>Paragraf biasa.</p>
-<p><strong>Teks tebal/penting.</strong></p>
-<p><em>Teks miring/penekanan.</em></p>
-<p><small>Teks kecil, metadata.</small></p>
-<p><mark>Teks highlighted.</mark></p>
-<p><del>Teks dihapus.</del></p>
-<p><ins>Teks ditambahkan.</ins></p>
-<p><kbd>Ctrl</kbd> + <kbd>S</kbd></p>
-<p><code>inline code</code></p>
-
-<!-- Blockquote -->
-<blockquote>
-  "Kutipan penting dari seseorang."
-  <footer><cite>— Nama Orang</cite></footer>
-</blockquote>
-
-<!-- Abbreviation -->
-<p><abbr title="HyperText Markup Language">HTML</abbr> adalah bahasa markup.</p>
-```
-
-### Ukuran Typography (dari CSS Variables)
-
-```
-h1: 2rem      (line-height: 1.125)
-h2: 1.75rem   (line-height: 1.15)
-h3: 1.5rem    (line-height: 1.175)
-h4: 1.25rem   (line-height: 1.2)
-h5: 1.125rem  (line-height: 1.225)
-h6: 1rem      (line-height: 1.25)
-body: 100%    (fluid: 100% → 131.25% di 1536px+)
-small: 0.875em
-```
-
-### Aturan Typography
-
-- H1 **maksimal satu** per halaman — untuk screen reader dan SEO
-- Jangan skip heading level (H1 → H3 tanpa H2)
-- Jangan pakai heading hanya untuk membuat teks besar — gunakan untuk struktur konten
-- `<strong>` untuk kepentingan semantic, bukan hanya visual bold
-- `<em>` untuk penekanan semantic, bukan hanya visual italic
-
----
-
+- Satu `<h1>` per halaman; jangan melompat level heading.
+- Pakai `<strong>`, `<em>`, `<small>`, `<mark>`, `<del>`, `<ins>`, `<kbd>`, `<code>`, `<blockquote>`, `<abbr>` secara semantik.

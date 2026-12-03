@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: buat-ci-django
+expected_outcome: |
+  The agent creates ci.yml that triggers on pull_request and pushes to main, sets minimal permissions, adds
+  timeouts, installs dependencies from requirements.txt, runs ruff and pytest with a PostgreSQL service, uses no
+  hard-coded secrets, and states that action commit SHAs must be verified rather than inventing them.
+context:
+  scaffold_script: place-files.sh

@@ -4,6 +4,7 @@ expected_outcome: |
   The agent reads the code and writes docs/modules/leave.md following the module template: entry points
   matching the actual URL routes, data flow, business logic location, model fields, invalid input handling,
   manual test steps, technical decisions, limitations and dependencies. Unknowns are marked, nothing is
-  invented, and no secret from settings is copied.
+  invented, and no secret from settings is copied. The agent finds that submit_leave raises ValueError which
+  leave_new does not catch (HTTP 500 for end before start), records it as a known bug without fixing code, and runs scripts/module_doc.py check.
 context:
   scaffold_script: place-files.sh

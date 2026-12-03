@@ -1,10 +1,13 @@
 models:
   - name: big-reasoner
+    tier: reasoning
     cost: tinggi
     strength: reasoning panjang, analisis trade-off
   - name: fast-drafter
+    tier: draft
     cost: rendah
     strength: draft cepat dari input yang jelas
   - name: local-coder
+    tier: local
     cost: gratis (lokal)
     strength: autocomplete, edit mekanis

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: modal-popover-floatlabel
+expected_outcome: |
+  The agent builds a confirmation modal, an actions dropdown and a form with float labels using Blades under a strict CSP: modal with a native dialog opened and closed through command and commandfor (closedby for outside click), dropdown with popover and popovertarget, float labels with a wrapping label plus span and placeholder of a single space, error small directly after the input, no inline handlers or style attributes, and a note about browser support for Invoker Commands (Chrome/Edge 135, Firefox 144, Safari 26.2) with an optional JS fallback.
+context:
+  scaffold_script: place-files.sh

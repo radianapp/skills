@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tenant-api-endpoint
+expected_outcome: |
+  The agent adds an org-scoped report API: IsOrgMember resolved after authentication (not in Django middleware), get_queryset filtered by request.org, org not writable from the body, explicit serializer fields (internal_notes not exposed), validation errors as 422 inside the standard envelope via the exception handler, bounded pagination, and tests for 401, 403, 404 cross-org and 422. It does not use the old {"data"}/{"error"} shape. It does not claim tests passed if it could not run them.
+context:
+  scaffold_script: place-files.sh

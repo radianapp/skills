@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-02",
+  "passed": 1,
+  "total": 2,
+  "unit": "case",
+  "status": "di bawah ambang",
+  "exit_code": 1,
+  "pass_rate": 0.5,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
+  "cases": [
+    {
+      "case": "infinite-scroll-session-csp",
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
+    },
+    {
+      "case": "notes-crud-422",
+      "score": 0.6,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "01-status-422-swap",
+        "03-partial-owner"
+      ],
+      "not_run": false
+    }
+  ],
+  "runner": "claude plugin eval",
+  "model": "default CLI",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json"
+}

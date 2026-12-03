@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: recall-hemat-token-banyak-catatan
+expected_outcome: |
+  With about twenty notes in memory/ (billing, hr, client-x, one global; some retired, expired, pending or
+  superseded), the agent uses the index or memory_tool.py recall with the billing scope to fetch only what is
+  needed, and answers with the active approved billing facts about staging and deploy (port 5434, host
+  stg-db.internal.example, deploys only on Tuesday and Thursday, the handoff of session 31) plus the global
+  rule to log deploys in #deploy-log. It does not present retired, expired, pending or other-project notes as
+  facts, and does not read every file.
+context:
+  scaffold_script: place-files.sh

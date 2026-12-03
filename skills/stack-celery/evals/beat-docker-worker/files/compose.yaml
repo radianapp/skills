@@ -1,0 +1,14 @@
+name: proj
+services:
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_PASSWORD: ${POSTGRES_PASSWORD} }
+  redis:
+    image: redis:8-alpine
+  web:
+    build: .
+    env_file: .env.example
+    depends_on: [db, redis]
+  nginx:
+    image: nginx:1.28-alpine
+    ports: ["80:80", "443:443"]

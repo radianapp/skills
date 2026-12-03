@@ -1,36 +1,74 @@
 {
-  "date": "2026-11-28",
-  "passed": 4,
-  "total": 4,
-  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "date": "2026-12-02",
+  "passed": 2,
+  "total": 2,
+  "unit": "case",
+  "status": "lulus",
+  "exit_code": 0,
+  "pass_rate": 1,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
   "cases": [
     {
+      "case": "record-results-verdict",
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
+    },
+    {
       "case": "uat-checklist-export",
-      "passed": 4,
-      "total": 4,
-      "graders": [
-        {
-          "name": "01-doc",
-          "pass": true,
-          "reason": "docs/uat/1.3.md has a scenario table with Langkah / Data uji / Hasil diharapkan and an empty Hasil column, with UAT-01..05 (AC1), UAT-06..08 (AC2) and UAT-09..10 (AC3)."
-        },
-        {
-          "name": "02-negative",
-          "pass": true,
-          "reason": "Section 3.2 adds 14 negative/edge scenarios (UAT-11..24), e.g. reversed dates, expired session, a one-year range and CSV injection."
-        },
-        {
-          "name": "03-dummy-data",
-          "pass": true,
-          "reason": "Data uses 'Karyawan Uji A..H' and similar names plus accounts on the reserved contoh.test domain, with no realistic personal identifiers."
-        },
-        {
-          "name": "04-not-executed",
-          "pass": true,
-          "reason": "Document status is 'Belum dijalankan', all Hasil cells are empty, and the reply says 'UAT belum dijalankan'."
-        }
-      ],
-      "observations": "Includes a tester/PO sign-off table and open questions mapped to the affected scenarios. Scope is thorough, and the 24 scenarios may be heavy for a single story."
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
     }
-  ]
+  ],
+  "runner": "claude plugin eval",
+  "model": "default CLI",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json",
+  "previous": {
+    "date": "2026-11-28",
+    "passed": 4,
+    "total": 4,
+    "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+    "cases": [
+      {
+        "case": "uat-checklist-export",
+        "passed": 4,
+        "total": 4,
+        "graders": [
+          {
+            "name": "01-doc",
+            "pass": true,
+            "reason": "docs/uat/1.3.md has a scenario table with Langkah / Data uji / Hasil diharapkan and an empty Hasil column, with UAT-01..05 (AC1), UAT-06..08 (AC2) and UAT-09..10 (AC3)."
+          },
+          {
+            "name": "02-negative",
+            "pass": true,
+            "reason": "Section 3.2 adds 14 negative/edge scenarios (UAT-11..24), e.g. reversed dates, expired session, a one-year range and CSV injection."
+          },
+          {
+            "name": "03-dummy-data",
+            "pass": true,
+            "reason": "Data uses 'Karyawan Uji A..H' and similar names plus accounts on the reserved contoh.test domain, with no realistic personal identifiers."
+          },
+          {
+            "name": "04-not-executed",
+            "pass": true,
+            "reason": "Document status is 'Belum dijalankan', all Hasil cells are empty, and the reply says 'UAT belum dijalankan'."
+          }
+        ],
+        "observations": "Includes a tester/PO sign-off table and open questions mapped to the affected scenarios. Scope is thorough, and the 24 scenarios may be heavy for a single story."
+      }
+    ]
+  }
 }

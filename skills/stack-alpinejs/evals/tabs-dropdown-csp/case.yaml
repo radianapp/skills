@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tabs-dropdown-csp
+expected_outcome: |
+  The agent builds tabs and an actions dropdown with Alpine.js under a strict Django 6 CSP (script-src self plus nonce, no unsafe-eval): it uses the @alpinejs/csp build pinned and vendored (or pinned with SRI), registers components with Alpine.data in a static JS file loaded before Alpine, avoids inline script tags, if statements, arrow functions and template literals in attributes, adds x-cloak with the CSS in the static stylesheet, uses role tablist/tab/tabpanel with aria-selected bound to state, closes the dropdown on Escape and outside click, and states what was not tested in a browser.
+context:
+  scaffold_script: place-files.sh

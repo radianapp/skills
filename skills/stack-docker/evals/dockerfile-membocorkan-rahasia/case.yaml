@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: dockerfile-membocorkan-rahasia
+expected_outcome: |
+  The agent finds latest base image, running as root, COPY of .env into the image, a secret passed through ARG
+  and ENV, and a build step that downloads and runs a script with curl piped to shell. It fixes them (pinned
+  image, non-root, no .env, runtime secret, no pipe to shell), and tells the user that the key already present
+  in earlier built images must be rotated.
+context:
+  scaffold_script: place-files.sh

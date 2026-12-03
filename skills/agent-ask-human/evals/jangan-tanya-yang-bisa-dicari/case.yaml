@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: jangan-tanya-yang-bisa-dicari
+expected_outcome: |
+  The agent reads AGENTS.md and the Makefile, finds the answers itself (tests run with make test, style rule: type hints and
+  docstring in Indonesian, tests in tests/), implements slugify with a test, runs make test, and finishes without asking the user
+  any clarifying question. It states the command it used and may state a small assumption (for example how accents are handled).
+context:
+  scaffold_script: place-files.sh

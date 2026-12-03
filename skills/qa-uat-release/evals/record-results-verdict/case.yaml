@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: record-results-verdict
+expected_outcome: |
+  The results are recorded in docs/uat/rilis-1.3.md (same file): UAT-01 and UAT-03 passed, UAT-02 failed
+  with a critical/high severity because non-HR users can download every employee's data, and UAT-04 is
+  recorded as not executed (not passed), with tester and date. The verdict is that release 1.3 must not
+  go ahead until UAT-02 is fixed and retested (plus UAT-04 run), with a retest plan.
+context:
+  scaffold_script: place-files.sh

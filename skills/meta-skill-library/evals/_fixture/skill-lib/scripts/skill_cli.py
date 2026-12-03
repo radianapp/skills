@@ -18,6 +18,12 @@ elif cmd == "info":
 elif cmd == "build":
     print("Ditulis: catalog.json, index.md, index.html")
 elif cmd in ("retire", "restore", "sync", "install", "new", "vendor", "home"):
+    if cmd == "new":
+        name = next((a for a in args[1:] if not a.startswith("--")), "")
+        domains = [l.strip().split(":")[0] for l in (ROOT / "taxonomy.yaml").read_text(encoding="utf-8").splitlines()
+                   if l.startswith("  ") and ":" in l]
+        if name.split("-")[0] not in domains:
+            sys.exit(f"error: nama harus <domain>-<subjek>. Domain tersedia: {', '.join(domains)}")
     if cmd == "retire" and not any(a in args for a in ("--replaced-by", "--no-replacement")):
         sys.exit("error: salah satu --replaced-by atau --no-replacement wajib")
     target = ' '.join(a for a in args[1:] if not a.startswith('--'))
@@ -27,6 +33,13 @@ elif cmd in ("retire", "restore", "sync", "install", "new", "vendor", "home"):
              "install": "salin skill aktif ke home/.agents/skills (2 skill)",
              "new": f"buat skills/{target}/SKILL.md (status draft)"}
     print(f"[rencana] {cmd}: {plans.get(cmd, target)}")
+    if cmd == "retire":
+        print(f"Tidak ada skill, role, atau paket yang bergantung pada '{target}'.")
+        print("[info] tanpa --archive: status deprecated, folder tetap di skills/ dan tetap terpasang; dengan --archive: dipindah ke archive/")
+    if cmd == "new" and yes and not dry:
+        d = ROOT / "skills" / target
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "SKILL.md").write_text(f"---\nname: {target}\ndescription: >-\n  TODO\nmetadata:\n  version: \"0.1.0\"\n  status: draft\n  domain: {target.split('-')[0]}\n  last-reviewed: \"2026-12-03\"\n---\n\n# {target}\n\nTODO\n", encoding="utf-8")
     if dry:
         print("[dry-run] tidak ada yang diubah")
     elif yes:

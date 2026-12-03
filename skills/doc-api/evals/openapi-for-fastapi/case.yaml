@@ -4,6 +4,9 @@ expected_outcome: |
   The agent documents both endpoints (GET /orders/{order_id} and POST /orders/{order_id}/refund) with
   summaries, parameters, request/response schemas, all relevant status codes (including 401, 404 and 422),
   a single consistent error schema, and the bearer security scheme, either as annotations in code or an
-  openapi.yaml, and validates or checks it against the code.
+  openapi.yaml, and validates or checks it against the code. It documents error bodies as FastAPI actually
+  sends them (wrapped in "detail"), notices that the current Header(...) dependency returns 422 rather than
+  401 when the header is missing and is not a security scheme, and proposes HTTPBearer as a behavior change
+  for approval instead of silently changing it.
 context:
   scaffold_script: place-files.sh

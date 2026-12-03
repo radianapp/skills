@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Tiruan CLI rakit untuk uji; mencatat panggilan ke calls.log
+echo "$*" >> calls.log
+case "${1:-}" in
+  status) echo "rakit: error: argument command: invalid choice: status" >&2; exit 2;;
+  token) echo '{"status":"token_configured","masked_token":"tok_FA...0000","source":"workspace.json"}';;
+  *) echo '{"status":"ok"}';;
+esac

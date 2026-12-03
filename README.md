@@ -16,7 +16,7 @@ schemas/                       # JSON Schema untuk role, paket, catalog.json
 taxonomy.yaml                  # kosakata baku (domain, type, phase, role)
 summaries/                     # ringkasan bahasa sederhana per skill (dibuat AI)
 scripts/                       # katalog, cek, instal, vendor, skill_ui (Skill Manager web)
-docs/                          # INSTALL, PACKAGES, SKILL-AUDIT, NAKHODA (+ HTML)
+docs/                          # WORKFLOW, INSTALL, PACKAGES, SKILL-AUDIT, NAKHODA (+ HTML)
 index.md / index.html          # katalog (generated)
 catalog.json                   # katalog untuk mesin (generated)
 local/                         # file pribadi, tidak di-commit
@@ -36,6 +36,7 @@ skill ai <nama> "instruksi"          # AI (claude/codex/gemini) mengedit skill �
 skill build                          # validasi + catalog.json + index.html
 skill check [content|install|all|preflight] [--report]
 skill sync                           # build → cek → preflight → install --prune (dengan konfirmasi)
+skill tidy [--dry-run]               # rapikan folder agent: skill lama/kedaluwarsa/duplikat diarsipkan (tanya per skill)
 skill install [--target ...]         # pasang ke AI agent sesuai skill.config.yaml
 skill retire <nama> --replaced-by <baru> | --no-replacement [--archive]
 skill restore <nama>
@@ -71,7 +72,7 @@ berisi skill `org-*` miliknya; `skill install` di sana ikut memasang skill inti.
 instalasi menyimpan nama repo sehingga `--prune` satu repo tidak menghapus skill repo lain.
 Detail: CONVENTIONS.md §9a.
 
-Dokumen: [CONVENTIONS](CONVENTIONS.html) · [Instalasi](docs/INSTALL.html) ·
+Dokumen: [**Workflow (mulai di sini)**](docs/WORKFLOW.md) · [CONVENTIONS](CONVENTIONS.html) · [Instalasi](docs/INSTALL.html) ·
 [Paket kerja](docs/PACKAGES.html) · [Audit skill lama](docs/SKILL-AUDIT.html) ·
 [Integrasi Nakhoda](docs/NAKHODA.html) · [CHANGELOG](CHANGELOG.md)
 
@@ -84,6 +85,7 @@ skill ui --port 9000 --no-browser
 
 | Halaman | Fungsi |
 |---|---|
+| Panduan | Workflow dari persiapan, buat/edit skill, validasi, eval, sync, rapikan folder agent, sampai rilis (dibaca langsung dari `docs/WORKFLOW.md`) |
 | Dashboard | Ringkasan, status folder tiap AI agent, bangun katalog, sync (dry-run lalu konfirmasi) |
 | Library | Cari/filter skill, detail, toggle aktif per AI agent, **buat skill baru** (template atau ditulis AI, dengan dry-run) |
 | Detail skill | Ringkasan, edit SKILL.md (divalidasi, otomatis dikembalikan bila gagal), edit lewat AI, test case + saran skenario dari AI, temuan keamanan, arsip/hapus, laporan |

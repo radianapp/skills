@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: form-modal-csp
+expected_outcome: |
+  The agent builds a Django form template and a delete-confirmation modal with Pico under a strict CSP. Error messages use input followed immediately by small (Django 6 already adds aria-invalid), error before help text; no aria-invalid on wrapper divs; tables wrapped in overflow-auto not figure; modal built with a native dialog and data-attribute listeners in a static JS file; no onclick/oninput/style attributes; a theme toggle with aria-pressed. It states what it could not run in a browser.
+context:
+  scaffold_script: place-files.sh

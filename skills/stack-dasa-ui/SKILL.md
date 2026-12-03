@@ -11,7 +11,7 @@ description: >-
   halaman, form, dashboard, atau komponen dengan gaya Dasa. Bukan untuk proyek
   dengan design system lain.
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   status: active
   domain: stack
   type: knowledge
@@ -21,10 +21,11 @@ metadata:
   inputs: "template HTML/Django proyek; kebutuhan layar atau komponen"
   outputs: "markup dan template sesuai kelas, token, dan aturan Dasa UI v2"
   next: "design-wireframe-spec"
+  requires: ""
   dependencies: "Folder v2/ Dasa UI (styles.css, dasa-ui.js, icons.svg) dari github.com/DasaApp/ui; opsional runtime A2UI"
-  limitations: "Hanya Dasa UI v2 (v1 untuk proyek lama); atribut JS yang tidak terdokumentasi harus dicek di dasa-ui.js, bukan ditebak"
+  limitations: "Hanya Dasa UI v2 (v1 untuk proyek lama); diverifikasi dari kode sumber (tokens.css, components.css, dasa-ui.js, a2ui/*) tetapi belum dirender di browser; atribut yang tidak terdokumentasi dicek di sumber, bukan ditebak"
   example: "Buatkan halaman login dan dashboard dengan Dasa UI v2, form tidak boleh melebar"
-  last-reviewed: "2026-11-28"
+  last-reviewed: "2026-12-03"
 ---
 
 # Dasa UI v2
@@ -86,6 +87,11 @@ Salin folder `v2/` ke static proyek (mis. `static/dasa/v2/`), lalu:
 `dasa-ui.js` dibutuhkan untuk alert yang bisa ditutup/otomatis tertutup, toast, dropdown,
 focus trap dialog, tabs, dan penggantian palet.
 
+`styles.css` hanya berisi tiga `@import` (`tokens.css`, `components.css`, `palettes.css`);
+salin ketiganya bersama `styles.css`. Tanpa `data-theme`, tema mengikuti `prefers-color-scheme`
+OS (gelap bila OS gelap); `data-theme="light"` mengunci tema terang, `"dark"` mengunci gelap.
+Palet dan `data-device` terverifikasi (8 palet; `compact`, `regular`, `large`, `tv`).
+
 ## 3. Pola Inti
 
 ```html
@@ -116,13 +122,32 @@ focus trap dialog, tabs, dan penggantian palet.
 ```js
 // Notifikasi
 DasaUI.toast("Data tersimpan", { type: "success", title: "Berhasil", duration: 5000 });
+DasaUI.toast("Gagal menyimpan", { type: "danger", title: "Gagal", duration: 0 });  // 0 = tidak tertutup otomatis
 ```
+
+## Jebakan yang Terbukti di Sumber
+
+Diverifikasi dari `components.css`, `tokens.css`, dan `dasa-ui.js` v2 (bukan dari render browser).
+
+| Jebakan | Fakta di sumber | Solusi |
+|---|---|---|
+| `DasaUI.toast(..., { type: "error" })` | Kelas dibentuk `alert--<type>`; yang ada hanya `success`, `info`, `warning`, `danger`. `alert--error` tidak punya gaya | Pakai `type: "danger"` (alert dan toast) |
+| `btn--danger` | Tidak ada varian tombol merah | `btn--outline` dengan teks jelas, atau tambah `.btn--danger` di CSS aplikasi dengan `var(--color-danger)` dan usulkan ke repo design system |
+| `badge--success` / `badge--danger` | Hanya `badge--primary` dan `badge--secondary` | Pakai badge yang ada, atau CSS aplikasi dengan token `--color-success` / `--color-danger` |
+| `onclick="...showModal()"` | Dialog dibuka dengan atribut | `data-modal-open="id-dialog"` pada pemicu, `data-modal-close` di tombol tutup, atau `DasaUI.openModal(id)` dari JS statis |
+| Markup tabs tebakan | Tabs memakai `.tabs[role="tablist"]`, `.tabs__link[role="tab"]`, panel lewat `aria-controls`; panel nonaktif diberi `hidden` | Lihat `references/components.md` bagian 6 |
+| Tabel lebar terpotong | `.table-wrap` memberi `overflow-x: auto`; `.table` tidak | Bungkus `<table class="table">` dengan `<div class="table-wrap">` |
+| `.form--narrow` dipakai tanpa `.form` | Hanya mengatur `--form-width` | Selalu `class="form form--narrow"` |
+| `.htmx-indicator` | Tidak ada aturannya di `components.css` | Tambah CSS aplikasi (apalagi bila htmx `includeIndicatorStyles:false`) |
+| Font display dikira Montserrat | `--font-display` dan `--font-body` = DM Sans; `--font-copy` = Roboto | Pakai token, jangan menulis nama font |
+| `data-theme` dihilangkan | Tema ikut OS (media query) | Set `data-theme` sesuai kebutuhan |
 
 ## Panduan Detail
 
 | File | Isi | Baca saat |
 |---|---|---|
 | `references/components.md` | Kelas semua komponen: tombol, kartu, badge, alert, toast, dialog, tabs, accordion, dropdown, switch, tabel, pagination, empty state, skeleton, ikon, layout utilitas, app shell | Membuat atau meninjau markup komponen |
+| `references/api-js-dan-atribut.md` | `DasaUI.*`, atribut `data-*`, event, perilaku dialog, alert, tabs, dropdown | Memakai JavaScript atau atribut Dasa UI |
 | `references/forms.md` | Form lengkap: lebar field, error, hint, checkbox, input mandiri (search/chat), komponen Django-Cotton, kepadatan aplikasi | Mengerjakan form |
 | `references/a2ui.md` | Protokol A2UI v1.0: agen mengirim JSON terdaftar, runtime merender dengan Dasa UI | UI yang disusun agen AI |
 | `references/migrasi-dari-rdp-ui.md` | Padanan konsep RDP-UI → Dasa UI v2 | Memindahkan proyek lama dari RDP-UI |
@@ -133,7 +158,7 @@ DasaUI.toast("Data tersimpan", { type: "success", title: "Berhasil", duration: 5
 |---|---|
 | `<div class="field">` di setiap input | `<input>` tanpa pembungkus (tampil polos bawaan browser) |
 | `.form` / `.card--form`, `.field--sm` untuk input pendek | Form selebar halaman |
-| `<dialog>` + `DasaUI.toast` | `alert()`, `confirm()`, `prompt()`, `hx-confirm` |
+| `<dialog class="modal">` + `data-modal-open`/`data-modal-close` + `DasaUI.toast` | `alert()`, `confirm()`, `prompt()`, `hx-confirm`, `onclick` |
 | `btn--cta` untuk satu aksi utama per layar | Banyak tombol oranye sekaligus |
 | Tombol/link ke `<dialog>` (≤ 3 field) atau halaman baru (> 3 field) | Menaruh inline form di halaman daftar atau form panjang di dalam modal |
 | Token `var(--color-*)` | Warna hex atau `style=""` |
@@ -146,6 +171,8 @@ DasaUI.toast("Data tersimpan", { type: "success", title: "Berhasil", duration: 5
 - [ ] Semua input di dalam `.field`; checkbox/radio memakai `.field__checkbox`
 - [ ] Form dibatasi lebarnya; field berkaitan dalam `fieldset` + `legend`
 - [ ] Error: `.field--error`, `aria-invalid="true"`, pesan di `.field__error`
-- [ ] Tidak ada `alert()/confirm()/prompt()/hx-confirm`
+- [ ] Tidak ada `alert()/confirm()/prompt()/hx-confirm/onclick`; toast/alert error bertipe `danger`
+- [ ] Tidak memakai kelas yang tidak ada (`btn--danger`, `badge--success`, `alert--error`) tanpa CSS aplikasi
+- [ ] Laporan menyebut bahwa markup belum dirender di browser bila memang belum
 - [ ] Tidak ada warna hex atau style inline; kontras oranye sesuai aturan
 - [ ] Tampilan diperiksa di layar kecil (≤ 375px), desktop, dan tema gelap

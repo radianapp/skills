@@ -1,0 +1,18 @@
+{
+  "from": "sesi-atau-agen-pengirim",
+  "to": "sesi-atau-agen-penerima",
+  "created": "2026-12-03",
+  "task": "satu kalimat tugas",
+  "status": "partial",
+  "goal_state": "keadaan akhir yang diinginkan",
+  "done": [{"what": "...", "evidence": "path, komit, atau perintah + hasil"}],
+  "not_done": [{"what": "...", "reason": "..."}],
+  "decisions": [{"decision": "...", "why": "..."}],
+  "changed": [{"path": "...", "summary": "..."}],
+  "verified": [{"claim": "...", "how": "perintah", "result": "lulus atau gagal + ringkas"}],
+  "unverified": ["klaim atau asumsi yang belum dibuktikan"],
+  "next_steps": [{"step": "...", "acceptance": "kriteria selesai yang bisa diperiksa"}],
+  "open_questions": [{"question": "...?", "blocking": false}],
+  "do_not": [{"what": "...", "why": "..."}],
+  "refs": ["path atau tautan"]
+}

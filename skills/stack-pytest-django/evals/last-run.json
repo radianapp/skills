@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-02",
+  "passed": 0,
+  "total": 2,
+  "unit": "case",
+  "status": "di bawah ambang",
+  "exit_code": 1,
+  "pass_rate": 0,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
+  "cases": [
+    {
+      "case": "pytest-config-setup",
+      "score": 0.6,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "02-warnings",
+        "04-coverage-threshold"
+      ],
+      "not_run": false
+    },
+    {
+      "case": "view-tests-complete",
+      "score": 0.6,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "01-access-matrix",
+        "02-htmx-422"
+      ],
+      "not_run": false
+    }
+  ],
+  "runner": "claude plugin eval",
+  "model": "default CLI",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json"
+}

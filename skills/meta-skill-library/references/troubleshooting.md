@@ -35,3 +35,22 @@ Repo overlay tidak boleh punya skill bernama sama dengan repo inti. Ubah nama
 Bila temuan adalah contoh atau peringatan (bukan instruksi), tulis ulang
 kalimatnya. Bila memang perlu, tambahkan `metadata.security-reviewed` berisi
 kode aturan setelah user meninjau, sesuai CONVENTIONS.md repo pustaka.
+
+## Skill terpasang berbeda dari sumber padahal belum ada yang menjalankan sync
+
+Kemungkinan salinan terpasang diedit tangan atau ada repo lain yang memasangnya. Jalankan
+`python scripts/library_probe.py drift $SKILLS_HOME`: status `DIEDIT` = isi berbeda dengan versi
+tidak lebih lama dari sumber; `milik repo lain` = bukan urusan repo ini. Jangan memperbaiki dengan
+mengedit salinan; pindahkan perubahan yang benar ke sumber lalu sync.
+
+## `skill eval` gagal di Windows dengan "scaffold failed" atau "sandbox required"
+
+Test case dengan `place-files.sh` butuh bash (pasang Git for Windows atau WSL), dan Bash tidak diberikan
+ke eval di Windows karena sandbox belum aktif. Cek `eval_allow_tools` di `skill.config.yaml` dan
+`skill eval <nama> --dry-run` untuk melihat perintah yang akan dijalankan. `eval` memakai model berbayar
+dan menjalankan kode skill; jalankan hanya atas persetujuan.
+
+## Skill yang di-retire masih terpasang di AI
+
+Itu normal untuk status `deprecated` (masa transisi). Untuk menghapusnya dari AI: `retire ... --archive`,
+lalu `sync` (prune). Periksa dengan `sync --dry-run` dan cari baris `PRUNE`.

@@ -1,0 +1,30 @@
+id: laporan-bulanan
+name: Laporan Bulanan
+version: "0.1.0"
+status: draft
+goal: Menghasilkan laporan bulanan yang siap dikirim.
+when_to_use: Laporan rutin bulanan ke manajemen.
+inputs:
+  - Data penjualan bulan berjalan
+outputs:
+  - laporan.md
+lead:
+  role: lead-agent
+  skills: [meta-package-runner, agent-handoff]
+stages:
+  - id: S1
+    name: Kumpulkan data
+    agent: analyst
+    skills: [data-collect]
+    output: data.csv
+  - id: S2
+    name: Tulis laporan
+    agent: writer
+    skills: [doc-report]
+    output: laporan.md
+    gate: Manusia menyetujui laporan sebelum dikirim
+  - id: S3
+    name: Kirim
+    agent: writer
+    skills: [doc-send]
+    output: bukti-kirim.txt

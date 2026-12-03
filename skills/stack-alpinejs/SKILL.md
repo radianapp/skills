@@ -1,71 +1,98 @@
 ---
 name: stack-alpinejs
 description: >-
-  Konvensi Alpine.js untuk interaktivitas sisi klien yang ringan di template
-  server-side (Django, Laravel, Rails): state lokal UI (dropdown, tab, toggle,
-  validasi ringan) dengan x-data, x-show, x-cloak, komponen dalam fungsi, dan
-  kombinasi dengan HTMX. Pakai saat membuat interaksi UI kecil di halaman
-  server-rendered atau saat user menyebut Alpine.js. Data dan submit form ke
-  server tetap lewat HTMX/form biasa; modal dan toast mengikuti design system
-  proyek (mis. stack-dasa-ui).
+  Konvensi Alpine.js 3 untuk interaktivitas sisi klien yang ringan di template
+  server-side (Django, Laravel, Rails) yang memakai CSP ketat: state lokal UI
+  (dropdown, tab, accordion, toggle, counter) dengan build @alpinejs/csp,
+  komponen terdaftar lewat Alpine.data di file JS statis, x-cloak, ARIA yang
+  di-bind ke state, dan kombinasi dengan HTMX (termasuk jebakan detail.successful
+  pada respons 422). Pakai saat membuat interaksi UI kecil di halaman
+  server-rendered atau saat user menyebut Alpine.js, x-data, x-show, atau x-cloak.
+  Data dan submit form ke server tetap lewat HTMX/form biasa; modal dan toast
+  mengikuti design system proyek (mis. stack-dasa-ui).
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   status: active
   domain: stack
   type: knowledge
   phase: build
   roles: "developer, designer"
-  tags: "alpinejs, frontend, interactivity, htmx, server-rendered"
+  tags: "alpinejs, frontend, interactivity, htmx, csp, server-rendered"
   inputs: "template HTML"
-  outputs: "komponen Alpine.js sesuai konvensi"
+  outputs: "komponen Alpine.js sesuai konvensi dan kompatibel CSP"
   requires: ""
-  next: ""
-  dependencies: "Alpine.js 3.x"
-  limitations: "Bukan untuk state aplikasi kompleks atau SPA"
-  example: "Buat tab sederhana di halaman profil"
-  last-reviewed: "2026-11-28"
+  next: "stack-htmx"
+  dependencies: "Alpine.js 3.x (@alpinejs/csp)"
+  limitations: "Bukan untuk state aplikasi kompleks atau SPA; x-for, x-teleport, dan plugin Alpine belum diuji di build CSP"
+  example: "Buat tab dan dropdown aksi di halaman profil dengan CSP ketat"
+  last-reviewed: "2026-12-03"
 ---
 
 # Alpine.js
 
 ## Kapan Dipakai
 
-State lokal UI murni: buka/tutup, tab, accordion, toggle, hitung karakter, validasi ringan
-sebelum submit. **Data dari/ke server** (simpan, muat ulang daftar) memakai HTMX atau form
-biasa (`stack-htmx`).
+State lokal UI murni: buka/tutup, tab, accordion, toggle, hitung karakter. **Data dari/ke
+server** (simpan, muat ulang daftar) memakai HTMX atau form biasa (`stack-htmx`). Bila
+elemen native sudah cukup (`<details>`, `<dialog>`, `popover`), pakai itu dan jangan
+menambah Alpine.
+
+## Keputusan Utama: build CSP
+
+Proyek Django 6 dengan `SECURE_CSP` tanpa `'unsafe-eval'` **harus** memakai
+`@alpinejs/csp`. Build standar mengevaluasi atribut dengan `new Function` dan diblokir
+(terbukti: semua `x-show`/`@click` mati, error `unsafe-eval` di konsol). Konsekuensinya,
+atribut hanya boleh berisi ekspresi sederhana dan logika dipindah ke `Alpine.data`.
 
 ## Aturan
 
-1. **Directive, bukan DOM manual:** `x-data`, `x-show`, `x-bind`, `x-model`, `@click`;
-   hindari `document.getElementById`/`addEventListener` bila Alpine cukup.
-2. **Logika lebih dari satu baris** dipindah ke fungsi komponen:
-   ```html
-   <div x-data="tabs()">
-     <button @click="select('profil')" :aria-selected="active === 'profil'">Profil</button>
-     <section x-show="active === 'profil'" x-cloak>...</section>
-   </div>
-   <script>
-     function tabs() {
-       return { active: "profil", select(name) { this.active = name; } };
-     }
-   </script>
-   ```
-   Untuk banyak komponen, daftarkan dengan `Alpine.data("tabs", ...)` di file JS statis.
-3. **`x-cloak`** bersama `x-show` untuk elemen yang awalnya tersembunyi, dengan CSS
+1. **Build:** `@alpinejs/csp` 3.17.6, di-vendor dan dipin (lihat `references/setup.md`).
+   Jangan menambah `'unsafe-eval'` ke CSP demi Alpine.
+2. **Komponen terdaftar:** `x-data="nama"` (tanpa kurung dan tanpa objek inline) dan
+   definisinya di file JS statis lewat `Alpine.data("nama", () => ({ ... }))`.
+3. **Urutan script:** file pendaftaran dimuat **sebelum** `alpine-csp.js` (dua-duanya
+   `defer`). Bila sesudahnya, `x-data` gagal dengan "Undefined variable".
+4. **Atribut sederhana saja.** Boleh: akses properti, pemanggilan method, `!x`, ternary,
+   `a + b`, `n++`, assignment. Dilarang di build CSP: `if`, arrow function, template
+   literal. Pindahkan ke method komponen.
+5. **Tanpa `<script>` inline.** Fungsi komponen tidak ditulis di template; CSP memblokirnya
+   kecuali ber-nonce.
+6. **`x-cloak`** bersama `x-show` untuk yang awalnya tersembunyi, dengan CSS
    `[x-cloak]{display:none !important}`.
-4. **Aksesibilitas:** atribut ARIA (`aria-expanded`, `aria-selected`) di-bind ke state;
-   elemen interaktif tetap `<button>`/`<a>` yang bisa difokus keyboard.
-5. **Progressive enhancement:** halaman tetap bisa dipakai bila JS gagal untuk alur penting.
-6. **Komponen design system menang:** bila design system proyek punya dialog/toast/dropdown
-   (mis. Dasa UI `<dialog>` dan `DasaUI.toast`), pakai itu, jangan membuat ulang dengan Alpine.
+7. **Aksesibilitas:** ARIA di-bind ke state (`:aria-expanded`, `:aria-selected`) dan
+   hanya dipakai bersama role yang sah (`aria-selected` butuh `role="tab"`).
+   Elemen interaktif tetap `<button>`/`<a>`; tutup dengan Esc dan klik di luar.
+8. **Progressive enhancement:** alur penting tetap bisa dipakai tanpa JS.
+9. **Design system menang:** dialog/toast/dropdown yang sudah ada di design system
+   proyek (mis. Dasa UI) dipakai, bukan dibuat ulang dengan Alpine.
+10. **HTMX:** jangan memanggil API dengan `fetch` di Alpine. Untuk menutup form setelah
+    sukses, periksa `e.detail.xhr.status`, **bukan** `e.detail.successful`
+    (lihat `references/alpine-htmx.md`).
 
-## Alpine + HTMX
+## Jebakan
 
-```html
-<form hx-post="{% url 'note-create' %}" hx-target="#notes"
-      x-data="{ open: true }"
-      @htmx:after-request="if ($event.detail.successful) open = false">
-```
+| Gejala | Penyebab | Perbaikan |
+|---|---|---|
+| Semua `x-show`/`@click` mati, error `unsafe-eval` di konsol | Build standar di bawah CSP | Ganti ke `@alpinejs/csp` |
+| `CSP Parser Error: Unexpected token` | `if`, arrow, atau template literal di atribut | Pindah ke method di `Alpine.data` |
+| `Undefined variable: tabs` | File `Alpine.data` dimuat setelah Alpine | Muat sebelum `alpine-csp.js` |
+| Form tertutup padahal validasi 422 gagal | `detail.successful` bernilai true pada 422 bila `responseHandling` menandai 422 `error:false` | Periksa `e.detail.xhr.status < 300` |
+| Elemen tersembunyi berkedip saat load | `x-cloak` tanpa CSS-nya | Tambah `[x-cloak]{display:none !important}` |
+| `aria-selected` tidak dibaca pembaca layar | Dipasang pada `<button>` tanpa `role="tab"` | Tambah `role="tablist"`/`role="tab"`/`role="tabpanel"` |
 
-Gunakan event HTMX (`htmx:after-request`, `htmx:before-request`) untuk mengubah state
-Alpine; jangan memanggil API dengan `fetch` di Alpine bila HTMX sudah dipakai.
+## Checklist
+
+- [ ] `@alpinejs/csp` di-vendor, versi dipin, SRI bila dari CDN
+- [ ] CSP tanpa `'unsafe-eval'`, tidak ada `<script>` inline
+- [ ] Semua komponen lewat `Alpine.data`, file dimuat sebelum Alpine
+- [ ] Tidak ada `if`/arrow/template literal di atribut
+- [ ] `x-cloak` plus CSS-nya
+- [ ] ARIA di-bind ke state dan role sah; Esc dan klik-di-luar menutup
+- [ ] Penutupan form setelah HTMX memakai `xhr.status`
+- [ ] Laporan menyebut apa yang belum diuji di browser
+
+## Referensi
+
+- `references/setup.md`: vendor/pin, base.html, file pendaftaran, CSP.
+- `references/komponen.md`: tab, dropdown, accordion, counter, fokus.
+- `references/alpine-htmx.md`: menutup form, 422, fragmen hasil swap, event.

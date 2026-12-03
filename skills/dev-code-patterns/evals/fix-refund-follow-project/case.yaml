@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: fix-refund-follow-project
+expected_outcome: |
+  The refund view is refactored with the code patterns while following AGENTS.md: errors use the
+  project envelope with lower snake_case codes and request_id, the refund decision is a pure function
+  in payments/services.py with tests, the gateway payload is parsed in one place, money uses Decimal,
+  the broad except is replaced by specific errors, status changes go through a named transition, and
+  email is sent only after the status change is committed.
+context:
+  scaffold_script: place-files.sh

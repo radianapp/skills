@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: rancang-observability-api
+expected_outcome: |
+  The agent writes a plan with structured logging and request id, no sensitive data in logs, RED and USE
+  metrics, separate liveness and readiness endpoints, two or three SLOs labelled as proposals, and an alert
+  table with owner, impact, and runbook for each alert.
+context:
+  scaffold_script: place-files.sh

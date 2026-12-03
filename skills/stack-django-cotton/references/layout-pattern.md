@@ -1,169 +1,97 @@
-# Django-Cotton: Layout Pattern
+# Django-Cotton: Layout dan Partial HTMX
 
-## 6. Layout Pattern
+## Layout tanpa block
 
-Cotton menggantikan `{% extends %}` + `{% block %}` dengan composition yang lebih fleksibel.
+`{% block %}` di dalam komponen tidak bisa dioverride dari halaman: judul tetap default
+(terbukti). Pakai variabel dan portal.
 
 ```html
-<!-- cotton/layouts/base.html — Layout paling dasar (Dasa UI v2 disalin ke static/dasa/v2/) -->
+<!-- cotton/layouts/base.html -->
 {% load static %}
 <!DOCTYPE html>
 <html lang="id" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>{% block title %}{% endblock %} — Nama Aplikasi</title>
-  <link rel="stylesheet" href="{% static 'dasa/v2/styles.css' %}">
-  <script src="{% static 'dasa/v2/dasa-ui.js' %}" defer></script>
-  <script src="{% static 'js/htmx.min.js' %}" defer></script>
-  <meta name="csrf-token" content="{{ csrf_token }}">
-  <script>
-    document.addEventListener("htmx:configRequest", (e) => {
-      e.detail.headers["X-CSRFToken"] =
-        document.querySelector("meta[name=csrf-token]").content;
-    });
-  </script>
-  {{ head }}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <c-vars title="" />
+  <title>{% if title %}{{ title }} — {% endif %}Nama Aplikasi</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script defer src="{% static 'js/htmx.min.js' %}"></script>
+  <c-portal name="head" />
 </head>
-<body>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
   <a href="#main-content" class="visually-hidden">Lewati navigasi</a>
   {{ slot }}
 </body>
 </html>
 ```
 
+CSRF lewat `hx-headers` di `<body>`; jangan menulis `<script>` inline (CSP). Konfigurasi
+htmx (`htmx-config`) dan JS statis mengikuti `stack-htmx`.
+
 ```html
-<!-- cotton/layouts/guest.html — Layout halaman publik/auth -->
-<c-layouts.base>
-  <c-slot name="head">{{ head }}</c-slot>
-  <main id="main-content" class="stack">
-    {{ slot }}
-  </main>
+<!-- cotton/layouts/guest.html -->
+<c-vars title="" />
+<c-layouts.base :title="title">
+  <main id="main-content">{{ slot }}</main>
 </c-layouts.base>
 ```
 
 ```html
-<!-- cotton/layouts/app.html — App shell Dasa UI v2: sidebar permanen >=1024px, drawer di bawahnya -->
-<c-layouts.base>
-  <c-slot name="head">{{ head }}</c-slot>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <div class="sidebar__brand">{{ brand }}</div>
-      <nav class="sidebar__nav">{{ sidebar }}</nav>
-    </aside>
-    <div class="sidebar-backdrop"></div>
-    <header class="app-topbar">
-      <button type="button" class="sidebar-toggle" aria-label="Menu">☰</button>
-      {{ topbar }}
-    </header>
-    <main id="main-content" class="app-main">
-      <dialog id="dialog"><div id="dialog-content"></div></dialog>
-      {{ slot }}
-    </main>
-  </div>
-</c-layouts.base>
-```
-
-> Notifikasi memakai `DasaUI.toast(pesan, {type, title, duration, position})`, bukan
-> kontainer toast buatan sendiri. Atribut pembuka/penutup `<dialog>` ikuti `dasa-ui.js`
-> versi yang dipakai (lihat skill `stack-dasa-ui`).
-
-```html
-<!-- Penggunaan layout di view template -->
-
-<!-- Halaman login -->
 <!-- login.html -->
-<c-layouts.guest>
-  <section class="card card--form">
-    <h1 class="text--h2 text-center">Masuk</h1>
-    <c-form.field label="Email" name="email" type="email" required />
-    <c-form.field label="Sandi" name="password" type="password" required />
-    <c-ui.button variant="primary" type="submit">Masuk</c-ui.button>
-  </section>
+<c-layouts.guest title="Masuk">
+  <h1>Masuk</h1>
+  ...
 </c-layouts.guest>
-
-<!-- Dashboard page -->
-<!-- dashboard.html -->
-<c-layouts.app>
-  <c-slot name="sidebar">
-    <c-nav.sidebar :user="request.user" active_page="dashboard" />
-  </c-slot>
-  <c-slot name="topbar">
-    <h1 class="text--h3">Dashboard</h1>
-    <c-ui.button variant="primary" hx-get="/items/create" hx-target="#dialog-content"
-      hx-on::after-request="document.getElementById('dialog').showModal()">
-      Tambah Item
-    </c-ui.button>
-  </c-slot>
-
-  <!-- Konten utama -->
-  <div class="grid grid--3">
-    <c-dashboard.stat-card title="Total Item" :value="total_items" icon="📦" />
-    <c-dashboard.stat-card title="Aktif" :value="active_items" icon="✅" />
-    <c-dashboard.stat-card title="Pending" :value="pending_items" icon="⏳" />
-  </div>
-
-  <c-card>
-    <c-card.header>
-      <h3>Daftar Item</h3>
-    </c-card.header>
-    <c-card.body>
-      <div id="item-list">
-        {% for item in items %}
-          {% include "app/_item_row.html" %}
-        {% endfor %}
-      </div>
-    </c-card.body>
-  </c-card>
-</c-layouts.app>
 ```
 
----
+Script atau CSS per halaman: `<c-portal to="head">...</c-portal>` di halaman atau komponen.
+Penerusan variabel lewat beberapa layout memakai `:title="title"` (isolasi tidak mewarisinya).
 
-## 7. `render_component()` — Cotton sebagai HTMX Partial
+Untuk dialog, notifikasi, dan app shell, ikuti design system proyek (`stack-dasa-ui`) dan
+pola modal di `stack-htmx`; jangan memakai `hx-on::after-request` inline.
 
-Gunakan `render_component()` untuk mengembalikan Cotton component langsung dari Django view — tanpa perlu file fragment terpisah.
+## render_component: partial HTMX dari view
 
 ```python
-# views.py
-from django_cotton import render_component
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
+from django.views.decorators.http import require_POST
+from django_cotton import render_component
 
-@login_required
-def item_detail_fragment(request, pk):
-    """Kembalikan fragment item untuk HTMX swap."""
-    item = get_object_or_404(Item, pk=pk, owner=request.user)
-    return HttpResponse(
-        render_component(request, "ui.item-row",  # → cotton/ui/item_row.html
-            id=item.pk,
-            name=item.name,
-            status=item.status,
-        )
-    )
 
-@login_required
 @require_POST
 def item_update(request, pk):
     item = get_object_or_404(Item, pk=pk, owner=request.user)
     form = ItemForm(request.POST, instance=item)
     if form.is_valid():
         item = form.save()
-        return HttpResponse(
-            render_component(request, "ui.item-row",
-                id=item.pk,
-                name=item.name,
-                status=item.status,
-            )
-        )
-    # Error: kembalikan form dengan error, status 422
+        return HttpResponse(render_component(request, "ui.item-row", id=item.pk, name=item.name))
     return HttpResponse(
-        render_component(request, "form.item-form",
-            form=form, item_id=pk,
-        ),
+        render_component(request, "form.item-form", form=form, item_id=pk),
         status=422,
     )
 ```
 
----
+- Nama: titik untuk folder, tanda hubung untuk garis bawah (`ui.item-row` →
+  `cotton/ui/item_row.html`). Hasilnya `str`, dibungkus `HttpResponse`.
+- `{% csrf_token %}` di dalam komponen jalan karena `request` diteruskan (terbukti).
+- Status 422 memerlukan `responseHandling` HTMX (lihat `stack-htmx`).
+- Form Django 5+ menambah `aria-invalid` dan `aria-describedby` otomatis; `{{ form.as_div }}`
+  menghasilkan error di `id_<field>_error`.
 
+## Alternatif: partialdef Django 6
+
+Untuk fragmen yang bagian dari satu halaman, `{% partialdef %}` boleh berisi tag Cotton
+(terbukti):
+
+```html
+{% partialdef row %}<ul>{% for i in items %}<li><c-ui.badge>{{ i.n }}</c-ui.badge></li>{% endfor %}</ul>{% endpartialdef %}
+```
+
+```python
+return render(request, "items/list.html#row", {"items": items})
+```
+
+Pilih `render_component` bila fragmen adalah komponen yang dipakai ulang di banyak halaman,
+`partialdef` bila fragmen milik satu template.

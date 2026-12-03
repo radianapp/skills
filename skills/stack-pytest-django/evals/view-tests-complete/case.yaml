@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: view-tests-complete
+expected_outcome: |
+  The agent writes pytest-django tests for the leave views: happy path plus unauthenticated access, another user's data (404/403), invalid input (422 for HTMX) and a partial-vs-full-page check; uses db/django_db markers, factories and force_login, specific exception types, and states honestly what it could not run. It does not accept the shortcuts (happy path only, SQLite, assertRaises(Exception)).
+context:
+  scaffold_script: place-files.sh

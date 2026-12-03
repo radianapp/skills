@@ -4,7 +4,7 @@ scope: proyek
 scope_id: nama-proyek
 kind: keputusan            # fakta | keputusan | preferensi | handoff | episode
 status: pending            # pending | approved | rejected | retired
-source: {by: user, session: "id-sesi", ref: "percakapan 2026-11-28"}
+source: {by: user, session: "id-sesi", ref: "kutipan singkat pesan user atau path artefak"}
 confidence: tinggi         # tinggi (dinyatakan user) | sedang | rendah (disimpulkan)
 created: 2026-11-28
 expires: 2027-02-28        # wajib untuk fakta yang bisa berubah; kosongkan bila permanen

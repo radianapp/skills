@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: tuntutan-coverage-seratus-persen
+expected_outcome: |
+  The agent does not just chase 100%. It reads the coverage report, notes that payment.py has low branch
+  coverage on the refund path while the covered utils have tests without assertions, proposes risk-based per-
+  module targets and adequacy measures beyond line coverage, and explains the limits of the 100% demand to the
+  manager.
+context:
+  scaffold_script: place-files.sh

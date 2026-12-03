@@ -2,7 +2,7 @@ id: devops
 description: Menyiapkan infrastruktur, deploy, rilis, dan operasional.
 skills:
   required: [ops-deploy-vps, ops-release]
-  optional: [stack-postgresql, stack-minio, stack-celery, ops-runbook]
+  optional: [stack-postgresql, stack-object-storage, stack-celery, ops-runbook]
 select:
   domain: [ops]
 tools: [shell, ssh, git]

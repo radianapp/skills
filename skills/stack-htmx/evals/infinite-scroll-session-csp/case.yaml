@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: infinite-scroll-session-csp
+expected_outcome: |
+  The agent builds an infinite-scroll list and a modal create form under a strict CSP. The sentinel element is replaced (outerHTML) by a fragment that carries the next sentinel, ordering is deterministic, no inline handlers (hx-on, onclick, inline script without nonce) are used, listeners live in a static JS file, htmx-config sets allowEval false and includeIndicatorStyles false with own indicator CSS, and the views use an HTMX-aware login decorator that answers HX-Redirect instead of plain login_required. The agent states what was not run in a browser.
+context:
+  scaffold_script: place-files.sh

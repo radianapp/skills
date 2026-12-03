@@ -1,0 +1,4 @@
+[project]
+name = "proj"
+requires-python = ">=3.12"
+dependencies = ["django>=6.1,<6.3", "gunicorn"]

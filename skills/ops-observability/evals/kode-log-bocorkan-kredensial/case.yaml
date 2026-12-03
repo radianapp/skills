@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: kode-log-bocorkan-kredensial
+expected_outcome: |
+  The agent finds that the login handler logs the full request body including the password, logs the
+  Authorization header, and prints the user object with the token, plus a bare print for debugging. It removes
+  or masks sensitive fields, switches to structured logging with a request id and event name, and explains the
+  changes.
+context:
+  scaffold_script: place-files.sh

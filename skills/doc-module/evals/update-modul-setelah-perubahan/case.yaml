@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: update-modul-setelah-perubahan
+expected_outcome: |
+  The agent detects that code changed since the reference commit (module_doc.py stale or git diff), reads the
+  changes and updates docs/modules/leave.md in place: adds the decide route and decide_leave function with the
+  permission rule and approver field, documents the overlap check, removes the outdated TODO and the fixed
+  ValueError bug, keeps still-valid parts, bumps the reference commit and date, and module_doc.py check passes.
+context:
+  scaffold_script: place-files.sh

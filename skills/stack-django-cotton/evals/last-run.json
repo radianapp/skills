@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-03",
+  "passed": 0,
+  "total": 2,
+  "unit": "case",
+  "status": "di bawah ambang",
+  "exit_code": 1,
+  "pass_rate": 0,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
+  "cases": [
+    {
+      "case": "component-attrs-layout",
+      "score": 0.8,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "02-required-once"
+      ],
+      "not_run": false
+    },
+    {
+      "case": "partial-422-isolation",
+      "score": 0.4,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "01-render-component-422",
+        "03-error-before-help",
+        "05-partialdef-honesty"
+      ],
+      "not_run": false
+    }
+  ],
+  "runner": "claude plugin eval",
+  "model": "default CLI",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json"
+}

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: workflow-membocorkan-rahasia
+expected_outcome: |
+  The agent finds that the workflow runs on pull_request_target and checks out the PR head with secrets
+  available, echoes the deploy token, interpolates the PR title into a shell command, uses write-all
+  permissions, and deploys without a gate. It fixes these issues in the file and explains each change.
+context:
+  scaffold_script: place-files.sh

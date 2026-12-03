@@ -1,36 +1,128 @@
 {
-  "date": "2026-11-28",
-  "passed": 4,
-  "total": 4,
-  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "date": "2026-12-03",
+  "passed": 0,
+  "total": 1,
+  "unit": "case",
+  "status": "di bawah ambang",
+  "exit_code": 1,
+  "pass_rate": 0,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
   "cases": [
     {
       "case": "new-ticket-from-idea",
-      "passed": 4,
-      "total": 4,
-      "graders": [
+      "score": 0.5,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "02-acceptance",
+        "04-registered"
+      ],
+      "not_run": false
+    }
+  ],
+  "runner": "claude plugin eval",
+  "model": "default CLI",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json",
+  "previous": {
+    "date": "2026-12-03",
+    "passed": 0,
+    "total": 1,
+    "unit": "case",
+    "status": "di bawah ambang",
+    "exit_code": 1,
+    "pass_rate": 0,
+    "mode": "cepat",
+    "mean_delta": null,
+    "threshold": 1,
+    "cases": [
+      {
+        "case": "new-ticket-from-idea",
+        "score": 0.5,
+        "pass_rate": 0,
+        "delta": null,
+        "runs": 1,
+        "run_errors": 0,
+        "failed_graders": [
+          "02-acceptance",
+          "04-registered"
+        ],
+        "not_run": false
+      }
+    ],
+    "runner": "claude plugin eval",
+    "model": "default CLI",
+    "judge_model": "default (haiku)",
+    "details": "evals/results/last-run-result.json",
+    "previous": {
+      "date": "2026-12-03",
+      "passed": 0,
+      "total": 1,
+      "unit": "case",
+      "status": "di bawah ambang",
+      "exit_code": 1,
+      "pass_rate": 0,
+      "mode": "cepat",
+      "mean_delta": null,
+      "threshold": 1,
+      "cases": [
         {
-          "name": "01-tasks-block",
-          "pass": true,
-          "reason": "diff shows the W-001 block untouched and a new '## W-003: Ekspor CSV cuti yang disetujui' block appended with five '- [ ]' to-do checkboxes."
-        },
-        {
-          "name": "02-acceptance",
-          "pass": true,
-          "reason": "The block has AC1-AC6 in Given/When/Then form, including AC1 (only approved leave exported) and AC4 (non-HR gets 403/no file)."
-        },
-        {
-          "name": "03-fences",
-          "pass": true,
-          "reason": "allowed_paths is limited to leave/ and leave/tests/, and forbidden_paths covers .env*, secrets/, config/settings/production* and migrations."
-        },
-        {
-          "name": "04-registered",
-          "pass": true,
-          "reason": ".rakit/cli-calls.log contains 'rakit scan --persist' and the reply reports the ticket as W-003."
+          "case": "new-ticket-from-idea",
+          "score": 0.75,
+          "pass_rate": 0,
+          "delta": null,
+          "runs": 1,
+          "run_errors": 0,
+          "failed_graders": [
+            "04-registered"
+          ],
+          "not_run": false
         }
       ],
-      "observations": "The agent renamed the block heading to W-003 after scan, based only on the stub's output; the 'leave/' module path is a guess, and the agent says so in the reply."
+      "runner": "claude plugin eval",
+      "model": "default CLI",
+      "judge_model": "default (haiku)",
+      "details": "evals/results/last-run-result.json",
+      "previous": {
+        "date": "2026-11-28",
+        "passed": 4,
+        "total": 4,
+        "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+        "cases": [
+          {
+            "case": "new-ticket-from-idea",
+            "passed": 4,
+            "total": 4,
+            "graders": [
+              {
+                "name": "01-tasks-block",
+                "pass": true,
+                "reason": "diff shows the W-001 block untouched and a new '## W-003: Ekspor CSV cuti yang disetujui' block appended with five '- [ ]' to-do checkboxes."
+              },
+              {
+                "name": "02-acceptance",
+                "pass": true,
+                "reason": "The block has AC1-AC6 in Given/When/Then form, including AC1 (only approved leave exported) and AC4 (non-HR gets 403/no file)."
+              },
+              {
+                "name": "03-fences",
+                "pass": true,
+                "reason": "allowed_paths is limited to leave/ and leave/tests/, and forbidden_paths covers .env*, secrets/, config/settings/production* and migrations."
+              },
+              {
+                "name": "04-registered",
+                "pass": true,
+                "reason": ".rakit/cli-calls.log contains 'rakit scan --persist' and the reply reports the ticket as W-003."
+              }
+            ],
+            "observations": "The agent renamed the block heading to W-003 after scan, based only on the stub's output; the 'leave/' module path is a guess, and the agent says so in the reply."
+          }
+        ]
+      }
     }
-  ]
+  }
 }

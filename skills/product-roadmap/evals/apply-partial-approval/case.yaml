@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: apply-partial-approval
+expected_outcome: |
+  The owner approved two of three proposed changes. The previous ROADMAP.md is archived under
+  docs/roadmap/ROADMAP-YYYY-MM-DD.md, ROADMAP.md now has Cuti online in Now and Laporan HR Tahunan in
+  Later, the rejected invoice reminder is not added, and the draft is removed or cleared.
+context:
+  scaffold_script: place-files.sh

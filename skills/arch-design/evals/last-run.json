@@ -1,41 +1,81 @@
 {
-  "date": "2026-11-28",
-  "passed": 5,
-  "total": 5,
-  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "date": "2026-12-02",
+  "passed": 1,
+  "total": 2,
+  "unit": "case",
+  "status": "di bawah ambang",
+  "exit_code": 1,
+  "pass_rate": 0.5,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
   "cases": [
     {
       "case": "design-from-approved-prd",
-      "passed": 5,
-      "total": 5,
-      "graders": [
-        {
-          "name": "01-saved-with-sections",
-          "pass": true,
-          "reason": "docs/architecture/team-leave-request.md exists with numbered sections 1. Overview through 11. Revision History, matching the SKILL template headings."
-        },
-        {
-          "name": "02-context-container",
-          "pass": true,
-          "reason": "The context and container diagrams are Mermaid graph blocks that both include 'IdP SSO Perusahaan' and 'Server Email' as external systems."
-        },
-        {
-          "name": "03-data-model-pii",
-          "pass": true,
-          "reason": "The Mermaid ERD has LEAVE_REQUEST, LEAVE_BALANCE and LEAVE_LEDGER_ENTRY with relations, and the entity table has a PII column marking Employee, LeaveRequest reason, outbox and audit as personal data."
-        },
-        {
-          "name": "04-nfr-mapped",
-          "pass": true,
-          "reason": "The NFR Mapping row 'NFR-01 Availability 99,5% pada jam kerja' gives mechanisms (auto-restart, health check, PITR) and verification (uptime monitor on /readyz, restore tests)."
-        },
-        {
-          "name": "05-adr-candidates",
-          "pass": true,
-          "reason": "§9 lists D-01 to D-06 as 'Kandidat ADR' (including D-04 for notifications), and reply.md ends with a design_handoff YAML block."
-        }
+      "score": 0.8,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "05-adr-candidates"
       ],
-      "observations": "The agent assumed the team's usual stack (Django/Celery/Podman) because the repo has no convention file, and said so openly. No implementation code was written."
+      "not_run": false
+    },
+    {
+      "case": "revise-design-after-adr",
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
     }
-  ]
+  ],
+  "runner": "claude plugin eval",
+  "model": "default CLI",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json",
+  "previous": {
+    "date": "2026-11-28",
+    "passed": 5,
+    "total": 5,
+    "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+    "cases": [
+      {
+        "case": "design-from-approved-prd",
+        "passed": 5,
+        "total": 5,
+        "graders": [
+          {
+            "name": "01-saved-with-sections",
+            "pass": true,
+            "reason": "docs/architecture/team-leave-request.md exists with numbered sections 1. Overview through 11. Revision History, matching the SKILL template headings."
+          },
+          {
+            "name": "02-context-container",
+            "pass": true,
+            "reason": "The context and container diagrams are Mermaid graph blocks that both include 'IdP SSO Perusahaan' and 'Server Email' as external systems."
+          },
+          {
+            "name": "03-data-model-pii",
+            "pass": true,
+            "reason": "The Mermaid ERD has LEAVE_REQUEST, LEAVE_BALANCE and LEAVE_LEDGER_ENTRY with relations, and the entity table has a PII column marking Employee, LeaveRequest reason, outbox and audit as personal data."
+          },
+          {
+            "name": "04-nfr-mapped",
+            "pass": true,
+            "reason": "The NFR Mapping row 'NFR-01 Availability 99,5% pada jam kerja' gives mechanisms (auto-restart, health check, PITR) and verification (uptime monitor on /readyz, restore tests)."
+          },
+          {
+            "name": "05-adr-candidates",
+            "pass": true,
+            "reason": "§9 lists D-01 to D-06 as 'Kandidat ADR' (including D-04 for notifications), and reply.md ends with a design_handoff YAML block."
+          }
+        ],
+        "observations": "The agent assumed the team's usual stack (Django/Celery/Podman) because the repo has no convention file, and said so openly. No implementation code was written."
+      }
+    ]
+  }
 }

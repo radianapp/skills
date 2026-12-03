@@ -18,9 +18,15 @@ project_root/
 │   ├── accounts/            # Custom User, auth
 │   └── <feature>/           # Satu app per domain bisnis
 ├── templates/               # Template HTML global
-├── static/                  # Static files
-├── media/                   # User-uploaded files (dev only)
-├── pyproject.toml           # uv/pip metadata
+├── static/                  # Static files (termasuk static/vendor/ untuk htmx, pico)
+├── media/                   # User-uploaded files (dev only; production di S3/MinIO)
+├── deploy/nginx/app.conf    # Hanya jalur Docker; lihat docker.md
+├── pyproject.toml           # Dependency (uv)
+├── uv.lock                  # WAJIB di-commit
+├── Dockerfile               # Hanya jalur Docker
+├── compose.yaml             # Hanya jalur Docker
+├── .dockerignore
+├── .env.example             # Daftar variabel tanpa nilai rahasia; .env tidak di-commit
 └── manage.py
 ```
 
@@ -204,8 +210,22 @@ class Article(UUIDModel, TimeStampedModel):
 - [ ] Definisikan `__str__` di semua model
 - [ ] Definisikan `class Meta` minimal dengan `ordering`
 - [ ] Gunakan `select_related` / `prefetch_related` di semua query yang melibatkan FK/M2M
-- [ ] Index pada kolom yang sering di-filter/order (`db_index=True`)
+- [ ] Index pada kolom yang sering di-filter/order (`Meta.indexes = [models.Index(fields=[...])]`)
 - [ ] Gunakan `get_or_create` / `update_or_create` untuk upsert — hindari race condition
+- [ ] Constraint pakai `models.CheckConstraint(condition=Q(...), name=...)`; argumen `check=` sudah dihapus di Django 6.0
+- [ ] `save()` dipanggil dengan keyword (`save(update_fields=[...])`); argumen posisi tidak diterima lagi di Django 6.0
+- [ ] `on_delete` dipilih sadar: `PROTECT` untuk data induk penting, `CASCADE` untuk anak yang tidak bermakna tanpa induk
+
+### `on_delete` di Level Database (Django 6.1+)
+
+```python
+class Comment(UUIDModel, TimeStampedModel):
+    # DB_CASCADE: database yang menghapus baris anak. Lebih cepat untuk data besar,
+    # tetapi signal pre_delete/post_delete milik Comment TIDAK terpanggil.
+    article = models.ForeignKey("articles.Article", on_delete=models.DB_CASCADE)
+```
+
+Pakai `DB_CASCADE`/`DB_SET_NULL`/`DB_SET_DEFAULT` hanya bila model anak tidak punya signal, file di storage, atau audit log yang bergantung pada penghapusan lewat ORM.
 
 ---
 
@@ -214,16 +234,22 @@ class Article(UUIDModel, TimeStampedModel):
 ### HTMX-First Views (Stack Utama)
 
 ```python
-# views.py — Pattern standar untuk HTMX
-from django.shortcuts import render, get_object_or_404
+# views.py — Pattern standar untuk HTMX (Django 6 + django-htmx)
 from django.contrib.auth.decorators import login_required
+from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
-from django.http import HttpResponse
+from django_htmx.http import reswap, retarget
+
+from .forms import ArticleForm
+from .selectors import ArticleSelector
+from .services import ArticleService
+
 
 @login_required
 def article_list(request):
     articles = ArticleSelector.get_list(user=request.user)
-    return render(request, "articles/list.html", {"articles": articles})
+    return render(request, "articles/list.html", {"articles": articles, "form": ArticleForm()})
+
 
 @login_required
 @require_POST
@@ -231,12 +257,16 @@ def article_create(request):
     form = ArticleForm(request.POST)
     if form.is_valid():
         article = ArticleService.create(user=request.user, data=form.cleaned_data)
-        # HTMX: kembalikan fragment, bukan redirect
         if request.htmx:
-            return render(request, "articles/_article_item.html", {"article": article})
-        return redirect("article_list")
-    # HTMX: kembalikan form dengan error
-    return render(request, "articles/_create_form.html", {"form": form}, status=422)
+            # Render hanya partial "item" dari template halaman (Django 6.0+)
+            return render(request, "articles/list.html#item", {"article": article})
+        return redirect("articles:list")
+    if request.htmx:
+        response = render(request, "articles/list.html#form", {"form": form}, status=422)
+        # Form berisi error menggantikan form itu sendiri, bukan ditambahkan ke #article-list
+        return reswap(retarget(response, "#article-form"), "outerHTML")
+    articles = ArticleSelector.get_list(user=request.user)
+    return render(request, "articles/list.html", {"articles": articles, "form": form}, status=422)
 ```
 
 ### Class-Based Views — Kapan Digunakan
@@ -253,7 +283,7 @@ Jangan gunakan CBV untuk logika kompleks — lebih baik FBV + service layer.
 - [ ] Semua view yang butuh auth menggunakan `@login_required` atau `LoginRequiredMixin`
 - [ ] POST handler menggunakan `@require_POST` atau `require_http_methods`
 - [ ] HTMX request dideteksi dengan `request.htmx` (django-htmx)
-- [ ] Error HTMX mengembalikan status `422` (bukan `200`)
+- [ ] Error HTMX mengembalikan status `422` dengan `retarget`/`reswap`, dan `htmx-config` di base template mengizinkan swap 422
 - [ ] Tidak ada business logic di dalam view — delegasikan ke service layer
 
 ---

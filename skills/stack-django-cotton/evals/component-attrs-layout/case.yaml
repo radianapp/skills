@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: component-attrs-layout
+expected_outcome: |
+  The agent builds Cotton components for django-cotton 2.9 under a strict Django 6 CSP: the button declares class:merge in c-vars and renders class from the variable plus attrs (no duplicate class attribute), the input declares required=False in c-vars so required is not printed twice, the layout takes the page title from a c-vars title attribute (not a block, which does not work inside components) and uses a portal for per-page head content, CSRF goes through hx-headers on the body without an inline script, modal opening avoids hx-on and inline handlers, COTTON_ISOLATE_BY_DEFAULT is recommended with data passed explicitly, and the agent states what it did not test in a browser.
+context:
+  scaffold_script: place-files.sh

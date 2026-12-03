@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: audit-instruksi-boros
+expected_outcome: |
+  The agent runs scripts/token_audit.py audit, finds that AGENTS.md (always loaded) is the main cost, keeps the mandatory rules in a short AGENTS.md
+  (at most 150 lines) with links, and moves the long API list, code examples and decision history into docs/ files without losing any content.
+  It reports before and after as estimates and does not promise exact savings.
+context:
+  scaffold_script: place-files.sh

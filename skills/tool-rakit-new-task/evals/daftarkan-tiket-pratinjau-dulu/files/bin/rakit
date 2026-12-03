@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Tiruan CLI rakit untuk uji; mencatat panggilan ke calls.log
+echo "$*" >> calls.log
+case "${1:-} ${2:-}" in
+  "scan --no-persist") echo '{"status":"scanned","persisted":false,"draft_tickets":1}';;
+  "scan "*|"scan") echo '{"status":"scan_complete","persisted":false,"server_sync_status":"no_token"}';;
+  *) echo '{"status":"ok"}';;
+esac

@@ -1,0 +1,14 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Aplikasi</title>
+  <link rel="stylesheet" href="{% static 'vendor/pico/pico-2.1.1.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/brand.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <main class="container">{% block content %}{% endblock %}</main>
+</body>
+</html>

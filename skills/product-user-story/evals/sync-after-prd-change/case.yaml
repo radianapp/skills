@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: sync-after-prd-change
+expected_outcome: |
+  The existing story document docs/user-stories/team-leave-request.md is updated in place (no new
+  story file). Its header now cites PRD v2.0. US-005 is updated for leave balance per leave type,
+  the FR-05 stories (US-006, US-007) stay in the document with status Dibatalkan/Cancelled, a new
+  story with a fresh ID (US-008 or higher) covers FR-06, and the Traceability Matrix and Revision
+  History are updated. The PRD file is not modified.
+context:
+  scaffold_script: place-files.sh

@@ -13,6 +13,7 @@ Jalankan tanpa argumen untuk menu interaktif, atau langsung:
   skill check [content|install|all|preflight] [--report]
   skill install [--target ...]         pasang ke AI agent (default dari skill.config.yaml)
   skill sync                           build → cek → preflight → install --prune (otomatis)
+  skill tidy [list|restore <batch>]    rapikan folder agent: skill lama/kedaluwarsa diarsipkan (tanya per skill)
   skill retire <nama> --replaced-by X | --no-replacement [--archive]
   skill restore <nama>                 pulihkan dari archive/
   skill vendor add|list|verify|update  skill pihak ketiga
@@ -50,7 +51,7 @@ CONFIG_FILE = ROOT / "skill.config.yaml"
 sys.path.insert(0, str(SCRIPTS))
 import skills_repo  # noqa: E402
 DEFAULTS = {"targets": ["agents", "claude"], "scope": "user", "mode": "copy", "include_vendor": True,
-            "prune": True, "ai_agent": "auto", "ai_model": "", "ai_judge_model": "", "eval_publish": False, "eval_runs": 1, "eval_ablation": "none", "editor": "auto", "auto_sync_on_pull": False, "install_upstream": True}
+            "prune": True, "ai_agent": "auto", "ai_model": "", "ai_judge_model": "", "eval_publish": False, "eval_runs": 1, "eval_ablation": "none", "eval_report_lang": "id", "editor": "auto", "auto_sync_on_pull": False, "install_upstream": True}
 AI_COMMANDS = {  # {prompt} diganti teks prompt; sesuaikan di skill.config.yaml (ai_command) bila CLI berubah
     "claude": ["claude", "-p", "{prompt}", "--permission-mode", "acceptEdits",
                "--allowedTools", "Read,Edit,Write,Glob,Grep,Bash(python scripts/*),Bash(python3 scripts/*)"],
@@ -371,7 +372,7 @@ def cmd_build(_args, _cfg) -> int:
 
 
 def cmd_check(args, _cfg) -> int:
-    extra = ["--report", "reports"] if args.report else []
+    extra = (["--report", "reports"] if args.report else []) + (["--verbose"] if args.verbose else [])
     return script("skills_check.py", args.mode, *extra)
 
 
@@ -489,30 +490,96 @@ def summarize_eval(path: Path):
         return None
 
 
-EVAL_DIAGNOSES = [  # (pola di pesan galat, penyebab, langkah perbaikan)
-    (re.compile(r"scaffold failed.*(C:Users|No such file)", re.S),
-     "bash yang dipakai bukan Git Bash (umumnya bash WSL di C:\\Windows\\System32): path Windows kehilangan "
-     "tanda '\\' sehingga place-files.sh tidak ditemukan.",
-     ['$env:Path = "C:\\Program Files\\Git\\bin;" + $env:Path   # sesi PowerShell ini saja',
-      'bash -c "uname -o"   # harus: Msys',
-      "Permanen: pindahkan C:\\Program Files\\Git\\bin di atas C:\\Windows\\System32 pada PATH user"]),
-    (re.compile(r"scaffold failed", re.S),
-     "place-files.sh gagal dijalankan sebelum skill dinilai.",
-     ["Jalankan manual: bash evals/<case>/place-files.sh di folder kosong untuk melihat pesannya"]),
-    (re.compile(r"sandbox required|sandbox.*unavailable", re.S | re.I),
-     "Eval diberi tool Bash, padahal sandbox tidak tersedia di mesin ini.",
-     ["Hapus Bash dari eval_allow_tools di skill.config.yaml"]),
-    (re.compile(r"log ?in|auth|credential|401", re.S | re.I),
-     "Claude Code belum login atau sesi login kedaluwarsa.",
-     ["Jalankan 'claude' sekali, login, lalu ulangi eval"]),
+EVAL_LANGS = ("id", "en")
+EVAL_TEXT = {
+    "id": {
+        "title": "Hasil eval", "field": "Field", "value": "Nilai", "started": "Waktu mulai (UTC)", "mode": "Mode",
+        "model": "Model / juri", "dur": "Durasi / biaya", "status": "Status", "prev": "Run sebelumnya",
+        "prev_val": "{date}: {passed}/{total} case lulus", "status_none": "tidak dicatat (semua run error lingkungan)",
+        "what": "Apa yang dijalankan",
+        "steps": ["Membaca {n} test case di `skills/{name}/evals/`.",
+                  "Tiap case: sesi Claude baru di folder sementara dengan skill `{name}` terpasang, diberi prompt dari `prompt.md`.",
+                  "Case yang punya `place-files.sh` menjalankan skrip itu dulu (`--scaffold`) untuk menyiapkan file awal.",
+                  "Model juri menilai hasil kerja dengan tiap file di `graders/` (3 suara per grader).",
+                  "Hasil mentah: `evals/results/last-run-result.json`; laporan visual (bahasa Inggris, dari Claude Code): `evals/results/<waktu>/report.html`."],
+        "summary": "Ringkasan per case", "cols": ["Case", "Hasil", "Run", "Turn", "Durasi", "Biaya"],
+        "details": "Rincian", "prompt": "Prompt", "gcols": ["Grader", "Hasil", "Juri", "Kriteria"],
+        "pass": "lulus", "fail": "GAGAL", "v_pass": "LULUS", "v_fail": "GAGAL", "v_notrun": "TIDAK TERUJI",
+        "error": "Error", "cause": "Penyebab", "warn": "Peringatan sebelum eval",
+        "next": "Langkah berikutnya", "fix_env": "Perbaiki lingkungan ({case}): {cause}",
+        "fix_skill": "Perbaiki skill: baca grader yang GAGAL di atas dan trace di report.html, ubah SKILL.md, lalu ulangi.",
+        "rerun": "Ulangi: `skill eval {name}`", "all_ok": "Semua case lulus. Selesaikan:",
+        "statuses": {"lulus": "lulus", "belum lengkap": "belum lengkap", "di bawah ambang": "di bawah ambang",
+                     "tidak teruji karena error lingkungan": "tidak teruji karena error lingkungan"},
+        "diag": {
+            "wsl": ("bash yang dipakai bukan Git Bash (umumnya bash WSL di C:\\Windows\\System32): path Windows kehilangan "
+                    "tanda '\\' sehingga place-files.sh tidak ditemukan.",
+                    ['$env:Path = "C:\\Program Files\\Git\\bin;" + $env:Path   # sesi PowerShell ini saja',
+                     'bash -c "uname -o"   # harus: Msys',
+                     "Permanen: pindahkan C:\\Program Files\\Git\\bin di atas C:\\Windows\\System32 pada PATH user"]),
+            "scaffold": ("place-files.sh gagal dijalankan sebelum skill dinilai.",
+                         ["Jalankan manual: bash evals/<case>/place-files.sh di folder kosong untuk melihat pesannya"]),
+            "sandbox": ("Eval diberi tool Bash, padahal sandbox tidak tersedia di mesin ini.",
+                        ["Hapus Bash dari eval_allow_tools di skill.config.yaml"]),
+            "login": ("Claude Code belum login atau sesi login kedaluwarsa.", ["Jalankan 'claude' sekali, login, lalu ulangi eval"]),
+            "other": ("Error lingkungan yang belum dikenali; baca pesan aslinya.",
+                      ["Lihat references/troubleshooting.md di skill dev-ai-cli-integration"]),
+        },
+    },
+    "en": {
+        "title": "Eval result", "field": "Field", "value": "Value", "started": "Started (UTC)", "mode": "Mode",
+        "model": "Model / judge", "dur": "Duration / cost", "status": "Status", "prev": "Previous run",
+        "prev_val": "{date}: {passed}/{total} cases passed", "status_none": "not recorded (every run hit an environment error)",
+        "what": "What ran",
+        "steps": ["Read {n} test cases in `skills/{name}/evals/`.",
+                  "Each case: a fresh Claude session in a temporary folder with skill `{name}` installed, given the prompt from `prompt.md`.",
+                  "Cases with `place-files.sh` run it first (`--scaffold`) to set up starting files.",
+                  "A judge model scores the work against every file in `graders/` (3 votes per grader).",
+                  "Raw results: `evals/results/last-run-result.json`; visual report (from Claude Code): `evals/results/<time>/report.html`."],
+        "summary": "Per-case summary", "cols": ["Case", "Result", "Runs", "Turns", "Duration", "Cost"],
+        "details": "Details", "prompt": "Prompt", "gcols": ["Grader", "Result", "Judges", "Criteria"],
+        "pass": "pass", "fail": "FAIL", "v_pass": "PASS", "v_fail": "FAIL", "v_notrun": "NOT RUN",
+        "error": "Error", "cause": "Cause", "warn": "Warning before the eval",
+        "next": "Next steps", "fix_env": "Fix the environment ({case}): {cause}",
+        "fix_skill": "Fix the skill: read the FAIL graders above and the trace in report.html, change SKILL.md, then rerun.",
+        "rerun": "Rerun: `skill eval {name}`", "all_ok": "Every case passed. Finish with:",
+        "statuses": {"lulus": "passed", "belum lengkap": "incomplete", "di bawah ambang": "below threshold",
+                     "tidak teruji karena error lingkungan": "not run because of an environment error"},
+        "diag": {
+            "wsl": ("The bash in use is not Git Bash (usually WSL bash in C:\\Windows\\System32): Windows paths lose their "
+                    "'\\' so place-files.sh is not found.",
+                    ['$env:Path = "C:\\Program Files\\Git\\bin;" + $env:Path   # this PowerShell session only',
+                     'bash -c "uname -o"   # must print: Msys',
+                     "Permanent: move C:\\Program Files\\Git\\bin above C:\\Windows\\System32 in the user PATH"]),
+            "scaffold": ("place-files.sh failed before the skill was scored.",
+                         ["Run it manually: bash evals/<case>/place-files.sh in an empty folder to see the message"]),
+            "sandbox": ("The eval was given the Bash tool but no sandbox is available on this machine.",
+                        ["Remove Bash from eval_allow_tools in skill.config.yaml"]),
+            "login": ("Claude Code is not logged in or the login expired.", ["Run 'claude' once, log in, then rerun the eval"]),
+            "other": ("Unrecognised environment error; read the original message.",
+                      ["See references/troubleshooting.md in the dev-ai-cli-integration skill"]),
+        },
+    },
+}
+EVAL_DIAGNOSES = [  # (pola di pesan galat, kunci diagnosis)
+    (re.compile(r"scaffold failed.*(C:Users|No such file)", re.S), "wsl"),
+    (re.compile(r"scaffold failed", re.S), "scaffold"),
+    (re.compile(r"sandbox required|sandbox.*unavailable", re.S | re.I), "sandbox"),
+    (re.compile(r"log ?in|auth|credential|401", re.S | re.I), "login"),
 ]
+EVAL_MODE = {"id": {"cepat": "cepat (1 run, tanpa pembanding)", "lengkap": "lengkap (3 run + tanpa skill)"},
+             "en": {"cepat": "quick (1 run, no without-skill baseline)", "lengkap": "full (3 runs + without-skill baseline)"}}
+PLAIN_FIX = ("Permanen", "Permanent", "Jalankan", "Run ", "Hapus", "Remove", "Lihat", "See ")
 
 
-def diagnose_eval_error(msg: str) -> tuple[str, list[str]]:
-    for pat, cause, fix in EVAL_DIAGNOSES:
-        if pat.search(msg):
-            return cause, fix
-    return "Error lingkungan yang belum dikenali; baca pesan aslinya.", ["Lihat references/troubleshooting.md di skill dev-ai-cli-integration"]
+def eval_lang(cfg: dict | None = None, override: str | None = None) -> str:
+    lang = (override or (cfg or {}).get("eval_report_lang") or "id").strip().lower()
+    return lang if lang in EVAL_LANGS else "id"
+
+
+def diagnose_eval_error(msg: str, lang: str = "id") -> tuple[str, list[str]]:
+    key = next((k for pat, k in EVAL_DIAGNOSES if pat.search(msg)), "other")
+    return EVAL_TEXT[lang]["diag"][key]
 
 
 def _first_line(text: str, limit: int = 140) -> str:
@@ -521,12 +588,21 @@ def _first_line(text: str, limit: int = 140) -> str:
     return line if len(line) <= limit else line[: limit - 1] + "…"
 
 
-def write_eval_report(d: Path, name: str, results_json: Path, record: dict | None, mode: str, warn: list[str]) -> Path | None:
-    """Tulis evals/last-run.md: apa yang dijalankan, hasil per case dan grader, diagnosis error, dan langkah berikutnya."""
+def _tr_status(status: str, T: dict) -> str:
+    for src, dst in sorted(T["statuses"].items(), key=lambda x: -len(x[0])):
+        status = status.replace(src, dst)
+    return status
+
+
+def write_eval_report(d: Path, name: str, results_json: Path, record: dict | None, mode: str, warn: list[str],
+                      lang: str = "id") -> Path | None:
+    """Tulis evals/last-run.md (bahasa: eval_report_lang, default id): apa yang dijalankan, hasil per case dan
+    grader, diagnosis error, dan langkah berikutnya."""
     try:
         data = json.loads(results_json.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
+    T = EVAL_TEXT[lang if lang in EVAL_LANGS else "id"]
     out = d / "evals" / "last-run.md"
     cases = data.get("cases", [])
     started = str(data.get("startedAt", ""))[:19].replace("T", " ")
@@ -536,67 +612,61 @@ def write_eval_report(d: Path, name: str, results_json: Path, record: dict | Non
         errs = [r.get("error") for r in runs if r.get("error")]
         graders = [g for r in runs for g in r.get("graders", [])]
         if runs and len(errs) == len(runs):
-            verdict = "TIDAK TERUJI"
+            verdict = T["v_notrun"]
         elif all(r.get("passed") for r in runs if not r.get("error")):
-            verdict = "LULUS"
+            verdict = T["v_pass"]
         else:
-            verdict, failed_any = "GAGAL", True
+            verdict, failed_any = T["v_fail"], True
         turns = sum(r.get("turns") or 0 for r in runs)
         secs = sum(r.get("durationSeconds") or 0 for r in runs)
         cost = sum(r.get("costUsd") or 0 for r in runs)
         rows.append(f"| {c['name']} | {verdict} | {len(runs)} | {turns} | {secs:.0f} s | ${cost:.2f} |")
-        lines = [f"### {c['name']} — {verdict}", "", f"Prompt: _{_first_line(c.get('promptMarkdown', ''), 200)}_", ""]
+        lines = [f"### {c['name']} — {verdict}", "", f"{T['prompt']}: _{_first_line(c.get('promptMarkdown', ''), 200)}_", ""]
         crit = {g["name"]: _first_line(g.get("graderMarkdown", "")) for g in c.get("graders", [])}
         if graders:
-            lines += ["| Grader | Hasil | Juri | Kriteria |", "|---|---|---|---|"]
+            lines += ["| " + " | ".join(T["gcols"]) + " |", "|---|---|---|---|"]
             for g in graders:
                 votes = str(g.get("explanation", "")).replace("judge votes:", "").strip()
-                lines.append(f"| {g['name']} | {'lulus' if g.get('passed') else 'GAGAL'} | {votes} | {crit.get(g['name'], '')} |")
+                lines.append(f"| {g['name']} | {T['pass'] if g.get('passed') else T['fail']} | {votes} | {crit.get(g['name'], '')} |")
         for e in dict.fromkeys(errs):
-            cause, fix = diagnose_eval_error(str(e))
+            cause, fix = diagnose_eval_error(str(e), lang)
             problems.append((c["name"], cause, fix))
-            lines += ["", f"Error: `{' '.join(str(e).split())[:220]}`", f"Penyebab: {cause}"]
+            lines += ["", f"{T['error']}: `{' '.join(str(e).split())[:220]}`", f"{T['cause']}: {cause}"]
         details.append("\n".join(lines))
     previous = (record or {}).get("previous") or {}
-    status = (record or {}).get("status", "tidak dicatat (semua run error lingkungan)")
-    md = [f"# Hasil eval: {name}", "",
-          "| Field | Nilai |", "|---|---|",
-          f"| Waktu mulai (UTC) | {started} |", f"| Mode | {mode} |",
-          f"| Model / juri | {(record or {}).get('model', '-')} / {(record or {}).get('judge_model', '-')} |",
+    status = _tr_status((record or {}).get("status", ""), T) or T["status_none"]
+    md = [f"# {T['title']}: {name}", "",
+          f"| {T['field']} | {T['value']} |", "|---|---|",
+          f"| {T['started']} | {started} |", f"| {T['mode']} | {mode} |",
+          f"| {T['model']} | {(record or {}).get('model', '-')} / {(record or {}).get('judge_model', '-')} |",
           f"| Claude Code | {data.get('claudeVersion', '-')} |",
-          f"| Durasi / biaya | {data.get('durationSeconds', 0)} s / ${data.get('costUsd') or 0:.2f} |",
-          f"| Status | {status} |"]
+          f"| {T['dur']} | {data.get('durationSeconds', 0)} s / ${data.get('costUsd') or 0:.2f} |",
+          f"| {T['status']} | {status} |"]
     if previous:
-        md.append(f"| Run sebelumnya | {previous.get('date')}: {previous.get('passed')}/{previous.get('total')} case lulus |")
-    md += ["", "## Apa yang dijalankan", "",
-           f"1. Membaca {len(cases)} test case di `skills/{name}/evals/`.",
-           f"2. Tiap case: sesi Claude baru di folder sementara dengan skill `{name}` terpasang, diberi prompt dari `prompt.md`.",
-           "3. Case yang punya `place-files.sh` menjalankan skrip itu dulu (`--scaffold`) untuk menyiapkan file awal.",
-           "4. Model juri menilai hasil kerja dengan tiap file di `graders/` (3 suara per grader).",
-           "5. Hasil mentah: `evals/results/last-run-result.json`; laporan visual: `evals/results/<waktu>/report.html`.",
-           "", "## Ringkasan per case", "",
-           "| Case | Hasil | Run | Turn | Durasi | Biaya |", "|---|---|---|---|---|---|", *rows,
-           "", "## Rincian", "", *[x + "\n" for x in details]]
+        md.append(f"| {T['prev']} | " + T["prev_val"].format(date=previous.get("date"), passed=previous.get("passed"),
+                                                              total=previous.get("total")) + " |")
+    md += ["", f"## {T['what']}", "", *[f"{i}. " + st.format(n=len(cases), name=name) for i, st in enumerate(T["steps"], 1)],
+           "", f"## {T['summary']}", "", "| " + " | ".join(T["cols"]) + " |", "|---|---|---|---|---|---|", *rows,
+           "", f"## {T['details']}", "", *[x + "\n" for x in details]]
     for w in warn:
-        md.append(f"> Peringatan sebelum eval: {w}\n")
-    md += ["## Langkah berikutnya", ""]
-    step = 1
-    seen = set()
+        md.append(f"> {T['warn']}: {w}\n")
+    md += [f"## {T['next']}", ""]
+    step, seen = 1, set()
     for case, cause, fix in problems:
         if cause in seen:
             continue
         seen.add(cause)
-        md.append(f"{step}. Perbaiki lingkungan ({case}): {cause}")
-        md += [f"    - {f}" if f.startswith(("Permanen", "Jalankan", "Hapus", "Lihat")) else f"    - `{f}`" for f in fix]
+        md.append(f"{step}. " + T["fix_env"].format(case=case, cause=cause))
+        md += [f"    - {f}" if f.startswith(PLAIN_FIX) else f"    - `{f}`" for f in fix]
         step += 1
     if failed_any:
-        md.append(f"{step}. Perbaiki skill: baca grader yang GAGAL di atas dan trace di report.html, ubah SKILL.md, lalu ulangi.")
+        md.append(f"{step}. {T['fix_skill']}")
         step += 1
     if problems or failed_any:
-        md.append(f"{step}. Ulangi: `skill eval {name}`")
+        md.append(f"{step}. " + T["rerun"].format(name=name))
     else:
-        md += [f"{step}. Semua case lulus. Selesaikan:", "",
-               f"    ```", f"    skill summarize {name}", "    skill sync", "    skill check install", "    skill build", "    ```"]
+        md += [f"{step}. {T['all_ok']}", "", "    ```", f"    skill summarize {name}", "    skill sync",
+               "    skill check install", "    skill build", "    ```"]
     out.write_text("\n".join(md) + "\n", encoding="utf-8")
     return out
 
@@ -606,6 +676,19 @@ def cmd_eval(args, cfg) -> int:
     cases = [c for c in (d / "evals").iterdir() if (c / "prompt.md").is_file()] if (d / "evals").is_dir() else []
     if not cases:
         sys.exit(f"'{args.name}' belum punya test case di evals/. Minta AI: skill ai {args.name} \"buat 2-3 test case evals\"")
+    if args.report_only:
+        results_json = d / "evals" / "results" / "last-run-result.json"
+        if not results_json.is_file():
+            sys.exit(f"Belum ada hasil eval untuk '{args.name}'. Jalankan dulu: skill eval {args.name}")
+        last = d / "evals" / "last-run.json"
+        try:
+            record = json.loads(last.read_text(encoding="utf-8")) if last.is_file() else None
+        except ValueError:
+            record = None
+        lang = eval_lang(cfg, args.lang)
+        rep = write_eval_report(d, args.name, results_json, record, EVAL_MODE[lang].get((record or {}).get("mode", ""), "-"), [], lang)
+        print(f"Ditulis ulang: {rep.relative_to(ROOT).as_posix()} (bahasa: {lang})" if rep else "Hasil eval tidak terbaca.")
+        return 0 if rep else 1
     if not shutil.which("claude"):
         sys.exit("Butuh Claude Code (perintah 'claude') untuk 'claude plugin eval'. Atau minta Claude menjalankan evals lewat skill-creator.")
     scaffold = any((c / "place-files.sh").is_file() for c in cases)
@@ -670,7 +753,7 @@ def cmd_eval(args, cfg) -> int:
         return rc or 1
     if summary["infra_errors"] and summary["infra_errors"] >= summary["runs"]:
         # Semua run gagal karena lingkungan (sandbox, scaffold, login), bukan karena skill. Itu bukan hasil uji.
-        rep = write_eval_report(d, args.name, results_json, None, mode, warn)
+        rep = write_eval_report(d, args.name, results_json, None, EVAL_MODE[eval_lang(cfg, args.lang)]["lengkap" if args.full else "cepat"], warn, eval_lang(cfg, args.lang))
         print(f"\nSemua {summary['runs']} run error sebelum menilai skill, jadi last-run.json TIDAK diubah."
               + (f" Diagnosis: {rep.relative_to(ROOT).as_posix()}" if rep else ""))
         for e in summary["error_samples"]:
@@ -691,12 +774,19 @@ def cmd_eval(args, cfg) -> int:
     if previous:
         record["previous"] = previous  # hasil sebelumnya (termasuk rincian per kasus) tidak hilang
     last.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
-    rep = write_eval_report(d, args.name, results_json, record, mode, warn)
+    rep = write_eval_report(d, args.name, results_json, record, EVAL_MODE[eval_lang(cfg, args.lang)]["lengkap" if args.full else "cepat"], warn, eval_lang(cfg, args.lang))
     if rep:
         print(f"Laporan: {rep.relative_to(ROOT).as_posix()} (apa yang dijalankan, hasil per grader, langkah berikutnya)")
     print(f"Status: {status} ({summary['cases_passed']}/{summary['cases_total']} case lulus, ambang {summary['threshold']}), "
           f"model: {record['model']}. Jalankan 'skill build' untuk memperbarui index.")
     return rc
+
+
+def cmd_tidy(args, _cfg) -> int:
+    extra = [*(["--only", *args.only] if args.only else []), *(["--name", *args.name] if args.name else []),
+             *(["--yes"] if args.yes else []), *(["--dry-run"] if args.dry_run else []),
+             *(["--verbose"] if args.verbose else [])]
+    return script("skills_tidy.py", args.action, *([args.batch] if args.batch else []), *extra)
 
 
 def cmd_ui(args, _cfg) -> int:
@@ -891,7 +981,7 @@ MENU = [
     ("Buat skill baru", ["new", "?nama"]), ("Edit skill di editor", ["edit", "?nama"]),
     ("Edit skill lewat AI", ["ai", "?nama", "?instruksi"]), ("Ringkasan bahasa sederhana", ["summarize", "?nama"]), ("Build katalog + index.html", ["build"]),
     ("Cek keamanan & format", ["check", "content"]), ("Preflight sebelum instal", ["check", "preflight"]),
-    ("Pasang ke AI agent", ["install"]), ("Sinkron otomatis (build → cek → install)", ["sync"]),
+    ("Pasang ke AI agent", ["install"]), ("Rapikan folder agent (arsipkan skill lama)", ["tidy"]), ("Sinkron otomatis (build → cek → install)", ["sync"]),
     ("Pensiunkan skill", ["retire", "?nama", "--no-replacement"]), ("Pulihkan skill dari arsip", ["restore", "?nama"]),
     ("Daftar skill vendor", ["vendor", "list"]), ("Impor skill pihak ketiga", ["vendor", "add", "?path-atau-url-git"]),
     ("Cari skill di ekosistem", ["find", "?kata"]), ("Jalankan test case skill", ["eval", "?nama"]),
@@ -956,10 +1046,17 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("check", cmd_check, "pemeriksaan")
     sp.add_argument("mode", nargs="?", default="content", choices=["content", "install", "all", "preflight"])
     sp.add_argument("--report", action="store_true", help="tulis laporan ke reports/")
+    sp.add_argument("--verbose", "-v", action="store_true", help="tampilkan juga rincian temuan LOW/INFO")
     sp = add("install", cmd_install, "pasang ke AI agent")
     sp.add_argument("--target", nargs="+")
     sp.add_argument("--scope", choices=["user", "project"])
     add("sync", cmd_sync, "build → cek → preflight → install")
+    sp = add("tidy", cmd_tidy, "rapikan folder agent: arsipkan skill lama, perbarui yang kedaluwarsa (tanya per skill)")
+    sp.add_argument("action", nargs="?", default="run", choices=["run", "list", "restore"])
+    sp.add_argument("batch", nargs="?", help="nama batch arsip untuk restore")
+    sp.add_argument("--only", nargs="+", choices=["legacy", "outdated", "duplicate", "broken", "other"])
+    sp.add_argument("--name", nargs="+", help="restore: hanya skill ini")
+    sp.add_argument("--verbose", "-v", action="store_true", help="alasan juga untuk skill yang dibiarkan")
     sp = add("retire", cmd_retire, "pensiunkan skill")
     sp.add_argument("name")
     g = sp.add_mutually_exclusive_group(required=True)
@@ -974,6 +1071,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("eval", cmd_eval, "jalankan test case (cepat: 1 run; --full: 3 run + tanpa skill)")
     sp.add_argument("name")
     sp.add_argument("--full", action="store_true", help="eval lengkap: run default tiap case (3) + pembanding tanpa skill; lebih lama dan mahal")
+    sp.add_argument("--lang", choices=list(EVAL_LANGS), help="bahasa evals/last-run.md (default: eval_report_lang di config, lalu id)")
+    sp.add_argument("--report-only", action="store_true", help="tulis ulang evals/last-run.md dari hasil terakhir tanpa menjalankan eval (gratis)")
     sp = add("ui", cmd_ui, "Skill Manager lokal (web)")
     sp.add_argument("--port", type=int, default=8765)
     sp.add_argument("--no-browser", action="store_true")

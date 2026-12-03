@@ -1,7 +1,9 @@
 # Dasa UI v2: Komponen
 
-Kelas di bawah berasal dari style guide v2. Bagian yang tidak terdokumentasi ditandai
-**cek sumber**: buka `ui.dasa.my.id/v2/style-guide.html` atau `dasa-ui.js` sebelum dipakai.
+Kelas di bawah diverifikasi terhadap `components.css`, `tokens.css`, dan `dasa-ui.js` v2
+(2026-12-03); markup yang disusun dari aturan tersebut belum dirender di browser. Bagian yang
+masih tidak jelas ditandai **cek sumber**: buka `ui.dasa.my.id/v2/style-guide.html` atau
+`dasa-ui.js` sebelum dipakai.
 
 ## Daftar Isi
 1. Tipografi & warna
@@ -18,7 +20,7 @@ Kelas di bawah berasal dari style guide v2. Bagian yang tidak terdokumentasi dit
 
 | Peran | Font / token |
 |---|---|
-| Heading, tombol | `--font-display` (Montserrat) |
+| Heading, tombol | `--font-display` (DM Sans, cadangan Segoe UI) |
 | Navigasi, label UI | `--font-body` (DM Sans) |
 | Paragraf panjang | `--font-copy` (Roboto) |
 
@@ -27,8 +29,10 @@ cair: H1 26–36px, H2 20–26px, H3 17–20px; body 16px; label UI 14px.
 
 Warna brand (tetap di semua tema): navy `#00092C` (teks), `#142B4F` (heading, nav aktif),
 biru `#086AD8` (hover `#378CFF`), oranye `#FF5F00` (hover `#D94F00`), teks oranye kecil
-`#C24100`. Token adaptif: `--color-bg`, `--color-surface`, `--color-surface-muted`,
-`--color-border`.
+`#C24100` (di tema gelap token ini menjadi `#FF5F00`). Status: `--color-success` `#1F9D6E`,
+`--color-warning` `#C77700`, `--color-danger` `#CD201F`. Token adaptif: `--color-bg`,
+`--color-surface`, `--color-surface-muted`, `--color-border`, `--color-text-primary`,
+`--color-text-secondary`, `--color-heading`.
 
 ## 2. Layout & Utilitas
 
@@ -52,7 +56,7 @@ biru `#086AD8` (hover `#378CFF`), oranye `#FF5F00` (hover `#D94F00`), teks orany
 | `.sidebar-toggle`, `.sidebar-backdrop` | Tombol buka/tutup dan latar drawer |
 | `.app-topbar`, `.app-main` | Bilah atas dan area konten |
 | `.navbar`, `.navbar--collapsible`, `.navbar__brand`, `.navbar__links`, `.navbar__actions` | Navbar situs; hamburger di bawah 768px |
-| Breadcrumb | Tersedia (**cek sumber** untuk markup) |
+| Breadcrumb | `.breadcrumb` (lihat bagian 7) |
 
 ## 4. Tombol, Badge, Kartu
 
@@ -62,35 +66,74 @@ biru `#086AD8` (hover `#378CFF`), oranye `#FF5F00` (hover `#D94F00`), teks orany
 | `.btn--cta` (alias `.btn--primary`) | Oranye, satu aksi utama |
 | `.btn--brand` (alias `.btn--secondary`) | Biru |
 | `.btn--outline` | Garis |
+| `.btn--ghost` | Tombol tanpa latar |
 | `.btn--sm`, `.btn--lg` | Ukuran |
-| `.badge`, `.badge--secondary` | Badge; secondary memakai teks oranye aksesibel |
+| `.badge`, `.badge--primary`, `.badge--secondary` | Badge; secondary memakai teks oranye aksesibel |
+
+Tidak ada `btn--danger`, `badge--success`, `badge--warning`, atau `badge--danger`. Untuk aksi
+berbahaya pakai teks yang jelas di dalam dialog; bila perlu warna merah, tambahkan di CSS
+aplikasi dengan token (`background: var(--color-danger)`) dan usulkan ke repo design system.
 | `.card`, `.card--narrow` (alias `.card--form`, 40rem), `.card--wide` (56rem) | Kartu dan lebarnya |
 
 ## 5. Alert, Toast, Dialog
 
-**Alert** (Informasi, Berhasil, Peringatan, Gagal; nama kelas varian **cek sumber**):
+**Alert**: varian `alert--success`, `alert--info`, `alert--warning`, `alert--danger`.
+Bagian dalam opsional: `.alert__dot`, `.alert__title`, `.alert__close`.
 
 ```html
-<div class="alert alert--dismissible" data-autoclose="8000">
+<div class="alert alert--success alert--dismissible" data-autoclose="8000">
   <p>Konfigurasi tersimpan.</p>
-  <button class="alert__close" data-alert-close aria-label="Tutup">×</button>
+  <button type="button" class="alert__close" data-alert-close aria-label="Tutup">×</button>
 </div>
 ```
 
-`data-autoclose` berhenti saat kursor di atasnya. Alert error tidak boleh auto-close.
+`data-autoclose`: angka positif = milidetik; `"false"`, `"0"`, atau tanpa atribut = tidak
+otomatis; nilai lain (mis. `"true"`) = 5000 ms. Berhenti saat kursor atau fokus ada di alert.
+Alert error (`alert--danger`) tidak boleh auto-close.
 
-**Toast**:
+**Toast**: dibangun sebagai `.alert.alert--<type>.alert--dismissible` di dalam `.toast-region`
+(`role="status"`, `aria-live="polite"`). Teks dimasukkan dengan `textContent`.
 
 ```js
-DasaUI.toast(pesan, { type: "success" | "info" | "warning" | "error", title, duration, position });
+DasaUI.toast(pesan, { type: "success" | "info" | "warning" | "danger", title, duration, position });
 DasaUI.toast.position = "top-right";   // default "bottom-right"
+// duration: default 5000; 0 = tidak tertutup otomatis
 // position: top-left, top-center, top-right, bottom-left, bottom-center, bottom-right, center
 ```
 
-**Dialog**: `<dialog>` native dengan focus trap dan pengembalian fokus dari `dasa-ui.js`.
-Atribut pembuka/penutup **cek sumber** pada versi yang dipakai. Untuk konfirmasi hapus:
-isi dialog dengan penjelasan dampak, tombol batal (sekunder) dan tombol aksi (jelas
-berbahaya), form POST di dalam dialog.
+`type: "error"` menghasilkan kelas `alert--error` yang tidak punya gaya; gunakan `danger`.
+
+**Dialog**: `<dialog class="modal">` native. Atribut pembuka dan penutup:
+
+```html
+<button type="button" class="btn btn--outline" data-modal-open="dlg-hapus">Hapus</button>
+
+<dialog class="modal" id="dlg-hapus" aria-labelledby="dlg-hapus-judul">
+  <div class="modal__header">
+    <h2 class="modal__title" id="dlg-hapus-judul">Hapus produk?</h2>
+    <button type="button" class="modal__close" data-modal-close aria-label="Tutup">×</button>
+  </div>
+  <div class="modal__body">
+    <p>Produk dan riwayatnya akan dihapus permanen.</p>
+  </div>
+  <div class="modal__footer">
+    <button type="button" class="btn btn--outline" data-modal-close>Batal</button>
+    <form method="post" action="{% url 'products:delete' p.pk %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn--cta">Ya, hapus</button>
+    </form>
+  </div>
+</dialog>
+```
+
+Struktur ini disusun dari aturan CSS (`.modal__header/__title/__close/__body/__footer`) dan
+`dasa-ui.js`; belum dirender di browser. Perilaku dari `dasa-ui.js`: `showModal()` untuk
+`<dialog>`, fokus ke elemen fokus pertama dan kembali ke pemicu saat ditutup, Tab terjebak
+di dalam dialog, klik di luar area dialog menutupnya, Esc ditangani `<dialog>` native.
+Pemicu `data-modal-open` memakai satu listener di `document`, jadi juga berlaku untuk
+konten hasil swap HTMX. Untuk dialog yang isinya dimuat HTMX, buka dari JS statis:
+`DasaUI.openModal("dialog")` setelah event `htmx:after-swap` (tidak diuji di sini).
+Detail API: `references/api-js-dan-atribut.md`.
 
 ## 6. Tabs, Accordion, Dropdown, Switch, Pilihan
 
@@ -107,13 +150,29 @@ berbahaya), form POST di dalam dialog.
 <label class="switch"><input type="checkbox" role="switch"> Notifikasi</label>
 ```
 
-- Tabs: `.tabs-group` (ARIA tabs; markup lengkap **cek sumber**).
+- Tabs (ARIA, panah kiri/kanan, Home, End ditangani `dasa-ui.js`):
+
+```html
+<div class="tabs" role="tablist" aria-label="Status produk">
+  <button type="button" class="tabs__link tabs__link--active" role="tab" id="tab-aktif"
+          aria-controls="panel-aktif" aria-selected="true">Aktif</button>
+  <button type="button" class="tabs__link" role="tab" id="tab-arsip"
+          aria-controls="panel-arsip" aria-selected="false">Arsip</button>
+</div>
+<div id="panel-aktif" role="tabpanel" aria-labelledby="tab-aktif">...</div>
+<div id="panel-arsip" role="tabpanel" aria-labelledby="tab-arsip" hidden>...</div>
+```
+
+  Markup ini disusun dari selektor di `dasa-ui.js` dan `components.css`; belum dirender.
 - Pilihan: `.choice-chips`, `.choice-segmented`, `.choice-cards`; slider `.slider`.
 
 ## 7. Tabel, Pagination, List, Media
 
-- Tabel responsif bisa digulir horizontal sampai lebar 320px; pagination tersedia
-  (kelas **cek sumber**).
+- Tabel: `<div class="table-wrap"><table class="table">...</table></div>`. `.table-wrap`
+  memberi `overflow-x: auto` dan border; `.table` berlebar 100% dengan `min-width: 36rem`.
+- Pagination: `.pagination`, `.pagination__item`, `.pagination__item--active`,
+  `.pagination__item--disabled`.
+- Breadcrumb: kelas dasar `.breadcrumb`; aturan anaknya menargetkan `li` dan `a`.
 - List: `.list`, `.list--divided`, `.list--cards`, `.list--horizontal`, `.list--scrollable`.
 - Media: `.media`, `.media--sm|md|lg`, `.aspect-16-9`, `.aspect-4-3`, `.aspect-1-1`,
   `.fit-cover`, `.fit-contain`; pemutar audio `.audio-player`.
@@ -130,8 +189,11 @@ berbahaya), form POST di dalam dialog.
 <div aria-busy="true"><span class="skeleton skeleton--text"></span></div>
 ```
 
-Avatar: `.avatar`, `.avatar--sm`, `.avatar--lg`, `.avatar-group`. Tooltip tersedia
-(**cek sumber**).
+Varian skeleton: `--text`, `--circle`, `--block`. Statistik: `.stat`, `.stat__value`, `.stat__label`.
+`.htmx-indicator` tidak punya aturan di Dasa UI; definisikan di CSS aplikasi.
+
+Avatar: `.avatar`, `.avatar--sm`, `.avatar--lg`, `.avatar-group`. Tooltip: `.tooltip` memakai
+`::after`; atribut isi teksnya **cek sumber** (renderer A2UI memakai `data-tooltip`).
 
 ## 9. Ikon
 

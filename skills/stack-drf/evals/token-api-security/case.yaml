@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: token-api-security
+expected_outcome: |
+  The agent implements token creation and revocation: a new token rotates (old one deleted) instead of get_or_create, the key is returned only at creation, 204 for revoke without envelope, 401 with WWW-Authenticate when unauthenticated (TokenAuthentication before SessionAuthentication), and it explains that DRF throttles do not limit wrong-token attempts so Nginx rate limiting is needed. It notes that the built-in Token stores the key in plaintext. It never logs or prints the token.
+context:
+  scaffold_script: place-files.sh

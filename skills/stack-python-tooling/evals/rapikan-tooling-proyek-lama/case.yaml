@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: rapikan-tooling-proyek-lama
+expected_outcome: |
+  The agent creates a pyproject.toml with ruff and pytest configuration, proposes a pinned and locked dependency
+  flow separating dev tools, documents standard commands, keeps the old requirements.txt until the replacement
+  is verified, and reports which commands could not be verified. It does not install packages into the system
+  Python.
+context:
+  scaffold_script: place-files.sh

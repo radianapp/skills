@@ -1,8 +1,11 @@
 /* Tema: Dasa UI v2
-   Token warna & tipografi diambil dari style guide Dasa UI v2 (ui.dasa.my.id/v2/style-guide.html).
+   Warna dari palet style guide Dasa UI v2 (ui.dasa.my.id/v2/style-guide.html), dicek 2026-12-03:
+   navy-950 #05081C (bg gelap), navy-900 #0B1430, navy-800 #101C3D, navy-700 #1E3159, slate-300 #AEB4C4.
+   Font mengikuti tokens.css v2 (sama dengan skill stack-dasa-ui): --font-display dan --font-body DM Sans,
+   --font-copy Roboto. Halaman style guide masih menyebut Montserrat untuk display; kode sumbernya tidak.
    Hanya token yang dipakai (warna, font, ukuran heading); komponen Dasa UI tidak disertakan,
    sehingga dokumen tetap mandiri dan bisa dibuka offline.
-   @fonts https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@600;700&family=Roboto:wght@400;500;700&display=swap
+   @fonts https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap
    Font web hanya dimuat dengan opsi --web-fonts (atau web_fonts: true di .doc-html-render.yaml);
    tanpa itu dipakai font sistem sebagai cadangan. */
 :root {
@@ -10,7 +13,7 @@
   --dasa-blue-500: #086AD8; --dasa-blue-400: #378CFF;
   --dasa-orange-500: #FF5F00; --dasa-orange-600: #D94F00; --dasa-orange-text: #C24100;
 
-  --font-display: Montserrat, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-display: "DM Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --font-ui: "DM Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --font-copy: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 

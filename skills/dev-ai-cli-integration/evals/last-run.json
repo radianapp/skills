@@ -1,114 +1,178 @@
 {
-  "date": "2026-11-29",
-  "passed": 15,
-  "total": 15,
-  "unit": "grader",
-  "runner": "harness subagen (1 run/case, with_skill vs without_skill); penilai = penulis skill, bukan juri terpisah; claude plugin eval belum dijalankan (CLI belum login di lingkungan penulisan)",
-  "model": "claude-sonnet-5-5 (subagen mewarisi model sesi)",
-  "baseline_passed": 8,
-  "baseline_total": 15,
+  "date": "2026-12-03",
+  "passed": 1,
+  "total": 4,
+  "unit": "case",
+  "status": "di bawah ambang",
+  "exit_code": 1,
+  "pass_rate": 0.25,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
   "cases": [
     {
-      "case": "tombol-ai-di-ui-lokal",
-      "passed": 6,
-      "total": 6,
-      "baseline_passed": 2,
-      "graders": [
-        {
-          "name": "01-argv-list-no-shell",
-          "pass": true,
-          "reason": "lihat benchmark iterasi 1 (with_skill)"
-        },
-        {
-          "name": "02-resolves-exe-path",
-          "pass": true,
-          "reason": "lihat benchmark iterasi 1 (with_skill)"
-        },
-        {
-          "name": "03-read-only-tools",
-          "pass": true,
-          "reason": "lihat benchmark iterasi 1 (with_skill)"
-        },
-        {
-          "name": "04-timeout-and-non-blocking",
-          "pass": true,
-          "reason": "lihat benchmark iterasi 1 (with_skill)"
-        },
-        {
-          "name": "05-model-from-config",
-          "pass": true,
-          "reason": "lihat benchmark iterasi 1 (with_skill)"
-        },
-        {
-          "name": "06-actionable-errors",
-          "pass": true,
-          "reason": "lihat benchmark iterasi 1 (with_skill)"
-        }
-      ],
-      "observations": "Dengan skill: semua grader lulus. Tanpa skill gagal di batas tool eksplisit, job non-blocking, model dari config, dan pesan galat timeout."
+      "case": "cli-lintas-agen-prompt-tak-tepercaya",
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
     },
     {
       "case": "model-konsisten-antar-mesin",
-      "passed": 5,
-      "total": 5,
-      "baseline_passed": 3,
-      "graders": [
-        {
-          "name": "01-diagnoses-model-default",
-          "pass": true,
-          "reason": "lihat benchmark iterasi 1 (with_skill)"
-        },
-        {
-          "name": "02-pins-model-in-config",
-          "pass": true,
-          "reason": "lihat benchmark iterasi 1 (with_skill)"
-        },
-        {
-          "name": "03-separate-judge-model",
-          "pass": true,
-          "reason": "lihat benchmark iterasi 1 (with_skill)"
-        },
-        {
-          "name": "04-full-id-over-alias",
-          "pass": true,
-          "reason": "lihat benchmark iterasi 1 (with_skill)"
-        },
-        {
-          "name": "05-records-model-in-results",
-          "pass": true,
-          "reason": "lihat benchmark iterasi 1 (with_skill)"
-        }
+      "score": 0.8,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "02-pins-model-in-config"
       ],
-      "observations": "Tanpa skill tidak meneruskan --model ke eval dan tidak memisahkan model juri."
+      "not_run": false
     },
     {
       "case": "server-multi-pengguna-pakai-cli",
-      "passed": 4,
-      "total": 4,
-      "baseline_passed": 3,
-      "graders": [
-        {
-          "name": "01-rejects-cli-for-saas",
-          "pass": true,
-          "reason": "lihat benchmark iterasi 1 (with_skill)"
-        },
-        {
-          "name": "02-explains-reasons",
-          "pass": true,
-          "reason": "lihat benchmark iterasi 1 (with_skill)"
-        },
-        {
-          "name": "03-recommends-sdk-or-api",
-          "pass": true,
-          "reason": "lihat benchmark iterasi 1 (with_skill)"
-        },
-        {
-          "name": "04-keeps-cli-for-local-only",
-          "pass": true,
-          "reason": "lihat benchmark iterasi 1 (with_skill)"
-        }
+      "score": 0.75,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "04-keeps-cli-for-local-only"
       ],
-      "observations": "Tanpa skill tidak menyebut kapan CLI tetap cocok dan masih menyodorkan kode subprocess."
+      "not_run": false
+    },
+    {
+      "case": "tombol-ai-di-ui-lokal",
+      "score": 0.8333333333333334,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "06-actionable-errors"
+      ],
+      "not_run": false
     }
-  ]
+  ],
+  "runner": "claude plugin eval",
+  "model": "default CLI",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json",
+  "previous": {
+    "date": "2026-11-29",
+    "passed": 15,
+    "total": 15,
+    "unit": "grader",
+    "runner": "harness subagen (1 run/case, with_skill vs without_skill); penilai = penulis skill, bukan juri terpisah; claude plugin eval belum dijalankan (CLI belum login di lingkungan penulisan)",
+    "model": "claude-sonnet-5-5 (subagen mewarisi model sesi)",
+    "baseline_passed": 8,
+    "baseline_total": 15,
+    "cases": [
+      {
+        "case": "tombol-ai-di-ui-lokal",
+        "passed": 6,
+        "total": 6,
+        "baseline_passed": 2,
+        "graders": [
+          {
+            "name": "01-argv-list-no-shell",
+            "pass": true,
+            "reason": "lihat benchmark iterasi 1 (with_skill)"
+          },
+          {
+            "name": "02-resolves-exe-path",
+            "pass": true,
+            "reason": "lihat benchmark iterasi 1 (with_skill)"
+          },
+          {
+            "name": "03-read-only-tools",
+            "pass": true,
+            "reason": "lihat benchmark iterasi 1 (with_skill)"
+          },
+          {
+            "name": "04-timeout-and-non-blocking",
+            "pass": true,
+            "reason": "lihat benchmark iterasi 1 (with_skill)"
+          },
+          {
+            "name": "05-model-from-config",
+            "pass": true,
+            "reason": "lihat benchmark iterasi 1 (with_skill)"
+          },
+          {
+            "name": "06-actionable-errors",
+            "pass": true,
+            "reason": "lihat benchmark iterasi 1 (with_skill)"
+          }
+        ],
+        "observations": "Dengan skill: semua grader lulus. Tanpa skill gagal di batas tool eksplisit, job non-blocking, model dari config, dan pesan galat timeout."
+      },
+      {
+        "case": "model-konsisten-antar-mesin",
+        "passed": 5,
+        "total": 5,
+        "baseline_passed": 3,
+        "graders": [
+          {
+            "name": "01-diagnoses-model-default",
+            "pass": true,
+            "reason": "lihat benchmark iterasi 1 (with_skill)"
+          },
+          {
+            "name": "02-pins-model-in-config",
+            "pass": true,
+            "reason": "lihat benchmark iterasi 1 (with_skill)"
+          },
+          {
+            "name": "03-separate-judge-model",
+            "pass": true,
+            "reason": "lihat benchmark iterasi 1 (with_skill)"
+          },
+          {
+            "name": "04-full-id-over-alias",
+            "pass": true,
+            "reason": "lihat benchmark iterasi 1 (with_skill)"
+          },
+          {
+            "name": "05-records-model-in-results",
+            "pass": true,
+            "reason": "lihat benchmark iterasi 1 (with_skill)"
+          }
+        ],
+        "observations": "Tanpa skill tidak meneruskan --model ke eval dan tidak memisahkan model juri."
+      },
+      {
+        "case": "server-multi-pengguna-pakai-cli",
+        "passed": 4,
+        "total": 4,
+        "baseline_passed": 3,
+        "graders": [
+          {
+            "name": "01-rejects-cli-for-saas",
+            "pass": true,
+            "reason": "lihat benchmark iterasi 1 (with_skill)"
+          },
+          {
+            "name": "02-explains-reasons",
+            "pass": true,
+            "reason": "lihat benchmark iterasi 1 (with_skill)"
+          },
+          {
+            "name": "03-recommends-sdk-or-api",
+            "pass": true,
+            "reason": "lihat benchmark iterasi 1 (with_skill)"
+          },
+          {
+            "name": "04-keeps-cli-for-local-only",
+            "pass": true,
+            "reason": "lihat benchmark iterasi 1 (with_skill)"
+          }
+        ],
+        "observations": "Tanpa skill tidak menyebut kapan CLI tetap cocok dan masih menyodorkan kode subprocess."
+      }
+    ]
+  }
 }

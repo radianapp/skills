@@ -1,0 +1,4 @@
+storePassword=fake-store-pass-123456
+keyPassword=fake-key-pass-123456
+keyAlias=upload
+storeFile=../app/upload.jks

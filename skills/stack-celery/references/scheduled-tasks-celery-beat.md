@@ -1,233 +1,194 @@
-# Celery: Scheduled Tasks — Celery Beat
+# Celery: Beat, Canvas, Multi-Node, Monitoring, HTMX
 
-## 6. Scheduled Tasks — Celery Beat
+## 6. Scheduled Tasks: Celery Beat
 
-### Setup DatabaseScheduler (Direkomendasikan untuk Production)
+### Scheduler Bawaan dengan File Jadwal di Volume
 
-```bash
-uv run celery -A config beat -l INFO --scheduler django_celery_beat.schedulers:DatabaseScheduler
-```
-
-> **Kenapa DatabaseScheduler:** schedule bisa diubah lewat Django Admin tanpa restart proses, dan tersimpan persisten di PostgreSQL (bukan file lokal yang hilang saat redeploy).
-
-### Definisi Schedule
+`django-celery-beat` (`DatabaseScheduler`) tidak dipakai: versi 2.9.0 membatasi `Django<6.1`, jadi tidak bisa di-install bersama Django 6.1+. Jadwal ditulis di kode (ikut review dan versi Git), beat memakai scheduler bawaan.
 
 ```python
-# settings/base.py
+# config/settings/base.py
 from celery.schedules import crontab
 
 CELERY_BEAT_SCHEDULE = {
-    "daily-db-backup": {
-        "task": "core.tasks.run_database_backup",
+    "bersihkan-job-lama": {
+        "task": "apps.jobs.tasks.cleanup_old_jobs",       # path LENGKAP modul task
         "schedule": crontab(hour=2, minute=0),
     },
-    "create-next-month-partition": {
-        "task": "core.tasks.create_next_month_partition",
-        "schedule": crontab(day_of_month=28, hour=23, minute=0),
-    },
-    "check-pending-webhooks": {
-        "task": "payments.tasks.retry_failed_webhooks",
-        "schedule": 300.0,  # setiap 5 menit (dalam detik)
-    },
-    "ota-check-firmware-updates": {  # contoh: perangkat IoT
-        "task": "semop.tasks.check_firmware_updates",
-        "schedule": crontab(hour="*/6"),  # setiap 6 jam
-    },
-    "taliti-cleanup-stale-jobs": {
-        "task": "taliti.tasks.cleanup_stale_crawl_jobs",
-        "schedule": crontab(minute=0),  # setiap jam
+    "ulang-webhook-gagal": {
+        "task": "apps.payments.tasks.retry_failed_webhooks",
+        "schedule": 300.0,                                # tiap 5 menit (detik)
     },
 }
 ```
 
-> Atau kelola lewat Django Admin (`PeriodicTask` model) jika menggunakan `DatabaseScheduler` — lebih fleksibel untuk non-developer mengubah jadwal.
-
----
-
-## 7. Canvas — Chain, Group, Chord (Workflow Engine)
-
-### Chain — Eksekusi Berurutan
-
-```python
-from celery import chain
-
-# Tiap task menerima output dari task sebelumnya
-workflow = chain(
-    fetch_page.s(url),
-    extract_data.s(),
-    save_to_database.s(),
-)
-workflow.apply_async()
-```
-
-### Group — Eksekusi Paralel
-
-```python
-from celery import group
-
-# Crawl banyak URL sekaligus secara paralel
-job = group(fetch_page.s(url) for url in url_list)
-result = job.apply_async()
-results = result.get()  # tunggu semua selesai (gunakan hati-hati di view; idealnya tidak blocking)
-```
-
-### Chord — Paralel + Callback Setelah Semua Selesai
-
-```python
-from celery import chord
-
-# Pola: crawl banyak halaman paralel, lalu agregasi hasil
-chord(
-    (scrape_page.s(url) for url in urls),
-    aggregate_results.s(workflow_run_id=run.id),
-).apply_async()
-```
-
-```python
-@shared_task
-def aggregate_results(results: list, workflow_run_id: str):
-    """Dipanggil otomatis setelah SEMUA scrape_page selesai."""
-    run = WorkflowRun.objects.get(pk=workflow_run_id)
-    run.status = "completed"
-    run.result_count = len(results)
-    run.save()
-```
-
----
-
-## 8. Multi-Node Worker Architecture
-
-Untuk execution engine yang harus scale horizontal (eksekusi berbasis node):
-
-```python
-# tasks.py — Main Django server TIDAK PERNAH crawl langsung
-@shared_task(queue="crawling", bind=True, max_retries=3, retry_backoff=True)
-def execute_workflow_node(self, node_id: str, input_data: dict):
-    """Dieksekusi oleh worker node, bukan oleh Django request-response cycle."""
-    node = WorkflowNode.objects.select_related("workflow").get(pk=node_id)
-
-    try:
-        result = NodeExecutorService.run(node, input_data)
-        node.status = "completed"
-        node.output = result
-        node.save()
-
-        # Trigger node selanjutnya jika ada
-        if node.next_node_id:
-            execute_workflow_node.apply_async(
-                args=[node.next_node_id, result],
-                queue="crawling",
-            )
-    except RecoverableError as exc:
-        raise self.retry(exc=exc, countdown=2 ** self.request.retries)
-    except Exception as exc:
-        node.status = "failed"
-        node.error_message = str(exc)
-        node.save()
-        raise
-```
-
 ```bash
-# Scaling: tambah worker node sesuai beban, tanpa ubah kode
-uv run celery -A config worker -Q crawling -c 4 -n node-1@%h
-uv run celery -A config worker -Q crawling -c 4 -n node-2@%h
-# Autoscale (opsional)
-uv run celery -A config worker -Q crawling --autoscale=10,2 -n node-auto@%h
+celery -A config beat -l INFO --schedule /app/run/celerybeat-schedule
 ```
+
+Diuji dengan beat dan worker sungguhan: beat mengirim task terjadwal, worker menjalankannya. Beat membuat beberapa file dengan awalan `--schedule` (SQLite, termasuk `-shm` dan `-wal`), jadi **volume harus berupa folder** (`/app/run`), bukan satu file, dan harus dapat ditulis user non-root.
+
+Aturan:
+
+- **Tepat satu proses beat** untuk seluruh sistem. Dua beat = setiap task terjadwal berjalan dua kali. Jangan `--scale beat=2`.
+- Task terjadwal tetap harus idempoten (beat bisa mengirim ulang setelah restart di sekitar waktu jadwal).
+- Nama task di jadwal harus sama persis dengan nama terdaftar (`apps.jobs.tasks.cleanup_old_jobs`); salah nama membuat worker mencatat `unregistered task` dan jadwal tidak jalan. Cek dengan `celery -A config inspect registered`.
+- `CELERY_TIMEZONE` memengaruhi `crontab`; dengan `CELERY_ENABLE_UTC = True` jadwal dihitung di zona itu lalu dikonversi.
+- Jadwal yang perlu diubah non-developer: cari paket yang sudah mendukung Django versi proyek, catat di ADR; jangan memaksa override resolver. Alternatif ringan: simpan pengaturan (jam, aktif/tidak) di model dan baca di dalam task yang berjalan tiap menit.
+
+---
+
+## 7. Canvas: Chain, Group, Chord
+
+```python
+from celery import chain, chord, group
+
+# Berurutan: output task sebelumnya menjadi argumen berikutnya
+chain(fetch_page.s(url), extract_data.s(), save_to_database.s()).apply_async()
+
+# Paralel
+group(fetch_page.s(url) for url in url_list).apply_async()
+
+# Paralel + callback setelah SEMUA selesai
+chord((scrape_page.s(url) for url in urls), aggregate_results.s(run_id=str(run.id))).apply_async()
+```
+
+- `chord` **memerlukan result backend**, dan task di header chord memakai `ignore_result=False`. Hasil yang dibaca lewat `.get()` juga butuh backend. `chain` meneruskan return value lewat pesan sehingga tidak bergantung pada backend (belum diuji di sini; cek di staging bila memakai `ignore_result=True`). Ini bertentangan dengan default `CELERY_TASK_IGNORE_RESULT = True`; set per task, jangan global.
+- Callback chord menerima daftar semua hasil. Kembalikan ID kecil, bukan data besar; simpan data di database dan kumpulkan di callback lewat `run_id`.
+- Jangan `result.get()` pada hasil `group`/`chord` di view atau di dalam task (memblokir request atau worker, dan Celery menolak `get()` dalam task secara default).
+- Untuk workflow yang perlu dilacak per langkah, simpan status tiap langkah di model (`WorkflowRun`, `WorkflowNode`) dan perbarui dari task, bukan membaca state canvas.
+
+---
+
+## 8. Multi-Node Worker
+
+```python
+@shared_task(bind=True, max_retries=3, retry_backoff=True)
+def execute_workflow_node(self, node_id: str):
+    node = WorkflowNode.objects.select_related("workflow").get(pk=node_id)
+    try:
+        node.output = NodeExecutorService.run(node)      # input dibaca dari DB, bukan dikirim lewat argumen
+        node.status = "completed"
+        node.save(update_fields=["output", "status"])
+    except RecoverableError as exc:
+        raise self.retry(exc=exc)
+    except Exception:
+        node.status = "failed"
+        node.save(update_fields=["status"])
+        raise
+    if node.next_node_id:
+        transaction.on_commit(lambda: execute_workflow_node.delay(str(node.next_node_id)))
+```
+
+- Node berikutnya dikirim setelah commit, dengan ID saja; data besar tidak lewat broker.
+- Pisahkan worker untuk queue berat dan beri nama unik: `celery -A config worker -Q crawling -c 4 -n node-1@%h`. `--autoscale` boleh untuk beban fluktuatif, tetapi tetap dibatasi memori.
+- Setiap node worker membutuhkan akses ke database dan broker; batasi lewat jaringan privat/firewall, bukan hanya password.
 
 ---
 
 ## 9. Monitoring
 
-### Flower — Web UI
+### Healthcheck Worker (dipakai Docker/systemd)
 
 ```bash
-uv run celery -A config flower --port=5555 --broker=redis://localhost:6379/0
+celery -A config inspect ping -t 5 -d worker@$HOSTNAME   # exit code 0 bila worker menjawab
+```
+
+Diuji dengan worker sungguhan (`pong`, `1 node online`). Perintah ini membutuhkan koneksi ke broker; kegagalan berarti worker mati atau broker tidak terjangkau.
+
+### Flower
+
+```bash
+# Kredensial lewat environment, bukan argumen CLI (argumen terlihat di daftar proses)
+export CELERY_BROKER_URL="$REDIS_URL"
+export FLOWER_BASIC_AUTH="admin:<password-kuat>"
+celery -A config flower --address=127.0.0.1 --port=5555 --url_prefix=flower
 ```
 
 ```nginx
-# Nginx reverse proxy + basic auth untuk Flower (jangan expose publik tanpa auth)
 location /flower/ {
-    proxy_pass http://127.0.0.1:5555/;
+    proxy_pass http://127.0.0.1:5555;      # tanpa path di akhir: url_prefix sudah menangani /flower/
+    proxy_set_header Host $host;
     auth_basic "Restricted";
     auth_basic_user_file /etc/nginx/.htpasswd;
 }
 ```
 
-### Logging Terstruktur
+Flower hanya bind ke loopback atau jaringan internal compose, dan tidak pernah dipublikasikan tanpa autentikasi: ia bisa menjalankan, mencabut, dan melihat argumen task.
+
+### Log Kegagalan
 
 ```python
-# tasks.py
+from celery.signals import task_failure
 from celery.utils.log import get_task_logger
-from celery.signals import task_failure, task_success
 
 logger = get_task_logger(__name__)
 
+
 @task_failure.connect
-def handle_task_failure(sender=None, task_id=None, exception=None, **kwargs):
-    logger.error(f"Task {sender.name} [{task_id}] gagal: {exception}")
-    # Opsional: kirim ke Sentry/notifikasi Slack untuk task kritis
+def log_task_failure(sender=None, task_id=None, exception=None, **kwargs):
+    # Jangan log args/kwargs: bisa berisi data pribadi. Cukup nama task, id, dan tipe error.
+    logger.error("Task %s [%s] gagal: %s", sender.name, task_id, type(exception).__name__)
 ```
 
-### Cek Status Queue (Manual via Redis CLI)
+### Kedalaman Queue
 
 ```bash
-# Cek panjang queue tertentu — deteksi backlog sebelum jadi masalah
-redis-cli -n 0 LLEN crawling
-redis-cli -n 0 LLEN webhooks
+redis-cli -n 0 LLEN default
+redis-cli -n 0 LLEN reports
 ```
 
-### Health Check Worker
-
-```python
-# management/commands/check_celery_health.py
-from django.core.management.base import BaseCommand
-from celery import current_app
-
-class Command(BaseCommand):
-    def handle(self, *args, **options):
-        inspector = current_app.control.inspect()
-        active_workers = inspector.active()
-        if not active_workers:
-            self.stderr.write(self.style.ERROR("Tidak ada worker aktif!"))
-        else:
-            for worker, tasks in active_workers.items():
-                self.stdout.write(f"{worker}: {len(tasks)} task aktif")
-```
+Pasang alarm saat panjang queue naik terus atau saat umur task tertua melebihi batas. Queue yang menumpuk tanpa worker adalah gejala paling umum dari route yang tidak punya worker.
 
 ---
 
-## 10. Integrasi dengan HTMX — Async Task + Live Update
+## 10. HTMX: Task Asinkron + Status Live
+
+Status job disimpan di **model milik user**, bukan dibaca dari `AsyncResult(task_id)`. Alasannya: endpoint berbasis `task_id` bisa dibaca user lain (IDOR), butuh result backend, dan hasil kedaluwarsa. Diuji (22 test lolos, termasuk yang di bawah).
 
 ```python
-# views.py
+# apps/jobs/views.py
+from django.contrib.auth.decorators import login_required
+from django.db import transaction
+from django.shortcuts import get_object_or_404, render
+from django.views.decorators.http import require_POST
+
+from .models import ExportJob
+from .tasks import generate_report
+
+
 @login_required
 @require_POST
 def trigger_export(request):
-    task = generate_report.delay(user_id=request.user.id)
-    return render(request, "reports/_export_status.html", {"task_id": task.id})
+    job = ExportJob.objects.create(user=request.user)
+    # Kirim task SETELAH commit; kalau tidak, worker bisa menerima job_id sebelum barisnya terlihat
+    transaction.on_commit(lambda: generate_report.delay(str(job.pk)))
+    return render(request, "jobs/status.html#poll", {"job": job})
+
+
+@login_required
+def export_status(request, job_id):
+    job = get_object_or_404(ExportJob, pk=job_id, user=request.user)  # milik user lain -> 404
+    if job.status in (ExportJob.Status.DONE, ExportJob.Status.FAILED):
+        response = render(request, "jobs/status.html#result", {"job": job})
+        response.status_code = 286  # HTMX berhenti polling
+        return response
+    return render(request, "jobs/status.html#poll", {"job": job})
 ```
 
 ```html
-<!-- _export_status.html — polling status via HTMX -->
-<div id="export-status"
-     hx-get="{% url 'reports:check_status' task_id %}"
-     hx-trigger="every 2s"
-     hx-swap="outerHTML">
-  <span class="badge badge--secondary">Memproses...</span>
-</div>
+<!-- templates/jobs/status.html (template partials, Django 6.0+) -->
+{% partialdef poll inline %}
+<div id="export-status" hx-get="{% url 'export_status' job.pk %}" hx-trigger="every 2s" hx-swap="outerHTML">Memproses...</div>
+{% endpartialdef %}
+{% partialdef result inline %}
+<div id="export-status">{% if job.status == "done" %}Selesai: {{ job.result_path }}{% else %}Gagal. Coba lagi.{% endif %}</div>
+{% endpartialdef %}
 ```
 
-```python
-@login_required
-def check_export_status(request, task_id):
-    result = AsyncResult(task_id)
-    if result.ready():
-        if result.successful():
-            return render(request, "reports/_export_done.html", {"download_url": result.result})
-        return render(request, "reports/_export_failed.html")
-    return render(request, "reports/_export_status.html", {"task_id": task_id})
-```
+- Status `286` menghentikan polling HTMX. Pastikan `htmx-config` di base template (lihat `stack-django`) tidak menolak swap untuk 2xx.
+- Untuk file hasil, sediakan view unduh terpisah yang memeriksa pemilik dan melayani dari storage (URL bertanda tangan S3/MinIO); jangan menaruh path internal di respons.
+- Polling tanpa batas membebani server; tambahkan batas umur (job `PENDING` lebih dari N menit ditandai `FAILED` oleh task pembersih terjadwal).
+- Kegagalan task harus mengubah status model ke `FAILED` (tangani di task atau lewat `task_failure`) supaya UI berhenti menunggu.
 
 ---
-

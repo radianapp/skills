@@ -1,0 +1,1 @@
+Proyek Django 6 dengan django-cotton 2.9 dan CSP ketat. Form di apps/items/forms.py; belum ada view dan komponen. COTTON_ISOLATE_BY_DEFAULT belum diset. Gunakan skill stack-django-cotton dan stack-htmx.

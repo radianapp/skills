@@ -1,259 +1,127 @@
-# HTMX: Pattern: Infinite Scroll
+# HTMX: Infinite Scroll, Modal, Validasi, Header, Loading, CSRF, Event
 
-## 8. Pattern: Infinite Scroll
+Diuji di Chromium + HTMX 2.0.11 + Django 6.1.3.
+
+## 1. Infinite Scroll
+
+Jebakan: pola lama (sentinel di luar daftar, `hx-swap="beforeend"`) hanya memuat halaman 2. Diuji: 3 halaman diminta, hanya 6 item muncul, karena sentinel yang sama sudah `revealed` dan tidak pernah diganti. Pola benar: **sentinel diganti** (`outerHTML`) oleh fragment yang membawa sentinel berikutnya. Diuji: semua halaman termuat (12 dari 12 item).
 
 ```html
-<!-- templates/items/list.html -->
-<ul id="item-list">
-  {% for item in items %}
-    {% include "items/_item.html" %}
-  {% endfor %}
-</ul>
-
+{# templates/items/list.html #}
+{% partialdef rows %}
+{% for item in page %}<li>{{ item.name }}</li>{% endfor %}
 {% if page.has_next %}
-<div hx-get="{% url 'items:list' %}?page={{ page.next_page_number }}"
-     hx-trigger="revealed"
-     hx-target="#item-list"
-     hx-swap="beforeend"
-     hx-indicator="#load-more-spinner">
-  <span id="load-more-spinner" class="htmx-indicator">Memuat...</span>
-</div>
+<li hx-get="{% url 'items:list' %}?page={{ page.next_page_number }}"
+    hx-trigger="revealed"
+    hx-swap="outerHTML"
+    hx-indicator="this" class="htmx-indicator-host">Memuat...</li>
 {% endif %}
+{% endpartialdef %}
+
+<ul id="item-list">{% partial rows %}</ul>
 ```
 
 ```python
-# views.py
+@login_required
+@vary_on_headers("HX-Request")
 def item_list(request):
-    qs = ItemSelector.get_list(user=request.user)
-    paginator = Paginator(qs, per_page=20)
-    page = paginator.get_page(request.GET.get("page", 1))
-
-    if request.htmx:
-        # Kembalikan hanya fragment items (tanpa layout)
-        return render(request, "items/_items_fragment.html", {"items": page})
-    return render(request, "items/list.html", {"items": page, "page": page})
+    qs = ItemSelector.get_list(user=request.user)       # urut tetap, mis. order_by("-created_at", "pk")
+    page = Paginator(qs, per_page=20).get_page(request.GET.get("page"))
+    template = "items/list.html#rows" if request.htmx else "items/list.html"
+    return render(request, template, {"page": page})
 ```
 
----
+Catatan: queryset harus punya urutan deterministik, jika tidak item bisa terduplikasi atau terlewat antar halaman. Gunakan `hx-trigger="intersect once"` bila sentinel perlu dipicu saat terlihat sebagian.
 
-## 9. Pattern: Modal Dialog
+## 2. Modal `<dialog>` (tanpa `hx-on`)
 
-```html
-<!-- base.html — tambahkan container modal -->
-<dialog id="modal" hx-on::htmx:after-request="if(event.detail.successful) this.close()">
-  <article id="modal-content">
-    <!-- Diisi oleh HTMX -->
-  </article>
-</dialog>
-```
+`hx-on:*` butuh eval, jadi gagal di CSP ketat (diuji: tombol tidak bereaksi). Pakai `htmx-init.js` dari `setup.md` (listener `htmx:afterSwap` membuka dialog, event `closeModal` menutupnya). Diuji di bawah CSP `script-src 'self'; style-src 'self'`: dialog terbuka setelah swap dan tertutup setelah simpan.
 
 ```html
-<!-- Trigger modal dari mana saja -->
-<button hx-get="{% url 'items:create_modal' %}"
-        hx-target="#modal-content"
-        hx-on::after-request="document.getElementById('modal').showModal()">
-  Tambah Item
-</button>
+<button hx-get="{% url 'items:modal' %}" hx-target="#modal-content">Tambah Item</button>
 ```
 
 ```python
-# views.py
-def item_create_modal(request):
-    """Kembalikan form untuk ditampilkan di modal."""
-    form = ItemForm()
-    return render(request, "items/_modal_form.html", {"form": form})
-```
+@login_required
+def item_modal(request):
+    return render(request, "items/modal.html#form", {"form": ItemForm()})
 
-```html
-<!-- templates/items/_modal_form.html -->
-<form hx-post="{% url 'items:create' %}"
-      hx-target="#item-list"
-      hx-swap="afterbegin"
-      hx-on::after-request="if(event.detail.successful) document.getElementById('modal').close()">
-  {% csrf_token %}
-  <header><h3>Tambah Item</h3></header>
-  {{ form.as_p }}
-  <footer>
-    <button type="button" onclick="document.getElementById('modal').close()">Batal</button>
-    <button type="submit">Simpan</button>
-  </footer>
-</form>
-```
-
----
-
-## 10. Pattern: Form Validation Real-time
-
-```html
-<form hx-post="{% url 'register' %}" hx-target="this" hx-swap="outerHTML">
-  {% csrf_token %}
-
-  <div>
-    <input type="email"
-           name="email"
-           hx-post="{% url 'validate_email' %}"
-           hx-trigger="blur"
-           hx-target="next .error-msg"
-           hx-swap="innerHTML">
-    <small class="error-msg"></small>
-  </div>
-
-  <button type="submit">Daftar</button>
-</form>
-```
-
-```python
-# views.py
+@login_required
 @require_POST
-def validate_email(request):
-    email = request.POST.get("email", "")
-    if User.objects.filter(email=email).exists():
-        return HttpResponse('<span style="color:red">Email sudah terdaftar.</span>')
-    return HttpResponse('<span style="color:green">Email tersedia.</span>')
+def item_create_modal(request):
+    form = ItemForm(request.POST)
+    if not form.is_valid():
+        return render(request, "items/modal.html#form", {"form": form}, status=422)  # tetap di modal
+    ItemService.create(user=request.user, data=form.cleaned_data)
+    response = HttpResponse(status=204)
+    trigger_client_event(response, "closeModal")
+    return trigger_client_event(response, "itemCreated", after="settle")
 ```
 
----
+Form di modal: `hx-post=... hx-target="#modal-content" hx-swap="innerHTML"`. Setelah sukses, daftar di-refresh lewat event `itemCreated` (`hx-trigger="itemCreated from:body"` pada elemen daftar yang me-`hx-get` dirinya sendiri).
 
-## 11. Response Headers — Server Control
+## 3. Validasi Real-time
 
-Server bisa mengontrol HTMX client via response headers:
+```html
+<input type="email" name="email"
+       hx-post="{% url 'accounts:validate_email' %}" hx-trigger="blur changed"
+       hx-target="next .field-msg" hx-swap="innerHTML">
+<small class="field-msg"></small>
+```
+
+Peringatan: endpoint "email sudah terdaftar?" membocorkan daftar akun (enumerasi). Untuk form publik, batasi dengan rate limit (Nginx `limit_req` atau throttle) atau validasi hanya format; validasi unik cukup di submit. Untuk form di area login, boleh asal endpoint butuh login.
+
+## 4. Response Header dari Server
 
 ```python
-from django_htmx.http import (
-    HttpResponseClientRedirect,
-    HttpResponseClientRefresh,
-    retarget,
-    reswap,
-    trigger_client_event,
-)
+from django_htmx.http import (HttpResponseClientRedirect, HttpResponseClientRefresh,
+                              HttpResponseLocation, retarget, reswap, reselect,
+                              push_url, replace_url, trigger_client_event)
 
-# Redirect client ke URL lain (tanpa full page reload)
-def some_view(request):
-    return HttpResponseClientRedirect("/dashboard/")
-
-# Refresh halaman saat ini
-def another_view(request):
-    return HttpResponseClientRefresh()
-
-# Override target dan swap strategy dari server
-def flexible_view(request):
-    response = render(request, "fragment.html", context)
-    retarget(response, "#other-target")
-    reswap(response, "beforeend")
-    return response
-
-# Trigger event di client setelah response
-def event_view(request):
-    response = render(request, "fragment.html", context)
-    trigger_client_event(response, "itemCreated", {"id": str(item.pk)})
-    return response
+return HttpResponseClientRedirect("/dashboard/")     # HX-Redirect (full navigation)
+return HttpResponseClientRefresh()                   # HX-Refresh
+response = retarget(response, "#other")              # HX-Retarget
+response = reswap(response, "beforeend")             # HX-Reswap
+response = trigger_client_event(response, "itemCreated", {"id": str(item.pk)}, after="swap")
 ```
-
-### HX-Response-Headers Umum
 
 | Header | Fungsi |
-|--------|--------|
-| `HX-Redirect` | Redirect ke URL |
-| `HX-Refresh: true` | Refresh halaman |
-| `HX-Retarget` | Override `hx-target` |
-| `HX-Reswap` | Override `hx-swap` |
-| `HX-Trigger` | Trigger event di client |
-| `HX-Trigger-After-Swap` | Trigger event setelah swap |
-| `HX-Push-Url` | Push URL ke history |
+|---|---|
+| `HX-Redirect` | Navigasi penuh ke URL |
+| `HX-Location` | Navigasi gaya boost tanpa reload |
+| `HX-Refresh: true` | Muat ulang halaman |
+| `HX-Retarget`, `HX-Reswap`, `HX-Reselect` | Ubah target, cara swap, atau bagian respons |
+| `HX-Trigger`, `HX-Trigger-After-Swap`, `HX-Trigger-After-Settle` | Picu event di klien |
+| `HX-Push-Url`, `HX-Replace-Url` | Atur riwayat |
 
----
+Redirect biasa (302) dari view HTMX diikuti oleh XHR dan halaman tujuan akan di-swap ke target. Untuk navigasi gunakan `HX-Redirect`.
 
-## 12. Loading States
+## 5. Loading State
 
 ```html
-<!-- CSS untuk loading indicator bawaan HTMX -->
-<style>
-  .htmx-indicator { display: none; }
-  .htmx-request .htmx-indicator { display: inline; }
-  .htmx-request.htmx-indicator { display: inline; }
-</style>
-
-<!-- Spinner sederhana dengan PicoCSS -->
-<button hx-post="/action" hx-indicator="#spinner">
-  <span>Simpan</span>
-  <span id="spinner" class="htmx-indicator" aria-busy="true"></span>
-</button>
-
-<!-- Disable button saat loading -->
-<button hx-post="/action"
-        hx-disabled-elt="this">
-  Kirim
+<button hx-post="{% url 'items:create' %}" hx-indicator="#spin" hx-disabled-elt="this">
+  Simpan <span id="spin" class="htmx-indicator" aria-busy="true"></span>
 </button>
 ```
 
----
+CSS `.htmx-indicator` ada di `static/css/app.css` (lihat `setup.md`) karena `includeIndicatorStyles: false`.
 
-## 13. CSRF di HTMX
+## 6. CSRF
 
-Django CSRF wajib disertakan. Ada dua cara:
+Standar proyek: `hx-headers` di `<body>` (lihat `base.html` di `setup.md`). Tidak perlu meta tag dan skrip tambahan, jadi aman di CSP tanpa nonce. `{% csrf_token %}` per form hanya untuk fallback tanpa JS.
 
-### Cara 1: Meta tag (Recommended)
+Jika `CSRF_COOKIE_HTTPONLY = True` atau halaman di-cache penuh, token di `hx-headers` tetap benar selama halaman dirender per sesi. Jangan men-cache halaman yang memuat token untuk user berbeda.
 
-```html
-<!-- base.html — dalam <head> -->
-<meta name="csrf-token" content="{{ csrf_token }}">
-
-<script>
-  // Otomatis kirim CSRF di semua HTMX request
-  document.addEventListener("htmx:configRequest", (e) => {
-    e.detail.headers["X-CSRFToken"] =
-      document.querySelector("meta[name=csrf-token]").content;
-  });
-</script>
-```
-
-### Cara 2: `{% csrf_token %}` di setiap form
-
-```html
-<form hx-post="/submit">
-  {% csrf_token %}
-  ...
-</form>
-```
-
-> **Penting:** Cara 1 lebih praktis untuk non-form HTMX request (DELETE, PATCH, PUT).
-
----
-
-## 14. Event System
-
-### Listen ke HTMX Events
+## 7. Event
 
 ```javascript
-// Event lifecycle HTMX
-document.addEventListener("htmx:beforeRequest", (e) => {
-  console.log("Request dimulai:", e.detail.requestConfig.path);
-});
-
+// static/js/htmx-init.js — contoh listener tambahan
 document.addEventListener("htmx:afterSwap", (e) => {
-  // Re-initialize komponen JS setelah swap (misal: third-party widget)
-  initTooltips();
+  // inisialisasi ulang widget pihak ketiga di e.detail.target
 });
-
-document.addEventListener("htmx:responseError", (e) => {
-  console.error("Error:", e.detail.xhr.status);
-});
-
-// Listen custom event dari server (HX-Trigger)
-document.addEventListener("itemCreated", (e) => {
-  showNotification("Item berhasil dibuat!");
-});
+document.addEventListener("htmx:responseError", (e) => { /* lihat setup.md */ });
 ```
 
-### Trigger Event dari JS
+Event kustom dari server (`HX-Trigger`) diterima di `document`. `event.detail` berisi parameter dari server **dan** `elt` (elemen DOM), jadi `JSON.stringify(e.detail)` melempar error sirkular. Selalu destrukturisasi: `const { message, type } = e.detail`.
 
-```javascript
-// Trigger HTMX request dari JS
-htmx.trigger("#my-element", "customEvent");
-
-// Atau via DOM event
-document.getElementById("my-element").dispatchEvent(new Event("refresh"));
-```
-
----
-
+Memicu dari JS: `htmx.trigger("#el", "refresh")`.

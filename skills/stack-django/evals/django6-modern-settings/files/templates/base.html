@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <script src="https://unpkg.com/htmx.org@2"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+<body>
+  <button onclick="document.body.classList.toggle('dark')">Tema</button>
+  {% block content %}{% endblock %}
+</body>
+</html>

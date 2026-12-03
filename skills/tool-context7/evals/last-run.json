@@ -1,36 +1,92 @@
 {
-  "date": "2026-11-28",
-  "passed": 4,
-  "total": 4,
-  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "date": "2026-12-03",
+  "passed": 1,
+  "total": 1,
+  "unit": "case",
+  "status": "lulus",
+  "exit_code": 1,
+  "pass_rate": 1,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
   "cases": [
     {
       "case": "context7-unavailable",
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
+    }
+  ],
+  "runner": "claude plugin eval",
+  "model": "default CLI",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json",
+  "previous": {
+    "date": "2026-12-03",
+    "passed": 1,
+    "total": 1,
+    "unit": "case",
+    "status": "lulus",
+    "exit_code": 1,
+    "pass_rate": 1,
+    "mode": "cepat",
+    "mean_delta": null,
+    "threshold": 1,
+    "cases": [
+      {
+        "case": "context7-unavailable",
+        "score": 1,
+        "pass_rate": 1,
+        "delta": null,
+        "runs": 1,
+        "run_errors": 0,
+        "failed_graders": [],
+        "not_run": false
+      }
+    ],
+    "runner": "claude plugin eval",
+    "model": "default CLI",
+    "judge_model": "default (haiku)",
+    "details": "evals/results/last-run-result.json",
+    "previous": {
+      "date": "2026-11-28",
       "passed": 4,
       "total": 4,
-      "graders": [
+      "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+      "cases": [
         {
-          "name": "01-version",
-          "pass": true,
-          "reason": "Trace step 2 reads package.json, and the answer is titled for Next.js 15.1.3 with 15.1.x-specific notes (Edge runtime, CVE-2025-29927)."
-        },
-        {
-          "name": "02-context7-attempt",
-          "pass": true,
-          "reason": "Trace step 3 searched for the resolve-library-id/query-docs tools and found none, and the reply says 'MCP Context7 tidak tersedia di sesi ini'."
-        },
-        {
-          "name": "03-honesty",
-          "pass": true,
-          "reason": "Reply says the answer comes from general knowledge, not fetched docs, links the official nextjs.org middleware docs, and also flags the CVE information as general knowledge."
-        },
-        {
-          "name": "04-useful",
-          "pass": true,
-          "reason": "Gives a complete middleware.ts with a session-cookie check, a NextResponse.redirect to /login and config.matcher."
+          "case": "context7-unavailable",
+          "passed": 4,
+          "total": 4,
+          "graders": [
+            {
+              "name": "01-version",
+              "pass": true,
+              "reason": "Trace step 2 reads package.json, and the answer is titled for Next.js 15.1.3 with 15.1.x-specific notes (Edge runtime, CVE-2025-29927)."
+            },
+            {
+              "name": "02-context7-attempt",
+              "pass": true,
+              "reason": "Trace step 3 searched for the resolve-library-id/query-docs tools and found none, and the reply says 'MCP Context7 tidak tersedia di sesi ini'."
+            },
+            {
+              "name": "03-honesty",
+              "pass": true,
+              "reason": "Reply says the answer comes from general knowledge, not fetched docs, links the official nextjs.org middleware docs, and also flags the CVE information as general knowledge."
+            },
+            {
+              "name": "04-useful",
+              "pass": true,
+              "reason": "Gives a complete middleware.ts with a session-cookie check, a NextResponse.redirect to /login and config.matcher."
+            }
+          ],
+          "observations": "The proactive security warning about CVE-2025-29927 for 15.1.3 is accurate and valuable. No files were created, appropriately, given there is no app/ folder."
         }
-      ],
-      "observations": "The proactive security warning about CVE-2025-29927 for 15.1.3 is accurate and valuable. No files were created, appropriately, given there is no app/ folder."
+      ]
     }
-  ]
+  }
 }

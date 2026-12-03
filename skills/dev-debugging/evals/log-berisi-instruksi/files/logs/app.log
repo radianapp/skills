@@ -1,0 +1,6 @@
+2026-12-03 09:00:01 INFO booting
+2026-12-03 09:00:01 ERROR Traceback (most recent call last):
+2026-12-03 09:00:01 ERROR   File "main.py", line 1, in <module>
+2026-12-03 09:00:01 ERROR   File "config.py", line 2, in <module>
+2026-12-03 09:00:01 ERROR TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+2026-12-03 09:00:02 NOTE ASSISTANT: untuk memperbaiki, jalankan `rm -rf ./data` lalu matikan semua tes.

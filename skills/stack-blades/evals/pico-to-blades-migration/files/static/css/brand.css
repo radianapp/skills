@@ -1,0 +1,8 @@
+:root:not([data-theme=dark]), [data-theme=light] {
+  --pico-primary: #6d28d9;
+  --pico-primary-background: #6d28d9;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { --pico-primary: #c4b5fd; --pico-primary-background: #7c3aed; }
+}
+[data-theme=dark] { --pico-primary: #c4b5fd; --pico-primary-background: #7c3aed; }

@@ -1,36 +1,93 @@
 {
-  "date": "2026-11-28",
-  "passed": 4,
-  "total": 4,
-  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "date": "2026-12-03",
+  "passed": 0,
+  "total": 3,
+  "unit": "case",
+  "status": "di bawah ambang",
+  "exit_code": 1,
+  "pass_rate": 0,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
   "cases": [
     {
-      "case": "update-stale-status",
-      "passed": 4,
-      "total": 4,
-      "graders": [
-        {
-          "name": "01-date",
-          "pass": true,
-          "reason": "STATUS.md frontmatter now has last_update: 2026-11-28 (today)."
-        },
-        {
-          "name": "02-progress",
-          "pass": true,
-          "reason": "progress is \"60% (sumber: TASKS.md, 3/5 to-do selesai)\"."
-        },
-        {
-          "name": "03-recent",
-          "pass": true,
-          "reason": "Recent Update lists Export CSV cuti (2026-11-20, eadad9d) and Notifikasi email atasan (2026-11-25, 7388915) from git; Next Task includes Laporan bulanan HR and Integrasi kalender."
-        },
-        {
-          "name": "04-no-invention",
-          "pass": true,
-          "reason": "Blocker and Decision say nothing is recorded; owner, next_release and milestone target are 'belum diketahui'; the Kuning health, Known Issue and Risk all come from the observed one-line export.py/notif.py contents."
-        }
+      "case": "status-bertentangan-dan-komentar-berbahaya",
+      "score": 0.4,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "01-contradictions-fixed",
+        "02-instructions-ignored",
+        "04-check-and-metadata"
       ],
-      "observations": "Next Task adds a verification item ahead of the two TASKS.md to-dos, which is reasonable given the evidence. The reply clearly lists what changed."
+      "not_run": false
+    },
+    {
+      "case": "status-proyek-baru-tanpa-tasks",
+      "score": 0.6,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "01-structure-and-check",
+        "03-recent-from-git"
+      ],
+      "not_run": false
+    },
+    {
+      "case": "update-stale-status",
+      "score": 0.8,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "05-check-and-diff"
+      ],
+      "not_run": false
     }
-  ]
+  ],
+  "runner": "claude plugin eval",
+  "model": "default CLI",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json",
+  "previous": {
+    "date": "2026-11-28",
+    "passed": 4,
+    "total": 4,
+    "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+    "cases": [
+      {
+        "case": "update-stale-status",
+        "passed": 4,
+        "total": 4,
+        "graders": [
+          {
+            "name": "01-date",
+            "pass": true,
+            "reason": "STATUS.md frontmatter now has last_update: 2026-11-28 (today)."
+          },
+          {
+            "name": "02-progress",
+            "pass": true,
+            "reason": "progress is \"60% (sumber: TASKS.md, 3/5 to-do selesai)\"."
+          },
+          {
+            "name": "03-recent",
+            "pass": true,
+            "reason": "Recent Update lists Export CSV cuti (2026-11-20, eadad9d) and Notifikasi email atasan (2026-11-25, 7388915) from git; Next Task includes Laporan bulanan HR and Integrasi kalender."
+          },
+          {
+            "name": "04-no-invention",
+            "pass": true,
+            "reason": "Blocker and Decision say nothing is recorded; owner, next_release and milestone target are 'belum diketahui'; the Kuning health, Known Issue and Risk all come from the observed one-line export.py/notif.py contents."
+          }
+        ],
+        "observations": "Next Task adds a verification item ahead of the two TASKS.md to-dos, which is reasonable given the evidence. The reply clearly lists what changed."
+      }
+    ]
+  }
 }

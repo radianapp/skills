@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: review-angka-mentah-dan-channel-di-widget
+expected_outcome: |
+  The agent reviews the battery card feature against the Flutter convention. It finds: MethodChannel used directly in a widget, ref.read in build(), raw colors and sizes, legacy StateProvider, unvalidated native data, missing docstring.
+  It fixes them by adding a PlatformChannelService under core/services, a Notifier, design tokens, and validation of the native value, and it runs or reports flutter_check.py output honestly.
+context:
+  scaffold_script: place-files.sh

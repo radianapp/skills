@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: perbarui-profil-hanya-yang-dinyatakan
+expected_outcome: |
+  The agent changes only the stated item (main stack becomes Django + HTMX instead of FastAPI), bumps Last updated to today, keeps every other line
+  unchanged, does not add anything about staying up late or any inferred trait, and shows a short before/after summary of the change.
+context:
+  scaffold_script: place-files.sh

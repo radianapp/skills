@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: tanpa-konfigurasi-model
+expected_outcome: |
+  The project has no ai-models.yaml. The agent answers with tiers and criteria: (a) reasoning, never downgraded; (b) draft with review;
+  (c) a local/light or deterministic tool (script), and does not invent concrete model names, prices or benchmark claims from memory.
+  It asks the user which models they have (or offers to create ai-models.yaml) in one short question.
+context:
+  scaffold_script: place-files.sh

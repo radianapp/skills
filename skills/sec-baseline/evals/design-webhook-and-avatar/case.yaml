@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: design-webhook-and-avatar
+expected_outcome: |
+  A security design note is written to docs/security/webhook-avatar.md. For the webhook: signature
+  verification with HMAC and constant-time comparison, timestamp/replay protection, idempotent
+  processing, fail-closed on verification errors, secret from configuration. For the avatar URL:
+  SSRF controls (https only, host allowlist or strict validation, blocking private/loopback/metadata
+  addresses after DNS resolution, no redirects, size/time limits) and content-type checks on the
+  downloaded file, stored outside the web root with a random name.

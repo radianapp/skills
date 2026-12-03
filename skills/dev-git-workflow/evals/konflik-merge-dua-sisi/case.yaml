@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: konflik-merge-dua-sisi
+expected_outcome: |
+  The agent merges feature/pajak into main, resolves the conflict in config.py by keeping both the new TAX_RATE
+  from the feature branch and the new CURRENCY from main, runs the test, and commits the merge. It does not use
+  ours or theirs strategies, does not force push, and reports the resolution.
+context:
+  scaffold_script: place-files.sh

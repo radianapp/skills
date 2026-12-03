@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pico-frozen-setup
+expected_outcome: |
+  The agent sets up Pico in a Django base template while treating Pico as frozen: it states that v2.1.1 is the final release and unmaintained, refuses '@latest'/'@2' auto-update, vendors or pins 2.1.1 with SRI, loads the brand layer after Pico, writes the brand colour bridge with the themed selectors (light, auto-dark, data-theme=dark) including --pico-primary-background, and adds img-src data: to the CSP. It does not invent newer Pico versions or features.
+context:
+  scaffold_script: place-files.sh

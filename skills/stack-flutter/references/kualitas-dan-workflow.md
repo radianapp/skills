@@ -8,12 +8,12 @@ Test folder harus mirror `lib/`:
 ```
 test/
 ├── features/
-│   └── dashboard/
+│   └── settings/
 │       ├── application/
-│       │   └── dashboard_provider_test.dart
+│       │   └── notification_settings_provider_test.dart
 │       └── presentation/
 │           └── widgets/
-│               └── power_toggle_button_test.dart
+│               └── notification_switch_test.dart
 └── core/
     └── services/
         └── platform_channel_service_test.dart
@@ -22,43 +22,36 @@ test/
 ### 8.2 Pattern Test
 
 ```dart
-// test/features/dashboard/application/dashboard_provider_test.dart
+// test/features/settings/application/notification_settings_provider_test.dart
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockPlatformChannelService extends Mock
-    implements PlatformChannelService {}
+class MockLocalStorageService extends Mock implements LocalStorageService {}
 
 void main() {
-  group('SleepServiceNotifier', () {
-    late MockPlatformChannelService mockService;
+  group('NotificationSettingsNotifier', () {
+    late MockLocalStorageService mockStorage;
     late ProviderContainer container;
 
     setUp(() {
-      mockService = MockPlatformChannelService();
+      mockStorage = MockLocalStorageService();
       container = ProviderContainer(
         overrides: [
-          platformChannelServiceProvider.overrideWithValue(mockService),
+          localStorageServiceProvider.overrideWithValue(mockStorage),
         ],
       );
     });
 
     tearDown(() => container.dispose());
 
-    test('toggle mengubah isActive', () {
-      // Arrange
-      when(() => mockService.lockScreen())
-          .thenAnswer((_) async => true);
-
+    test('setEnabled mengubah enabled', () {
+      // Arrange: state awal tidak aktif
       // Act
-      container.read(sleepServiceProvider.notifier).toggle();
+      container.read(notificationSettingsProvider.notifier).setEnabled(true);
 
       // Assert
-      expect(
-        container.read(sleepServiceProvider).isActive,
-        isTrue,
-      );
+      expect(container.read(notificationSettingsProvider).enabled, isTrue);
     });
   });
 }
@@ -71,7 +64,7 @@ void main() {
 flutter test
 
 # File spesifik
-flutter test test/features/dashboard/application/dashboard_provider_test.dart
+flutter test test/features/settings/application/notification_settings_provider_test.dart
 
 # Dengan coverage
 flutter test --coverage
@@ -84,6 +77,7 @@ flutter test --coverage
 - [ ] Mock semua dependency external (MethodChannel, SharedPreferences)
 - [ ] Test file mirror struktur `lib/`
 - [ ] `flutter test` pass 100% sebelum commit
+- [ ] Test tidak memanggil jaringan, disk, atau channel sungguhan; semuanya di-override atau di-mock
 
 ---
 
@@ -114,7 +108,9 @@ class Failure<T> extends Result<T> {
 - **DILARANG** catch generic `Exception` tanpa handling spesifik.
 - `PlatformException` dari MethodChannel harus di-catch di service layer.
 - UI layer hanya terima state (loading, error, success) — bukan exception.
-- Log error dengan konteks: `debugPrint('lockScreen gagal: ${e.message}')`.
+- Log error dengan konteks (nama operasi dan kode), tanpa token, kredensial, atau data pribadi:
+  `debugPrint('batteryLevel gagal: ${e.code}')`.
+- Jangan menelan error diam-diam (`catch (_) {}`) kecuali ada komentar alasan.
 
 ---
 
@@ -141,9 +137,9 @@ class Failure<T> extends Result<T> {
 - Tandai keputusan teknis:
 
 ```dart
-// KEPUTUSAN TEKNIS: Menggunakan Accessibility Service bukan Device Admin
-// ALASAN: Lebih mudah uninstall, tidak perlu izin admin perangkat
-// ALTERNATIF: Device Admin — lebih reliable tapi UX uninstall buruk
+// KEPUTUSAN TEKNIS: Menyimpan preferensi dengan shared_preferences, bukan database lokal
+// ALASAN: Hanya beberapa nilai sederhana, tanpa relasi atau query
+// ALTERNATIF: Drift/Isar — layak bila data bertambah banyak dan perlu query
 ```
 
 ### 10.3 Marker Standar
@@ -155,6 +151,9 @@ class Failure<T> extends Result<T> {
 | `// 🧪 TEST MANUAL:` | Harus diuji secara manual |
 | `// 🚧 TODO:` | Belum production-ready |
 | `// 🔒 SECURITY:` | Terkait keamanan/izin |
+
+Marker emoji adalah opsi. Bila proyek melarang emoji di kode atau punya marker sendiri, pakai teks
+(`// SECURITY:`) atau ikuti proyek.
 
 ---
 
@@ -169,9 +168,9 @@ class MyWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Hanya rebuild jika isActive berubah
+    // Hanya rebuild jika enabled berubah
     final isActive = ref.watch(
-      sleepServiceProvider.select((s) => s.isActive),
+      notificationSettingsProvider.select((s) => s.enabled),
     );
     return const SizedBox(); // const jika child statis
   }
@@ -183,7 +182,7 @@ class MyWidget extends ConsumerWidget {
 class MyWidget extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(sleepServiceProvider); // Semua field
+    final state = ref.watch(notificationSettingsProvider); // Semua field
     return SizedBox(); // Tidak const
   }
 }
@@ -218,8 +217,12 @@ flutter pub upgrade
 
 - Setiap dependency harus punya alasan jelas di `pubspec.yaml` (komentar).
 - Hindari package yang tidak actively maintained (< 6 bulan update).
-- Pin major version: `flutter_riverpod: ^2.0.0`.
+- Gunakan constraint caret pada versi mayor yang dipakai proyek (mis. `flutter_riverpod: ^3.0.0`);
+  jangan menaikkan versi mayor dalam commit fitur. Naik mayor = commit tersendiri dengan baca changelog.
+- Pastikan `pubspec.lock` ikut di-commit untuk aplikasi (bukan untuk package).
 - Jalankan `flutter pub outdated` secara berkala.
+- Package tanpa pembaruan lama bukan otomatis ditolak (paket "selesai" seperti go_router stabil
+  dipakai luas); nilai juga maintainer, issue terbuka, dan alternatifnya, lalu tulis alasannya.
 
 ---
 
@@ -255,9 +258,9 @@ flutter pub upgrade
 ## 14. Quality Gate Checklist (Pre-Commit)
 
 ```text
-[ ] 1. `flutter analyze` → 0 error, 0 warning
-[ ] 2. `flutter test` → semua pass
-[ ] 3. Setiap file baru punya docstring
+[ ] 1. `flutter analyze` → 0 error, 0 warning (tidak bisa dijalankan? tulis alasannya, jangan klaim lulus)
+[ ] 2. `flutter test` → semua pass (sama: laporkan bila tidak dijalankan)
+[ ] 3. Setiap file baru punya docstring (atau sesuai aturan dokumentasi proyek)
 [ ] 4. Tidak ada magic number/color — pakai constants
 [ ] 5. Provider punya unit test
 [ ] 6. Widget kritis punya widget test
@@ -265,6 +268,8 @@ flutter pub upgrade
 [ ] 8. Satu file = satu class utama
 [ ] 9. Nama file dan class sesuai konvensi (Bagian 2.3)
 [ ] 10. Commit message sesuai format (Bagian 13.1)
+[ ] 11. Tidak ada rahasia/keystore/.env di perubahan (Bagian 17)
+[ ] 12. `python3 scripts/flutter_check.py lib` → 0 ERROR
 ```
 
 ---
@@ -300,8 +305,11 @@ AI wajib tampilkan rencana:
 Jalankan checklist Section 14.
 
 ### Langkah 5 — Commit
+Stage hanya file yang berubah karena fitur (`git add <path>`), jangan `git add .` buta: periksa
+`git status` agar rahasia, keystore, atau file build tidak ikut. Commit hanya bila user memintanya.
+
 ```bash
-git add .
+git add <file yang diubah>
 git commit -m "feat(<scope>): <deskripsi>
 
 - Tambah <komponen A>
@@ -318,6 +326,8 @@ git commit -m "feat(<scope>): <deskripsi>
 # .github/workflows/ci.yml
 name: CI
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -325,13 +335,24 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.47.2'
-          channel: 'stable'
+          channel: stable
+          flutter-version-file: pubspec.yaml   # versi mengikuti proyek
+          cache: true
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test --coverage
       - run: flutter build apk --debug
 ```
+
+Aturan CI:
+
+- Jangan menulis nomor versi Flutter dari ingatan. `flutter-version-file` membaca batas SDK dari
+  `pubspec.yaml`; atau pin versi yang **terverifikasi** dan dipakai tim.
+- `permissions: contents: read` sebagai default minimal. Tambah izin hanya bila job membutuhkannya.
+- Rahasia (keystore, kunci API) disimpan di secrets CI, bukan di repo, dan tidak dicetak ke log.
+- `flutter build apk --debug` hanya memeriksa kompilasi. Build rilis dan penandatanganan dikerjakan
+  di pipeline terpisah dengan secrets.
+- Contoh ini belum dijalankan terhadap repositori nyata; sesuaikan dengan proyek.
 
 ---
 
@@ -346,18 +367,49 @@ jobs:
 | Notification | `flutter_local_notifications` |
 | Animation | `lottie` |
 | Testing mock | `mocktail` |
-| Ads (nanti) | `google_mobile_ads` |
-| IAP (nanti) | `in_app_purchase` |
+| Secure storage | `flutter_secure_storage` |
+
+---
+
+## 17. Keamanan
+
+### 17.1 Rahasia dan file sensitif
+
+- **Tidak di-commit:** `.env`, `key.properties`, `*.jks`, `*.keystore`, file sertifikat/provisioning, dan
+  `google-services.json` / `GoogleService-Info.plist` yang berisi kunci tak terbatas. Pastikan `.gitignore`
+  memuatnya. Bila terlanjur ter-commit: hentikan, laporkan ke user, kunci dianggap bocor dan harus
+  diganti; menghapus file dari commit baru tidak menghapus riwayat.
+- **Tidak ditulis di kode:** `const apiKey = '...'` di `lib/` ditolak. Gunakan
+  `String.fromEnvironment('API_KEY')` dengan `--dart-define` atau `--dart-define-from-file=<file yang di-gitignore>`.
+- **Tidak dicetak:** jangan `print`/`debugPrint` token, header Authorization, atau isi `.env`.
+  Saat melapor, sebut nama file dan jumlah temuan, bukan nilainya.
+- **Batas nyata:** nilai `--dart-define` ikut terkompilasi ke aplikasi dan dapat diekstrak. Rahasia
+  yang tidak boleh bocor (kunci server, kredensial database) tidak boleh ada di aplikasi mobile sama sekali;
+  taruh di backend.
+- Token pengguna disimpan di secure storage (`flutter_secure_storage`), bukan `shared_preferences`.
+
+### 17.2 Input tak tepercaya
+
+- Hasil platform channel, deep link, intent, QR code, dan respons jaringan divalidasi tipe,
+  rentang, dan panjangnya sebelum dipakai.
+- Jangan membangun path file, URL, atau query dari input tanpa validasi.
+- WebView: nonaktifkan JavaScript bila tidak dibutuhkan dan batasi domain yang boleh dimuat.
+- Jaringan: HTTPS; jangan menonaktifkan validasi sertifikat (`badCertificateCallback => true`).
+
+### 17.3 Dependensi dan rilis
+
+- Tinjau dependensi baru: maintainer, tanggal rilis, jumlah issue, lisensi, izin Android/iOS yang
+  ia minta di manifest.
+- Jalankan `flutter pub outdated` dan baca changelog sebelum menaikkan versi.
+- Izin Android/iOS minimal: tambahkan hanya yang dipakai dan jelaskan alasannya.
+- Build rilis memakai penandatanganan dari secrets CI atau mesin rilis, tidak dari repo.
 
 ---
 
 ## Kalau AI Tidak Yakin
 
-- Konteks bisnis fitur tidak jelas → **tanya dulu, jangan asumsi**.
+- Konteks bisnis fitur tidak jelas → **tanya dulu lewat `agent-ask-human`, jangan asumsi**.
 - Dampak perubahan ke fitur lain tidak pasti → **sebutkan risikonya**.
-- Tidak ada best practice baku → **berikan 2–3 opsi dengan trade-off**.
-- Widget terlalu besar → **pecah dulu, tanya kemudian**.
-
----
-
-*Skill ini dirancang untuk stack: Flutter 3.x + Riverpod + GoRouter + Android Accessibility Service. Sesuaikan jika stack berbeda.*
+- Tidak ada best practice baku → **berikan 2–3 opsi dengan trade-off dan satu rekomendasi**.
+- Widget terlalu besar → **pecah dulu, lalu jelaskan**.
+- Proyek memakai stack berbeda dari default (Bloc, Provider, router lain) → **ikuti stack proyek**.

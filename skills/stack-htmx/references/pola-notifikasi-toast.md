@@ -1,91 +1,89 @@
-# HTMX: Pola Notifikasi / Toast
+# HTMX: Toast, Out-of-Band Swap, Polling, Anti-Pattern
 
-## 15. Pola Notifikasi / Toast
+## 1. Toast lewat HX-Trigger
+
+Diuji: event diterima di `document`, JSON non-ASCII ("Selesai é") sampai utuh (`trigger_client_event` meng-escape ke `é`), dan berfungsi untuk respons 200 maupun 204.
 
 ```python
-# views.py — Kirim notifikasi via HX-Trigger
-import json
-from django.http import HttpResponse
+from django_htmx.http import trigger_client_event
 
+@login_required
+@require_http_methods(["DELETE"])
 def item_delete(request, pk):
-    item = get_object_or_404(Item, pk=pk, owner=request.user)
-    item.delete()
-    response = HttpResponse("")
-    response["HX-Trigger"] = json.dumps({
-        "showToast": {"message": "Item berhasil dihapus.", "type": "success"}
-    })
-    return response
+    get_object_or_404(Item, pk=pk, owner=request.user).delete()
+    return trigger_client_event(HttpResponse(""), "showToast",
+                                {"message": "Item berhasil dihapus.", "type": "success"})
 ```
+
+```javascript
+// static/js/htmx-init.js
+document.addEventListener("showToast", (e) => {
+  const { message, type } = e.detail;          // jangan JSON.stringify(e.detail): ada elt (DOM)
+  const toast = document.createElement("div");
+  toast.className = `toast toast-${type}`;
+  toast.textContent = message;                 // textContent, bukan innerHTML
+  document.getElementById("toast-container").appendChild(toast);
+  setTimeout(() => toast.remove(), 4000);
+});
+```
+
+Untuk pesan setelah navigasi penuh (redirect) gunakan `django.contrib.messages` dan render di base template; jangan mengandalkan `HX-Trigger` pada respons redirect.
+
+## 2. Out-of-Band Swap
+
+Diuji: elemen utama masuk ke target, `<span hx-swap-oob="true">` mengganti elemen berid sama di tempat lain.
 
 ```html
-<!-- base.html -->
-<div id="toast-container" aria-live="polite"></div>
-
-<script>
-  document.addEventListener("showToast", (e) => {
-    const { message, type } = e.detail;
-    const toast = document.createElement("div");
-    toast.className = `toast toast-${type}`;
-    toast.textContent = message;
-    document.getElementById("toast-container").appendChild(toast);
-    setTimeout(() => toast.remove(), 3000);
-  });
-</script>
+{# templates/items/list.html #}
+{% partialdef item_oob %}
+<li id="item-{{ item.pk }}">{{ item.name }}</li>
+<span id="item-count" hx-swap-oob="true">{{ total_count }}</span>
+{% endpartialdef %}
 ```
-
----
-
-## 16. Out-of-Band Swaps (OOB)
-
-Update beberapa bagian halaman sekaligus dari satu response:
 
 ```python
-# views.py
-def item_create(request):
-    item = ItemService.create(...)
-    # Response utama: item baru
-    # OOB: update counter di navbar
-    return render(request, "items/_item_with_oob.html", {
-        "item": item,
-        "total_count": Item.objects.filter(owner=request.user).count(),
-    })
+return render(request, "items/list.html#item_oob",
+              {"item": item, "total_count": Item.objects.filter(owner=request.user).count()})
 ```
+
+Aturan:
+
+- Elemen OOB harus punya `id` yang ada di halaman. Jika tidak ada, HTMX hanya mencatat `htmx:oobErrorNoTarget` di console dan tidak menampilkan apa pun (terlihat saat diuji).
+- Bentuk lain: `hx-swap-oob="innerHTML:#item-count"` atau `beforeend:#list`.
+- Untuk baris tabel di dalam OOB, bungkus dengan `<template>` agar parser HTML tidak membuang `<tr>`.
+
+## 3. Polling
 
 ```html
-<!-- templates/items/_item_with_oob.html -->
-
-<!-- Fragment utama (masuk ke hx-target) -->
-<li id="item-{{ item.pk }}">{{ item.name }}</li>
-
-<!-- OOB: update elemen lain di luar hx-target -->
-<span hx-swap-oob="innerHTML:#item-count">{{ total_count }}</span>
+<div hx-get="{% url 'jobs:status' job.pk %}" hx-trigger="every 10s" hx-swap="outerHTML">...</div>
 ```
 
----
+Hentikan polling dari server saat selesai:
 
-## 18. Anti-Pattern — Hindari Ini
+```python
+from django_htmx.http import HttpResponseStopPolling
 
-```html
-<!-- ❌ Jangan return JSON dari HTMX endpoint -->
-<!-- HTMX butuh HTML, bukan JSON -->
-def bad_view(request):
-    return JsonResponse({"status": "ok"})  # ❌
-
-<!-- ❌ Jangan manipulasi DOM besar-besaran via JS setelah swap -->
-<!-- Lebih baik render ulang dari server -->
-
-<!-- ❌ Jangan buat state di JS yang harus sync dengan server -->
-<!-- Gunakan server sebagai single source of truth -->
-
-<!-- ❌ Jangan lupa status 422 untuk form error -->
-return render(request, "form.html", {"form": form})  # ❌ status 200
-return render(request, "form.html", {"form": form}, status=422)  # ✅
-
-<!-- ❌ Jangan polling terlalu agresif -->
-<div hx-get="/status" hx-trigger="every 1s">  <!-- ❌ terlalu cepat -->
-<div hx-get="/status" hx-trigger="every 10s"> <!-- ✅ -->
+def job_status(request, pk):
+    job = get_object_or_404(Job, pk=pk, owner=request.user)   # status job milik user, bukan AsyncResult langsung
+    if job.is_finished:
+        return HttpResponseStopPolling()                       # HTTP 286
+    return render(request, "jobs/status.html#progress", {"job": job})
 ```
 
----
+Minimal 10 detik antar poll untuk data yang tidak real-time. Pakai SSE atau WebSocket jika butuh di bawah 5 detik.
 
-*Skill ini dirancang untuk stack: Django 5 + HTMX 2.x + PicoCSS + django-htmx. Lihat skill `stack-django` untuk pola integrasi service layer dan view.*
+## 4. Anti-Pattern
+
+| Jangan | Karena | Gunakan |
+|---|---|---|
+| Mengembalikan `JsonResponse` ke elemen `hx-*` | HTMX menukar HTML | Render partial |
+| Mengandalkan 422 tanpa `responseHandling` | Fragment error tidak pernah tampil | Entri `422` di `htmx-config` |
+| `hx-patch` dengan `request.POST` | `request.POST` kosong | `hx-post`, atau `QueryDict(request.body)` |
+| `@login_required` untuk endpoint fragment | Halaman login masuk ke target | `htmx_login_required` |
+| `hx-on:*`, `onclick=`, `<script>` inline di CSP ketat | Diblokir diam-diam | Listener di `htmx-init.js` |
+| Sentinel infinite scroll tanpa penggantian | Hanya halaman 2 termuat | `hx-swap="outerHTML"` dan sentinel baru |
+| `JSON.stringify(e.detail)` | `detail.elt` sirkular | Destrukturisasi |
+| Filter kepemilikan hanya di template | Data bocor lewat URL fragment | Filter di selector dan view |
+| Menyisipkan HTML user mentah ke halaman HTMX | Atribut `hx-*` di konten user aktif | Auto-escape Django dan `hx-disable` |
+| Polling 1 detik | Beban server | `every 10s` atau SSE |
+| `<script src="...htmx.org@2">` tanpa versi | Update diam-diam, tanpa SRI | Self-host, atau versi dan SRI |

@@ -2,6 +2,9 @@
 
 ## 2. Server Initial Setup
 
+Contoh untuk **Ubuntu 24.04 LTS** (Python 3.12 bawaan). Di versi lain, nama paket Python
+bisa berbeda; uv juga bisa mengunduh Python sendiri (`uv python install 3.12`).
+
 ```bash
 # Update sistem
 sudo apt update && sudo apt upgrade -y
@@ -11,20 +14,51 @@ sudo apt install -y python3.12 python3.12-venv build-essential \
     libpq-dev nginx postgresql postgresql-contrib redis-server \
     certbot python3-certbot-nginx git curl ufw
 
-# Install uv (package manager): unduh installer, tinjau, baru jalankan (jangan di-pipe langsung ke shell)
+# Install uv system-wide agar user aplikasi juga bisa memakainya.
+# Unduh installer, tinjau, baru jalankan (jangan di-pipe langsung ke shell).
 curl -LsSf https://astral.sh/uv/install.sh -o /tmp/uv-install.sh
 less /tmp/uv-install.sh
-sh /tmp/uv-install.sh
-source $HOME/.local/bin/env
+sudo env UV_INSTALL_DIR=/usr/local/bin UV_NO_MODIFY_PATH=1 sh /tmp/uv-install.sh
+uv --version
 
 # Firewall dasar
 sudo ufw allow OpenSSH
 sudo ufw allow 'Nginx Full'
 sudo ufw enable
 
-# Buat user khusus untuk aplikasi (jangan run sebagai root)
+# Buat user khusus untuk aplikasi (jangan run sebagai root).
+# User sistem tidak punya shell login (/usr/sbin/nologin) dan home-nya 0750.
 sudo adduser --system --group --home /home/appuser appuser
+
+# Update keamanan otomatis
+sudo apt install -y unattended-upgrades fail2ban
+sudo dpkg-reconfigure -plow unattended-upgrades
 ```
+
+### 2a. Hardening SSH
+
+Lakukan dari sesi yang sudah login dengan **user admin non-root + SSH key** yang sudah
+diuji. Jangan menutup sesi saat ini sampai login baru berhasil.
+
+```bash
+# Di laptop: salin public key ke user admin di server
+ssh-copy-id admin@SERVER_IP
+
+# Di server: matikan login root dan password
+sudo tee /etc/ssh/sshd_config.d/99-hardening.conf >/dev/null <<'EOF'
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+EOF
+sudo sshd -t                 # validasi sintaks; jangan lanjut bila error
+sudo systemctl reload ssh    # Ubuntu 24.04: nama service "ssh"
+
+# Uji dari terminal BARU di laptop sebelum menutup sesi lama:
+ssh admin@SERVER_IP
+```
+
+`fail2ban` dengan konfigurasi bawaan sudah melindungi `sshd` dari tebakan kata sandi berulang.
 
 ## 3. Struktur Direktori Production
 
@@ -39,17 +73,30 @@ sudo adduser --system --group --home /home/appuser appuser
         │   ├── manage.py
         │   └── pyproject.toml
         ├── .env                     # Environment variables (PERMISSION 600)
-        ├── logs/
-        │   ├── gunicorn.log
-        │   └── celery.log
-        └── media/                   # User uploads (jika tidak pakai MinIO)
+        └── logs/
+            ├── gunicorn.log
+            └── celery.log
+
+/var/www/myapp/
+├── static/                          # STATIC_ROOT (collectstatic), dibaca Nginx
+└── media/                           # MEDIA_ROOT (jika tidak pakai MinIO)
+```
+
+Home user sistem di Ubuntu 24.04 ber-mode `0750`, sehingga Nginx (`www-data`) tidak bisa
+membaca file di dalamnya. Letakkan static dan media di `/var/www/myapp/`:
+
+```bash
+sudo mkdir -p /var/www/myapp/static /var/www/myapp/media
+sudo chown -R appuser:www-data /var/www/myapp
+sudo chmod -R 2750 /var/www/myapp          # grup www-data bisa membaca; file baru ikut grup
+# settings production: STATIC_ROOT=/var/www/myapp/static, MEDIA_ROOT=/var/www/myapp/media
 ```
 
 ## 4. Deploy Aplikasi
 
 ```bash
-# Sebagai user appuser
-sudo su - appuser
+# Sebagai user appuser (akun sistem tanpa shell login, jadi bukan "su -")
+sudo -u appuser -H bash
 
 cd ~/apps
 git clone https://github.com/ORG/myapp.git myapp/repo
@@ -87,7 +134,7 @@ EnvironmentFile=/home/appuser/apps/myapp/.env
 ExecStart=/home/appuser/apps/myapp/repo/.venv/bin/gunicorn \
     config.wsgi:application \
     --workers 4 \
-    --bind unix:/run/myapp/gunicorn.sock \
+    --bind unix:/run/myapp-gunicorn/gunicorn.sock \
     --access-logfile /home/appuser/apps/myapp/logs/gunicorn-access.log \
     --error-logfile /home/appuser/apps/myapp/logs/gunicorn-error.log \
     --timeout 60
@@ -95,7 +142,9 @@ ExecReload=/bin/kill -s HUP $MAINPID
 KillMode=mixed
 TimeoutStopSec=5
 PrivateTmp=true
-RuntimeDirectory=myapp
+# Setiap service punya RuntimeDirectory sendiri: systemd menghapus folder ini saat service
+# berhenti, jadi folder bersama akan ikut menghapus socket/pid service lain.
+RuntimeDirectory=myapp-gunicorn
 Restart=on-failure
 RestartSec=5
 
@@ -123,7 +172,9 @@ Description=Celery Worker for MyApp
 After=network.target redis-server.service
 
 [Service]
-Type=forking
+# "celery worker" berjalan di foreground (tidak fork), jadi Type=simple.
+# Type=forking hanya untuk "celery multi start".
+Type=simple
 User=appuser
 Group=appuser
 WorkingDirectory=/home/appuser/apps/myapp/repo
@@ -131,11 +182,11 @@ EnvironmentFile=/home/appuser/apps/myapp/.env
 ExecStart=/home/appuser/apps/myapp/repo/.venv/bin/celery -A config worker \
     --loglevel=INFO \
     --logfile=/home/appuser/apps/myapp/logs/celery-worker.log \
-    --pidfile=/run/myapp/celery-worker.pid \
     -Q default,high_priority
 Restart=on-failure
 RestartSec=5
-RuntimeDirectory=myapp
+# Beri waktu task yang sedang jalan untuk selesai (warm shutdown) saat stop/restart
+TimeoutStopSec=300
 
 [Install]
 WantedBy=multi-user.target
@@ -175,7 +226,7 @@ sudo systemctl start myapp-celery-worker myapp-celery-beat
 ```nginx
 # /etc/nginx/sites-available/myapp
 upstream myapp_gunicorn {
-    server unix:/run/myapp/gunicorn.sock fail_timeout=0;
+    server unix:/run/myapp-gunicorn/gunicorn.sock fail_timeout=0;
 }
 
 server {
@@ -185,13 +236,13 @@ server {
     client_max_body_size 20M;
 
     location /static/ {
-        alias /home/appuser/apps/myapp/repo/staticfiles/;
+        alias /var/www/myapp/static/;
         expires 30d;
         add_header Cache-Control "public, immutable";
     }
 
     location /media/ {
-        alias /home/appuser/apps/myapp/media/;
+        alias /var/www/myapp/media/;
     }
 
     location / {
@@ -203,12 +254,22 @@ server {
         proxy_redirect off;
     }
 
-    # Block akses langsung ke file sensitif
-    location ~ /\.(env|git) {
+    # Blok semua dotfile (.env, .git, dll.) kecuali .well-known untuk validasi sertifikat
+    location ~ /\.(?!well-known) {
         deny all;
         return 404;
     }
 }
+```
+
+Setelah Certbot memasang sertifikat (ia menambahkan blok `listen 443 ssl` dan redirect HTTP
+ke HTTPS), tambahkan header keamanan di blok HTTPS. HSTS baru dipasang setelah HTTPS
+dipastikan berjalan, karena browser akan mengingatnya:
+
+```nginx
+add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 ```
 
 ```bash
@@ -244,6 +305,10 @@ server {
     }
 }
 ```
+
+Di setiap VPS aplikasi, Gunicorn bind ke **IP privat** (mis. `--bind 10.0.1.1:8000`), bukan
+`0.0.0.0`, dan firewall hanya mengizinkan port itu dari IP load balancer:
+`sudo ufw allow from 10.0.1.10 to any port 8000 proto tcp`.
 
 > **Catatan penting:** Untuk load balancing multi-VPS, `SECRET_KEY`, session storage (gunakan Redis, bukan database session lokal), dan media files (gunakan MinIO, bukan disk lokal) **harus shared** antar VPS — jika tidak, user akan logout acak atau file tidak konsisten.
 

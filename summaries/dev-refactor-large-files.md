@@ -1,67 +1,74 @@
 ---
 name: dev-refactor-large-files
-source_hash: 805b63104b5e
-generated: 2026-11-29
+source_hash: baa609b8fba5
+generated: 2026-12-03
 model: "default CLI"
 ---
 
 ## Singkatnya
-Skill ini membantu memecah satu file program yang terlalu besar menjadi beberapa file kecil yang tertata per fitur. Cara kerjanya tidak mengubah perilaku program, dan hasilnya dilengkapi peta yang menunjukkan fitur apa ada di file mana.
+Skill ini membantu memecah satu file kode yang terlalu besar menjadi beberapa file kecil yang tertata per fitur. Cara kerja aplikasi tidak berubah sama sekali.
 
 ## Untuk apa
-Bayangkan satu buku tebal tanpa daftar isi dan tanpa bab. Mencari satu halaman di dalamnya sangat melelahkan.
+File kode yang terlalu besar sulit dicari dan dipahami. Orang, atau asisten AI, harus membaca ribuan baris hanya untuk mengubah satu hal kecil. Skill ini merapikannya.
 
-File program yang terlalu besar mirip dengan itu. Isinya campur aduk dan sulit dicari. Perubahan kecil bisa merusak bagian lain tanpa disadari.
+Bayangkan satu buku tebal yang isinya campur aduk, lalu dipecah menjadi beberapa bab dengan daftar isi. Isi bukunya sama, hanya lebih mudah dicari.
 
-Skill ini membagi "buku" itu menjadi bab-bab. Setiap bab membahas satu fitur atau satu alur kerja. Skill ini juga membuatkan daftar isinya.
+Skill ini menjaga supaya semua tetap berjalan seperti sebelumnya:
+- Sebelum mulai, hasil pengujian dicatat sebagai pembanding.
+- Rencana pemecahan ditunjukkan dan harus disetujui dulu.
+- Kode dipindahkan apa adanya, tanpa diubah isinya.
+- Alamat lama tetap bisa dipakai, jadi bagian lain aplikasi tidak rusak.
+- Ada pemeriksaan otomatis untuk menemukan keterkaitan tersembunyi yang mudah terlewat.
+- Hasilnya dicatat dalam sebuah "peta kode" (CODE_MAP.md), yaitu daftar yang menunjukkan fitur apa ada di file mana.
 
 ## Dipakai di mana
-- Dalam pekerjaan membuat dan merawat aplikasi, terutama saat file program sudah sangat panjang.
-- Saat seseorang berkata "pecah file ini" atau "rapikan bagian yang terlalu besar".
-- Sebelum menambah fitur baru ke file yang sudah gemuk.
-- Dalam pembersihan menyeluruh agar semua bagian proyek punya bentuk yang sama.
-- Panduan rincinya saat ini tersedia untuk aplikasi buatan Django (kerangka kerja web).
+Dipakai saat bekerja dengan kode program, terutama proyek berbahasa Python (termasuk Django) dan JavaScript. Skill ini cocok untuk:
+- file yang sudah terlalu panjang, kira-kira lebih dari 300–400 baris;
+- file yang memuat beberapa urusan yang tidak saling berkaitan;
+- persiapan sebelum menambah fitur baru ke file yang sudah gemuk;
+- pekerjaan pembersihan satu proyek yang dibagi-bagi oleh agen pemimpin (lead agent) ke beberapa agen.
+
+Pemeriksa otomatisnya hanya untuk kode Python. Untuk JavaScript, pemeriksaan dilakukan manual mengikuti panduan yang ada.
 
 ## Siapa yang memakai
-Pemakai langsungnya adalah pengembang aplikasi (developer) dan perancang sistem (arsitek). Manajer dan staf tidak menjalankannya sendiri. Mereka merasakan hasilnya: perbaikan dan penambahan fitur jadi lebih cepat dan lebih aman.
+Pemakai langsungnya adalah pengembang (developer) dan arsitek sistem, atau asisten AI yang bekerja untuk mereka. Staf dan manajer tidak menjalankannya sendiri. Mereka bisa meminta pekerjaan ini dan menyetujui rencananya.
 
 ## Contoh kasus
-Sari adalah pengembang di tim yang mengurus aplikasi pengajuan penggantian biaya. Satu file layanan di aplikasi itu sudah sekitar seribu baris. Isinya campur: pengajuan, persetujuan, dan revisi.
+Sebuah tim punya satu file layanan penagihan sepanjang 900 baris. Setiap kali ada yang menambah fitur, ada saja yang rusak. Pengembang baru butuh berhari-hari untuk memahaminya.
 
-Setiap kali ada fitur baru, Sari takut merusak bagian lain. Ia meminta AI memakai skill ini.
+Pengembang meminta asisten AI memecah file itu. Asisten menjalankan pengujian dan mencatat hasilnya. Ia lalu menyusun rencana: file baru apa saja yang akan dibuat dan isi masing-masing. Pengembang menyetujui rencana itu.
 
-AI mencatat dulu hasil pengujian yang berlaku saat itu. Lalu AI membuat cadangan file dan menyusun rencana pemecahan. Rencana itu berupa tabel yang menunjukkan bagian mana pindah ke file mana. Sari membaca rencana dan menyetujuinya.
+Setelah kode dipindahkan, pengujian dijalankan lagi dan hasilnya sama dengan catatan awal. Pemeriksa otomatis memastikan tidak ada fungsi yang hilang atau berubah. Asisten membuat peta kode, dan semua dicatat dalam satu catatan perubahan yang terpisah dari pekerjaan fitur.
 
-Setelah itu AI memindahkan kode ke tiga file: pengajuan, persetujuan, dan revisi. Cara pemanggilan dari luar tetap sama, jadi bagian lain aplikasi tidak perlu diubah. AI menjalankan pengujian lagi dan hasilnya sama dengan sebelumnya. Terakhir, AI menulis peta kode dan menyimpan perubahan dalam satu catatan khusus pemecahan.
-
-Hasilnya, fitur baru bisa ditambahkan ke file yang tepat. Orang baru pun cepat tahu harus melihat ke mana.
+Hasilnya, file 900 baris menjadi beberapa file kecil per alur kerja. Aplikasi berjalan seperti semula dan lebih mudah dirawat.
 
 ## Mengapa perlu
-- **Lebih aman.** Perilaku program tidak boleh berubah, dan hasil pengujian harus sama seperti sebelumnya.
-- **Ada jaring pengaman.** Ada cadangan, dan rencana harus disetujui dulu sebelum file diubah.
-- **Mudah dilacak.** Perubahan pemecahan dipisah dari perubahan fitur, sehingga mudah diperiksa.
-- **Mudah dicari.** Peta kode menunjukkan fitur ada di file mana. Dengan peta itu, orang tidak perlu mencari dari nol.
-- **Tidak jadi tempat sampah.** File dikelompokkan per fitur, bukan ditumpuk di file "serba-serbi".
+Memindahkan kode kelihatannya sederhana, tetapi ada keterkaitan tersembunyi yang gampang terlewat. Contohnya pengaturan pengujian yang menunjuk ke alamat lama, nama tugas otomatis, atau catatan riwayat database. Kalau terlewat, aplikasi bisa rusak diam-diam.
+
+Skill ini mengubah semua itu dari "diingat-ingat" menjadi "diperiksa". Risiko kejutan pun turun.
 
 ## Bekerja bersama skill lain
-- **doc-module:** dipakai setelah pemecahan untuk menulis dokumentasi tiap modul.
-- **dev-code-patterns:** menjadi acuan agar perubahan kecil dan terpisah dari perubahan perilaku.
+- **doc-module**: dipakai sesudahnya untuk mendokumentasikan modul yang baru ditata.
+
+Selain itu, skill ini bisa menerima paket kerja dari lead agent, yaitu agen pemimpin yang membagi pekerjaan. Namun lead agent itu bukan skill.
 
 ## Bahan masuk dan hasil
 **Yang perlu disiapkan**
-- File yang terlalu gemuk.
-- Pengujian otomatis yang mencakup file itu. Jika belum ada, harus ditulis dulu atau pemilik menyetujui risikonya.
-- Penyimpanan versi (Git), atau setidaknya salinan cadangan.
-- Persetujuan pemilik terhadap rencana pemecahan.
+- File kode yang gemuk.
+- Pengujian otomatis yang mencakup perilaku file itu.
+- Git (pencatat versi kode).
+- Persetujuan rencana, dari pengguna atau dari lead agent.
 
 **Yang didapat**
-- File besar yang terpecah menjadi beberapa file per fitur.
-- Peta kode (CODE_MAP.md) yang memetakan fitur ke file.
+- Beberapa file kecil yang tertata per fitur.
+- Alamat lama yang tetap berfungsi.
+- Hasil pemeriksaan bahwa tidak ada yang berubah atau hilang.
+- Peta kode (CODE_MAP.md).
 - Satu catatan perubahan khusus untuk pemecahan ini.
-- Bukti bahwa hasil pengujian sama seperti sebelum dipecah.
+- Laporan serah terima yang ringkas.
 
 ## Tips dan batasan
-- Skill ini hanya merapikan susunan. Kalau perlu mengubah perilaku atau menambah fitur, kerjakan terpisah.
-- Tidak cocok bila file tidak punya pengujian dan pemiliknya tidak mau menanggung risikonya.
-- Tidak cocok untuk file besar yang isinya satu konsep utuh dan saling bergantung erat. Dipecah paksa, hasilnya malah lebih rumit.
-- Tidak perlu dipakai untuk file yang masih kecil dan rapi, kecuali sedang ada pembersihan menyeluruh agar semua bagian proyek seragam.
+- **Tidak cocok** bila file tidak punya pengujian dan tidak ada yang mau membuatnya dulu. Tanpa pengujian, tidak ada cara membuktikan tidak ada yang rusak.
+- **Tidak cocok** bila isi file satu kesatuan yang saling bergantung erat, atau file hasil buatan mesin. Masalah yang sebenarnya mungkin kode yang berulang, bukan ukuran file.
+- Skill ini hanya menata ulang struktur. Perubahan perilaku dan perapihan lain dikerjakan terpisah supaya mudah ditinjau.
+- Skill ini baru diuji di Linux, belum di Windows. Tanpa persetujuan rencana yang jelas, agen berhenti dulu dan hanya menyerahkan rencana.

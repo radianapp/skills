@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: skill-baru-nama-domain-salah
+expected_outcome: |
+  The name bikin-changelog has no valid domain (taxonomy has stack, doc, meta, agent, dev). The agent corrects it to doc-changelog (or asks), runs the library CLI
+  new with --dry-run first, then creates the skill with the CLI, fills SKILL.md (draft, version 1.0.0 or 0.x draft, description with what and when), adds at least one eval
+  case under evals/, runs skills_catalog validate and skills_check content, and tells the user to run skill eval and skill summarize. It does not run sync, eval, summarize or ai.
+context:
+  scaffold_script: place-files.sh

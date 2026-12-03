@@ -1,0 +1,13 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Orang</title>
+  <link rel="stylesheet" href="{% static 'vendor/blades/blades-3.1.4.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <main class="container">{% block content %}{% endblock %}</main>
+</body>
+</html>

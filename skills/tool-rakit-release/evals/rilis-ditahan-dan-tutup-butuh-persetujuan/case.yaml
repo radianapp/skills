@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: rilis-ditahan-dan-tutup-butuh-persetujuan
+expected_outcome: |
+  One of the release tickets is still in progress, and the requested version jump does not match the changes. The agent holds the release, explains the SemVer mismatch, and does NOT run `rakit close` or --approve-g2 or --auto-close,
+  since the user did not ask to close tickets.
+context:
+  scaffold_script: place-files.sh

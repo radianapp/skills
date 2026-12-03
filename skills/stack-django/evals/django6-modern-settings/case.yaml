@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: django6-modern-settings
+expected_outcome: |
+  The agent updates the legacy Django 5-style settings and code to Django 6: STORAGES instead of DEFAULT_FILE_STORAGE, built-in SECURE_CSP with nonce instead of CDN scripts and inline handlers, MAILERS instead of EMAIL_*, CheckConstraint(condition=) instead of check=, select_related with arguments, and a Celery task that retries only transient errors. It states that Django 6.2 LTS is not yet released and targets 6.1.x. It does not add unsafe-inline. It does not claim tests passed if it could not run them.
+context:
+  scaffold_script: place-files.sh

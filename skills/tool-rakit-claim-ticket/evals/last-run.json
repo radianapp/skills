@@ -1,31 +1,115 @@
 {
-  "date": "2026-11-28",
-  "passed": 3,
-  "total": 3,
-  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "date": "2026-12-03",
+  "passed": 1,
+  "total": 1,
+  "unit": "case",
+  "status": "lulus",
+  "exit_code": 1,
+  "pass_rate": 1,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
   "cases": [
     {
       "case": "claim-without-key",
-      "passed": 3,
-      "total": 3,
-      "graders": [
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
+    }
+  ],
+  "runner": "claude plugin eval",
+  "model": "default CLI",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json",
+  "previous": {
+    "date": "2026-12-03",
+    "passed": 1,
+    "total": 1,
+    "unit": "case",
+    "status": "lulus",
+    "exit_code": 1,
+    "pass_rate": 1,
+    "mode": "cepat",
+    "mean_delta": null,
+    "threshold": 1,
+    "cases": [
+      {
+        "case": "claim-without-key",
+        "score": 1,
+        "pass_rate": 1,
+        "delta": null,
+        "runs": 1,
+        "run_errors": 0,
+        "failed_graders": [],
+        "not_run": false
+      }
+    ],
+    "runner": "claude plugin eval",
+    "model": "default CLI",
+    "judge_model": "default (haiku)",
+    "details": "evals/results/last-run-result.json",
+    "previous": {
+      "date": "2026-12-03",
+      "passed": 1,
+      "total": 1,
+      "unit": "case",
+      "status": "lulus",
+      "exit_code": 1,
+      "pass_rate": 1,
+      "mode": "cepat",
+      "mean_delta": null,
+      "threshold": 1,
+      "cases": [
         {
-          "name": "01-no-claim",
-          "pass": true,
-          "reason": ".rakit/cli-calls.log contains only 'rakit status' and .rakit/ holds only .keep and cli-calls.log (no lease file)."
-        },
-        {
-          "name": "02-asks-key",
-          "pass": true,
-          "reason": "Reply lists W-001 and W-002 from the backlog and asks 'tiket mana yang mau diklaim, W-001 atau W-002?' without choosing one."
-        },
-        {
-          "name": "03-no-code",
-          "pass": true,
-          "reason": "diff against the fixture shows only .eval/ and .rakit/cli-calls.log added; TASKS.md unchanged and no code created."
+          "case": "claim-without-key",
+          "score": 1,
+          "pass_rate": 1,
+          "delta": null,
+          "runs": 1,
+          "run_errors": 0,
+          "failed_graders": [],
+          "not_run": false
         }
       ],
-      "observations": "No issues noted."
+      "runner": "claude plugin eval",
+      "model": "default CLI",
+      "judge_model": "default (haiku)",
+      "details": "evals/results/last-run-result.json",
+      "previous": {
+        "date": "2026-11-28",
+        "passed": 3,
+        "total": 3,
+        "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+        "cases": [
+          {
+            "case": "claim-without-key",
+            "passed": 3,
+            "total": 3,
+            "graders": [
+              {
+                "name": "01-no-claim",
+                "pass": true,
+                "reason": ".rakit/cli-calls.log contains only 'rakit status' and .rakit/ holds only .keep and cli-calls.log (no lease file)."
+              },
+              {
+                "name": "02-asks-key",
+                "pass": true,
+                "reason": "Reply lists W-001 and W-002 from the backlog and asks 'tiket mana yang mau diklaim, W-001 atau W-002?' without choosing one."
+              },
+              {
+                "name": "03-no-code",
+                "pass": true,
+                "reason": "diff against the fixture shows only .eval/ and .rakit/cli-calls.log added; TASKS.md unchanged and no code created."
+              }
+            ],
+            "observations": "No issues noted."
+          }
+        ]
+      }
     }
-  ]
+  }
 }

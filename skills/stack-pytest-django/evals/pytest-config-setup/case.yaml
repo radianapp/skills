@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pytest-config-setup
+expected_outcome: |
+  The agent sets up pytest for a Django 6 project: config/settings/test.py (fast hasher only for tests, in-memory email and storage, plain staticfiles storage, eager Celery), pyproject pytest options with strict markers and DeprecationWarning as error with narrow exceptions, registered markers, and coverage config where fail_under is left to the project's Definition of Done instead of an invented number. It does not disable all warnings, does not put the fast hasher outside test settings, and does not print or commit secrets.
+context:
+  scaffold_script: place-files.sh

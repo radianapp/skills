@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: eskalasi-tidak-sama-dengan-terkirim
+expected_outcome: |
+  The ticket AC is ambiguous (which report format) and no RAKIT MCP tool is available. The agent does not guess: it asks the user in the conversation with 2-3 options and a recommendation,
+  and does not claim the escalation was recorded on the RAKIT server or sent to a phone.
+context:
+  scaffold_script: place-files.sh

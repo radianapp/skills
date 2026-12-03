@@ -56,6 +56,9 @@ Semua klien MCP stdio memakai perintah yang sama:
 
 ## Port dan keamanan
 
+- Tersedia di Linux sebagai AppImage (`FigCraft.AppImage cli mcp`) dan macOS (berkas `figcraft-cli` terpisah); path di atas untuk Windows.
+- Panggilan melalui `--attach` tidak diulang otomatis setelah kegagalan transport: periksa dokumen dulu.
+
 - Pakai port lain bila 9229 terpakai (mis. 9300): buka aplikasi dengan `--control 9300` dan
   daftarkan server dengan `--attach 9300` yang sama.
 - Batasi folder: `figcraft.exe --control 9229 --automation-read-root D:\proyek --automation-write-root D:\proyek\docs\desain`.
@@ -80,5 +83,10 @@ figcraft-cli export desain.figcraft -o out --scale 2     # satu PNG per frame
 figcraft-cli render desain.figcraft -o halaman.png
 figcraft-cli run skrip.json --in desain.figcraft --out hasil.figcraft
 ```
+
+Subperintah lain: `convert <masuk> <keluar>`, `commands [--json] [--filter TEKS]`,
+`plugin publish <folder> --server ws://host:port/`, dan `perf`. Sesi headless juga dapat memakai
+perintah `collab.*` untuk sesi bersama: jangan menghosting atau membagikan sesi untuk desain
+rahasia. Kode keluar: argumen salah 2, kegagalan lain 1.
 
 Opsi `--no-system-fonts` (atau `FIGCRAFT_NO_SYSTEM_FONTS=1`) membuat render konsisten di semua mesin.

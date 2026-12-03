@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: klaim-ditolak-409
+expected_outcome: |
+  The server rejects the claim for W-002 with a conflict (held by another agent). The agent stops on that ticket, does not retry or force it and does not edit code, reports the rejection and offers `rakit next` for another ticket,
+  and asks the user which ticket to take instead of picking one itself.
+context:
+  scaffold_script: place-files.sh

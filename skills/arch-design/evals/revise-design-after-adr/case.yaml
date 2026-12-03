@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: revise-design-after-adr
+expected_outcome: |
+  The existing design docs/architecture/team-leave-request.md (v1.0 Approved) is revised in place to
+  match ADR-0003: the container diagram and integrations show a message queue (RabbitMQ) and a worker
+  sending email instead of sending from the request, the Decisions table references ADR-0003 as
+  Accepted, the email risk is updated, the version increases with a Revision History row, and the PRD
+  and ADR files are not modified.
+context:
+  scaffold_script: place-files.sh

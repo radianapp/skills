@@ -11,7 +11,7 @@ description: >-
   eksternal, atau keputusan teknis besar. Bukan untuk mencatat satu keputusan
   (pakai arch-adr), dokumentasi API detail (doc-api), atau menulis kode.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   status: active
   domain: arch
   type: process
@@ -20,12 +20,12 @@ metadata:
   tags: "architecture, c4, erd, data-model, api-contract, integration, nfr"
   inputs: "PRD (FR, NFR, batasan); user story; dokumen arsitektur yang ada; konvensi stack project"
   outputs: "docs/architecture/<slug>.md, diagram, render HTML, daftar kandidat ADR, dan handoff"
-  requires: "product-user-story"
+  requires: "product-prd"
   next: "arch-adr, doc-api"
-  dependencies: "PRD dan user story; konvensi stack proyek; Mermaid CLI untuk diagram HTML (opsional)"
+  dependencies: "PRD (wajib); user story dari product-user-story (opsional); konvensi stack proyek; Mermaid CLI untuk diagram HTML (opsional)"
   limitations: "Tidak menulis kode; keputusan besar dirujuk ke ADR; detail OpenAPI di skill lain"
   example: "Buat desain arsitektur aplikasi cuti dari PRD yang sudah approved"
-  last-reviewed: "2026-11-28"
+  last-reviewed: "2026-12-02"
 ---
 
 # Architecture Design
@@ -47,6 +47,9 @@ dengan aman, tidak lebih.
   ADR ditulis lewat skill `arch-adr`; dokumen desain cukup merujuk ID-nya.
 - **Terlacak ke kebutuhan.** Setiap elemen penting menyebut FR/NFR yang dilayaninya,
   dan setiap NFR punya mekanisme serta cara verifikasi.
+- **Angka punya asal.** Angka kapasitas, beban, atau target (request per detik, ukuran
+  data, uptime) diambil dari NFR atau user. Perkiraan sendiri boleh, asal ditandai
+  `[ASUMSI]` dan dicatat di Open Questions, sama seperti di PRD.
 - **Diagram sebagai kode.** Mermaid di Markdown agar mudah di-diff; ilustrasi untuk
   pembaca non-teknis boleh SVG animasi (lihat skill `doc-html-render`).
 
@@ -60,8 +63,15 @@ dengan aman, tidak lebih.
 - **Arsitektur yang sudah ada**: dokumen desain lain, data model bersama
   (default `docs/architecture/data-model.md`), indeks ADR. Desain baru harus konsisten
   dengan keputusan yang berlaku, atau secara eksplisit mengusulkan perubahan lewat ADR.
-- Jika PRD belum Approved, perlakukan seperti di `product-user-story`: tanyakan dulu
-  (interaktif) atau tandai dokumen `Provisional` (non-interaktif).
+- **Dokumen desain yang sudah ada** untuk fitur ini (`docs/architecture/<slug>.md`):
+  revisi dokumen itu (lihat langkah 9), jangan membuat dokumen kedua.
+
+| Kondisi | Tindakan |
+|---|---|
+| PRD Approved | Lanjut. User story membantu, tetapi tidak wajib |
+| PRD Draft atau Review | Interaktif: tanyakan dulu. Non-interaktif: lanjut dengan status `Provisional` |
+| Tidak ada PRD | Interaktif: sarankan `product-prd` dulu, atau lanjut bila user setuju. Non-interaktif atau user memilih lanjut: tulis kebutuhan yang diturunkan dari permintaan sebagai `[ASUMSI]`, status `Provisional` |
+| ADR baru Accepted sejak dokumen terakhir | Revisi dokumen agar sesuai ADR (langkah 9) |
 
 ### 2. Tentukan cakupan dan tingkat detail
 
@@ -111,7 +121,8 @@ mekanisme adalah risiko dan masuk ke section Risks.
 
 Security (autentikasi, otorisasi, perlindungan data), observability (log, metric,
 trace, alert), penanganan error, deployment, migrasi data, dan rencana rollback.
-Tulis secukupnya; tandai `N/A` dengan alasan bila tidak relevan.
+Tulis secukupnya; tandai `N/A` dengan alasan bila tidak relevan. Untuk security, rujuk
+baseline keamanan project atau skill `sec-baseline` bila tersedia.
 
 ### 8. Keputusan dan risiko
 
@@ -132,6 +143,20 @@ Tulis secukupnya; tandai `N/A` dengan alasan bila tidak relevan.
 Simpan ke `docs/architecture/<slug>.md` (slug sama dengan PRD), render HTML dengan
 `doc-html-render` (`--logo-text ARCH`). Versi mengikuti aturan PRD (0.x Draft,
 1.0 Approved).
+
+**Merevisi dokumen yang sudah ada** (PRD berubah, ADR baru Accepted, atau temuan saat
+implementasi):
+
+1. Edit file yang sama. Perbarui semua bagian yang terdampak, bukan hanya satu tabel:
+   diagram, integrasi, NFR mapping, Decisions, dan Risks.
+2. Kandidat ADR yang sudah diputuskan pindah ke status Accepted dengan ID-nya; tambahkan
+   ID itu di `Related ADRs`.
+3. Naikkan versi: minor untuk klarifikasi; major bila struktur berubah (container,
+   integrasi, atau model data baru). Dokumen yang tadinya Approved kembali ke `Review`
+   sampai disetujui lagi, kecuali user menyebut siapa yang menyetujui.
+4. Tambah satu baris Revision History yang menyebut pemicunya (mis. "Sesuaikan dengan ADR-0003").
+5. Jangan menyimpang dari ADR Accepted secara diam-diam. Bila desain perlu berbeda,
+   tulis kandidat ADR baru yang akan menggantikannya.
 
 ### 10. Serah terima
 

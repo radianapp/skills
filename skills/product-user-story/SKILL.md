@@ -10,7 +10,7 @@ description: >-
   story setelah PRD berubah versi. Bukan untuk menulis PRD (pakai product-prd),
   desain teknis atau ADR, maupun task teknis implementasi.
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
   status: active
   domain: product
   type: process
@@ -24,7 +24,7 @@ metadata:
   dependencies: "PRD dengan FR ber-ID (ideal dari product-prd); opsional doc-html-render"
   limitations: "Estimasi story point hanya indikatif; tidak menggantikan refinement tim"
   example: "Pecah PRD docs/prd/cuti.md jadi user story untuk sprint"
-  last-reviewed: "2026-11-28"
+  last-reviewed: "2026-12-02"
 ---
 
 # Product User Story
@@ -45,6 +45,10 @@ membangunnya.
 - **Tanpa solusi teknis.** "Pakai Redis cache" atau "buat endpoint REST" adalah
   keputusan arsitektur (skill `arch-adr`). Menuliskannya di story mengunci
   keputusan sebelum dievaluasi.
+- **Angka di acceptance criteria punya asal.** Angka (batas waktu, jumlah, ambang)
+  diambil dari FR, NFR, atau user. Angka yang di PRD bertanda `[ASUMSI]` dibawa
+  bersama tandanya. Angka yang belum ada di sumber mana pun tidak dikarang:
+  tulis perilakunya dan catat angka yang kurang di Open Questions.
 - **Estimasi dari AI hanya indikatif.** Story point adalah ukuran relatif milik
   tim. Tandai sebagai saran sampai tim mengkalibrasinya (refinement atau planning
   poker), supaya angka AI tidak dianggap komitmen.
@@ -72,6 +76,7 @@ membangunnya.
 | Status Draft atau Review | Interaktif: tanyakan dulu apakah tetap lanjut, karena story dari PRD yang belum final berisiko dikerjakan ulang. Non-interaktif: lanjut, beri status dokumen `Provisional`, dan sebutkan di ringkasan |
 | FR tanpa ID atau PRD tidak terstruktur | Beri ID sementara (`FR-T01`, ...) di dokumen story dan sarankan PRD diperbarui. Jangan mengubah PRD tanpa diminta |
 | Ada Open Question blocking | Story yang terdampak diberi status `Blocked (OQ-xx)` |
+| Tidak ada PRD sama sekali | Interaktif: sarankan membuat PRD dulu (`product-prd`), atau lanjut bila user setuju. Non-interaktif atau user memilih lanjut: turunkan FR sementara (`FR-T01`, ...) dari permintaan user, tulis di dokumen story, beri status `Provisional`, dan sebut di ringkasan bahwa belum ada PRD |
 
 ### 3. Kelompokkan ke Epic
 
@@ -116,10 +121,13 @@ sehingga <manfaat>" atau "As a <persona>, I want <action>, so that <benefit>".
 | **S**mall | Muat dalam batas ukuran tim? Jika tidak, pecah (kemungkinan itu Epic) |
 | **T**estable | Setiap acceptance criterion bisa dijawab ya/tidak? |
 
-- [ ] Setiap FR Must/Should punya minimal satu story di matriks keterlacakan
+- [ ] Setiap FR Must/Should punya minimal satu story di matriks keterlacakan;
+      FR Could boleh tanpa story (tulis alasannya); FR Won't tercantum di matriks
+      dengan catatan `Won't, tidak dibuat` dan tanpa story
 - [ ] Setiap story menyebut FR sumbernya; yang tidak punya diberi tanda `Di luar PRD`
 - [ ] Persona berasal dari PRD
 - [ ] Tidak ada solusi teknis di story maupun acceptance criteria
+- [ ] Angka di acceptance criteria berasal dari FR, NFR, atau user (tanda `[ASUMSI]` ikut dibawa)
 - [ ] Estimasi ditandai indikatif; requirement kabur sudah menjadi Spike
 - [ ] Dependensi antar story tidak melingkar
 
@@ -143,10 +151,15 @@ Jika dokumen story sudah ada dan versi PRD lebih baru dari yang tercatat di head
 
 1. Bandingkan FR lama dan baru: baru, berubah, dihapus, atau pindah ke Out of Scope.
 2. FR baru → tambah story. FR berubah → perbarui story dan acceptance criteria,
-   tulis di Notes "Diperbarui untuk PRD vX.Y". FR dihapus atau keluar cakupan →
-   ubah status story menjadi `Dibatalkan`, jangan dihapus. ID story tidak pernah
+   tulis di Notes "Diperbarui untuk PRD vX.Y". FR dihapus, keluar cakupan, atau
+   prioritasnya turun menjadi Won't → ubah status story menjadi `Dibatalkan`
+   dengan alasan di Notes, jangan dihapus. ID story tidak pernah
    dipakai ulang supaya riwayat dan tautan di board tetap valid.
 3. Perbarui header PRD sumber, Backlog Summary, Traceability Matrix, dan Revision History.
+   Naikkan versi dokumen story: minor bila hanya story yang diperjelas, major bila
+   ada story baru atau dibatalkan. Bila status dokumen sebelumnya `Agreed`, kembalikan
+   ke `Refined` sampai tim menyepakati perubahannya.
+4. Edit dokumen yang sudah ada; jangan membuat file story kedua untuk PRD yang sama.
 
 ### 8. Serah terima
 

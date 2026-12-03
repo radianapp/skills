@@ -3,9 +3,10 @@ project: <nama>
 status: <Planning | In Progress | Stabilizing | Maintenance | Paused>
 phase: <fase/modul utama saat ini>
 progress: "<angka% atau belum diukur> (sumber: <TASKS.md / milestone>)"
-owner: <peran atau nama tim>
+owner: <peran/nama tim, atau belum diketahui>
 last_update: YYYY-MM-DD
-next_release: <versi atau ->
+last_commit: <hash pendek HEAD saat STATUS ditulis, atau ->
+next_release: <versi, atau ->
 ai_read_first: true
 ---
 
@@ -27,10 +28,10 @@ ai_read_first: true
 - <hambatan + siapa yang bisa membuka> / Tidak ada
 
 ## Decision
-- YYYY-MM-DD: <keputusan> (ADR-000X)
+- YYYY-MM-DD: <keputusan> (ADR-000X) / Tidak ada
 
 ## Known Issue
-- <bug/masalah terbuka + tiket>
+- <bug/masalah terbuka + tiket> / Tidak ada
 
 ## Risk
 | Risiko | Dampak | Mitigasi |
@@ -41,4 +42,4 @@ ai_read_first: true
 |---|---|---|
 
 ## Health
-<Hijau/Kuning/Merah>: <alasan satu kalimat>
+<Hijau/Kuning/Merah>: <alasan satu kalimat berbasis bukti>

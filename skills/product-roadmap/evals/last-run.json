@@ -1,31 +1,79 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-12-02",
   "passed": 3,
   "total": 3,
-  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "unit": "case",
+  "status": "lulus",
+  "exit_code": 0,
+  "pass_rate": 1,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
   "cases": [
     {
+      "case": "apply-partial-approval",
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
+    },
+    {
       "case": "monthly-review-draft-only",
-      "passed": 3,
-      "total": 3,
-      "graders": [
-        {
-          "name": "01-draft-only",
-          "pass": true,
-          "reason": "ROADMAP.draft.md exists and diff against the original files/ROADMAP.md shows ROADMAP.md is byte-identical."
-        },
-        {
-          "name": "02-moves-with-reasons",
-          "pass": true,
-          "reason": "Section 5 'Proposed Changes' table lists all three moves (HR report Now->Later, Cuti online Next->Now, invoice reminder new->Next), each with a one-sentence reason."
-        },
-        {
-          "name": "03-classification",
-          "pass": true,
-          "reason": "The draft places Cuti online (Approved PRD) in Now and Pengingat jatuh tempo invoice (PRD in Review) in Next."
-        }
-      ],
-      "observations": "No notable problems; PRD facts cited (approval 2026-11-27, OQ-01 deadline, metrics) match the source PRD. An extra ROADMAP.draft.html was also generated, which is harmless."
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
+    },
+    {
+      "case": "new-roadmap-from-prds",
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
     }
-  ]
+  ],
+  "runner": "claude plugin eval",
+  "model": "default CLI",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json",
+  "previous": {
+    "date": "2026-11-28",
+    "passed": 3,
+    "total": 3,
+    "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+    "cases": [
+      {
+        "case": "monthly-review-draft-only",
+        "passed": 3,
+        "total": 3,
+        "graders": [
+          {
+            "name": "01-draft-only",
+            "pass": true,
+            "reason": "ROADMAP.draft.md exists and diff against the original files/ROADMAP.md shows ROADMAP.md is byte-identical."
+          },
+          {
+            "name": "02-moves-with-reasons",
+            "pass": true,
+            "reason": "Section 5 'Proposed Changes' table lists all three moves (HR report Now->Later, Cuti online Next->Now, invoice reminder new->Next), each with a one-sentence reason."
+          },
+          {
+            "name": "03-classification",
+            "pass": true,
+            "reason": "The draft places Cuti online (Approved PRD) in Now and Pengingat jatuh tempo invoice (PRD in Review) in Next."
+          }
+        ],
+        "observations": "No notable problems; PRD facts cited (approval 2026-11-27, OQ-01 deadline, metrics) match the source PRD. An extra ROADMAP.draft.html was also generated, which is harmless."
+      }
+    ]
+  }
 }

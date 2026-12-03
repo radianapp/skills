@@ -17,6 +17,7 @@ eval_allow_tools: ""        # kosong = Write,Edit (Windows) atau Write,Edit,Bash
 eval_runs: 1                # eval cepat: jumlah run per case (eval --full memakai default case, biasanya 3)
 eval_ablation: none         # eval cepat: none = tanpa pembanding tanpa-skill; with-without hanya di eval --full
 eval_publish: false         # true = izinkan claude plugin eval mempublikasikan laporan (prompt dan keluaran) ke claude.ai; default tidak
+eval_report_lang: id         # bahasa evals/last-run.md: id | en (ubah satu laporan: skill eval <nama> --report-only --lang en)
 # ai_command: 'claude -p "{prompt}" --model {model}'   # timpa perintah AI bila flag CLI berubah; {model} diisi dari ai_model
 editor: auto                # auto | "code --wait" | notepad | nano
 auto_sync_on_pull: false    # true = git hook post-merge menjalankan 'skill sync --yes' setelah git pull

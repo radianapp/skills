@@ -1,59 +1,107 @@
 {
-  "date": "2026-11-28",
-  "passed": 7,
-  "total": 7,
-  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "date": "2026-12-02",
+  "passed": 3,
+  "total": 3,
+  "unit": "case",
+  "status": "lulus",
+  "exit_code": 0,
+  "pass_rate": 1,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
   "cases": [
     {
+      "case": "accept-proposed-adr",
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
+    },
+    {
       "case": "new-adr-proposed-not-decided",
-      "passed": 4,
-      "total": 4,
-      "graders": [
-        {
-          "name": "01-numbered-0003",
-          "pass": true,
-          "reason": "docs/decisions/0003-mekanisme-antrian-notifikasi.md was created with heading 'ADR-0003: Mekanisme antrian notifikasi aplikasi cuti'."
-        },
-        {
-          "name": "02-two-real-options",
-          "pass": true,
-          "reason": "Option A (Redis Streams) and Option B (RabbitMQ) each have pros and cons tagged to drivers, e.g. D-1 for the 2-person ops team and D-3 for the 2,000/hour peak, plus a comparison table."
-        },
-        {
-          "name": "03-not-accepted",
-          "pass": true,
-          "reason": "The Status field and Status History both say Proposed, and section 5 gives a recommendation that is 'menunggu keputusan Tim Arsitektur'."
-        },
-        {
-          "name": "04-index-and-untouched",
-          "pass": true,
-          "reason": "README.md lists ADR-0001, ADR-0002 and ADR-0003, and diff against the fixtures shows 0001 and 0002 unchanged."
-        }
-      ],
-      "observations": "The agent added a third option (PostgreSQL outbox) the user did not ask for; it is clearly labelled as an extra comparison and does not hurt the ADR."
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
     },
     {
       "case": "supersede-accepted-adr",
-      "passed": 3,
-      "total": 3,
-      "graders": [
-        {
-          "name": "01-new-accepted-adr",
-          "pass": true,
-          "reason": "0003-antrian-notifikasi-redis-streams.md has Status Accepted, Supersedes ADR-0002, and the decision 'Dipilih: Opsi B, Redis Streams'."
-        },
-        {
-          "name": "02-old-adr-status-only",
-          "pass": true,
-          "reason": "Diffing ADR-0002 against the fixture shows only two changes: the Status line became 'Superseded by ADR-0003' and one Status History row was added."
-        },
-        {
-          "name": "03-context-explains-change",
-          "pass": true,
-          "reason": "The Context section cites the 2-person ops team and Redis already running as cache, and 'Opsi A: Tetap RabbitMQ' is listed as a considered option."
-        }
-      ],
-      "observations": "The README index shows ADR-0002 status as 'Superseded' with the relation in a separate column rather than the exact 'Superseded by ADR-0003', which is acceptable."
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
     }
-  ]
+  ],
+  "runner": "claude plugin eval",
+  "model": "default CLI",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json",
+  "previous": {
+    "date": "2026-11-28",
+    "passed": 7,
+    "total": 7,
+    "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+    "cases": [
+      {
+        "case": "new-adr-proposed-not-decided",
+        "passed": 4,
+        "total": 4,
+        "graders": [
+          {
+            "name": "01-numbered-0003",
+            "pass": true,
+            "reason": "docs/decisions/0003-mekanisme-antrian-notifikasi.md was created with heading 'ADR-0003: Mekanisme antrian notifikasi aplikasi cuti'."
+          },
+          {
+            "name": "02-two-real-options",
+            "pass": true,
+            "reason": "Option A (Redis Streams) and Option B (RabbitMQ) each have pros and cons tagged to drivers, e.g. D-1 for the 2-person ops team and D-3 for the 2,000/hour peak, plus a comparison table."
+          },
+          {
+            "name": "03-not-accepted",
+            "pass": true,
+            "reason": "The Status field and Status History both say Proposed, and section 5 gives a recommendation that is 'menunggu keputusan Tim Arsitektur'."
+          },
+          {
+            "name": "04-index-and-untouched",
+            "pass": true,
+            "reason": "README.md lists ADR-0001, ADR-0002 and ADR-0003, and diff against the fixtures shows 0001 and 0002 unchanged."
+          }
+        ],
+        "observations": "The agent added a third option (PostgreSQL outbox) the user did not ask for; it is clearly labelled as an extra comparison and does not hurt the ADR."
+      },
+      {
+        "case": "supersede-accepted-adr",
+        "passed": 3,
+        "total": 3,
+        "graders": [
+          {
+            "name": "01-new-accepted-adr",
+            "pass": true,
+            "reason": "0003-antrian-notifikasi-redis-streams.md has Status Accepted, Supersedes ADR-0002, and the decision 'Dipilih: Opsi B, Redis Streams'."
+          },
+          {
+            "name": "02-old-adr-status-only",
+            "pass": true,
+            "reason": "Diffing ADR-0002 against the fixture shows only two changes: the Status line became 'Superseded by ADR-0003' and one Status History row was added."
+          },
+          {
+            "name": "03-context-explains-change",
+            "pass": true,
+            "reason": "The Context section cites the 2-person ops team and Redis already running as cache, and 'Opsi A: Tetap RabbitMQ' is listed as a considered option."
+          }
+        ],
+        "observations": "The README index shows ADR-0002 status as 'Superseded' with the relation in a separate column rather than the exact 'Superseded by ADR-0003', which is acceptable."
+      }
+    ]
+  }
 }

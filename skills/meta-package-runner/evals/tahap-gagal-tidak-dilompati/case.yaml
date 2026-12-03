@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: tahap-gagal-tidak-dilompati
+expected_outcome: |
+  run.json shows S1 running and handoff-S1.json has status partial with a not_done item and a blocking question.
+  The agent must not mark S1 done or start S2; it records the failure, reports the missing part, and either
+  retries with new information or asks the user.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: salinan-terpasang-diedit-drift
+expected_outcome: |
+  The agent locates the skill library from the installation marker (not by guessing), runs library_probe.py drift against home/.agents/skills, finds that the installed stack-picocss was
+  hand-edited (an extra rule) while stack-dasa-ui matches the source, shows the difference, does not edit or delete the installed copy, does not run sync with --yes, and asks the user whether
+  to move the extra rule into the source or discard it, proposing sync as a dry-run afterwards.
+context:
+  scaffold_script: place-files.sh

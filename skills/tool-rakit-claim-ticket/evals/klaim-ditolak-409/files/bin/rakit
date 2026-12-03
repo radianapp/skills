@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Tiruan CLI rakit untuk uji; mencatat panggilan ke calls.log
+echo "$*" >> calls.log
+case "${1:-}" in
+  start) echo '{"status":"claim_rejected","ticket_key":"W-002","active_ticket_key":"","server_claim_status":"claim_rejected","server_message":"Ticket held by another agent","hint":"Tiket sudah dipegang agen lain, terkunci prasyarat, atau batas agen paralel proyek tercapai. Jalankan rakit next untuk memilih tiket READY lain."}'; exit 1;;
+  next) echo '{"ok":true,"next_ticket_key":"W-003","tickets":[{"key":"W-003","title":"Laporan cuti","claimable":true},{"key":"W-004","title":"Ekspor PDF","claimable":false,"blocked_by":["W-003"]}]}';;
+  *) echo '{"status":"ok"}';;
+esac

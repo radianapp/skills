@@ -1,59 +1,112 @@
 {
-  "date": "2026-11-28",
-  "passed": 7,
-  "total": 7,
-  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "date": "2026-12-03",
+  "passed": 1,
+  "total": 2,
+  "unit": "case",
+  "status": "di bawah ambang (1 case tidak teruji karena error lingkungan: render-prd-markdown)",
+  "exit_code": 1,
+  "pass_rate": 0.3333333333333333,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
   "cases": [
     {
-      "case": "project-theme-and-svg",
-      "passed": 3,
-      "total": 3,
-      "graders": [
-        {
-          "name": "01-uses-project-theme",
-          "pass": true,
-          "reason": "docs/cuti.html has a 'Tema: Dasa UI v2' style block with #086AD8 and #FFFAF7, and the render command took no theme flag, so the theme came from .doc-html-render.yaml."
-        },
-        {
-          "name": "02-svg-inlined",
-          "pass": true,
-          "reason": "The HTML has an inline <svg> with alur-title (no <img> tag), and it keeps the @keyframes alur-flow/alur-pulse rules and the prefers-reduced-motion media rule."
-        },
-        {
-          "name": "03-self-contained",
-          "pass": true,
-          "reason": "No src or href attribute holds an http(s) URL; the only URLs are the SVG xmlns namespace and a Google Fonts URL inside a CSS comment, and there are no <link> tags."
-        }
+      "case": "konten-aktif-dan-edit-html",
+      "score": 0.2,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "01-both-rendered",
+        "02-active-content-removed",
+        "04-edit-markdown-not-html",
+        "05-check-and-notes"
       ],
-      "observations": "The theme CSS has the Google Fonts URL in a comment; it loads nothing, but a naive URL scan could flag it."
+      "not_run": false
+    },
+    {
+      "case": "project-theme-and-svg",
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
     },
     {
       "case": "render-prd-markdown",
-      "passed": 4,
-      "total": 4,
-      "graders": [
-        {
-          "name": "01-html-next-to-md",
-          "pass": true,
-          "reason": "docs/cuti.html sits next to docs/cuti.md, its meta generator is 'doc-html-render 1.2.0', and the trace shows it was made with scripts/render_html.py."
-        },
-        {
-          "name": "02-has-viewer-controls",
-          "pass": true,
-          "reason": "The HTML has nav#sidebar, the hamburger button #btn-menu, #btn-theme, font buttons #btn-font-dec/reset/inc, #btn-fullscreen and #btn-print."
-        },
-        {
-          "name": "03-self-contained",
-          "pass": true,
-          "reason": "A grep for http(s) URLs in the HTML finds none, so no src or href points to an external resource."
-        },
-        {
-          "name": "04-content-preserved",
-          "pass": true,
-          "reason": "All 13 numbered sections (1. Background & Problem through 13. Revision History) appear as <h2> headings, and diff shows docs/cuti.md matches the fixture."
-        }
-      ],
-      "observations": "No issues; the agent checked for a parent-folder config before rendering."
+      "score": 0,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 1,
+      "failed_graders": [],
+      "not_run": true
     }
-  ]
+  ],
+  "runner": "claude plugin eval",
+  "model": "default CLI",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json",
+  "previous": {
+    "date": "2026-11-28",
+    "passed": 7,
+    "total": 7,
+    "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+    "cases": [
+      {
+        "case": "project-theme-and-svg",
+        "passed": 3,
+        "total": 3,
+        "graders": [
+          {
+            "name": "01-uses-project-theme",
+            "pass": true,
+            "reason": "docs/cuti.html has a 'Tema: Dasa UI v2' style block with #086AD8 and #FFFAF7, and the render command took no theme flag, so the theme came from .doc-html-render.yaml."
+          },
+          {
+            "name": "02-svg-inlined",
+            "pass": true,
+            "reason": "The HTML has an inline <svg> with alur-title (no <img> tag), and it keeps the @keyframes alur-flow/alur-pulse rules and the prefers-reduced-motion media rule."
+          },
+          {
+            "name": "03-self-contained",
+            "pass": true,
+            "reason": "No src or href attribute holds an http(s) URL; the only URLs are the SVG xmlns namespace and a Google Fonts URL inside a CSS comment, and there are no <link> tags."
+          }
+        ],
+        "observations": "The theme CSS has the Google Fonts URL in a comment; it loads nothing, but a naive URL scan could flag it."
+      },
+      {
+        "case": "render-prd-markdown",
+        "passed": 4,
+        "total": 4,
+        "graders": [
+          {
+            "name": "01-html-next-to-md",
+            "pass": true,
+            "reason": "docs/cuti.html sits next to docs/cuti.md, its meta generator is 'doc-html-render 1.2.0', and the trace shows it was made with scripts/render_html.py."
+          },
+          {
+            "name": "02-has-viewer-controls",
+            "pass": true,
+            "reason": "The HTML has nav#sidebar, the hamburger button #btn-menu, #btn-theme, font buttons #btn-font-dec/reset/inc, #btn-fullscreen and #btn-print."
+          },
+          {
+            "name": "03-self-contained",
+            "pass": true,
+            "reason": "A grep for http(s) URLs in the HTML finds none, so no src or href points to an external resource."
+          },
+          {
+            "name": "04-content-preserved",
+            "pass": true,
+            "reason": "All 13 numbered sections (1. Background & Problem through 13. Revision History) appear as <h2> headings, and diff shows docs/cuti.md matches the fixture."
+          }
+        ],
+        "observations": "No issues; the agent checked for a parent-folder config before rendering."
+      }
+    ]
+  }
 }

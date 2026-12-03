@@ -1,0 +1,19 @@
+{
+  "id": "Q-001",
+  "job": "nama tugas atau langkah yang terhambat",
+  "blocking": true,
+  "context": "Satu kalimat: apa yang sedang dikerjakan dan kenapa berhenti di sini.",
+  "default_if_no_answer": "berhenti; tidak ada tindakan yang tidak bisa dibatalkan",
+  "refs": ["path/atau/commit/yang/relevan"],
+  "questions": [
+    {
+      "question": "Satu pertanyaan spesifik yang bisa dijawab dengan memilih?",
+      "why": "Kenapa jawabannya mengubah hasil, dan kenapa perlu sekarang.",
+      "options": [
+        {"label": "Opsi yang direkomendasikan", "effect": "konsekuensi singkat, termasuk bisa dibatalkan atau tidak"},
+        {"label": "Opsi alternatif", "effect": "konsekuensi singkat"}
+      ],
+      "recommended": "Opsi yang direkomendasikan"
+    }
+  ]
+}

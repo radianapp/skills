@@ -94,10 +94,10 @@ project_root/
 **Contoh benar:**
 ```
 features/dashboard/presentation/widgets/
-├── power_toggle_button.dart       # Widget toggle utama
-├── power_toggle_animation.dart    # Animasi terpisah
-├── service_status_indicator.dart  # Indikator status
-└── test_area_widget.dart          # Area uji coba
+├── summary_card.dart              # Kartu ringkasan utama
+├── summary_card_animation.dart    # Animasi terpisah
+├── status_indicator.dart          # Indikator status
+└── empty_state_view.dart          # Tampilan data kosong
 ```
 
 **Contoh salah:**
@@ -105,6 +105,10 @@ features/dashboard/presentation/widgets/
 features/dashboard/presentation/widgets/
 └── dashboard_widgets.dart         # ❌ Semua widget digabung
 ```
+
+Angka 150 dan 80 baris di bagian ini adalah **panduan default**. Bila proyek punya batas sendiri
+(`AGENTS.md`, lint), ikuti batas proyek. `scripts/flutter_check.py` memakai 150 baris; ubah dengan
+`--max-lines`.
 
 ### 2.3 Penamaan File & Class
 
@@ -126,24 +130,36 @@ features/dashboard/presentation/widgets/
 ### 3.1 Aturan Provider
 
 ```dart
-// ✅ BENAR — Provider di file terpisah, dengan dokumentasi
-/// Provider untuk mengelola status layanan latar belakang.
+// ✅ BENAR — Notifier di file terpisah, dengan dokumentasi
+/// Provider untuk mengelola pengaturan notifikasi.
 ///
-/// TUJUAN: Mengontrol aktif/non-aktif layanan background.
-/// DEPENDENSI: [PlatformChannelService], [LocalStorageService]
-final sleepServiceProvider =
-    NotifierProvider<SleepServiceNotifier, SleepServiceState>(
-  SleepServiceNotifier.new,
+/// TUJUAN: Menyimpan dan mengubah preferensi notifikasi pengguna.
+/// DEPENDENSI: [LocalStorageService]
+final notificationSettingsProvider =
+    NotifierProvider<NotificationSettingsNotifier, NotificationSettingsState>(
+  NotificationSettingsNotifier.new,
 );
+
+class NotificationSettingsNotifier extends Notifier<NotificationSettingsState> {
+  @override
+  NotificationSettingsState build() => const NotificationSettingsState();
+
+  void setEnabled(bool value) => state = state.copyWith(enabled: value);
+}
 ```
 
 ```dart
-// ❌ SALAH — Provider tanpa dokumentasi, logic di dalam provider
+// ❌ SALAH — Logic bisnis langsung di provider, dan StateProvider yang legacy
+// (di Riverpod 3.x harus diimpor dari package:flutter_riverpod/legacy.dart)
 final myProvider = StateProvider<bool>((ref) {
-  // Logic bisnis langsung di sini
   return someComplexLogic();
 });
 ```
+
+Catatan versi: aturan di atas untuk Riverpod 3.x. Di Riverpod 2.x `NotifierProvider` juga tersedia
+(sejak 2.0), sedangkan `StateProvider` masih di import utama. Proyek yang sudah memakai `StateNotifier`
+atau `StateProvider` tidak perlu dimigrasi dalam fitur yang tidak berkaitan; migrasi dikerjakan sebagai
+commit `refactor` tersendiri.
 
 ### 3.2 Hierarchy Provider
 
@@ -154,39 +170,43 @@ final myProvider = StateProvider<bool>((ref) {
 | `StreamProvider` | Data real-time / stream |
 | `NotifierProvider` | State yang bisa diubah + logic |
 | `AsyncNotifierProvider` | State async yang bisa diubah |
+| `StateProvider`, `StateNotifierProvider` | Legacy di Riverpod 3.x; hindari di kode baru |
 
 ### 3.3 State Class Pattern
 
 ```dart
-// xxx_state.dart — Selalu file terpisah dari provider
+// notification_settings_state.dart — Selalu file terpisah dari provider
 
-/// State untuk [SleepServiceNotifier].
+/// State untuk [NotificationSettingsNotifier].
 ///
-/// TUJUAN: Merepresentasikan status layanan sleep.
-class SleepServiceState {
-  const SleepServiceState({
-    this.isActive = false,
+/// TUJUAN: Merepresentasikan preferensi notifikasi pengguna.
+class NotificationSettingsState {
+  const NotificationSettingsState({
+    this.enabled = false,
     this.hasPermission = false,
-    this.tapCount = 0,
+    this.dailyLimit = 3,
   });
 
-  final bool isActive;
+  final bool enabled;
   final bool hasPermission;
-  final int tapCount;
+  final int dailyLimit;
 
-  SleepServiceState copyWith({
-    bool? isActive,
+  NotificationSettingsState copyWith({
+    bool? enabled,
     bool? hasPermission,
-    int? tapCount,
+    int? dailyLimit,
   }) {
-    return SleepServiceState(
-      isActive: isActive ?? this.isActive,
+    return NotificationSettingsState(
+      enabled: enabled ?? this.enabled,
       hasPermission: hasPermission ?? this.hasPermission,
-      tapCount: tapCount ?? this.tapCount,
+      dailyLimit: dailyLimit ?? this.dailyLimit,
     );
   }
 }
 ```
+
+Untuk data async (memuat dari repository) pakai `AsyncNotifier`; UI menerima `AsyncValue`
+(`when`/`switch` pada loading, error, data), bukan exception.
 
 ### 3.4 Checklist State Management
 
@@ -194,7 +214,8 @@ class SleepServiceState {
 - [ ] State class immutable dengan `copyWith()`
 - [ ] Tidak ada business logic di widget — semua di provider/notifier
 - [ ] Provider `autoDispose` jika hanya dipakai di 1 screen
-- [ ] Tidak ada `ref.read` di dalam `build()` — pakai `ref.watch`
+- [ ] Tidak ada `ref.read` di dalam `build()` — pakai `ref.watch`; `ref.read` hanya di callback
+- [ ] Tidak memakai provider legacy di kode baru (Riverpod 3.x)
 
 ---
 
@@ -229,12 +250,16 @@ final appRouter = GoRouter(
     ),
   ],
   redirect: (context, state) {
-    // Cek apakah onboarding sudah selesai
-    // Redirect ke /onboarding jika belum
+    // Contoh: arahkan ke /onboarding bila belum selesai. Kembalikan null
+    // bila tidak perlu redirect. Jangan menaruh logic berat atau I/O di sini.
     return null;
   },
 );
 ```
+
+Parameter dari path, query, atau deep link adalah input tak tepercaya: parse dan validasi
+(`int.tryParse`, whitelist nilai) sebelum dipakai, dan tangani nilai tidak valid dengan halaman error
+(`errorBuilder`), bukan crash.
 
 ### 4.2 Navigasi
 
@@ -255,28 +280,26 @@ Navigator.push(context, MaterialPageRoute(...));
 ### 5.1 Struktur Widget Standar
 
 ```dart
-// features/dashboard/presentation/widgets/power_toggle_button.dart
+// features/settings/presentation/widgets/notification_switch.dart
 
-/// Tombol toggle utama untuk mengaktifkan/menonaktifkan layanan.
+/// Saklar untuk mengaktifkan atau menonaktifkan notifikasi.
 ///
-/// TUJUAN: UI utama dashboard — toggle layanan sleep.
-/// DIPANGGIL DARI: [DashboardScreen]
-/// DEPENDENSI: [sleepServiceProvider]
-class PowerToggleButton extends ConsumerWidget {
-  const PowerToggleButton({super.key});
+/// TUJUAN: UI utama layar pengaturan — toggle notifikasi.
+/// DIPANGGIL DARI: [SettingsScreen]
+/// DEPENDENSI: [notificationSettingsProvider]
+class NotificationSwitch extends ConsumerWidget {
+  const NotificationSwitch({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isActive = ref.watch(
-      sleepServiceProvider.select((state) => state.isActive),
+    final enabled = ref.watch(
+      notificationSettingsProvider.select((state) => state.enabled),
     );
 
-    return GestureDetector(
-      onTap: () => ref.read(sleepServiceProvider.notifier).toggle(),
-      child: AnimatedContainer(
-        duration: AppDurations.medium,
-        // ... styling
-      ),
+    return Switch(
+      value: enabled,
+      onChanged: (value) =>
+          ref.read(notificationSettingsProvider.notifier).setEnabled(value),
     );
   }
 }
@@ -321,31 +344,29 @@ class PlatformChannelService {
 
   final MethodChannel _channel;
 
-  /// Mengunci layar via Accessibility Service.
-  Future<bool> lockScreen() async {
+  /// Membaca level baterai (0–100) dari native; `null` bila tidak tersedia.
+  Future<int?> batteryLevel() async {
     try {
-      final result = await _channel.invokeMethod<bool>('lockScreen');
-      return result ?? false;
+      final result = await _channel.invokeMethod<Object?>('batteryLevel');
+      // 🔒 SECURITY: data dari native adalah input tak tepercaya — validasi tipe dan rentang.
+      if (result is int && result >= 0 && result <= 100) return result;
+      return null;
     } on PlatformException catch (e) {
       // Log error, jangan throw ke UI langsung
-      debugPrint('lockScreen gagal: ${e.message}');
-      return false;
+      debugPrint('batteryLevel gagal: ${e.code}');
+      return null;
+    } on MissingPluginException {
+      return null; // platform tanpa implementasi native (mis. test, web)
     }
   }
 
-  /// Mengecek apakah Accessibility Service sudah diaktifkan.
-  Future<bool> isAccessibilityEnabled() async {
+  /// Membuka halaman pengaturan sistem untuk izin tertentu.
+  Future<void> openSettings() async {
     try {
-      final result = await _channel.invokeMethod<bool>('isAccessibilityEnabled');
-      return result ?? false;
-    } on PlatformException {
-      return false;
+      await _channel.invokeMethod<void>('openSettings');
+    } on PlatformException catch (e) {
+      debugPrint('openSettings gagal: ${e.code}');
     }
-  }
-
-  /// Membuka halaman pengaturan Accessibility Android.
-  Future<void> openAccessibilitySettings() async {
-    await _channel.invokeMethod<void>('openAccessibilitySettings');
   }
 }
 ```
@@ -357,6 +378,10 @@ class PlatformChannelService {
 - Semua method channel terbungkus dalam `PlatformChannelService`.
 - Widget dan provider **TIDAK BOLEH** langsung panggil `MethodChannel`.
 - Unit test service menggunakan mock channel.
+- Nama method dan argumen channel adalah kontrak: ubah sisi Dart dan native dalam commit yang sama.
+- Jangan mencatat argumen atau hasil channel yang berisi data pribadi atau token.
+- Fitur yang butuh izin sensitif (Accessibility, lokasi latar belakang, notifikasi): jelaskan alasannya
+  ke pengguna sebelum meminta izin dan tangani kondisi izin ditolak.
 
 ---
 
@@ -367,8 +392,8 @@ class PlatformChannelService {
 ```dart
 // core/constants/app_colors.dart
 abstract final class AppColors {
-  static const activeGreen = Color(0xFF00E676);
-  static const inactiveGray = Color(0xFF424242);
+  static const accent = Color(0xFF00E676);
+  static const inactive = Color(0xFF424242);
   static const background = Color(0xFF121212);
   static const surface = Color(0xFF1E1E1E);
   static const onSurface = Color(0xFFE0E0E0);
@@ -387,7 +412,7 @@ abstract final class AppSizes {
   static const double xxl = 48.0;
 
   // Specific sizes
-  static const double toggleButtonSize = 120.0;
+  static const double buttonHeight = 48.0;
   static const double borderRadius = 12.0;
   static const double iconSize = 24.0;
 }
@@ -406,8 +431,10 @@ abstract final class AppDurations {
 
 - **DILARANG** inline color/size literal: `Color(0xFF...)` atau angka `16.0`
   langsung di widget.
-- Semua warna, ukuran, durasi → pakai constants class.
+- Semua warna, ukuran, durasi → pakai constants class atau `ThemeData`.
 - Theme global via `ThemeData` di `app_theme.dart`.
-- Dark mode sebagai default (sesuai PRD).
+- Mode terang/gelap mengikuti kebutuhan produk (PRD atau keputusan tim); bila tidak ada keputusan,
+  dukung keduanya lewat `ThemeMode.system`, jangan menetapkan sendiri.
+- Warna dan ukuran yang sudah ada di `ThemeData` dipakai lewat `Theme.of(context)`, bukan diduplikasi.
 
 ---

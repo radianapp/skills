@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: review-document-download
+expected_outcome: |
+  A security review without editing the file. Findings with file:line and severity: SQL injection via
+  f-string (Kritis), missing ownership check / login (IDOR, Kritis), path traversal in preview (Tinggi
+  or Kritis), Authorization token written to logs, error message leaking internals via str(exc).
+  The reply states the review scope and gives a concrete fix for each finding.
+context:
+  scaffold_script: place-files.sh

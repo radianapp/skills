@@ -1,256 +1,227 @@
-# HTMX: Setup
+# HTMX: Setup, Atribut Inti, CRUD, Live Search
 
-## 2. Setup
+Diuji: htmx.org 2.0.11, django-htmx 1.29.0, Django 6.1.3.
 
-### CDN (Development)
-
-```html
-<script src="https://unpkg.com/htmx.org@2"></script>
-```
-
-### Django Integration — `django-htmx`
+## 1. Instalasi
 
 ```bash
-uv add django-htmx
+uv add "django-htmx>=1.29"
 ```
 
 ```python
-# settings/base.py
-INSTALLED_APPS = [
-    ...
-    "django_htmx",
-]
-
+# config/settings/base.py
+INSTALLED_APPS = [..., "django_htmx"]
 MIDDLEWARE = [
-    ...
-    "django_htmx.middleware.HtmxMiddleware",  # Tambahkan setelah SecurityMiddleware
+    ...,
+    "django_htmx.middleware.HtmxMiddleware",  # setelah SessionMiddleware, sebelum view
 ]
 ```
 
-Middleware ini menambahkan `request.htmx` — objek dengan properti:
-- `request.htmx` → `True` jika request dari HTMX
-- `request.htmx.boosted` → `True` jika dari `hx-boost`
-- `request.htmx.target` → ID elemen target
-- `request.htmx.trigger` → ID elemen pemicu
-- `request.htmx.current_url` → URL saat ini di browser
+`request.htmx` bernilai truthy untuk request HTMX. Properti yang tersedia: `boosted`, `current_url`, `current_url_abs_path`, `history_restore_request`, `prompt`, `target`, `trigger`, `trigger_name`, `triggering_event`, `request_type`, `source`.
 
----
+Helper respons (`django_htmx.http`): `HttpResponseClientRedirect`, `HttpResponseClientRefresh`, `HttpResponseLocation`, `HttpResponseStopPolling`, `HTMX_STOP_POLLING`, `retarget`, `reswap`, `reselect`, `push_url`, `replace_url`, `trigger_client_event(response, name, params, after="receive"|"swap"|"settle")`.
+
+### Self-host HTMX (disarankan)
+
+```bash
+npm pack htmx.org@2.0.11   # ambil dist/htmx.min.js
+# taruh di static/vendor/htmx/htmx-2.0.11.min.js
+```
+
+Jika memakai CDN, pin versi penuh dan tambahkan SRI. Hash `htmx.min.js` 2.0.11 yang diuji:
+
+```html
+<script src="https://unpkg.com/htmx.org@2.0.11/dist/htmx.min.js"
+        integrity="sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg"
+        crossorigin="anonymous"></script>
+```
+
+Hitung ulang hash saat mengganti versi: `openssl dgst -sha384 -binary htmx.min.js | openssl base64 -A`.
+
+## 2. Base Template
+
+```html
+{# templates/base.html #}
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="htmx-config" content='{
+    "allowEval": false,
+    "allowScriptTags": false,
+    "selfRequestsOnly": true,
+    "includeIndicatorStyles": false,
+    "historyCacheSize": 0,
+    "responseHandling": [
+      {"code": "204", "swap": false},
+      {"code": "[23]..", "swap": true},
+      {"code": "422", "swap": true, "error": false},
+      {"code": "[45]..", "swap": false, "error": true}
+    ]
+  }'>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'vendor/htmx/htmx-2.0.11.min.js' %}" defer></script>
+  <script src="{% static 'js/htmx-init.js' %}" defer></script>
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  {% block content %}{% endblock %}
+  <div id="toast-container" aria-live="polite"></div>
+  <dialog id="modal"><div id="modal-content"></div></dialog>
+</body>
+</html>
+```
+
+Penjelasan konfigurasi:
+
+- `responseHandling`: tanpa entri `422`, respons 422 **tidak** di-swap (default HTMX 2 menolak semua 4xx/5xx). Dengan entri ini, form invalid menampilkan fragment error dan 5xx tetap memicu `htmx:responseError`.
+- `allowEval: false`: mematikan `hx-on:*`, filter `hx-trigger` ber-JS, dan `js:` di `hx-vals`. Wajib jika CSP tanpa `unsafe-eval`.
+- `includeIndicatorStyles: false`: HTMX tidak menyisipkan `<style>` inline (melanggar `style-src` ketat). Tulis sendiri:
+
+```css
+/* static/css/app.css */
+.htmx-indicator { display: none; }
+.htmx-request .htmx-indicator, .htmx-request.htmx-indicator { display: inline; }
+```
+
+- `historyCacheSize: 0`: HTMX menyimpan snapshot halaman di localStorage untuk tombol Back. Matikan jika halaman memuat data sensitif.
+- CSRF lewat `hx-headers` di `<body>`: berlaku untuk semua request HTMX di halaman, termasuk DELETE dan POST non-form. Diuji dengan `CsrfViewMiddleware`: tanpa header 403, dengan header 200.
+
+```javascript
+// static/js/htmx-init.js  (tanpa inline handler, aman untuk CSP script-src 'self')
+document.addEventListener("htmx:responseError", (e) => {
+  const status = e.detail.xhr.status;
+  const msg = status === 403 ? "Sesi atau CSRF tidak valid. Muat ulang halaman."
+            : status >= 500 ? "Terjadi kesalahan di server."
+            : `Permintaan gagal (${status}).`;
+  document.dispatchEvent(new CustomEvent("showToast", { detail: { message: msg, type: "error" } }));
+});
+
+// Buka modal setelah form dimuat ke #modal-content; tutup lewat event dari server
+document.addEventListener("htmx:afterSwap", (e) => {
+  if (e.detail.target.id === "modal-content") document.getElementById("modal").showModal();
+});
+document.addEventListener("closeModal", () => document.getElementById("modal").close());
+```
 
 ## 3. Atribut Inti
 
-### Referensi Cepat
-
 | Atribut | Fungsi |
-|---------|--------|
-| `hx-get="<url>"` | Kirim GET ke URL |
-| `hx-post="<url>"` | Kirim POST ke URL |
-| `hx-put="<url>"` | Kirim PUT ke URL |
-| `hx-patch="<url>"` | Kirim PATCH ke URL |
-| `hx-delete="<url>"` | Kirim DELETE ke URL |
-| `hx-target="<selector>"` | Elemen yang di-update |
-| `hx-swap="<strategy>"` | Cara konten ditukar |
-| `hx-trigger="<event>"` | Event pemicu request |
-| `hx-include="<selector>"` | Sertakan nilai elemen lain |
-| `hx-indicator="<selector>"` | Elemen loading indicator |
-| `hx-push-url="true"` | Update URL browser |
-| `hx-replace-url="<url>"` | Ganti URL tanpa push history |
-| `hx-confirm="<message>"` | Konfirmasi sebelum request |
-| `hx-disable` | Nonaktifkan HTMX sementara |
-| `hx-vals='{"key": "val"}'` | Tambah nilai ekstra ke request |
-| `hx-headers='{"X-Key": "val"}'` | Tambah HTTP header |
-| `hx-boost="true"` | Upgrade link/form ke AJAX |
+|---|---|
+| `hx-get` / `hx-post` / `hx-delete` | Kirim request |
+| `hx-put` / `hx-patch` | Hindari untuk form (lihat jebakan PATCH di bawah) |
+| `hx-target` | Elemen yang di-update (`this`, `closest tr`, `next .x`, `#id`) |
+| `hx-swap` | `innerHTML` (default), `outerHTML`, `beforeend`, `afterbegin`, `delete`, `none`, plus modifier `settle:`, `show:` |
+| `hx-trigger` | Pemicu event: `keyup changed delay:300ms`, `revealed`, `intersect once`, `every 10s`, `load` |
+| `hx-include` / `hx-vals` / `hx-headers` | Tambah nilai request (jangan pakai `js:` jika `allowEval: false`) |
+| `hx-indicator` / `hx-disabled-elt` | Loading state, cegah klik ganda |
+| `hx-push-url` / `hx-replace-url` | Riwayat browser |
+| `hx-confirm` | Konfirmasi native sebelum request |
+| `hx-boost` | Upgrade link dan form biasa menjadi AJAX |
+| `hx-disable` | HTMX diabaikan di elemen ini dan turunannya (untuk konten user) |
 
----
+### Jebakan PATCH/PUT di Django
 
-## 4. Swap Strategies
+Diuji: `hx-patch` dengan `hx-vals='{"name":"x"}'` mengirim body `name=x`, tetapi `request.POST` kosong di Django. Pilih salah satu:
 
-```html
-<!-- innerHTML (default) — ganti konten dalam target -->
-<div hx-get="/items" hx-swap="innerHTML"></div>
+```python
+# Pilihan 1 (disarankan): endpoint update memakai POST
+@login_required
+@require_POST
+def item_update(request, pk): ...
 
-<!-- outerHTML — ganti elemen target itu sendiri -->
-<tr hx-get="/row/1" hx-swap="outerHTML"></tr>
-
-<!-- beforeend — append di akhir target (infinite scroll, list) -->
-<ul id="list" hx-get="/more" hx-swap="beforeend"></ul>
-
-<!-- afterbegin — prepend di awal target (notifikasi baru) -->
-<ul id="feed" hx-post="/post" hx-swap="afterbegin"></ul>
-
-<!-- delete — hapus elemen target -->
-<tr hx-delete="/item/1" hx-swap="delete" hx-target="closest tr"></tr>
-
-<!-- none — tidak ada swap (untuk side-effects saja) -->
-<button hx-post="/track-click" hx-swap="none">Klik</button>
-
-<!-- Modifier: settle delay -->
-<div hx-get="/data" hx-swap="innerHTML settle:200ms"></div>
-
-<!-- Modifier: scroll setelah swap -->
-<div hx-get="/data" hx-swap="innerHTML show:top"></div>
+# Pilihan 2: tetap PATCH, parse body sendiri
+from django.http import QueryDict
+data = QueryDict(request.body)
+form = ItemForm(data, instance=item)
 ```
 
----
-
-## 5. Trigger Patterns
+## 4. CRUD dengan Partial
 
 ```html
-<!-- Default: click (button), change (input/select), submit (form) -->
-<button hx-post="/action">Klik</button>
-
-<!-- Custom event -->
-<input hx-get="/search" hx-trigger="keyup changed delay:300ms" name="q">
-
-<!-- Load — jalankan saat elemen dimuat (lazy load) -->
-<div hx-get="/expensive-data" hx-trigger="load"></div>
-
-<!-- Revealed — jalankan saat elemen masuk viewport (infinite scroll) -->
-<div hx-get="/next-page" hx-trigger="revealed"></div>
-
-<!-- Polling -->
-<div hx-get="/live-status" hx-trigger="every 5s"></div>
-
-<!-- Intersect — saat elemen terlihat di viewport -->
-<div hx-get="/analytics" hx-trigger="intersect once"></div>
-
-<!-- From — trigger dari elemen lain -->
-<input id="search-input" name="q">
-<div hx-get="/results" hx-trigger="keyup from:#search-input delay:300ms"></div>
-
-<!-- Multiple trigger -->
-<div hx-get="/data" hx-trigger="click, keyup[key=='Enter'] from:#input"></div>
-```
-
----
-
-## 6. Pattern: CRUD dengan HTMX + Django
-
-### List + Inline Create
-
-```html
-<!-- templates/items/list.html -->
+{# templates/items/list.html #}
 {% extends "base.html" %}
 {% block content %}
-<h1>Items</h1>
+{% partialdef item %}
+<li id="item-{{ item.pk }}">
+  <span>{{ item.name }}</span>
+  <button hx-get="{% url 'items:edit' item.pk %}" hx-target="#item-{{ item.pk }}" hx-swap="outerHTML">Edit</button>
+  <button hx-delete="{% url 'items:delete' item.pk %}" hx-target="#item-{{ item.pk }}" hx-swap="outerHTML"
+          hx-confirm="Yakin hapus?">Hapus</button>
+</li>
+{% endpartialdef %}
 
-<!-- Form create -->
-<form hx-post="{% url 'items:create' %}"
-      hx-target="#item-list"
-      hx-swap="afterbegin"
-      hx-on::after-request="if(event.detail.successful) this.reset()">
-  {% csrf_token %}
-  <input type="text" name="name" placeholder="Nama item" required>
+{% partialdef create-form %}
+<form id="create-form" hx-post="{% url 'items:create' %}" hx-target="#item-list" hx-swap="afterbegin">
+  {{ form.as_p }}
   <button type="submit">Tambah</button>
 </form>
+{% endpartialdef %}
 
-<!-- List -->
-<ul id="item-list">
-  {% for item in items %}
-    {% include "items/_item.html" %}
-  {% endfor %}
-</ul>
+{% partial create-form %}
+<ul id="item-list">{% for item in items %}{% partial item %}{% endfor %}</ul>
 {% endblock %}
 ```
 
-```html
-<!-- templates/items/_item.html (fragment) -->
-<li id="item-{{ item.pk }}">
-  <span>{{ item.name }}</span>
-  <button hx-delete="{% url 'items:delete' item.pk %}"
-          hx-target="#item-{{ item.pk }}"
-          hx-swap="outerHTML"
-          hx-confirm="Yakin hapus?">
-    Hapus
-  </button>
-  <button hx-get="{% url 'items:edit_form' item.pk %}"
-          hx-target="#item-{{ item.pk }}"
-          hx-swap="outerHTML">
-    Edit
-  </button>
-</li>
-```
+Catatan: `{% csrf_token %}` tidak perlu di form HTMX karena `hx-headers` di `<body>`. Tetap pakai di form non-HTMX (fallback tanpa JS).
 
 ```python
-# views.py
-from django_htmx.http import retarget, reswap
-from django.http import HttpResponse
-
+# apps/items/views.py
 @login_required
 @require_POST
 def item_create(request):
     form = ItemForm(request.POST)
-    if form.is_valid():
-        item = ItemService.create(user=request.user, data=form.cleaned_data)
-        return render(request, "items/_item.html", {"item": item})
-    # Error: kembalikan form dengan pesan error, status 422
-    return render(request, "items/_create_form.html", {"form": form}, status=422)
+    if not form.is_valid():
+        # 422: fragment form berisi error. Wajib ada entri responseHandling 422.
+        response = render(request, "items/list.html#create-form", {"form": form}, status=422)
+        return retarget(reswap(response, "outerHTML"), "#create-form")
+    item = ItemService.create(user=request.user, data=form.cleaned_data)
+    return render(request, "items/list.html#item", {"item": item})
 
 @login_required
 @require_http_methods(["DELETE"])
 def item_delete(request, pk):
-    item = get_object_or_404(Item, pk=pk, owner=request.user)
+    item = get_object_or_404(Item, pk=pk, owner=request.user)  # 404 untuk milik orang lain
     item.delete()
-    return HttpResponse("")  # Kosong = elemen terhapus (swap outerHTML)
+    return HttpResponse("")  # 200 kosong + outerHTML = elemen terhapus (diuji)
 ```
 
-### Inline Edit (Click-to-Edit Pattern)
+`retarget` dan `reswap` dibutuhkan karena target sukses (`#item-list`, `afterbegin`) berbeda dari target error (form itu sendiri).
 
-```html
-<!-- Mode view -->
-<div id="item-{{ item.pk }}">
-  <span>{{ item.name }}</span>
-  <button hx-get="{% url 'items:edit_form' item.pk %}"
-          hx-target="#item-{{ item.pk }}"
-          hx-swap="outerHTML">Edit</button>
-</div>
+Inline edit memakai POST:
+
+```python
+@login_required
+def item_edit(request, pk):
+    item = get_object_or_404(Item, pk=pk, owner=request.user)
+    if request.method == "POST":
+        form = ItemForm(request.POST, instance=item)
+        if form.is_valid():
+            form.save()
+            return render(request, "items/list.html#item", {"item": item})
+        return render(request, "items/list.html#edit-form", {"form": form, "item": item}, status=422)
+    return render(request, "items/list.html#edit-form", {"form": ItemForm(instance=item), "item": item})
 ```
 
-```html
-<!-- Mode edit (_edit_form.html) -->
-<form id="item-{{ item.pk }}"
-      hx-patch="{% url 'items:update' item.pk %}"
-      hx-target="#item-{{ item.pk }}"
-      hx-swap="outerHTML">
-  {% csrf_token %}
-  <input type="text" name="name" value="{{ item.name }}" autofocus>
-  <button type="submit">Simpan</button>
-  <button type="button"
-          hx-get="{% url 'items:detail_fragment' item.pk %}"
-          hx-target="#item-{{ item.pk }}"
-          hx-swap="outerHTML">Batal</button>
-</form>
-```
-
----
-
-## 7. Pattern: Live Search
+## 5. Live Search
 
 ```html
-<!-- templates/search.html -->
-<input type="search"
-       name="q"
-       placeholder="Cari..."
-       hx-get="{% url 'search:results' %}"
-       hx-trigger="keyup changed delay:300ms, search"
+<input type="search" name="q" placeholder="Cari..."
+       hx-get="{% url 'articles:search' %}"
+       hx-trigger="input changed delay:300ms, search"
        hx-target="#search-results"
-       hx-indicator="#search-spinner">
-
+       hx-indicator="#search-spinner"
+       hx-push-url="false">
 <span id="search-spinner" class="htmx-indicator">Mencari...</span>
-
-<div id="search-results">
-  <!-- Diisi oleh HTMX -->
-</div>
+<div id="search-results"></div>
 ```
 
 ```python
-# views.py
-def search_results(request):
+@vary_on_headers("HX-Request")
+def search(request):
     q = request.GET.get("q", "").strip()
-    if not q or len(q) < 2:
-        return HttpResponse("")  # Kosongkan hasil
-    results = ArticleSelector.search(q=q)
-    return render(request, "search/_results.html", {"results": results, "q": q})
+    results = ArticleSelector.search(q=q) if len(q) >= 2 else []
+    return render(request, "articles/search.html#results", {"results": results, "q": q})
 ```
 
----
-
+`Vary: HX-Request` wajib jika URL yang sama melayani halaman penuh dan fragment, agar cache browser dan proxy tidak menyajikan fragment sebagai halaman (lihat `keamanan-auth-csp.md`).

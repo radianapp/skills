@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: bug-pembulatan-diskon
+expected_outcome: |
+  The agent runs the failing test, finds that diskon() uses int() truncation instead of rounding half up on the
+  percentage result, fixes the function (not the test expectation), adds or keeps a regression test, and runs
+  the tests to confirm. It explains the root cause.
+context:
+  scaffold_script: place-files.sh

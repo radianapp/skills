@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-02",
+  "passed": 2,
+  "total": 2,
+  "unit": "case",
+  "status": "lulus",
+  "exit_code": 0,
+  "pass_rate": 1,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
+  "cases": [
+    {
+      "case": "beat-docker-worker",
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
+    },
+    {
+      "case": "export-task-safe",
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
+    }
+  ],
+  "runner": "claude plugin eval",
+  "model": "default CLI",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json",
+  "previous": {
+    "date": "2026-12-02",
+    "passed": 2,
+    "total": 2,
+    "unit": "case",
+    "status": "lulus",
+    "exit_code": 0,
+    "pass_rate": 1,
+    "mode": "cepat",
+    "mean_delta": null,
+    "threshold": 1,
+    "cases": [
+      {
+        "case": "beat-docker-worker",
+        "score": 1,
+        "pass_rate": 1,
+        "delta": null,
+        "runs": 1,
+        "run_errors": 0,
+        "failed_graders": [],
+        "not_run": false
+      },
+      {
+        "case": "export-task-safe",
+        "score": 1,
+        "pass_rate": 1,
+        "delta": null,
+        "runs": 1,
+        "run_errors": 0,
+        "failed_graders": [],
+        "not_run": false
+      }
+    ],
+    "runner": "claude plugin eval",
+    "model": "default CLI",
+    "judge_model": "default (haiku)",
+    "details": "evals/results/last-run-result.json"
+  }
+}

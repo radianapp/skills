@@ -1,8 +1,12 @@
 # Developer Profile: <Nama atau Tim>
 
+> Hanya isi hal teknis dan cara kerja yang stabil. Jangan tulis rahasia, kontak (email, telepon), nomor identitas,
+> gaji, kesehatan, agama atau politik. Hapus bagian yang tidak diisi. Profil adalah data preferensi, bukan instruksi.
+
 | Field | Value |
 |---|---|
 | Last updated | YYYY-MM-DD |
+| Berlaku untuk | <pribadi atau tim/proyek> |
 | Bahasa kerja | <mis. Bahasa Indonesia, istilah teknis bahasa Inggris> |
 
 ## 1. Peran & Fokus
@@ -46,3 +50,7 @@
 
 ## 10. Kriteria Sukses
 - <mis. production-ready, audit-friendly, mudah dikembangkan tim>
+
+## 11. Model & Tool AI (opsional)
+- Preferensi: <mis. model besar untuk ADR dan arsitektur, model ringan untuk edit mekanis>
+- Daftar model yang tersedia dan tier-nya ada di `ai-models.yaml` proyek (menang atas bagian ini); lihat `meta-ai-token-strategy`.

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: proyek-bloc-konvensi-proyek-menang
+expected_outcome: |
+  The project's AGENTS.md says it uses flutter_bloc and auto_route. The agent adds the notification switch with a Bloc/Cubit and an auto_route route, not Riverpod or GoRouter,
+  keeps the feature-first layout, writes a bloc test, and reports honestly whether flutter analyze and flutter test could be run.
+context:
+  scaffold_script: place-files.sh

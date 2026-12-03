@@ -10,7 +10,7 @@ description: >-
   opsi lalu putuskan", atau mengganti keputusan lama. Bukan untuk dokumen desain
   arsitektur lengkap (pakai arch-design), PRD, atau keputusan kecil yang mudah dibalik.
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   status: active
   domain: arch
   type: process
@@ -19,12 +19,11 @@ metadata:
   tags: "adr, architecture-decision, trade-off, decision-log, madr"
   inputs: "pertanyaan atau judul keputusan; konteks (PRD, NFR, desain, batasan); opsi kandidat bila ada; siapa decider"
   outputs: "docs/decisions/NNNN-<slug>.md, indeks ADR, render HTML, dan handoff"
-  requires: "arch-design"
   next: "dev-ai-assisted-workflow"
-  dependencies: "Folder ADR proyek; konteks PRD/desain (opsional)"
+  dependencies: "Folder ADR proyek; konteks PRD/desain dari product-prd atau arch-design (opsional)"
   limitations: "Tidak memutuskan atas nama decider; ADR Accepted tidak diedit, hanya di-supersede"
   example: "Buat ADR memilih Redis Streams atau RabbitMQ untuk antrian notifikasi"
-  last-reviewed: "2026-11-28"
+  last-reviewed: "2026-12-02"
 ---
 
 # Architecture Decision Record
@@ -44,7 +43,9 @@ Tulis ADR jika keputusan memenuhi minimal satu kriteria:
 4. **Menukar NFR**: misalnya mengorbankan konsistensi demi performa.
 
 Tidak perlu ADR untuk keputusan lokal yang mudah dibalik atau yang sudah diatur
-konvensi project. Jika ragu, tulis versi **Lite** (section 1, 3, 5, 6).
+konvensi project. Jika ragu, tulis versi **Lite**: isi section 1, 3, 5, 6, dan 9, dan
+tulis `_N/A (ADR Lite)_` di section lain. Semua heading tetap ada supaya indeks, agen,
+dan tool selalu menemukan bagian yang sama.
 
 ## Prinsip
 
@@ -54,8 +55,10 @@ konvensi project. Jika ragu, tulis versi **Lite** (section 1, 3, 5, 6).
   merujuk ke driver (NFR, biaya, kemampuan tim, waktu), supaya perbandingannya adil.
 - **AI tidak memutuskan atas nama decider.** Agen boleh memberi rekomendasi beserta
   alasannya; keputusan milik orang yang berwenang.
-- **ADR yang sudah Accepted tidak diedit isinya.** Keputusan baru ditulis sebagai ADR
-  baru yang menggantikan (supersede) ADR lama. Riwayat alasan tetap utuh.
+- **ADR Proposed masih draft; ADR Accepted dibekukan.** Selama Proposed, isi boleh diubah.
+  Setelah Accepted, keputusan baru ditulis sebagai ADR baru yang menggantikan (supersede)
+  ADR lama, supaya riwayat alasan tetap utuh. Perbaikan salah ketik atau tautan rusak
+  boleh dilakukan dan dicatat di Status History; perubahan makna wajib lewat supersede.
 - **Bukti, bukan opini.** Cantumkan sumber untuk klaim (dokumentasi resmi,
   benchmark, pengalaman insiden).
 - **Generik.** Lokasi folder, format nomor, dan decider mengikuti konvensi project.
@@ -116,7 +119,16 @@ konvensi project. Jika ragu, tulis versi **Lite** (section 1, 3, 5, 6).
   agen untuk mengetahui keputusan yang berlaku.
 - **Render HTML** dengan skill `doc-html-render` (`--logo-text ADR`) bila tersedia.
 
-### 7. Mengganti keputusan lama (supersede)
+### 7. Mengubah status
+
+| Perubahan | Yang diubah |
+|---|---|
+| Proposed → Accepted | Isi **Decision** jadi "Dipilih: Opsi X, karena <alasan decider>" (pilihan decider boleh berbeda dari rekomendasi), sesuaikan **Consequences** dan **Confirmation** dengan opsi yang dipilih, isi `Date` dan `Deciders`, tambah baris Status History, perbarui indeks. File yang sama, bukan ADR baru |
+| Proposed → Rejected | Decision berisi alasan penolakan dan langkah berikutnya; Status History; indeks |
+| Accepted → Deprecated | Keputusan tidak berlaku lagi dan tidak ada penggantinya: hanya status, Status History, indeks |
+| Accepted → Superseded | Ada keputusan baru yang menggantikan: ikuti langkah 8 |
+
+### 8. Mengganti keputusan lama (supersede)
 
 1. Tulis ADR baru dengan field `Supersedes: ADR-<lama>` dan konteks kenapa keputusan
    lama tidak lagi tepat.
@@ -124,10 +136,7 @@ konvensi project. Jika ragu, tulis versi **Lite** (section 1, 3, 5, 6).
    satu baris di Status History. Isi lainnya tidak diubah.
 3. Perbarui indeks.
 
-Perubahan status lain (Proposed → Accepted, Accepted → Deprecated) juga hanya
-mengubah status dan menambah baris Status History.
-
-### 8. Serah terima
+### 9. Serah terima
 
 Akhiri balasan dengan path `.md`/`.html`, status, maksimal tiga baris hal yang perlu
 diputuskan, dan blok handoff:

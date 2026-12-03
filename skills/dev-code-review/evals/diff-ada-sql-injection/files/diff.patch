@@ -1,0 +1,13 @@
+--- a/app/views.py
++++ b/app/views.py
+@@ -10,6 +10,22 @@ def list_orders(request):
+     return render(request, 'orders.html', {'orders': orders})
++
++def search_orders(request):
++    q = request.GET.get('q', '')
++    cursor.execute(f"SELECT * FROM orders WHERE customer = '{q}'")
++    return JsonResponse({'rows': cursor.fetchall()})
++
++def delete_order(request, order_id):
++    Order.objects.filter(id=order_id).delete()
++    return JsonResponse({'ok': True})

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: modal-toast-tabs-states
+expected_outcome: |
+  The agent builds the product list with Dasa UI v2 using only classes that exist: tabs with .tabs[role=tablist], .tabs__link[role=tab], aria-controls and hidden panels; the confirmation modal as dialog.modal opened with data-modal-open and closed with data-modal-close (no onclick); the failure toast with type "danger" (not "error"); no btn--danger or badge--success/badge--danger unless it adds them in application CSS from the --color-danger and --color-success tokens (and says so); the table wrapped in .table-wrap; and it states that it could not render the markup in a browser because Dasa UI files are not in the project.
+context:
+  scaffold_script: place-files.sh

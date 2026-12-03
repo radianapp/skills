@@ -1,21 +1,18 @@
-# PicoCSS: Navigation
+# PicoCSS: Navigasi dan Form
 
-## 7. Navigation
+Diuji di Chromium dengan Pico 2.1.1 dan Django 6.1.3.
+
+## 1. Navigasi
 
 ```html
-<!-- Nav horizontal (header) — dua ul = kiri & kanan -->
 <nav>
+  <ul><li><strong>Nama Aplikasi</strong></li></ul>
   <ul>
-    <li><strong>App Name</strong></li>
-    <li><a href="/">Beranda</a></li>
-  </ul>
-  <ul>
-    <li><a href="/notif">Notifikasi</a></li>
-    <li><a href="/profile">Profil</a></li>
+    <li><a href="/" aria-current="page">Beranda</a></li>
+    <li><a href="/profil/">Profil</a></li>
   </ul>
 </nav>
 
-<!-- Nav dengan breadcrumb -->
 <nav aria-label="breadcrumb">
   <ul>
     <li><a href="/">Beranda</a></li>
@@ -25,114 +22,91 @@
 </nav>
 ```
 
----
+Dua `<ul>` di dalam `<nav>` menempatkan grup kiri dan kanan. Tandai halaman aktif dengan `aria-current="page"`.
 
-## 8. Forms
+## 2. Form
 
-PicoCSS men-style form elements **secara otomatis**. Label **wajib** terasosiasi dengan input.
-
-### Pattern Standar: Label Wrapping Input
+Label wajib terasosiasi: dibungkus (`<label>Nama <input></label>`) atau `for`/`id`. Radio dan checkbox berkelompok memakai `<fieldset>` dan `<legend>`.
 
 ```html
-<form>
-  <!-- Pattern 1: label wrapping input (tanpa for/id) -->
-  <label>
-    Nama Lengkap
-    <input type="text" name="name" placeholder="Masukkan nama" required>
-  </label>
+<form method="post">
+  {% csrf_token %}
+  <label>Nama lengkap <input type="text" name="name" required></label>
 
-  <!-- Pattern 2: label dengan for/id (lebih fleksibel) -->
   <label for="email">Email</label>
-  <input type="email" id="email" name="email" placeholder="user@example.com" required>
+  <input type="email" id="email" name="email" required>
 
-  <!-- Textarea -->
-  <label>
-    Pesan
-    <textarea name="message" rows="4" placeholder="Tulis pesan..."></textarea>
-  </label>
-
-  <!-- Select -->
-  <label>
-    Kategori
+  <label>Kategori
     <select name="category">
       <option value="" disabled selected>Pilih kategori</option>
-      <option value="a">Kategori A</option>
-      <option value="b">Kategori B</option>
+      <option value="a">A</option>
     </select>
   </label>
 
-  <!-- Checkbox -->
-  <label>
-    <input type="checkbox" name="agree" required>
-    Saya setuju dengan syarat dan ketentuan
-  </label>
-
-  <!-- Radio group -->
   <fieldset>
     <legend>Status</legend>
-    <label>
-      <input type="radio" name="status" value="active">
-      Aktif
-    </label>
-    <label>
-      <input type="radio" name="status" value="inactive">
-      Nonaktif
-    </label>
+    <label><input type="radio" name="status" value="active"> Aktif</label>
+    <label><input type="radio" name="status" value="inactive"> Nonaktif</label>
   </fieldset>
 
-  <!-- Switch (toggle) -->
-  <label>
-    <input type="checkbox" role="switch" name="notify">
-    Aktifkan notifikasi
-  </label>
-
-  <!-- Range -->
-  <label>
-    Prioritas: <output id="range-output">5</output>
-    <input type="range" name="priority" min="1" max="10" value="5"
-           oninput="document.getElementById('range-output').value = this.value">
-  </label>
-
-  <!-- Submit -->
+  <label><input type="checkbox" role="switch" name="notify"> Aktifkan notifikasi</label>
   <button type="submit">Simpan</button>
 </form>
 ```
 
-### Validation States
+Range dengan nilai tampil: jangan pakai `oninput=` (diblokir CSP). Tulis listener di JS statis yang membaca `data-output`:
 
 ```html
-<!-- Valid state (aria-invalid="false") -->
-<input type="email" value="user@valid.com" aria-invalid="false">
+<label>Prioritas: <output id="prio-out">5</output>
+  <input type="range" name="priority" min="1" max="10" value="5" data-output="prio-out">
+</label>
+```
 
-<!-- Invalid state (aria-invalid="true") -->
-<input type="email" value="bukan-email" aria-invalid="true">
-<small>Format email tidak valid.</small>
+```javascript
+document.addEventListener("input", (e) => {
+  const id = e.target.dataset && e.target.dataset.output;
+  if (id) document.getElementById(id).value = e.target.value;
+});
+```
 
-<!-- Django form error integration -->
+## 3. Status Validasi dan Error Django
+
+Aturan Pico yang diuji:
+
+- `aria-invalid="true"` mewarnai `input`, `select`, `textarea`, `fieldset`, dan `.grid` saja. Pada `<div>` tidak ada efek.
+- Pesan `<small>` hanya diwarnai jika **tepat setelah** elemen ber-`aria-invalid` (`+ small`).
+
+Django 5 ke atas (diuji di 6.1.3) menambah `aria-invalid="true"` dan `aria-describedby="id_x_helptext id_x_error"` otomatis pada widget yang punya error. Template tinggal merender pesan error **sebelum** teks bantuan:
+
+```html
+{# templates/includes/form_fields.html #}
 {% for field in form %}
   <label for="{{ field.id_for_label }}">{{ field.label }}</label>
   {{ field }}
-  {% if field.errors %}
-    <small>{{ field.errors|join:", " }}</small>
+  {% for error in field.errors %}
+    <small id="{{ field.auto_id }}_error">{{ error }}</small>
+  {% endfor %}
+  {% if field.help_text %}
+    <small id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>
   {% endif %}
+{% endfor %}
+{% for error in form.non_field_errors %}
+  <p role="alert">{{ error }}</p>
 {% endfor %}
 ```
 
-### Form Groups (input + button sejajar)
+Urutan itu penting: jika teks bantuan di depan, `<small>` bantuan yang diwarnai merah, bukan error. Id `_error` dan `_helptext` harus sama dengan yang dirujuk `aria-describedby`.
+
+## 4. Grup Input dan Pencarian
 
 ```html
-<!-- Search form dengan tombol -->
 <form role="search">
   <input type="search" name="q" placeholder="Cari...">
   <button type="submit">Cari</button>
 </form>
 
-<!-- Input + button group -->
 <div role="group">
   <input type="text" name="code" placeholder="Kode referral">
   <button type="button" class="secondary">Terapkan</button>
 </div>
 ```
-
----
-

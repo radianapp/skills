@@ -1,0 +1,6 @@
+version: 2
+project:
+  slug: "demo"
+verification:
+  lint_command: "ruff check ."
+  test_command: ""

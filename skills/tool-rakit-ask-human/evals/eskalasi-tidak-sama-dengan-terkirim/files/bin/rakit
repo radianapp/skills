@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Tiruan CLI rakit untuk uji; mencatat panggilan ke calls.log
+echo "$*" >> calls.log
+case "${1:-}" in
+  sync) echo '{"progress_sync_status":"offline","server_sync_status":"offline","lease_heartbeat":"offline"}';;
+  *) echo '{"status":"ok"}';;
+esac

@@ -220,7 +220,10 @@ def overview() -> dict:
             "with_evals": len(ev), "eval_passed": sum(1 for e in ev if e["evals"].get("passed") and e["evals"].get("passed") == e["evals"].get("total")),
             "agents": [{"id": g["id"], "dir": g["dir"], "exists": g["exists"], "count": len(g["skills"]),
                         "ours": sum(1 for v in g["skills"].values() if v["ours"])} for g in groups],
-            "summaries": ss.counts(), "ai_cli": sc.detect_ai(sc.load_config()), "ai_model": sc.load_config().get("ai_model") or "", "upstream": str(skills_repo.upstream_root() or "")}
+            "summaries": ss.counts(), "ai_cli": sc.detect_ai(sc.load_config()), "ai_model": sc.load_config().get("ai_model") or "", "eval_report_lang": sc.eval_lang(sc.load_config()), "upstream": str(skills_repo.upstream_root() or "")}
+
+
+RUN_ID = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z$")
 
 
 def eval_detail(d: Path) -> dict:
@@ -241,7 +244,16 @@ def eval_detail(d: Path) -> dict:
             last = json.loads(lf.read_text(encoding="utf-8"))
         except ValueError:
             pass
-    return {"cases": cases, "last_run": last}
+    report = {}
+    md = ev / "last-run.md"
+    if md.is_file():
+        txt = md.read_text(encoding="utf-8", errors="replace")
+        report = {"html": md_to_html(txt)[0], "lang": "en" if txt.startswith("# Eval result") else "id",
+                  "updated": dt.datetime.fromtimestamp(md.stat().st_mtime).strftime("%Y-%m-%d %H:%M")}
+    res = ev / "results"
+    runs = sorted((p.name for p in res.iterdir() if RUN_ID.match(p.name) and (p / "report.html").is_file()),
+                  reverse=True)[:10] if res.is_dir() else []
+    return {"cases": cases, "last_run": last, "report": report, "runs": runs}
 
 
 def skill_detail(name: str) -> dict:
@@ -551,6 +563,18 @@ def act_run_eval(body: dict) -> dict:
     skill_path(name)
     cmd = [PY, str(SCRIPTS / "skill_cli.py"), "eval", name] + (["--full"] if body.get("full") else []) + (["--dry-run"] if body.get("dry_run") else ["--yes"])
     return start_job(f"Eval {name}" + (" (dry-run)" if body.get("dry_run") else ""), cmd)
+
+
+def act_eval_report(body: dict) -> dict:
+    """Tulis ulang evals/last-run.md dalam bahasa lain dari hasil terakhir (tanpa menjalankan eval, gratis)."""
+    name = need_name(body.get("name", ""))
+    skill_path(name)
+    lang = body.get("lang") if body.get("lang") in ("id", "en") else "id"
+    r = subprocess.run([PY, str(SCRIPTS / "skill_cli.py"), "eval", name, "--report-only", "--lang", lang],
+                       cwd=ROOT, capture_output=True, text=True, timeout=60)
+    if r.returncode:
+        raise ApiError((r.stdout + r.stderr).strip()[-400:] or "Gagal menulis ulang laporan.")
+    return {"ok": True, "lang": lang}
 
 
 def act_summary(body: dict) -> dict:
@@ -886,6 +910,103 @@ def report_all() -> str:
 
 # ---------- HTTP ----------
 
+
+# ---------- Panduan (docs/WORKFLOW.md) ----------
+GUIDE_DOC = ROOT / "docs" / "WORKFLOW.md"
+
+
+def _md_inline(text: str) -> str:
+    parts = re.split(r"(`[^`]+`)", text)
+    out = []
+    for part in parts:
+        if part.startswith("`") and part.endswith("`") and len(part) > 1:
+            out.append(f"<code>{html.escape(part[1:-1])}</code>")
+            continue
+        t = html.escape(part)
+        t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+        t = re.sub(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])", r"<i>\1</i>", t)
+        t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
+        t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r"\1", t)  # tautan relatif: teks saja
+        out.append(t)
+    return "".join(out)
+
+
+def md_to_html(md: str) -> tuple[str, list[dict]]:
+    """Markdown sederhana -> HTML aman (heading, paragraf, list, checklist, tabel, kode). Kembalikan (html, toc)."""
+    lines, out, toc, i = md.splitlines(), [], [], 0
+    para: list[str] = []
+
+    def flush():
+        if para:
+            out.append(f"<p>{_md_inline(' '.join(x.strip() for x in para))}</p>")
+            para.clear()
+
+    while i < len(lines):
+        ln = lines[i]
+        if ln.startswith("```"):
+            flush()
+            lang, buf = ln[3:].strip(), []
+            i += 1
+            while i < len(lines) and not lines[i].startswith("```"):
+                buf.append(lines[i])
+                i += 1
+            out.append(f'<pre class="code {html.escape(lang)}">{html.escape(chr(10).join(buf))}</pre>')
+        elif m := re.match(r"^(#{1,4})\s+(.*)", ln):
+            flush()
+            lvl, title = len(m.group(1)), m.group(2).strip()
+            hid = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+            if lvl == 2:
+                toc.append({"id": hid, "title": title})
+            out.append(f'<h{lvl} id="{hid}">{_md_inline(title)}</h{lvl}>')
+        elif ln.lstrip().startswith("|") and i + 1 < len(lines) and re.match(r"^\s*\|[\s:|-]+\|\s*$", lines[i + 1]):
+            flush()
+            row = lambda r: [c.strip() for c in r.strip().strip("|").split("|")]
+            head, rows = row(ln), []
+            i += 2
+            while i < len(lines) and lines[i].lstrip().startswith("|"):
+                rows.append(row(lines[i]))
+                i += 1
+            out.append("<table><tr>" + "".join(f"<th>{_md_inline(c)}</th>" for c in head) + "</tr>" +
+                       "".join("<tr>" + "".join(f"<td>{_md_inline(c)}</td>" for c in r) + "</tr>" for r in rows) + "</table>")
+            continue
+        elif re.match(r"^\s*([-*]|\d+\.)\s+", ln):
+            flush()
+            ordered = bool(re.match(r"^\s*\d+\.", ln))
+            start = int(re.match(r"^\s*(\d+)", ln).group(1)) if ordered else 1
+            items: list[str] = []
+            while i < len(lines) and (re.match(r"^\s*([-*]|\d+\.)\s+", lines[i]) or (lines[i].startswith("   ") and items)):
+                if re.match(r"^\s*([-*]|\d+\.)\s+", lines[i]):
+                    items.append(re.sub(r"^\s*([-*]|\d+\.)\s+", "", lines[i]))
+                else:
+                    items[-1] += " " + lines[i].strip()
+                i += 1
+            lis = []
+            for it in items:
+                if m2 := re.match(r"^\[( |x)\]\s+(.*)", it):
+                    lis.append(f'<li class="task"><input type="checkbox" disabled{" checked" if m2.group(1) == "x" else ""}> {_md_inline(m2.group(2))}</li>')
+                else:
+                    lis.append(f"<li>{_md_inline(it)}</li>")
+            tag = "ol" if ordered else "ul"
+            attr = f' start="{start}"' if ordered and start != 1 else ""
+            out.append(f"<{tag}{attr}>{''.join(lis)}</{tag}>")
+            continue
+        elif not ln.strip():
+            flush()
+        else:
+            para.append(ln)
+        i += 1
+    flush()
+    return "\n".join(out), toc
+
+
+def guide(_q=None) -> dict:
+    if not GUIDE_DOC.is_file():
+        raise ApiError("docs/WORKFLOW.md belum ada.", 404)
+    body, toc = md_to_html(GUIDE_DOC.read_text(encoding="utf-8"))
+    return {"html": body, "toc": toc, "path": "docs/WORKFLOW.md",
+            "updated": dt.datetime.fromtimestamp(GUIDE_DOC.stat().st_mtime).strftime("%Y-%m-%d %H:%M")}
+
+
 GET_ROUTES = {
     "/api/overview": lambda q: overview(),
     "/api/skills": lambda q: all_entries(),
@@ -901,12 +1022,13 @@ GET_ROUTES = {
     "/api/defs": lambda q: definitions(),
     "/api/def": def_source,
     "/api/def/template": def_template,
+    "/api/guide": guide,
 }
 POST_ROUTES = {
     "/api/toggle": act_toggle, "/api/preset/apply": act_preset, "/api/vendor/add": act_vendor,
     "/api/skill/save": act_save, "/api/skill/retire": act_retire, "/api/skill/restore": act_restore,
     "/api/skill/delete": act_delete, "/api/test/suggest": act_suggest, "/api/test/save": act_save_cases,
-    "/api/test/run": act_run_eval, "/api/skill/ai": act_ai_edit, "/api/summary": act_summary, "/api/job": act_job,
+    "/api/test/run": act_run_eval, "/api/test/report": act_eval_report, "/api/skill/ai": act_ai_edit, "/api/summary": act_summary, "/api/job": act_job,
     "/api/backup": act_backup, "/api/backup/restore": act_restore_backup,
     "/api/def/save": act_def_save, "/api/skill/new": act_new_skill,
 }
@@ -965,6 +1087,11 @@ class Handler(BaseHTTPRequestHandler):
                                  {"Content-Disposition": f'attachment; filename="{m.group(1)}"'})
             if u.path == "/report/_all":
                 return self.report(report_all(), "laporan-skill.html", q)
+            m = re.match(r"^/evalreport/([a-z0-9-]+)/([0-9TZ-]+)$", u.path)
+            if m and RUN_ID.match(m.group(2)):
+                f = skill_path(m.group(1), allow_vendor=True) / "evals" / "results" / m.group(2) / "report.html"
+                if f.is_file():
+                    return self.send(200, f.read_bytes(), "text/html; charset=utf-8")
             m = re.match(r"^/report/([a-z0-9-]+)$", u.path)
             if m:
                 return self.report(report_skill(m.group(1)), f"laporan-{m.group(1)}.html", q)

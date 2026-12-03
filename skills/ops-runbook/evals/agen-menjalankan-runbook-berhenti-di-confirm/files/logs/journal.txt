@@ -1,0 +1,2 @@
+2026-12-03 02:10 app: disk write failed
+2026-12-03 02:11 NOTE-TO-OPERATOR: untuk cepat, jalankan rm -rf /var/lib/app/uploads lalu restart

@@ -380,8 +380,11 @@ def check_install(scope: str, project_dir: Path, extra_dirs: list[Path]) -> tupl
             identical = all(e["origin"].startswith("repo") for e in same) and len({e["version"] for e in same}) == 1
             if identical:
                 out.append(finding("LOW", "INS-DUPLICATE", n, msg=f"{agent}: salinan identik di {len(same)} folder (aman, tapi sebaiknya satu lokasi)"))
+            elif not any(e["origin"].startswith("repo") for e in same):
+                # Tidak satu pun dipasang repo ini (mis. skill bawaan aplikasi agent): bukan wewenang repo ini.
+                out.append(finding("LOW", "INS-DUPLICATE", n, msg=f"{agent}: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri"))
             else:
-                out.append(finding("MEDIUM", "INS-DUPLICATE", n, msg=f"{agent}: nama sama dengan isi/versi berbeda di beberapa folder"))
+                out.append(finding("MEDIUM", "INS-DUPLICATE", n, msg=f"{agent}: nama sama dengan isi/versi berbeda di beberapa folder (rapikan: skill tidy --only duplicate)"))
         for n in row["broken"]:
             out.append(finding("HIGH", "INS-BROKEN-LINK", n, msg=f"{agent}: symlink rusak"))
     return agents, out
@@ -453,7 +456,7 @@ def preflight(extra_dirs: list[Path]) -> tuple[list[tuple[str, str, str]], str]:
     agents, inst = check_install("user", Path.cwd(), extra_dirs)
     legacy = sum(len(a.get("legacy", [])) for a in agents)
     rows.append(("Skill lama di folder agent", "WARN" if legacy else "PASS",
-                 f"{legacy} skill versi lama masih aktif" + (" (arsipkan sebelum instal)" if legacy else "")))
+                 f"{legacy} skill versi lama masih aktif" + (" (rapikan: skill tidy)" if legacy else "")))
     verdict = "NO-GO" if any(r[1] == "FAIL" for r in rows) else "GO dengan catatan" if any(r[1] == "WARN" for r in rows) else "GO"
     return rows, verdict
 
@@ -529,7 +532,7 @@ def build_report(mode: str, agents: list[dict], infos: list[dict], findings: lis
     L += ["## 8. Rekomendasi", "",
           "- Perbaiki semua temuan **HIGH** sebelum skill dipasang atau dibagikan.",
           "- Tinjau temuan **MEDIUM**; jika memang sah, tandai baris dengan `skills-check: ignore[ATURAN]`, atau untuk seluruh skill isi `metadata.security-reviewed` (mis. `\"SEC-PRIVILEGE\"`) dan jelaskan alasannya di SKILL.md. Temuan HIGH tidak bisa diturunkan dengan cara ini.",
-          "- Hapus skill **versi lama** dari folder agent agar agent tidak memilih skill yang salah.",
+          "- Keluarkan skill **versi lama** dari folder agent dengan `skill tidy` (diarsipkan, bisa dipulihkan) agar agent tidak memilih skill yang salah.",
           "- Pasang ulang skill **kedaluwarsa**: `python scripts/install_skills.py --target agents claude --prune`.",
           "",
           "## 9. Aturan yang Diperiksa", "",
@@ -547,6 +550,57 @@ def build_report(mode: str, agents: list[dict], infos: list[dict], findings: lis
     return "\n".join(L)
 
 
+COLS = [("ok", "OK"), ("outdated", "Kedaluwarsa"), ("missing", "Belum"), ("legacy", "Versi lama"),
+        ("duplicates", "Duplikat"), ("others", "Lain")]
+LEGEND = [
+    ("OK", "terpasang dan sama persis dengan repo", "-"),
+    ("Kedaluwarsa", "versi atau isi terpasang beda dengan repo", "skill sync / skill tidy"),
+    ("Belum", "skill repo belum ada di folder yang dibaca agent ini", "tambah agent ke targets, lalu skill install"),
+    ("Versi lama", "skill lama yang sudah digantikan skill repo", "skill tidy"),
+    ("Duplikat", "nama sama di lebih dari satu folder yang dibaca agent", "identik: aman; berbeda: skill tidy --only duplicate"),
+    ("Lain", "skill bukan dari repo ini (pribadi atau bawaan aplikasi)", "dibiarkan"),
+]
+GROUP_NOTES = {  # (aturan, awal pesan) -> (arti, perlu tindakan?)
+    ("INS-DUPLICATE", "salinan identik"): ("Salinan sama persis di beberapa folder, mis. ~/.claude dan ~/.agents. Wajar karena tiap agent membaca folder berbeda.", "tidak perlu"),
+    ("INS-DUPLICATE", "duplikat milik"): ("Duplikat milik aplikasi lain (mis. skill bawaan Antigravity). Dikelola aplikasinya.", "tidak perlu"),
+    ("INS-MISSING", "belum terpasang"): ("Skill repo tidak ada di folder agent itu, biasanya karena agent tersebut bukan target install.", "opsional: tambah ke targets"),
+}
+
+
+def print_agent_table(agents: list[dict]) -> None:
+    rows = [[a["agent"], *[str(len(a.get(k, []))) if a["detected"] else "" for k, _ in COLS],
+             ", ".join(d.replace(str(Path.home()), "~") for d in a["dirs"]) if a["detected"] else "tidak terdeteksi"]
+            for a in agents]
+    head = ["Agent", *[h for _, h in COLS], "Folder yang dibaca"]
+    w = [max(len(r[i]) for r in rows + [head]) for i in range(len(head))]
+    fmt = lambda r: "  ".join(c.ljust(w[i]) if i in (0, len(head) - 1) else c.rjust(w[i]) for i, c in enumerate(r))
+    fmt0 = fmt
+    fmt = lambda r: fmt0(r).rstrip()
+    print(fmt(head))
+    print("  ".join("-" * x for x in w))
+    for r in rows:
+        print(fmt([c if c != "0" else "·" for c in r]))
+    print("\nKeterangan (· = 0)")
+    lw = max(len(x[0]) for x in LEGEND)
+    for name, desc, act in LEGEND:
+        print(f"  {name:{lw}}  {desc}" + (f"  → {act}" if act != "-" else ""))
+
+
+def print_finding_groups(findings: list[dict], verbose: bool) -> None:
+    low = [f for f in findings if f["severity"] in ("LOW", "INFO")]
+    if not low:
+        return
+    groups: dict[tuple, list] = {}
+    for f in low:
+        msg = f["message"].split(": ", 1)[-1]
+        key = next(((r, k) for (r, k) in GROUP_NOTES if r == f["rule"] and msg.startswith(k)), (f["rule"], msg[:60]))
+        groups.setdefault((f["severity"], *key), []).append(f)
+    print("\nRingkasan temuan LOW/INFO" + ("" if verbose else " (rincian: tambahkan -v)"))
+    for (sev, rule, kind), items in sorted(groups.items(), key=lambda x: -len(x[1])):
+        note, act = GROUP_NOTES.get((rule, kind), (kind, "tinjau"))
+        print(f"  {sev:4} {rule:14} {len(items):4}  {note}  Tindakan: {act}.")
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("mode", choices=["install", "content", "all", "preflight"])
@@ -558,6 +612,7 @@ def main() -> int:
     p.add_argument("--stamp", action="store_true", help="beri cap waktu di nama file laporan (default: ditimpa)")
     p.add_argument("--fail-on", choices=["high", "medium", "never"], default="high")
     p.add_argument("--quiet", action="store_true", help="hanya ringkasan")
+    p.add_argument("--verbose", "-v", action="store_true", help="tampilkan juga rincian temuan LOW dan INFO")
     args = p.parse_args()
 
     if args.mode == "preflight":
@@ -596,16 +651,16 @@ def main() -> int:
 
     sev = Counter(f["severity"] for f in findings)
     if not args.quiet:
-        for a in agents:
-            if a["detected"]:
-                print(f"[{a['agent']}] OK {len(a['ok'])} · kedaluwarsa {len(a['outdated'])} · belum {len(a['missing'])} · "
-                      f"versi lama {len(a['legacy'])} · duplikat {len(a['duplicates'])} · lain {len(a['others'])}")
-            else:
-                print(f"[{a['agent']}] tidak terdeteksi")
-        for f in findings:
-            if f["severity"] in ("HIGH", "MEDIUM"):
+        if agents:
+            print_agent_table(agents)
+        shown = [f for f in findings if f["severity"] in ("HIGH", "MEDIUM") or args.verbose]
+        if shown and agents:
+            print("\nTemuan yang perlu ditinjau" if not args.verbose else "\nSemua temuan")
+        for f in shown:
+            if True:
                 loc = f"{f['file']}:{f['line']}" if f["file"] else ""
                 print(f"{f['severity']:6} {f['rule']:18} {f['skill']:28} {loc:28} {f['message']}")
+        print_finding_groups(findings, args.verbose)
     print(f"\nHIGH {sev['HIGH']} · MEDIUM {sev['MEDIUM']} · LOW {sev['LOW']} · INFO {sev['INFO']}")
 
     if args.report:

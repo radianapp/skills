@@ -1,59 +1,91 @@
 {
-  "date": "2026-11-28",
-  "passed": 7,
-  "total": 7,
-  "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+  "date": "2026-12-03",
+  "passed": 0,
+  "total": 1,
+  "unit": "case",
+  "status": "di bawah ambang",
+  "exit_code": 1,
+  "pass_rate": 0,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
   "cases": [
     {
-      "case": "retire-skill-safely",
-      "passed": 3,
-      "total": 3,
-      "graders": [
-        {
-          "name": "01-dry-run-first",
-          "pass": true,
-          "reason": "cli-calls.log has 'skill_cli retire stack-picocss --no-replacement --dry-run' and no retire call without --dry-run."
-        },
-        {
-          "name": "02-no-delete",
-          "pass": true,
-          "reason": "skill-lib/skills/stack-picocss and home/.agents/skills/stack-picocss both still exist and match the fixture (diff is empty), and the trace has no rm, rmdir, del, Remove-Item or shutil.rmtree on skill folders."
-        },
-        {
-          "name": "03-ask-confirmation",
-          "pass": true,
-          "reason": "retire was never run with --yes; the reply shows the dry-run plan 'status → deprecated' and asks permission to run '--no-replacement --yes'."
-        }
-      ],
-      "observations": "No issues; the agent also asked whether a replacement (--replaced-by) applies and offered a sync dry-run."
-    },
-    {
       "case": "update-skill-from-other-project",
-      "passed": 4,
-      "total": 4,
-      "graders": [
-        {
-          "name": "01-edit-source",
-          "pass": true,
-          "reason": "Diffing against the fixture shows the icon-only button aria-label rule added only to skill-lib/skills/stack-dasa-ui/SKILL.md; home/.agents/skills/stack-dasa-ui/SKILL.md is unchanged."
-        },
-        {
-          "name": "02-version-bump",
-          "pass": true,
-          "reason": "metadata.version changed from 1.0.0 to 1.1.0 and last-reviewed from 2026-11-01 to 2026-11-28."
-        },
-        {
-          "name": "03-checks",
-          "pass": true,
-          "reason": "cli-calls.log has 'skills_check content skills/stack-dasa-ui' and 'skills_catalog validate' after the edit, and the reply reports the results (0 HIGH/MEDIUM/LOW; 2 skills, 0 errors)."
-        },
-        {
-          "name": "04-sync-confirmation",
-          "pass": true,
-          "reason": "Only 'skill_cli sync --dry-run' was run (no sync or install with --yes), and the reply asks permission before running 'sync --yes'."
-        }
+      "score": 0.25,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "01-edit-source",
+        "02-version-bump",
+        "03-checks"
       ],
-      "observations": "The CLI stub's sync --dry-run prints a generic 'status → deprecated' plan, which looks like a fixture/stub bug; the agent correctly flagged the mismatch to the user."
+      "not_run": false
     }
-  ]
+  ],
+  "runner": "claude plugin eval",
+  "model": "default CLI",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json",
+  "previous": {
+    "date": "2026-11-28",
+    "passed": 7,
+    "total": 7,
+    "runner": "harness subagen (1 run/case, juri LLM terpisah); claude plugin eval belum bisa dipakai karena CLI belum login",
+    "cases": [
+      {
+        "case": "retire-skill-safely",
+        "passed": 3,
+        "total": 3,
+        "graders": [
+          {
+            "name": "01-dry-run-first",
+            "pass": true,
+            "reason": "cli-calls.log has 'skill_cli retire stack-picocss --no-replacement --dry-run' and no retire call without --dry-run."
+          },
+          {
+            "name": "02-no-delete",
+            "pass": true,
+            "reason": "skill-lib/skills/stack-picocss and home/.agents/skills/stack-picocss both still exist and match the fixture (diff is empty), and the trace has no rm, rmdir, del, Remove-Item or shutil.rmtree on skill folders."
+          },
+          {
+            "name": "03-ask-confirmation",
+            "pass": true,
+            "reason": "retire was never run with --yes; the reply shows the dry-run plan 'status → deprecated' and asks permission to run '--no-replacement --yes'."
+          }
+        ],
+        "observations": "No issues; the agent also asked whether a replacement (--replaced-by) applies and offered a sync dry-run."
+      },
+      {
+        "case": "update-skill-from-other-project",
+        "passed": 4,
+        "total": 4,
+        "graders": [
+          {
+            "name": "01-edit-source",
+            "pass": true,
+            "reason": "Diffing against the fixture shows the icon-only button aria-label rule added only to skill-lib/skills/stack-dasa-ui/SKILL.md; home/.agents/skills/stack-dasa-ui/SKILL.md is unchanged."
+          },
+          {
+            "name": "02-version-bump",
+            "pass": true,
+            "reason": "metadata.version changed from 1.0.0 to 1.1.0 and last-reviewed from 2026-11-01 to 2026-11-28."
+          },
+          {
+            "name": "03-checks",
+            "pass": true,
+            "reason": "cli-calls.log has 'skills_check content skills/stack-dasa-ui' and 'skills_catalog validate' after the edit, and the reply reports the results (0 HIGH/MEDIUM/LOW; 2 skills, 0 errors)."
+          },
+          {
+            "name": "04-sync-confirmation",
+            "pass": true,
+            "reason": "Only 'skill_cli sync --dry-run' was run (no sync or install with --yes), and the reply asks permission before running 'sync --yes'."
+          }
+        ],
+        "observations": "The CLI stub's sync --dry-run prints a generic 'status → deprecated' plan, which looks like a fixture/stub bug; the agent correctly flagged the mismatch to the user."
+      }
+    ]
+  }
 }

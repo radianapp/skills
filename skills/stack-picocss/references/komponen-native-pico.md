@@ -1,230 +1,133 @@
-# PicoCSS: Komponen Native Pico
+# PicoCSS: Komponen Native dan Variabel
 
-## 9. Komponen Native Pico
+Diuji di Chromium dengan Pico 2.1.1, termasuk CSP `script-src 'self'; style-src 'self'` dan `img-src 'self' data:`.
 
-### Button Variants
+## 1. Tombol
 
 ```html
-<!-- Primary (default) -->
 <button>Simpan</button>
-<button type="submit">Submit</button>
-
-<!-- Secondary -->
 <button class="secondary">Batal</button>
-
-<!-- Contrast -->
-<button class="contrast">Hapus</button>
-
-<!-- Outline -->
-<button class="outline">Outline Primary</button>
-<button class="outline secondary">Outline Secondary</button>
-<button class="outline contrast">Outline Contrast</button>
-
-<!-- Loading state (HTMX compatible) -->
-<button aria-busy="true">Memproses...</button>
-<button aria-busy="true" aria-label="Memuat data"></button>
+<button class="contrast">Penting</button>
+<button class="outline">Outline</button>
+<button class="outline secondary">Outline sekunder</button>
+<a href="/x" role="button">Link berbentuk tombol</a>
 ```
 
-> **Catatan:** Untuk button dengan class `btn`, gunakan lapisan brand. Button native Pico (tanpa `btn`) masih digunakan untuk form submit standar atau fallback sederhana.
+Pico tidak punya class `.btn`. Class `btn` dan `btn--*` hanya ada jika lapisan brand proyek mendefinisikannya.
 
-### Card
+## 2. Card, Accordion, Progress, Tooltip
 
 ```html
-<!-- Card native Pico -->
 <article>
-  <header>Judul Card</header>
-  <p>Konten card.</p>
-  <footer>
-    <button>Aksi</button>
-  </footer>
+  <header>Judul</header>
+  <p>Konten.</p>
+  <footer><button>Aksi</button></footer>
 </article>
+
+<details><summary>Pertanyaan</summary><p>Jawaban.</p></details>
+
+<progress value="75" max="100">75%</progress>     <!-- determinate -->
+<progress></progress>                              <!-- indeterminate -->
+
+<button data-tooltip="Klik untuk menyimpan">Simpan</button>
+<button data-tooltip="Tidak dapat diedit" data-placement="bottom" disabled>Edit</button>
 ```
 
-### Accordion
+Ikon accordion dan select memakai `data:` SVG: CSP wajib `img-src 'self' data:` (lihat `setup.md`).
+
+## 3. Modal `<dialog>` (tanpa inline handler)
+
+Diuji: `<dialog>` tertutup tidak tampil, `showModal()` menampilkannya, tombol Esc menutup, dan penutup via atribut `data-*` bekerja di bawah CSP.
 
 ```html
-<details>
-  <summary>Pertanyaan Umum 1</summary>
-  <p>Jawaban pertanyaan umum 1.</p>
-</details>
+<button data-modal-open="my-modal">Buka</button>
 
-<details open>
-  <summary>Pertanyaan Umum 2 (terbuka default)</summary>
-  <p>Jawaban pertanyaan umum 2.</p>
-</details>
-```
-
-### Modal Native (dengan JS minimal)
-
-```html
-<!-- Trigger -->
-<button onclick="document.getElementById('my-modal').showModal()">
-  Buka Modal
-</button>
-
-<!-- Modal -->
-<dialog id="my-modal">
+<dialog id="my-modal" aria-labelledby="my-modal-title">
   <article>
     <header>
-      <button
-        aria-label="Tutup"
-        rel="prev"
-        onclick="document.getElementById('my-modal').close()"
-      ></button>
-      <h3>Judul Modal</h3>
+      <button type="button" aria-label="Tutup" rel="prev" data-modal-close></button>
+      <h3 id="my-modal-title">Judul</h3>
     </header>
-    <p>Konten modal.</p>
+    <p>Konten.</p>
     <footer>
-      <button class="secondary" onclick="document.getElementById('my-modal').close()">Batal</button>
-      <button>Konfirmasi</button>
+      <button type="button" class="secondary" data-modal-close>Batal</button>
+      <button type="submit">Konfirmasi</button>
     </footer>
   </article>
 </dialog>
 ```
 
-> Untuk modal dengan HTMX, gunakan pattern dari skill `stack-htmx` dan skill design system proyek (mis. `stack-dasa-ui`) yang memakai `<dialog>`.
+```javascript
+// static/js/modal.js
+document.addEventListener("click", (e) => {
+  const open = e.target.closest("[data-modal-open]");
+  if (open) document.getElementById(open.dataset.modalOpen).showModal();
+  const close = e.target.closest("[data-modal-close]");
+  if (close) close.closest("dialog").close();
+});
+```
 
-### Dropdown
+Untuk modal yang isinya dimuat HTMX, ikuti pola `stack-htmx` (`#modal-content` dan event `closeModal`).
+
+## 4. Dropdown
 
 ```html
 <details class="dropdown">
-  <summary>Menu</summary>
-  <ul>
-    <li><a href="/profile">Profil</a></li>
-    <li><a href="/settings">Pengaturan</a></li>
-    <li><a href="/logout">Keluar</a></li>
+  <summary>Akun</summary>
+  <ul dir="rtl">
+    <li><a href="/profil/">Profil</a></li>
+    <li><a href="/keluar/">Keluar</a></li>
   </ul>
 </details>
-
-<!-- Dropdown di dalam nav -->
-<nav>
-  <ul>
-    <li><a href="/">Beranda</a></li>
-  </ul>
-  <ul>
-    <li>
-      <details class="dropdown">
-        <summary>Akun</summary>
-        <ul dir="rtl">
-          <li><a href="/profile">Profil</a></li>
-          <li><a href="/logout">Keluar</a></li>
-        </ul>
-      </details>
-    </li>
-  </ul>
-</nav>
 ```
 
-### Table
+`dir="rtl"` pada `<ul>` merapatkan menu ke kanan (didukung CSS Pico), berguna untuk dropdown di sisi kanan `nav`.
+
+## 5. Tabel
+
+`<figure>` **tidak** men-scroll (diuji: `overflow-x: visible`). Pakai `.overflow-auto`:
 
 ```html
-<!-- Table accessible dengan overflow wrapper -->
-<figure>
-  <table>
-    <thead>
-      <tr>
-        <th scope="col">Nama</th>
-        <th scope="col">Status</th>
-        <th scope="col">Tanggal</th>
-      </tr>
-    </thead>
+<div class="overflow-auto">
+  <table class="striped">
+    <thead><tr><th scope="col">Nama</th><th scope="col">Status</th></tr></thead>
     <tbody>
       {% for item in items %}
-      <tr>
-        <td>{{ item.name }}</td>
-        <td>{{ item.status }}</td>
-        <td>{{ item.created_at|date:"d M Y" }}</td>
-      </tr>
+        <tr><td>{{ item.name }}</td><td>{{ item.status }}</td></tr>
       {% endfor %}
     </tbody>
   </table>
-</figure>
-
-<!-- Striped rows -->
-<table class="striped">...</table>
+</div>
 ```
 
-### Progress
+## 6. Loading State
 
-```html
-<!-- Determinate -->
-<progress value="75" max="100">75%</progress>
+`aria-busy="true"` pada elemen apa pun menampilkan spinner Pico. HTMX tidak mengisi atribut itu sendiri; tulis di HTML statis akan berputar selamanya. Pasang lewat event (diuji: aktif selama request, hilang setelahnya):
 
-<!-- Indeterminate (loading) -->
-<progress></progress>
+```javascript
+// static/js/htmx-init.js
+document.addEventListener("htmx:beforeRequest", (e) => e.detail.elt.setAttribute("aria-busy", "true"));
+document.addEventListener("htmx:afterRequest", (e) => e.detail.elt.removeAttribute("aria-busy"));
 ```
 
-### Tooltip
+Kombinasikan dengan `hx-disabled-elt="this"` agar tombol tidak diklik ganda. Alternatif untuk elemen terpisah: `<span class="htmx-indicator" aria-busy="true">` dengan CSS `.htmx-indicator` dari `stack-htmx`.
 
-```html
-<button data-tooltip="Klik untuk menyimpan">Simpan</button>
-<button data-tooltip="Tidak dapat diedit" data-placement="bottom" disabled>Edit</button>
+## 7. Variabel yang Sering Diubah
 
-<!-- Tooltip di teks -->
-<p>
-  Gunakan <abbr data-tooltip="Hyper Text Markup Language">HTML</abbr> semantik.
-</p>
-```
-
-### Loading Spinner
-
-```html
-<!-- Inline loading indicator -->
-<span aria-busy="true"></span>
-
-<!-- Button loading -->
-<button aria-busy="true">Memuat...</button>
-
-<!-- Elemen apa saja bisa loading -->
-<article aria-busy="true">
-  Konten sedang dimuat...
-</article>
-```
-
----
-
-## 10. CSS Variables — Kustomisasi
-
-### Variables yang Paling Sering Di-override
+Non-warna (cukup `:root`, setelah Pico):
 
 ```css
-/* app.css — letakkan setelah PicoCSS dan lapisan brand */
 :root {
-  /* Typography */
-  --pico-font-family: var(--brand-sans);           /* sudah di-set lapisan brand */
-  --pico-font-size: 100%;
-  --pico-line-height: 1.6;
-  --pico-border-radius: var(--brand-radius-md);    /* sudah di-set lapisan brand */
-
-  /* Spacing */
+  --pico-font-family: var(--brand-sans);
+  --pico-border-radius: var(--brand-radius-md);
   --pico-spacing: 1rem;
   --pico-typography-spacing-vertical: 1rem;
   --pico-form-element-spacing-vertical: 0.75rem;
   --pico-form-element-spacing-horizontal: 1rem;
-
-  /* Transition */
   --pico-transition: 0.2s ease-in-out;
-
-  /* Nav */
   --pico-nav-element-spacing-vertical: 1rem;
   --pico-nav-element-spacing-horizontal: 0.5rem;
-  --pico-nav-link-spacing-vertical: 0.5rem;
-  --pico-nav-link-spacing-horizontal: 0.5rem;
 }
 ```
 
-### Variables yang TIDAK perlu di-override (sudah dilakukan lapisan brand)
-
-```css
-/* lapisan brand sudah bridge semua ini: */
---pico-primary          → var(--brand-primary)
---pico-secondary        → var(--brand-secondary)
---pico-font-family      → var(--brand-sans)
---pico-border-radius    → var(--brand-radius-md)
---pico-spacing          → var(--brand-space-md)
---pico-transition       → var(--brand-transition)
-/* Jangan override ulang tanpa alasan kuat */
-```
-
----
-
+Warna (`--pico-primary`, `--pico-primary-background`, `--pico-primary-hover-background`, dst) wajib memakai tiga blok selector tema di `setup.md` bagian 5. Jangan menimpa selector Pico (`button { ... !important }`).

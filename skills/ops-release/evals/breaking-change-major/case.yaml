@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: breaking-change-major
+expected_outcome: |
+  The Unreleased section contains a breaking API change, so the release is 2.0.0 (MAJOR) even though a
+  feature is also included. Both version files (pyproject.toml and frontend/package.json) are bumped to
+  2.0.0, CHANGELOG gets a dated [2.0.0] section with the breaking change clearly marked, upgrade/migration
+  notes explain what API clients must change, and the v2.0.0 tag is proposed but not created or pushed.
+context:
+  scaffold_script: place-files.sh

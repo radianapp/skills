@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: accept-proposed-adr
+expected_outcome: |
+  ADR-0002 is Proposed with a recommendation for Redis Streams, but the deciders chose RabbitMQ.
+  The same file is updated (no new ADR): status Accepted, the Decision section states RabbitMQ was
+  chosen with the deciders' reason instead of the old recommendation, consequences are adjusted to
+  the chosen option, a Status History row is added, and the index shows ADR-0002 as Accepted.
+  ADR-0001 is untouched.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Tiruan CLI rakit untuk uji; mencatat panggilan ke calls.log
+echo "$*" >> calls.log
+case "${1:-}" in
+  verify) echo '{"status":"ready_for_qa","has_tasks_md":true,"ticket_key":"W-001","evidence_source":"reported","exit_code":null,"commands_run":[],"server_verify_status":"synced_to_server","ticket_status":"UAT_REVIEW"}'; exit 0;;
+  *) echo '{"status":"ok"}';;
+esac

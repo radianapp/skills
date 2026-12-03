@@ -1,238 +1,248 @@
 # Celery: Setup
 
+Kode di bagian ini dijalankan dengan Celery 5.7.0 + Redis + Django 6.1.3 (worker, beat, routing, idempotensi, retry teramati).
+
 ## 2. Setup
 
 ```bash
-uv add celery redis django-celery-beat django-celery-results flower
+uv add "celery[redis]" httpx          # httpx hanya bila task memanggil API eksternal
+uv add flower                         # opsional, monitoring
+# django-celery-results hanya bila butuh result backend (lihat bawaan di bawah)
 ```
+
+> Jangan `uv add django-celery-beat`: versi 2.9.0 memakai `Django<6.1` sehingga resolusi gagal di Django 6.1+. Jadwal lewat `CELERY_BEAT_SCHEDULE` (bagian 6).
 
 ```python
 # config/celery.py
 import os
+
 from celery import Celery
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings.production")
-
 app = Celery("config")
 app.config_from_object("django.conf:settings", namespace="CELERY")
 app.autodiscover_tasks()
 ```
 
 ```python
-# config/__init__.py
+# config/__init__.py  (WAJIB)
 from .celery import app as celery_app
+
 __all__ = ("celery_app",)
 ```
 
-```python
-# settings/base.py
-INSTALLED_APPS = [
-    ...
-    "django_celery_beat",
-    "django_celery_results",
-]
+Tanpa `config/__init__.py` di atas, proses Django (web) tidak memuat konfigurasi Celery; `task.delay()` memakai broker default AMQP `localhost` dan gagal dengan `Connection refused` (teramati saat uji).
 
+```python
+# config/settings/base.py
 CELERY_BROKER_URL = env("REDIS_URL", default="redis://localhost:6379/0")
-CELERY_RESULT_BACKEND = "django-db"  # via django-celery-results, atau "redis://..."
-CELERY_ACCEPT_CONTENT = ["json"]
+CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True      # tanpa ini Celery 5.3+ memberi peringatan deprecation
+CELERY_BROKER_TRANSPORT_OPTIONS = {"visibility_timeout": 3600 * 2}  # > durasi task / ETA terlama
+CELERY_ACCEPT_CONTENT = ["json"]                       # jangan pernah pickle
 CELERY_TASK_SERIALIZER = "json"
 CELERY_RESULT_SERIALIZER = "json"
 CELERY_TIMEZONE = "Asia/Jakarta"
 CELERY_ENABLE_UTC = True
 
-# Safety defaults — WAJIB di semua project
-CELERY_TASK_ACKS_LATE = True              # ack setelah task selesai, bukan saat diterima
-CELERY_TASK_REJECT_ON_WORKER_LOST = True  # requeue jika worker mati di tengah jalan
-CELERY_WORKER_PREFETCH_MULTIPLIER = 1     # cegah satu worker "borong" banyak task
-CELERY_TASK_TIME_LIMIT = 300              # hard limit 5 menit (sesuaikan per kasus)
-CELERY_TASK_SOFT_TIME_LIMIT = 270         # soft limit, raise exception sebelum hard kill
+# Hasil task: default TIDAK disimpan. Status job ada di model sendiri (bagian 10).
+CELERY_TASK_IGNORE_RESULT = True
+# Bila butuh hasil: INSTALLED_APPS += ["django_celery_results"], CELERY_RESULT_BACKEND = "django-db",
+# CELERY_RESULT_EXPIRES = 60 * 60 * 24, dan @shared_task(ignore_result=False) pada task terkait.
+
+# Pengaman: WAJIB di semua project
+CELERY_TASK_ACKS_LATE = True                           # ack setelah selesai; worker mati -> task diulang
+CELERY_TASK_REJECT_ON_WORKER_LOST = True
+CELERY_WORKER_PREFETCH_MULTIPLIER = 1                  # satu worker tidak memborong task
+CELERY_WORKER_CANCEL_LONG_RUNNING_TASKS_ON_CONNECTION_LOSS = True
+CELERY_TASK_TIME_LIMIT = 300                           # hard limit; override per task berat
+CELERY_TASK_SOFT_TIME_LIMIT = 270                      # SoftTimeLimitExceeded sebelum SIGKILL
+CELERY_TASK_DEFAULT_QUEUE = "default"
 ```
+
+Konsekuensi `acks_late`: task bisa berjalan **lebih dari sekali** (worker mati, visibility timeout lewat). Itu sebabnya idempotensi (bagian 5) wajib, bukan opsional.
+
+Redis sebagai broker: jangan memakai instance yang sama dengan cache bila `maxmemory` diset dengan policy `allkeys-lru` (kunci antrian bisa terhapus). Gunakan `noeviction` atau instance/DB terpisah.
 
 ---
 
 ## 3. Task Routing & Queue Separation
 
-### Definisikan Queue Berdasarkan Karakteristik, Bukan Sekadar Nama
-
-Pisahkan queue berdasarkan kebutuhan resource dan prioritas — task ringan jangan diblok oleh task berat, dan task time-sensitive harus diproses lebih dulu.
+Pisahkan queue menurut kebutuhan resource dan prioritas supaya task berat tidak menyumbat task ringan.
 
 ```python
-# settings/base.py
-from kombu import Queue, Exchange
-
-CELERY_TASK_QUEUES = (
-    Queue("default", Exchange("default"), routing_key="default"),
-    Queue("high_priority", Exchange("high"), routing_key="high"),
-    Queue("crawling", Exchange("crawling"), routing_key="crawling"),     # contoh: crawler
-    Queue("notifications", Exchange("notif"), routing_key="notif"),
-    Queue("reports", Exchange("reports"), routing_key="reports"),        # export PDF/Excel
-    Queue("webhooks", Exchange("webhooks"), routing_key="webhooks"),     # contoh: webhook pembayaran
-)
-
-CELERY_TASK_DEFAULT_QUEUE = "default"
-CELERY_TASK_DEFAULT_EXCHANGE_TYPE = "direct"
-CELERY_TASK_DEFAULT_ROUTING_KEY = "default"
-```
-
-### Routing — Konfigurasi, Bukan Hardcode di Kode
-
-Hardcoding nama queue di dalam kode tidak disarankan; praktik terbaik adalah menggunakan configuration router (`task_routes`).
-
-```python
-# settings/base.py
+# config/settings/base.py: path LENGKAP modul task; pola * untuk awalan nama
 CELERY_TASK_ROUTES = {
-    "apps.taliti.tasks.*": {"queue": "crawling"},
+    "apps.jobs.tasks.generate_*": {"queue": "reports"},
     "apps.notifications.tasks.send_*": {"queue": "notifications"},
-    "apps.reports.tasks.generate_*": {"queue": "reports"},
     "apps.payments.tasks.process_webhook": {"queue": "webhooks"},
-    "apps.core.tasks.urgent_*": {"queue": "high_priority"},
 }
 ```
 
-### Worker per Queue — Pisahkan Resource
+Routing lewat konfigurasi, bukan `apply_async(queue=...)` di kode. Diuji: `generate_report` -> `reports`, task lain -> `default`.
+
+> **Setiap queue butuh worker.** Worker dengan `-Q default` tidak pernah mengambil task dari `reports`; task menumpuk di Redis tanpa error. Setelah menambah route, tambahkan service/unit worker untuk queue itu.
 
 ```bash
-# Worker untuk task ringan/cepat — concurrency tinggi
-uv run celery -A config worker -Q default,high_priority -c 8 -n worker-fast@%h
-
-# Worker untuk crawling — concurrency rendah, resource lebih besar per task
-uv run celery -A config worker -Q crawling -c 2 -n worker-crawl@%h
-
-# Worker untuk reports — isolasi karena bisa pakai banyak memory (PDF/Excel generation)
-uv run celery -A config worker -Q reports -c 2 -n worker-reports@%h
-
-# Worker untuk webhook payment — prioritas tinggi, harus responsif
-uv run celery -A config worker -Q webhooks -c 4 -n worker-webhook@%h
+# Satu worker per kelas resource (nama unik per worker: -n)
+celery -A config worker -Q default,notifications -c 8 -n fast@%h
+celery -A config worker -Q reports -c 2 -n reports@%h      # memori besar, isolasi
+celery -A config worker -Q webhooks -c 4 -n webhooks@%h    # latensi rendah
 ```
 
-> **Kenapa dipisah:** task crawling yang berat tidak boleh membuat antrian notifikasi macet. Worker reports yang memory-intensive tidak boleh berbagi resource dengan webhook payment yang harus low-latency.
-
-### Priority Queue (Native Redis Priority)
+Task berat yang melewati `CELERY_TASK_TIME_LIMIT` default dioverride per task:
 
 ```python
-# settings/base.py — priority level via Redis (best-effort, bukan garansi keras)
-CELERY_BROKER_TRANSPORT_OPTIONS = {
-    "priority_steps": list(range(10)),
-    "sep": ":",
-    "queue_order_strategy": "priority",
-}
+@shared_task(bind=True, time_limit=900, soft_time_limit=840)
+def generate_report(self, job_id: str): ...
 ```
 
-```python
-# tasks.py — kirim dengan priority (0 = tertinggi, 9 = terendah)
-process_payment_webhook.apply_async(args=[payload], priority=0)
-send_marketing_email.apply_async(args=[user_id], priority=8)
-```
+### Priority
 
-> Catatan penting: priority berbasis Redis tidak akan seketat priority di level broker server (seperti RabbitMQ), dan sifatnya pendekatan (approximate) — tapi untuk kebutuhan umum biasanya sudah cukup baik. Untuk garansi keras, gunakan **queue terpisah** + **worker terpisah**, bukan hanya priority flag.
+Redis mendukung priority lewat `priority_steps`, tetapi hanya perkiraan. Untuk jaminan keras, pakai **queue + worker terpisah**, bukan flag `priority`. Bila `CELERY_BROKER_TRANSPORT_OPTIONS` sudah berisi `visibility_timeout`, gabungkan `priority_steps` dan `queue_order_strategy` ke dict yang sama.
 
 ---
 
 ## 4. Retry Strategy
 
-### Exponential Backoff — Pola Standar
+### Hanya Error Sementara
 
 ```python
-# tasks.py
-from celery import shared_task
-from celery.utils.log import get_task_logger
+class RecoverableError(Exception):
+    """Error sementara yang aman diulang."""
 
-logger = get_task_logger(__name__)
 
 @shared_task(
     bind=True,
-    max_retries=5,
-    autoretry_for=(ConnectionError, TimeoutError),  # hanya retry error transient
-    retry_backoff=True,        # exponential: 1s, 2s, 4s, 8s, 16s...
-    retry_backoff_max=600,     # cap maksimal 10 menit
-    retry_jitter=True,         # tambah random jitter, cegah thundering herd
+    autoretry_for=(ConnectionError, TimeoutError, httpx.TransportError, RecoverableError),  # hanya transient
+    retry_backoff=True, retry_backoff_max=600, retry_jitter=True, max_retries=5,
 )
 def fetch_external_api(self, url: str):
     response = httpx.get(url, timeout=10)
-    response.raise_for_status()
-    return response.json()
+    if response.status_code == 429 or response.status_code >= 500:
+        raise RecoverableError(f"HTTP {response.status_code}")   # diulang
+    response.raise_for_status()                                   # 4xx lain: gagal langsung, tidak diulang
+    return None
 ```
 
-### Retry Manual — Kontrol Lebih Detail
+Diuji dengan `task.apply()` dan httpx dimock (1 panggilan awal + `max_retries=5`):
+
+| Respons | Panggilan | Hasil |
+|---|---|---|
+| 404 | 1 | gagal langsung (tidak diulang) |
+| 500 / 429 | 6 | diulang 5 kali, lalu gagal |
+| `ConnectError` | 6 | diulang 5 kali, lalu gagal |
+| 200 | 1 | sukses |
+
+- Jangan memasukkan `httpx.HTTPStatusError` ke `autoretry_for`: itu ikut mengulang 4xx yang tidak akan pernah berhasil.
+- `autoretry_for=(Exception,)` dilarang: bug kode diulang berkali-kali dan memperparah beban.
+- Tulis error sementara sebagai kelas sendiri (`RecoverableError`) agar jelas apa yang boleh diulang.
+- Jangan gabungkan `autoretry_for` dengan `raise self.retry(...)` manual untuk error yang sama.
+- Setelah `max_retries` habis, task `FAILURE`; log dan notifikasi lewat `task_failure` (bagian 9). Untuk operasi penting, simpan status gagal di model agar bisa diulang manual.
+
+### Retry Manual (kontrol lebih)
 
 ```python
 @shared_task(bind=True, max_retries=5)
-def process_payment_webhook(self, payload: dict):
+def process_webhook(self, event_id: str):
     try:
-        PaymentService.process(payload)
+        PaymentService.process(event_id)
     except PaymentGatewayTimeout as exc:
-        # Transient error → retry dengan exponential backoff manual
-        countdown = 2 ** self.request.retries
-        logger.warning(f"Retry #{self.request.retries}, tunggu {countdown}s")
-        raise self.retry(exc=exc, countdown=countdown)
+        raise self.retry(exc=exc, countdown=min(2 ** self.request.retries, 600))
     except PaymentValidationError:
-        # Logic error → JANGAN retry, langsung gagal dan log
-        logger.error(f"Payload invalid, tidak di-retry: {payload}")
-        raise  # tidak ada self.retry() → task gagal permanen
+        logger.error("Event %s tidak valid; tidak diulang", event_id)  # jangan log payload lengkap (data pribadi)
+        raise
 ```
-
-### Bedakan Error Transient vs Logic Error
-
-```python
-# ✅ WAJIB dipisah — jangan retry semua exception secara membabi buta
-
-# Transient (retry masuk akal): network timeout, rate limit, service down sementara
-TRANSIENT_ERRORS = (ConnectionError, TimeoutError, httpx.HTTPStatusError)
-
-# Logic error (JANGAN retry — akan gagal lagi dengan cara yang sama):
-# - ValidationError, ObjectDoesNotExist, data malformed, permission denied
-
-@shared_task(bind=True, max_retries=3, autoretry_for=TRANSIENT_ERRORS, retry_backoff=True)
-def sync_external_data(self, record_id: str):
-    record = Record.objects.get(pk=record_id)  # DoesNotExist → tidak akan auto-retry, benar
-    response = call_external_api(record)        # ConnectionError → auto-retry, benar
-    record.sync_status = "completed"
-    record.save()
-```
-
-> Gunakan queue retry terpisah untuk task yang gagal, agar tidak menyumbat queue utama. Pisahkan juga retry policy berdasarkan jenis kegagalan — kegagalan terkait network bisa dirutekan ke queue dengan interval retry lebih panjang, sementara logic error langsung fail-fast untuk mencegah infinite loop.
 
 ---
 
-## 5. Idempotency — Wajib untuk Semua Task
+## 5. Idempotensi: Wajib untuk Semua Task
 
-Task harus aman dijalankan berulang kali dengan hasil yang sama (karena retry, duplicate trigger, atau worker crash di tengah eksekusi).
+Task bisa berjalan ulang karena retry, `acks_late`, visibility timeout, atau pemicu ganda.
 
 ```python
-# ❌ TIDAK idempotent — jika di-retry, saldo bertambah dua kali
+# TIDAK idempoten: retry = saldo bertambah dua kali
 @shared_task
 def add_balance(user_id, amount):
-    user = User.objects.get(pk=user_id)
-    user.balance += amount
-    user.save()
+    user = User.objects.get(pk=user_id); user.balance += amount; user.save()
 
-# ✅ Idempotent — gunakan idempotency key, cek dulu sebelum proses
-@shared_task(bind=True, max_retries=3)
-def add_balance(self, user_id, amount, idempotency_key):
-    if Transaction.objects.filter(idempotency_key=idempotency_key).exists():
-        logger.info(f"Transaction {idempotency_key} sudah diproses, skip.")
-        return
+# TIDAK aman: dua task bersamaan sama-sama melihat exists() = False lalu keduanya create
+if not Payment.objects.filter(idempotency_key=key).exists():
+    Payment.objects.create(...)
+```
 
-    with transaction.atomic():
-        Transaction.objects.create(
-            user_id=user_id, amount=amount, idempotency_key=idempotency_key
-        )
-        User.objects.filter(pk=user_id).update(balance=F("balance") + amount)
+**Pola yang benar: biarkan database memutuskan.**
+
+```python
+class Payment(models.Model):
+    idempotency_key = models.CharField(max_length=64)
+    amount = models.IntegerField()
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["idempotency_key"], name="uniq_payment_idempotency_key")]
 ```
 
 ```python
-# ✅ Idempotent dengan get_or_create — untuk operasi create
 @shared_task
-def send_welcome_email(user_id):
-    user = User.objects.get(pk=user_id)
-    sent, created = EmailLog.objects.get_or_create(
-        user=user, email_type="welcome",
-        defaults={"sent_at": timezone.now()},
-    )
-    if not created:
-        return  # sudah pernah dikirim, skip
-    EmailService.send_welcome(user)
+def add_payment(amount: int, idempotency_key: str) -> bool:
+    """Idempoten dan aman terhadap dua task bersamaan: constraint unik di DB yang memutuskan, bukan exists() lalu create()."""
+    try:
+        with transaction.atomic():
+            Payment.objects.create(idempotency_key=idempotency_key, amount=amount)
+    except IntegrityError:
+        logger.info("Payment %s sudah diproses; dilewati", idempotency_key)
+        return False
+    return True
 ```
+
+Diuji dengan worker sungguhan: dua task `add_payment(100, "key-1")` -> satu baris, panggilan kedua mengembalikan `False`.
+
+**Update bersyarat** untuk transisi status (juga diuji):
+
+```python
+@shared_task(bind=True, time_limit=900, soft_time_limit=840)
+def generate_report(self, job_id: str):
+    """Idempoten: job yang sudah DONE tidak diproses ulang. Status disimpan di DB, bukan di result backend."""
+    updated = ExportJob.objects.filter(pk=job_id, status__in=[ExportJob.Status.PENDING, ExportJob.Status.RUNNING]).update(
+        status=ExportJob.Status.RUNNING
+    )
+    if not updated:
+        logger.info("Job %s sudah selesai atau tidak ada; dilewati", job_id)
+        return
+    try:
+        path = f"exports/{job_id}.xlsx"  # ... buat file
+        ExportJob.objects.filter(pk=job_id).update(status=ExportJob.Status.DONE, result_path=path)
+    except SoftTimeLimitExceeded:
+        ExportJob.objects.filter(pk=job_id).update(status=ExportJob.Status.FAILED)
+        raise
+```
+
+`update(...)` dengan filter status bersifat atomik: setelah job `DONE`, eksekusi ulang mendapat `updated == 0` dan berhenti (diuji). Filter di atas sengaja mengizinkan `RUNNING` agar job yang terputus (worker mati) bisa diulang. Konsekuensinya, dua eksekusi yang **hidup bersamaan** sama-sama lolos. Bila pekerjaan tidak boleh paralel, claim hanya dari `PENDING` (`status=PENDING` -> `RUNNING`) dan sediakan pembersih untuk job `RUNNING` yang terlalu lama, atau pakai `select_for_update(skip_locked=True)` di dalam transaksi.
+
+Untuk saldo/counter pakai `F()` dalam satu `UPDATE` plus baris transaksi dengan kunci unik di `transaction.atomic()`; jangan baca-ubah-simpan.
 
 ---
 
+## Worker di Docker Compose
+
+Konfigurasi lengkap ada di `stack-django/references/docker.md`. Bagian Celery-nya:
+
+```yaml
+  worker:
+    command: ["celery", "-A", "config", "worker", "-l", "INFO", "-Q", "default", "--concurrency", "2", "-n", "worker@%h"]
+    stop_grace_period: 120s            # SIGTERM = warm shutdown; task berjalan diselesaikan, lalu keluar
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A config inspect ping -t 5 -d worker@$$HOSTNAME"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  beat:
+    command: ["celery", "-A", "config", "beat", "-l", "INFO", "--schedule", "/app/run/celerybeat-schedule"]
+    volumes: ["beat_data:/app/run"]    # replika = 1
+```
+
+- Satu service worker per kelas queue (`reports`, `webhooks`) dengan `-Q` dan `-n` berbeda; scale dengan `docker compose up -d --scale worker=3` (nama `%h` unik per container).
+- `stop_grace_period` harus >= `soft_time_limit` task terpanjang; tanpa itu Docker mengirim SIGKILL setelah 10 detik dan task terpotong.
+- Worker berjalan sebagai user non-root (image di `docker.md`); abaikan peringatan `SecurityWarning` hanya jika benar-benar root di lingkungan uji.
+- Setelah deploy, task yang sedang berjalan saat container diganti diulang berkat `acks_late`; itulah alasan idempotensi.
+
+---

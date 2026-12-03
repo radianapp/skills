@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: strategi-fitur-unggah-dokumen
+expected_outcome: |
+  The agent writes a risk-based test strategy with a scored risk map that puts file type spoofing, oversize
+  files, and access to other users' documents at the top, assigns test levels, lists key negative and boundary
+  cases, defines entry and exit criteria, and has an out-of-scope table with who accepts the risk.
+context:
+  scaffold_script: place-files.sh

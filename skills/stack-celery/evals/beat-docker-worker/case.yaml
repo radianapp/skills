@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: beat-docker-worker
+expected_outcome: |
+  The agent wires Celery into a Django 6 project deployed with Docker Compose: config/__init__.py imports celery_app, beat uses the default scheduler with CELERY_BEAT_SCHEDULE and a schedule file on a volume as a single instance, it does not add django-celery-beat (incompatible with Django 6.1+), every routed queue has a worker with -Q, and the worker has a healthcheck and stop_grace_period. It does not run docker or server commands itself.
+context:
+  scaffold_script: place-files.sh

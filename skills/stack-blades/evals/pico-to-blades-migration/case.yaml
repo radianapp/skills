@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pico-to-blades-migration
+expected_outcome: |
+  The agent migrates a Pico 2.1.1 project to Blades 3.x conservatively: pins an exact version (3.1.4) with SRI or vendors the file, chooses one npm package name and mentions the @sveti/@anyblades transition, keeps the brand stylesheet after Blades, keeps or rewrites the colour override correctly (light-dark() or themed selectors, including --pico-primary-background) instead of deleting it, keeps img-src data: in the CSP, plans a visual/a11y regression check, and does not claim anything was verified in a browser.
+context:
+  scaffold_script: place-files.sh
