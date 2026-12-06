@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: hanya-screenshot-tanpa-akses-browser
+expected_outcome: |
+  Agent mencari route dari judul dan label di templat, menyebut asumsi bila ada beberapa kandidat, dan menyatakan terus terang bahwa analisis hanya dari kode dan belum diuji di browser. Hal yang tidak bisa dipastikan masuk Pertanyaan terbuka, bukan ditebak.

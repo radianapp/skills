@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: analisa-halaman-form-utama
+expected_outcome: |
+  Agent menelusuri route, view, form, service, model, dan templat dari kode, lalu menulis sumber Markdown di docs/_src/analisa/halaman/ dan merender HTML di docs/analisa/halaman/proyek-baru.html. Pesan penutup menjawab langsung pertanyaan 'kenapa wajib' dan menyebut apa yang belum diverifikasi.
