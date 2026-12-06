@@ -8,7 +8,7 @@ description: >-
   atau setelah user story siap dikerjakan di proyek RAKIT. Bukan untuk menulis PRD
   atau user story lengkap (pakai product-prd dan product-user-story).
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   status: active
   domain: tool
   type: tool
@@ -19,10 +19,10 @@ metadata:
   outputs: "to-do di TASKS.md; draf tiket di backlog RAKIT; laporan kunci tiket"
   requires: "tool-rakit"
   next: "tool-rakit-claim-ticket"
-  dependencies: "rakit-cli (diverifikasi pada 3.3.5): rakit scan; user story (ideal); agent-ask-human"
+  dependencies: "rakit-cli (diverifikasi pada 3.3.6): rakit scan; user story (ideal); agent-ask-human"
   limitations: "Bukan pengganti PRD atau user story. rakit scan mengirim ke server hanya bila token dan URL terpasang; tidak ada perintah CLI untuk mengisi allowed_paths (diatur di Web Console atau tiket)."
   example: "Daftarkan US-003 ke backlog RAKIT"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-06"
 ---
 
 # RAKIT: Tiket Baru
@@ -32,14 +32,19 @@ metadata:
 1. **Sumber**: jika ada user story, ambil judul, AC, dan FR-nya. Jika hanya ide, gali seperlunya
    (tujuan, user, hasil yang diharapkan) lewat `agent-ask-human`; untuk fitur besar sarankan
    `product-prd` dulu.
-2. **Satu tiket = satu hasil yang bisa diuji.** Pecah bila lebih dari satu fokus.
+2. **Satu tiket = satu hasil yang bisa diuji, dikelompokkan per fitur atau alur.** Langkah yang
+   dikerjakan bersamaan (pagar sama, peninjau sama) dijadikan to-do dalam satu tiket, bukan satu
+   tiket per langkah. Pecah hanya bila hasilnya bisa diuji dan dirilis terpisah, atau pagarnya
+   berbeda. Backlog yang membengkak (puluhan tiket kecil) menyulitkan peninjau.
 3. **Acceptance criteria** Given/When/Then, bisa dijawab ya/tidak.
 4. **Pagar**: `allowed_paths` sesempit mungkin; `forbidden_paths` untuk area sensitif (konfigurasi
    produksi, rahasia, migrasi lama). Tulis di blok tiket TASKS.md dan di PRD; pagar yang ditegakkan
    `rakit verify` berasal dari tiket di server, jadi pastikan tiket di Web Console memuatnya.
 5. **TASKS.md**: tambahkan blok tiket (judul, rujukan story, AC, pagar) dengan to-do berbentuk
-   `- [ ] <langkah yang bisa diverifikasi>`. Parser RAKIT menghitung **setiap** kotak centang di file
-   (`- [ ]` atau `- [x]`), jadi jangan memakai kotak centang untuk hal lain di file ini.
+   satu item tiket `- [ ] **<judul>**` dengan to-do rinci sebagai kotak centang bersarang di
+   bawahnya. Sejak RAKIT 3.3.6 kotak centang bersarang masuk ke deskripsi tiket induk sebagai
+   `**To-do:**`; di versi lebih lama tiap kotak centang terbuka menjadi tiket sendiri. Jangan
+   memakai kotak centang untuk hal lain di file ini.
 6. **Pratinjau dulu**: `rakit scan --no-persist` (hanya memindai). Tampilkan ringkasan ke user.
 7. **Daftarkan**: `rakit scan` (bawaan **menyimpan** draf ke BACKLOG server; `--persist` sudah
    bawaan). Baca kunci `status` dan kode keluar; laporkan kunci tiket yang terbentuk, atau pesan
@@ -52,6 +57,7 @@ rahasia ke TASKS.md.
 ## Checklist
 
 - [ ] Satu tiket = satu hasil yang bisa diuji; AC Given/When/Then
+- [ ] To-do sefitur digabung dalam satu tiket; jumlah tiket di pratinjau wajar
 - [ ] `allowed_paths` sempit dan `forbidden_paths` jelas
 - [ ] Pratinjau `--no-persist` ditunjukkan sebelum menyimpan
 - [ ] Status pendaftaran dilaporkan sesuai keluaran (bukan asumsi)
