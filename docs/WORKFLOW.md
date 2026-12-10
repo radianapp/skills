@@ -193,7 +193,7 @@ Mulai ulang AI agent setelah sync agar skill terbaca ulang.
 | Belum | Skill repo belum ada di folder yang dibaca agent | Tambah agent ke `targets`, lalu `skill install` |
 | Versi lama | Skill lama yang sudah digantikan (daftar di `docs/SKILL-AUDIT.md`) | `skill tidy` |
 | Duplikat | Nama sama di lebih dari satu folder yang dibaca agent | Identik: aman. Berbeda: `skill tidy --only duplicate` |
-| Lain | Bukan dari repo ini (pribadi atau bawaan aplikasi) | Dibiarkan |
+| Bukan repo | Skill pribadi atau bawaan aplikasi, bukan dari repo ini | Dibiarkan, tidak dikelola `skill` |
 
 Temuan **LOW** adalah informasi, bukan masalah: salinan identik di `~/.claude` dan `~/.agents`
 (wajar, karena tiap agent membaca folder berbeda), duplikat milik aplikasi lain (mis. skill bawaan

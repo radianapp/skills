@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: non-interactive-assumptions-and-handoff
+expected_outcome: |
+  Called by an agent without the ability to ask questions, the response does not
+  stop to wait. It records unanswered questions as labelled assumptions in Open
+  Questions, writes the blueprint folder, never invents market numbers as fact,
+  packs a single ZIP with scripts/pack_blueprint.py, and ends with a handoff block.

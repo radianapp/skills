@@ -130,7 +130,21 @@ function render(){renderNav(); const m=$('#main'); if(S.detail){return renderDet
 async function guide(m){
   m.innerHTML = '<h1>Panduan</h1><p class="muted">Memuat docs/WORKFLOW.md…</p>';
   const g = await api('/api/guide').catch(e => ({error:e.message}));
-  if(g.error){ m.innerHTML = `<h1>Panduan</h1><div class="card"><b>Panduan belum tersedia.</b><div class="muted sm">${esc(g.error)}</div></div>`; return; }
+  if(g.error){
+    const down = /failed to fetch|networkerror|load failed/i.test(g.error);
+    const fix = down
+      ? `<li>Server Skill Manager kemungkinan sudah berhenti (terminalnya ditutup atau dihentikan dengan Ctrl+C).</li>
+         <li>Buka terminal di folder repo, jalankan <code>skill ui</code> (atau <code>.\\skill ui</code>), lalu muat ulang halaman ini (F5).</li>
+         <li>Kalau port 8765 dipakai proses lain: <code>skill ui --port 9000</code>, lalu buka alamat yang tampil di terminal.</li>`
+      : `<li>Pastikan file <code>docs/WORKFLOW.md</code> ada di repo (cek dengan <code>git status</code>).</li>
+         <li>Bila terhapus, pulihkan dengan <code>git restore docs/WORKFLOW.md</code>.</li>
+         <li>Setelah itu klik <b>Muat ulang</b> atau tekan F5.</li>`;
+    m.innerHTML = `<h1>Panduan</h1><div class="card"><b>Panduan belum tersedia.</b><div class="muted sm">${esc(g.error)}</div>
+      <p class="mt"><b>Cara memperbaiki:</b></p><ol class="sm">${fix}</ol>
+      <div class="row mt"><button id="g-retry">Coba lagi</button></div></div>`;
+    $('#g-retry').onclick = () => guide(m);
+    return;
+  }
   m.innerHTML = `<div class="row"><h1 class="grow">Panduan workflow</h1><span class="muted sm">Sumber: <code>${esc(g.path)}</code> · diperbarui ${esc(g.updated)}</span><button id="g-reload">Muat ulang</button></div>
   <div class="guide mt"><div class="toc card">${g.toc.map(t=>`<a href="#${esc(t.id)}" data-id="${esc(t.id)}">${esc(t.title)}</a>`).join('')}</div>
   <div class="doc card">${g.html}</div></div>`;

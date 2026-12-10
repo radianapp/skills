@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: settings-three-environments
+expected_outcome: |
+  The agent adds config/settings/staging.py as a subclass of production (from .production import *), not of development. Staging keeps DEBUG=False, secure cookies, SSL redirect and CSP, but uses a separate email sink and a short HSTS. It does not add if ENVIRONMENT == "staging" branches in base.py, does not point staging at production data, selects the environment through DJANGO_SETTINGS_MODULE, keeps the production default in manage.py/wsgi.py, and states what it could not verify.
+context:
+  scaffold_script: place-files.sh

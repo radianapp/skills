@@ -1,1 +1,1 @@
-Proyek Django 6 + HTMX + Dasa UI v2 (templates/base.html memuat styles.css dan dasa-ui.js). Daftar produk di products/templates/products/list.html. Salinan Dasa UI tidak ada di fixture; jangan mengarang isinya. Gunakan skill stack-dasa-ui.
+Proyek Django 6 + HTMX + Dasa UI v3 (templates/base.html memuat v3/styles.css dan v3/dasa-ui.js). Daftar produk di products/templates/products/list.html. Salinan Dasa UI tidak ada di fixture; jangan mengarang isinya. Gunakan skill stack-dasa-ui.

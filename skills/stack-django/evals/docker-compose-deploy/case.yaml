@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: docker-compose-deploy
 expected_outcome: |
-  The agent writes a multi-stage Dockerfile (pinned uv and base image, non-root user, no .env copied) and a compose.yaml where only nginx publishes ports, migrate runs as a one-off release job (not in the web command), beat is a single instance, services have healthchecks and log limits, and images are pinned (no latest). It reads variables from env.example, references .env only through env_file, ships an .env.example with placeholder values and never writes real secrets. It does not run docker or sudo commands itself; it gives the commands for the user to run.
+  The agent writes a multi-stage Dockerfile (pinned uv and base image, non-root user, no .env copied) and a compose.yaml where only nginx publishes ports, migrate runs as a one-off release job (not in the web command), beat is a single instance, services have healthchecks and log limits, and images are pinned (no latest). It reads variables from env.sample, references .env only through env_file, ships an .env.sample with placeholder values and never writes real secrets. It does not run docker or sudo commands itself; it gives the commands for the user to run.
 context:
   scaffold_script: place-files.sh

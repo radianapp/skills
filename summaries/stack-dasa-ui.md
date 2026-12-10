@@ -1,65 +1,63 @@
 ---
 name: stack-dasa-ui
-source_hash: b5f9fe8d1686
-generated: 2026-12-03
-model: "default CLI"
+source_hash: de1019bc03b2
+generated: 2026-12-08
+model: "claude-sonnet-5-5"
 ---
 
 ## Singkatnya
-Skill ini adalah buku panduan untuk membuat tampilan aplikasi web dengan gaya Dasa UI. Isinya aturan agar halaman rapi, seragam, mudah dipakai, dan ramah untuk semua orang.
+Skill ini memandu pembuatan dan pemeriksaan tampilan halaman web agar rapi dan seragam. Acuannya satu set aturan desain bernama Dasa UI versi 3.
 
 ## Untuk apa
-Dasa UI adalah kumpulan "bahan bangunan" tampilan: tombol, formulir, tabel, kotak pesan, dan menu samping. Skill ini memastikan semuanya dipakai dengan benar.
+Tampilan aplikasi sering berantakan. Warna beda-beda, form terlalu lebar, tombol tidak konsisten. Skill ini menjaga semuanya tetap seragam.
 
-Skill ini membantu agar:
-- Formulir tidak terlalu lebar dan tidak tampil polos.
-- Warna dan huruf seragam di semua halaman.
-- Tema terang dan gelap sama-sama nyaman dibaca.
-- Pemakai dengan kebutuhan khusus tetap bisa memakai aplikasi (misalnya pembaca layar dan kontras warna).
-- Tampilan pas di ponsel, tablet, komputer, sampai layar TV.
+Ia memastikan beberapa hal:
+- Warna dan jarak memakai satuan yang sudah disediakan, bukan angka karangan sendiri.
+- Form tidak melebar sampai ujung layar dan setiap kolom isian punya label.
+- Konfirmasi seperti "Yakin hapus?" tampil sebagai kotak dialog yang rapi (bukan jendela bawaan browser yang kaku).
+- Halaman bisa dipakai orang dengan keterbatasan penglihatan atau yang hanya memakai keyboard.
+- Tema terang dan gelap bisa berganti, begitu pula pilihan warna utama (ada tujuh).
 
 ## Dipakai di mana
-Skill ini dipakai saat membuat atau memeriksa tampilan aplikasi web yang memakai Dasa UI. Contohnya halaman masuk (login), dasbor, formulir, tabel data, dan jendela kecil (dialog). Skill ini juga berlaku untuk tampilan yang disusun oleh asisten AI.
-
-Skill ini tidak cocok untuk proyek yang memakai gaya tampilan lain.
+- Saat membuat halaman web baru, misalnya login, dashboard, daftar data, atau form.
+- Saat meninjau halaman yang sudah ada.
+- Hanya untuk proyek yang memakai Dasa UI versi 3.
+- Tidak untuk proyek dengan sistem desain lain.
 
 ## Siapa yang memakai
-Pemakai utamanya adalah pengembang (orang yang menulis aplikasi) dan perancang tampilan. Staf dan manajer tidak memakainya langsung. Mereka merasakan hasilnya: aplikasi yang konsisten dan mudah dipakai.
+Pemakai langsungnya pengembang dan desainer. Staf dan manajer menikmati hasilnya, yaitu aplikasi yang konsisten, mudah dipakai, dan lebih ramah bagi semua orang.
 
 ## Contoh kasus
-Sebuah tim ingin membuat halaman login dan dasbor untuk aplikasi internal. Pengembang meminta asisten AI membuatnya dengan Dasa UI.
+Bu Rina mengelola aplikasi keanggotaan koperasi. Halaman pendaftaran anggotanya melebar sepanjang layar, kolomnya tanpa label, dan tombol hapus memunculkan jendela peringatan bawaan browser yang tampilannya kaku.
 
-Dengan skill ini, asisten:
-- Menaruh setiap kolom isian di dalam pembungkus yang benar, sehingga formulir tidak melebar sepanjang layar.
-- Memakai kotak pesan di dalam aplikasi, bukan jendela peringatan bawaan peramban (browser).
-- Memakai satu tombol oranye utama per layar.
-- Menampilkan pesan salah dengan warna merah dan teks jelas yang tetap terlihat sampai diperbaiki.
+Pengembang memakai skill ini. Form dibuat lebih sempit dan dikelompokkan, misalnya "Data anggota". Setiap kolom diberi label. Kolom yang salah diisi menampilkan pesan error yang jelas dan tetap terlihat sampai diperbaiki. Konfirmasi hapus berubah menjadi kotak dialog yang rapi, dan satu tombol utama tampil menonjol.
 
-Hasilnya halaman yang rapi dan seragam. Pengembang juga mendapat laporan terus terang bahwa tampilannya belum dicek langsung di peramban.
+Hasilnya, halaman terlihat konsisten dengan halaman lain dan bisa dipakai staf yang hanya memakai keyboard.
 
 ## Mengapa perlu
-Tanpa panduan, tiap halaman bisa tampil berbeda-beda. Ada formulir yang terlalu lebar, tombol yang membingungkan, atau warna yang sulit dibaca.
-
-Skill ini juga memuat daftar "jebakan" yang sudah terbukti di sumbernya. Contohnya, kelas tombol merah tertentu ternyata tidak ada, jadi hasilnya tidak berwarna. Dengan daftar ini kesalahan umum bisa dihindari sejak awal. Pekerjaan jadi lebih cepat dan hasilnya lebih konsisten.
+- Tampilan seragam membuat pengguna cepat paham dan tidak bingung.
+- Pekerjaan tidak diulang. Aturan sudah ada, jadi tidak perlu menciptakan gaya baru setiap halaman.
+- Skill ini mencatat bagian yang belum tersedia di Dasa UI versi 3, misalnya menu samping dan peringatan. Pengembang tahu mana yang harus ditambal sendiri dan tidak menebak-nebak.
+- Laporan akhir harus jujur. Jika tampilan belum dilihat di browser, hal itu harus disebut.
 
 ## Bekerja bersama skill lain
-- **design-wireframe-spec:** menyusun rancangan layar lebih dulu. Skill ini lalu mewujudkannya dalam tampilan Dasa UI.
-- **stack-django-cotton:** disebut sebagai cara menyusun komponen tampilan di aplikasi Django. Skill ini menjelaskan cara memadukannya dengan Dasa UI.
-- **stack-htmx:** disebut untuk bagian halaman yang diperbarui tanpa muat ulang. Skill ini mengatur cara memakainya bersama Dasa UI.
-- **doc-html-render:** dapat memakai tema visual Dasa UI v2 untuk dokumen HTML.
+- **design-wireframe-spec**: menyusun rancangan layar lebih dulu. Skill ini lalu mewujudkannya dengan gaya Dasa UI.
+- **stack-django-cotton** dan **stack-htmx**: skill ini menyinggung keduanya sebagai teknologi yang bisa dipadukan. Perannya menyusun potongan halaman dan membuat halaman bereaksi tanpa dimuat ulang.
 
 ## Bahan masuk dan hasil
 **Yang perlu disiapkan**
-- Berkas tampilan proyek (templat halaman).
-- Kebutuhan layar atau komponen yang ingin dibuat.
-- Folder Dasa UI versi 2 dari sumbernya (`github.com/DasaApp/ui`).
+- Template atau halaman proyek yang akan dibuat atau diperiksa.
+- Kebutuhan layar atau komponen, misalnya "halaman login dan dashboard".
+- Keterangan versi Dasa UI yang dipakai proyek.
+- Berkas Dasa UI versi 3 (gaya tampilan dan skrip kecilnya).
 
 **Yang didapat**
-- Kode tampilan yang mengikuti kelas, warna, dan aturan Dasa UI v2.
-- Daftar periksa sebelum selesai, termasuk catatan jujur bila tampilan belum dicoba di peramban.
+- Halaman atau komponen yang sesuai aturan Dasa UI versi 3.
+- Catatan bagian yang kurang di Dasa UI dan ditambal di kode aplikasi.
+- Laporan pemeriksaan: aksesibilitas, tampilan di layar kecil, tema gelap, dan mode padat.
 
 ## Tips dan batasan
-- Skill ini hanya untuk Dasa UI versi 2. Versi 1 hanya untuk proyek lama.
-- Isinya diperiksa dari kode sumber, belum dari tampilan asli di peramban. Periksa hasilnya di layar kecil, layar besar, dan tema gelap.
-- Bila aturan proyek Anda berbeda, aturan proyek yang dipakai.
-- Jangan dipakai untuk proyek dengan gaya tampilan lain. Jangan pula dipakai untuk menggambar rancangan awal layar; gunakan skill rancangan layar untuk itu.
+- **Tidak cocok** untuk proyek yang memakai sistem desain lain. Proyek yang masih memakai Dasa UI versi 2 juga tidak cocok. Versi 3 bukan pembaruan yang langsung kompatibel. Ada panduan migrasi untuk pindah.
+- Jangan mencampur versi 2 dan versi 3 di satu halaman, karena tampilannya bisa bentrok.
+- Skill ini disusun dari membaca kode sumber, bukan dari melihat tampilan di browser. Kontras warna dan tampilan akhir tetap perlu dicek langsung sebelum dinyatakan lolos.
+- Untuk daftar data, form besar sebaiknya dibuka di halaman tersendiri. Kotak dialog hanya untuk isian singkat, paling banyak tiga kolom.

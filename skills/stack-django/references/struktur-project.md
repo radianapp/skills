@@ -10,6 +10,7 @@ project_root/
 │   ├── settings/
 │   │   ├── base.py
 │   │   ├── development.py
+│   │   ├── staging.py       # turunan production
 │   │   └── production.py
 │   ├── urls.py
 │   └── wsgi.py
@@ -26,7 +27,8 @@ project_root/
 ├── Dockerfile               # Hanya jalur Docker
 ├── compose.yaml             # Hanya jalur Docker
 ├── .dockerignore
-├── .env.example             # Daftar variabel tanpa nilai rahasia; .env tidak di-commit
+├── .env.sample              # WAJIB, di-commit: contoh semua variabel tanpa nilai rahasia
+├── .env                     # Environment asli; tidak di-commit (ada di .gitignore)
 └── manage.py
 ```
 

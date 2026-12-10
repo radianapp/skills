@@ -22,7 +22,24 @@ Setiap kali agen AI/LLM memulai sesi di repositori ini, kamu DIWAJIBKAN:
 - **Mesin Notebook**: `ether-d5aa09`
 
 ## 2. Modul Terdeteksi (Keranjang 1 Smart Scan)
-- `apps/core` (Modul Inti)
+- `apps.articles`
+- `apps.core`
+- `apps.datasets`
+- `apps.documents`
+- `apps.items`
+- `apps.leave`
+- `apps.news`
+- `apps.notes`
+- `apps.orgs`
+- `apps.people`
+- `apps.profiles`
+- `apps.reports`
+- `apps.signup`
+- `apps.tokens`
+- `mobile.battery`
+- `mobile.home`
+- `mobile.settings`
+- `mobile.weather`
 
 ## 3. Aturan Keamanan Ketat
 1. Dilarang keras membaca, memodifikasi, atau mengirim berkas rahasia `.env*`, `*.pem`, `*.key`, dan folder `secrets/`.

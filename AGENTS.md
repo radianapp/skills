@@ -11,7 +11,7 @@ Satu sumber kebenaran untuk Agent Skills. Struktur dan aturan lengkap ada di
 
 ## Aturan wajib
 
-1. Nama skill `<domain>-<subjek>` kebab-case, domain dari `taxonomy.yaml`; folder = `name`.
+1. Nama skill `<domain>-<subjek>` kebab-case, domain dari `taxonomy.yaml` (panduan cakupan di `docs/DOMAINS.md`); folder = `name`. Bila belum ada domain yang cocok, usulkan domain baru ke user untuk disetujui sebelum menambahkannya ke `taxonomy.yaml`.
 2. Frontmatter hanya `name`, `description`, `metadata` (plus key portabel lain). Semua
    metadata di bawah `metadata` sebagai string: version, status, domain, type, phase,
    roles, tags, inputs, outputs, dependencies, limitations, example, last-reviewed.

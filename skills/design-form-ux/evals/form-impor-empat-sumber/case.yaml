@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: form-impor-empat-sumber
+expected_outcome: |
+  Review menjelaskan bahwa status wajib/opsional tidak konsisten dan empat sumber tampak harus diisi semua. Review mengusulkan satu konvensi penanda (* dan (opsional)) serta membungkus empat sumber dalam Tabs atau Radio berlabel (pilih salah satu). Metadata dikelompokkan dalam fieldset dan rancangan menjaga tab aktif serta nilai isian saat validasi gagal.

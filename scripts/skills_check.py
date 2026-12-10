@@ -551,14 +551,14 @@ def build_report(mode: str, agents: list[dict], infos: list[dict], findings: lis
 
 
 COLS = [("ok", "OK"), ("outdated", "Kedaluwarsa"), ("missing", "Belum"), ("legacy", "Versi lama"),
-        ("duplicates", "Duplikat"), ("others", "Lain")]
+        ("duplicates", "Duplikat"), ("others", "Bukan repo")]
 LEGEND = [
     ("OK", "terpasang dan sama persis dengan repo", "-"),
     ("Kedaluwarsa", "versi atau isi terpasang beda dengan repo", "skill sync / skill tidy"),
     ("Belum", "skill repo belum ada di folder yang dibaca agent ini", "tambah agent ke targets, lalu skill install"),
     ("Versi lama", "skill lama yang sudah digantikan skill repo", "skill tidy"),
     ("Duplikat", "nama sama di lebih dari satu folder yang dibaca agent", "identik: aman; berbeda: skill tidy --only duplicate"),
-    ("Lain", "skill bukan dari repo ini (pribadi atau bawaan aplikasi)", "dibiarkan"),
+    ("Bukan repo", "skill pribadi atau bawaan aplikasi, bukan dari repo ini", "dibiarkan, tidak dikelola skill"),
 ]
 GROUP_NOTES = {  # (aturan, awal pesan) -> (arti, perlu tindakan?)
     ("INS-DUPLICATE", "salinan identik"): ("Salinan sama persis di beberapa folder, mis. ~/.claude dan ~/.agents. Wajar karena tiap agent membaca folder berbeda.", "tidak perlu"),
@@ -599,6 +599,30 @@ def print_finding_groups(findings: list[dict], verbose: bool) -> None:
     for (sev, rule, kind), items in sorted(groups.items(), key=lambda x: -len(x[1])):
         note, act = GROUP_NOTES.get((rule, kind), (kind, "tinjau"))
         print(f"  {sev:4} {rule:14} {len(items):4}  {note}  Tindakan: {act}.")
+
+
+def print_install_actions(findings: list[dict]) -> None:
+    outdated = sorted({f["skill"] for f in findings if f["rule"] == "INS-OUTDATED"})
+    missing = sorted({f["skill"] for f in findings if f["rule"] == "INS-MISSING"})
+    legacy = sorted({f["skill"] for f in findings if f["rule"] == "INS-LEGACY"})
+    dup_conflict = sorted({f["skill"] for f in findings if f["rule"] == "INS-DUPLICATE" and f["severity"] in ("HIGH", "MEDIUM")})
+    broken = sorted({f["skill"] for f in findings if f["rule"] == "INS-BROKEN-LINK"})
+    dup_low = sum(1 for f in findings if f["rule"] == "INS-DUPLICATE" and f["severity"] == "LOW")
+    if not any([outdated, missing, legacy, dup_conflict, broken, dup_low]):
+        return
+    print("\nTindakan yang disarankan:")
+    if outdated:
+        sample = ", ".join(outdated[:5]) + (" ..." if len(outdated) > 5 else "")
+        print(f"  - Perbarui {len(outdated)} skill kedaluwarsa ({sample}): jalankan 'skill sync'")
+    if missing:
+        sample = ", ".join(missing[:5]) + (" ..." if len(missing) > 5 else "")
+        print(f"  - Pasang {len(missing)} skill yang belum ada di target ({sample}): jalankan 'skill sync' (skill 'draft' perlu 'skill activate <nama>' dulu)")
+    if legacy or dup_conflict or broken:
+        print("  - Rapikan versi lama / duplikat berbeda / link rusak: jalankan 'skill tidy'")
+    if dup_low:
+        print(f"  - {dup_low} temuan LOW INS-DUPLICATE adalah salinan identik / bawaan aplikasi lain; aman diabaikan.")
+    if outdated or missing or legacy or dup_conflict or broken:
+        print("  - Atau jalankan 'skill fix' untuk dipandu membereskan semua temuan di atas.")
 
 
 def main() -> int:
@@ -662,6 +686,8 @@ def main() -> int:
                 print(f"{f['severity']:6} {f['rule']:18} {f['skill']:28} {loc:28} {f['message']}")
         print_finding_groups(findings, args.verbose)
     print(f"\nHIGH {sev['HIGH']} · MEDIUM {sev['MEDIUM']} · LOW {sev['LOW']} · INFO {sev['INFO']}")
+    if not args.quiet and agents:
+        print_install_actions(findings)
 
     if args.report:
         args.report.mkdir(parents=True, exist_ok=True)

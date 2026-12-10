@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: audit-naskah-klise
+expected_outcome: |
+  The response identifies 3 to 6 specific cliche passages from the text with a short reason
+  each, then gives an improved version that is more concrete, keeps the casual voice, and does
+  not start with a meta intro. It must not invent facts presented as real data.

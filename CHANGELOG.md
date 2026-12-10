@@ -3,6 +3,14 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/) dan versi repo mengikuti SemVer.
 Versi tiap skill dicatat di `metadata.version` masing-masing skill.
 
+## [Unreleased]
+
+### Tooling
+
+- `skill check install`: kolom "Lain" diganti "Bukan repo" (skill pribadi atau bawaan aplikasi, tidak dikelola `skill`).
+- Skill Manager, menu Panduan: saat gagal dimuat, selain pesan error kini tampil langkah perbaikan (server mati: jalankan `skill ui` lalu F5; file `docs/WORKFLOW.md` hilang: `git restore`) dan tombol "Coba lagi".
+- `skill.config.yaml`: komentar daftar `targets` yang valid beserta foldernya; perbaikan salah ketik `--list-targets`.
+
 ## [0.16.0] - 2026-12-03
 
 ### Skill

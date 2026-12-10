@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Version | 0.16.0 |
-| Diperbarui | 2026-12-03 |
+| Diperbarui | 2026-12-10 |
 | Sumber | Dibuat otomatis oleh `scripts/skills_catalog.py build`. Jangan diedit manual. |
 
 ## 1. Ringkasan
@@ -12,15 +12,15 @@ Katalog ini menjelaskan semua skill: apa yang bisa dikerjakan, cara memakainya, 
 
 | Item | Jumlah |
 |---|---|
-| Skill aktif (repo) | 62 |
+| Skill aktif (repo) | 67 |
 | Skill eksternal (vendor) | 9 |
 | Skill dari upstream | 0 |
 | Paket kerja | 2 |
 | Role agen | 11 |
 | Skill direncanakan | 10 |
-| Lulus verifikasi statis (validator + pemindaian keamanan) | 61/62 |
-| Punya test case perilaku (evals) | 62/62 |
-| Evals sudah dijalankan | 61/62 |
+| Lulus verifikasi statis (validator + pemindaian keamanan) | 66/67 |
+| Punya test case perilaku (evals) | 67/67 |
+| Evals sudah dijalankan | 64/67 |
 
 ## 2. Cara Memakai Skill
 
@@ -85,18 +85,36 @@ Output: video final .mp4 (9:16) + subtitle .srt; thumbnail + caption + hashtag; 
 
 | Fase | Keterangan | Skill |
 |---|---|---|
-| discover | Menggali masalah dan peluang | - |
+| discover | Menggali masalah dan peluang | `product-blueprint-architect` |
 | define | Menetapkan kebutuhan (PRD, user story) | `meta-project-bootstrap`, `product-prd`, `product-roadmap`, `product-user-story`, `tool-rakit-new-task` |
-| design | Merancang solusi (UX, arsitektur, ADR) | `arch-adr`, `arch-db-design`, `arch-design`, `design-wireframe-spec`, `doc-api`, `sec-baseline`, `sec-threat-model`, `tool-figcraft` |
+| design | Merancang solusi (UX, arsitektur, ADR) | `arch-adr`, `arch-db-design`, `arch-design`, `design-form-ux`, `design-wireframe-spec`, `doc-api`, `sec-baseline`, `sec-threat-model`, `tool-figcraft` |
 | build | Implementasi dan code review | `dev-ai-assisted-workflow`, `dev-ai-cli-integration`, `dev-code-patterns`, `dev-code-review`, `dev-debugging`, `dev-git-workflow`, `dev-refactor-large-files`, `doc-module`, `stack-alpinejs`, `stack-blades`, `stack-celery`, `stack-dasa-ui`, `stack-django`, `stack-django-cotton`, `stack-docker`, `stack-drf`, `stack-flutter`, `stack-htmx`, `stack-object-storage`, `stack-picocss`, `stack-postgresql`, `stack-pytest-django`, `stack-python-tooling`, `tool-context7`, `tool-rakit-claim-ticket`, `tool-rakit-sync-progress` |
-| verify | Pengujian, quality gate, UAT | `qa-quality-gate`, `qa-test-strategy`, `qa-uat-release`, `tool-rakit-uat`, `tool-rakit-verify` |
+| verify | Pengujian, quality gate, UAT | `doc-page`, `qa-quality-gate`, `qa-test-strategy`, `qa-uat-release`, `tool-rakit-uat`, `tool-rakit-verify` |
 | release | Rilis dan deploy | `ops-ci-cd`, `ops-deploy-vps`, `ops-release`, `tool-rakit-release` |
 | operate | Operasional, monitoring, insiden | `ops-observability`, `ops-runbook` |
-| any | Lintas fase (utilitas, format output) | `agent-ask-human`, `agent-handoff`, `doc-html-render`, `doc-project-status`, `meta-agent-memory`, `meta-ai-token-strategy`, `meta-developer-profile`, `meta-package-runner`, `meta-skill-library`, `tool-rakit`, `tool-rakit-ask-human`, `tool-rakit-status` |
+| any | Lintas fase (utilitas, format output) | `agent-ask-human`, `agent-handoff`, `doc-html-render`, `doc-project-status`, `doc-workflow`, `media-penulis`, `meta-agent-memory`, `meta-ai-token-strategy`, `meta-developer-profile`, `meta-package-runner`, `meta-skill-library`, `tool-rakit`, `tool-rakit-ask-human`, `tool-rakit-status` |
 
 ## 5. Domain: product
 
 Discovery, PRD, user story, roadmap.
+
+### product-blueprint-architect
+
+> Bimbing brainstorming ide aplikasi, produk, atau layanan dari nol sampai menjadi paket blueprint siap implementasi dalam satu ZIP: discovery terarah, kritik konstruktif (stress-test bisnis, legal, kapasitas, biaya), diagram alur interaktif opsional, lalu dokumen konsisten (README, visi, PRD, user story, ADR, wireframe, desain database, QA/UAT, deployment, legal). Pakai saat user bilang "aku punya ide aplikasi", "bantu rancang produk dari awal", "validasi ide dan arsitektur ini", "kritik rancanganku", "buatkan blueprint lengkap", atau ide masih mentah dan belum ada PRD. Bukan untuk PRD tunggal yang masalahnya sudah jelas (pakai product-prd), satu keputusan teknis (arch-adr), desain arsitektur satu fitur (arch-design), atau menulis kode.
+
+| Aspek | Keterangan |
+|---|---|
+| Cocok untuk | product-manager, architect, business-analyst, lead-agent · fase discover · tipe process |
+| Contoh permintaan | Aku punya ide aplikasi pelacak harga tanah per kecamatan, tim cuma 2 orang. Bantu brainstorming, kritik jujur, lalu buatkan paket blueprint lengkapnya |
+| Dependensi | Opsional: doc-html-render untuk HTML, product-prd/product-user-story/arch-adr/design-wireframe-spec untuk memperdalam tiap dokumen; Python 3 untuk scripts/pack_blueprint.py |
+| Keterbatasan | Menghasilkan blueprint tingkat konsep, bukan desain final per fitur; angka pasar dan biaya yang tidak diberikan user ditandai asumsi, bukan dikarang; tidak menulis kode atau menyetujui keputusan atas nama user |
+| Input | ide produk mentah (bebas bentuk); target pengguna; batasan tim, waktu, dan biaya; keputusan yang sudah dibuat |
+| Output | folder blueprint (README + docs/01-10 Markdown, render HTML, opsional diagram alur) dan satu ZIP; ringkasan keputusan dan asumsi; handoff |
+| Sebelumnya / berikutnya | - / `product-prd`, `product-user-story`, `arch-adr`, `arch-design`, `design-wireframe-spec` |
+| Tag | `blueprint` `brainstorming` `discovery` `architecture` `validation` `documentation-bundle` |
+| Versi · status | 1.0.0 · active |
+| Verifikasi | statis lulus · evals 1/3 (2026-12-10) |
+| Lokasi | [skills/product-blueprint-architect/SKILL.md](skills/product-blueprint-architect/SKILL.md) |
 
 ### product-prd
 
@@ -155,6 +173,24 @@ Discovery, PRD, user story, roadmap.
 ## 6. Domain: design
 
 Wireframe, UX, UI spec.
+
+### design-form-ux
+
+> Rancang dan review UI/UX form web atau aplikasi agar jelas membedakan field wajib, opsional, dan pilih-salah-satu (OR-required), pengelompokan fieldset yang logis, kontrol tab/radio untuk sumber alternatif, pencegahan error lewat hint dan placeholder, serta pesan error kontekstual dan aksesibel. Pakai saat membuat atau meninjau form input kompleks, form multi-sumber, atau saat user mengeluhkan form membingungkan.
+
+| Aspek | Keterangan |
+|---|---|
+| Cocok untuk | designer, developer, product-owner · fase design · tipe process |
+| Contoh permintaan | Tinjau form impor data yang punya 4 pilihan sumber agar user tidak bingung mana yang wajib |
+| Dependensi | Design system proyek (mis. stack-dasa-ui, stack-picocss) dan AGENTS.md |
+| Keterbatasan | Berfokus pada arsitektur informasi, kejelasan input, dan validasi form; bukan desain visual final atau logika backend |
+| Input | tujuan form, daftar field dan aturan validasi (wajib, opsional, kondisional, alternatif) |
+| Output | rekomendasi atau struktur form yang jelas, terkelompok, dan aksesibel |
+| Sebelumnya / berikutnya | - / - |
+| Tag | `forms` `ux` `ui` `accessibility` `validation` `fieldset` |
+| Versi · status | 0.1.0 · draft |
+| Verifikasi | statis lulus · evals 0/0 (2026-12-04) |
+| Lokasi | [skills/design-form-ux/SKILL.md](skills/design-form-ux/SKILL.md) |
 
 ### design-wireframe-spec
 
@@ -612,6 +648,24 @@ Dokumentasi modul, API, runbook.
 | Verifikasi | statis lulus · evals 0/3 (2026-12-03) |
 | Lokasi | [skills/doc-module/SKILL.md](skills/doc-module/SKILL.md) |
 
+### doc-page
+
+> Analisis satu halaman web (URL atau route) dari kode yang benar-benar ada, lalu tulis laporan HTML tentang tujuan halaman, siapa yang boleh memakai, arti dan isi valid tiap field, alur kerja, apa yang disimpan ke mana saat tombol ditekan, validasi, celah, dan masalah kegunaan bagi pengguna non-teknis. Pakai setiap kali user minta "analisa halaman X", "jelaskan halaman ini", "kenapa field ini wajib", "apa yang terjadi kalau tekan Simpan", "cek workflow halaman", "dokumentasikan halaman/form", atau menempelkan tangkapan layar/URL halaman dan bertanya maksud serta alurnya, walau kata "analisa" tidak disebut. Bukan untuk dokumentasi modul lintas halaman (pakai doc-module), kontrak API JSON (doc-api), atau wireframe layar baru (pakai design-wireframe-spec).
+
+| Aspek | Keterangan |
+|---|---|
+| Cocok untuk | tech-writer, business-analyst, qa-engineer, lead-agent · fase verify · tipe process |
+| Contoh permintaan | Analisa halaman /missions/projects/new/: kenapa Sumber Repo wajib dan apa yang disimpan saat Simpan |
+| Dependensi | Python untuk docs/_template/build_doc.py atau skill doc-html-render; server dev dan browser (opsional, untuk verifikasi) |
+| Keterbatasan | Menganalisis dari kode; kebenaran perilaku di browser hanya terjamin bila diuji langsung. Diuji pada dua halaman Django (Nakhoda); belum diuji pada framework lain atau uji pemicu deskripsi. |
+| Input | URL atau route halaman, atau tangkapan layar; akses baca ke kode (view, form, service, model, templat, tes) |
+| Output | docs/analisa/halaman/&lt;slug&gt;.html (sumber docs/_src/analisa/halaman/&lt;slug&gt;.md) |
+| Sebelumnya / berikutnya | - / `qa-uat-release` |
+| Tag | `documentation` `page-analysis` `workflow` `form-validation` `usability` `reverse-engineering` |
+| Versi · status | 0.1.0 · active |
+| Verifikasi | statis lulus · evals 0/0 (2026-12-06) |
+| Lokasi | [skills/doc-page/SKILL.md](skills/doc-page/SKILL.md) |
+
 ### doc-project-status
 
 > Buat dan perbarui STATUS.md, ringkasan satu halaman kondisi proyek untuk manusia dan agen di awal sesi: metadata, progres yang dihitung dari to-do, fokus, perubahan terbaru dari git, tugas berikutnya, blocker, keputusan, masalah, risiko, milestone, dan kesehatan berbasis bukti. Dilengkapi skrip pengumpul bukti dan pemeriksa. Pakai saat user minta "update status proyek", "catat progres", "buat STATUS.md", di akhir sesi kerja untuk serah terima, atau di awal sesi untuk membaca kondisi terakhir. Bukan pengganti papan tiket, roadmap (product-roadmap), changelog (ops-release), atau status proyek RAKIT (tool-rakit-status).
@@ -629,6 +683,24 @@ Dokumentasi modul, API, runbook.
 | Versi · status | 2.0.0 · active |
 | Verifikasi | statis lulus · evals 0/3 (2026-12-03) |
 | Lokasi | [skills/doc-project-status/SKILL.md](skills/doc-project-status/SKILL.md) |
+
+### doc-workflow
+
+> Dokumentasikan dan analisis alur kerja, masalah, ide, atau saran perbaikan dari tangkapan layar (capture), catatan pengguna, maupun penelusuran lintas project, lalu tulis laporan HTML mandiri yang terstruktur. Pakai setiap kali user menyampaikan masalah, ide, saran, temuan alur kerja, menempelkan capture lalu minta dicatat atau dianalisa seperti doc-page, atau meminta audit alur kerja lintas halaman dan modul — meskipun user tidak menyebut kata "workflow". Bukan untuk analisis satu halaman/form tunggal (pakai doc-page), dokumentasi modul teknis murni (doc-module), PRD formal (product-prd), atau ADR (arch-adr).
+
+| Aspek | Keterangan |
+|---|---|
+| Cocok untuk | tech-writer, business-analyst, product-manager, qa-engineer, lead-agent · fase any · tipe process |
+| Contoh permintaan | Catat masalah dan ide perbaikan alur approval cuti dari screenshot ini lalu cek apakah kodenya memang seperti itu |
+| Dependensi | Python untuk docs/_template/build_doc.py atau skill doc-html-render; server dev dan browser (opsional, untuk verifikasi) |
+| Keterbatasan | Analisis bersumber dari capture, masukan pengguna, dan pembacaan kode; perilaku runtime hanya terjamin bila diuji langsung. |
+| Input | tangkapan layar (capture), catatan masalah/ide/saran, atau permintaan audit alur lintas project; akses baca ke kode sumber |
+| Output | docs/analisa/workflow/&lt;slug&gt;.html (sumber docs/_src/analisa/workflow/&lt;slug&gt;.md) |
+| Sebelumnya / berikutnya | - / `product-prd` |
+| Tag | `documentation` `workflow` `issue-analysis` `idea` `suggestion` `capture` `reverse-engineering` |
+| Versi · status | 0.1.0 · active |
+| Verifikasi | statis lulus · 2 test case, belum dijalankan |
+| Lokasi | [skills/doc-workflow/SKILL.md](skills/doc-workflow/SKILL.md) |
 
 ## 13. Domain: stack
 
@@ -690,25 +762,25 @@ Pengetahuan teknologi spesifik (framework, library, database).
 
 ### stack-dasa-ui
 
-> Panduan design system Dasa UI v2 (open source, MIT) untuk membangun dan meninjau UI web: setup tanpa bundler, tema terang/gelap, palet, profil perangkat, app shell dengan sidebar, form yang tidak melebar dan tidak "telanjang", tombol, alert, toast, dialog, tabel, empty state, ikon, aturan aksesibilitas, integrasi Django-Cotton/HTMX, dan protokol A2UI untuk UI yang dibuat agen AI. Pakai saat proyek memakai Dasa UI, user menyebut Dasa UI, ui.dasa.my.id, kelas seperti btn--cta, field, app-shell, atau meminta membuat halaman, form, dashboard, atau komponen dengan gaya Dasa. Bukan untuk proyek dengan design system lain.
+> Panduan design system Dasa UI v3 (open source, MIT; M3 Expressive, warna OKLCH, 7 palet, kepadatan 8dp, komponen A2UI v2) untuk membangun dan meninjau UI web: setup tanpa bundler, tema terang/gelap, palet, density, tombol, kartu, form yang tidak melebar dan tidak "telanjang", tabel, modal, toast, aksesibilitas, integrasi Django-Cotton/HTMX, migrasi dari v2, dan UI yang dibuat agen AI. Pakai saat proyek memakai Dasa UI, user menyebut Dasa UI atau ui.dasa.my.id, kelas seperti btn--cta, btn--primary, field__label, modal-backdrop, atau meminta membuat halaman, form, dashboard, atau komponen bergaya Dasa. Bukan untuk proyek dengan design system lain.
 
 | Aspek | Keterangan |
 |---|---|
 | Cocok untuk | developer, designer · fase build · tipe knowledge |
-| Contoh permintaan | Buatkan halaman login dan dashboard dengan Dasa UI v2, form tidak boleh melebar |
-| Dependensi | Folder v2/ Dasa UI (styles.css, dasa-ui.js, icons.svg) dari github.com/DasaApp/ui; opsional runtime A2UI |
-| Keterbatasan | Hanya Dasa UI v2 (v1 untuk proyek lama); diverifikasi dari kode sumber (tokens.css, components.css, dasa-ui.js, a2ui/*) tetapi belum dirender di browser; atribut yang tidak terdokumentasi dicek di sumber, bukan ditebak |
-| Input | template HTML/Django proyek; kebutuhan layar atau komponen |
-| Output | markup dan template sesuai kelas, token, dan aturan Dasa UI v2 |
+| Contoh permintaan | Buatkan halaman login dan dashboard dengan Dasa UI v3, form tidak boleh melebar |
+| Dependensi | Folder v3/ Dasa UI (styles.css, dasa-ui.js; opsional a2ui-v2-schema.json) dari github.com/DasaApp/ui atau updater di ui.dasa.my.id; font Plus Jakarta Sans, Inter, JetBrains Mono dimuat oleh halaman |
+| Keterbatasan | Hanya Dasa UI v3 (proyek v2 memakai referensi di riwayat git atau migrasi-v2-ke-v3.md); diverifikasi dari kode sumber v3 (styles.css, tokens.css, dasa-ui.js, a2ui-v2-schema.json, style-guide.html) tanpa render browser; halaman ui.dasa.my.id tidak diambil langsung; v3 tidak punya app shell, tabs interaktif, alert, dialog dengan focus trap, atau runtime A2UI, jadi celah itu ditambal di CSS/JS aplikasi |
+| Input | template HTML/Django proyek; kebutuhan layar atau komponen; versi Dasa UI yang dipakai proyek |
+| Output | markup dan template sesuai kelas, token, dan aturan Dasa UI v3; catatan celah yang ditambal di CSS aplikasi |
 | Sebelumnya / berikutnya | - / `design-wireframe-spec` |
-| Tag | `dasa-ui` `design-system` `css` `forms` `app-shell` `accessibility` `a2ui` |
-| Versi · status | 2.0.0 · active |
+| Tag | `dasa-ui` `design-system` `css` `oklch` `forms` `accessibility` `a2ui` |
+| Versi · status | 3.0.0 · active |
 | Verifikasi | statis lulus · evals 2/3 (2026-12-03) |
 | Lokasi | [skills/stack-dasa-ui/SKILL.md](skills/stack-dasa-ui/SKILL.md) |
 
 ### stack-django
 
-> Panduan Django 6 untuk aplikasi web server-rendered: struktur project dan app (folder per objek), abstract base model, view dengan pola HTMX dan template partials, service dan selector layer, form, URL, settings berlapis (STORAGES, CSP bawaan, MAILERS), keamanan, isolasi multi-tenant, upgrade dari Django 5.2, dan deploy dengan Docker Compose atau bare-metal. Pakai saat membuat atau mengubah kode Django (model, view, form, URL, settings, app baru), menyiapkan Dockerfile/compose untuk project Django, upgrade ke Django 6, atau meninjau struktur project Django. Bukan untuk endpoint REST (pakai stack-drf) atau background task (stack-celery).
+> Panduan Django 6 untuk aplikasi web server-rendered: struktur project dan app (folder per objek), abstract base model, view dengan pola HTMX dan template partials, service dan selector layer, form, URL, settings berlapis per environment development, staging, dan production (STORAGES, CSP bawaan, MAILERS), keamanan, isolasi multi-tenant, upgrade dari Django 5.2, dan deploy dengan Docker Compose atau bare-metal. Pakai saat membuat atau mengubah kode Django (model, view, form, URL, settings, app baru), menyiapkan Dockerfile/compose untuk project Django, upgrade ke Django 6, atau meninjau struktur project Django. Bukan untuk endpoint REST (pakai stack-drf) atau background task (stack-celery).
 
 | Aspek | Keterangan |
 |---|---|
@@ -720,7 +792,7 @@ Pengetahuan teknologi spesifik (framework, library, database).
 | Output | kode Django sesuai pola, dengan test; Dockerfile dan compose.yaml bila diminta |
 | Sebelumnya / berikutnya | - / - |
 | Tag | `django` `django-6` `python` `service-layer` `htmx` `template-partials` `csp` `docker` `docker-compose` `project-structure` `multi-tenant` |
-| Versi · status | 3.0.0 · active |
+| Versi · status | 3.2.0 · active |
 | Verifikasi | statis lulus · evals 0/2 (2026-12-02) |
 | Lokasi | [skills/stack-django/SKILL.md](skills/stack-django/SKILL.md) |
 
@@ -1006,13 +1078,13 @@ Cara memakai tool / MCP / aplikasi tertentu.
 |---|---|
 | Cocok untuk | product-owner, developer, lead-agent · fase define · tipe tool |
 | Contoh permintaan | Daftarkan US-003 ke backlog RAKIT |
-| Dependensi | rakit-cli (diverifikasi pada 3.3.5): rakit scan; user story (ideal); agent-ask-human |
+| Dependensi | rakit-cli (diverifikasi pada 3.3.6): rakit scan; user story (ideal); agent-ask-human |
 | Keterbatasan | Bukan pengganti PRD atau user story. rakit scan mengirim ke server hanya bila token dan URL terpasang; tidak ada perintah CLI untuk mengisi allowed_paths (diatur di Web Console atau tiket). |
 | Input | ide atau user story (US-xxx); modul terkait |
 | Output | to-do di TASKS.md; draf tiket di backlog RAKIT; laporan kunci tiket |
 | Sebelumnya / berikutnya | `tool-rakit` / `tool-rakit-claim-ticket` |
 | Tag | `rakit` `ticket` `backlog` `acceptance-criteria` |
-| Versi · status | 2.1.0 · active |
+| Versi · status | 2.2.0 · active |
 | Verifikasi | statis lulus · evals 0/1 (2026-12-03) |
 | Lokasi | [skills/tool-rakit-new-task/SKILL.md](skills/tool-rakit-new-task/SKILL.md) |
 
@@ -1214,7 +1286,7 @@ Skill tentang skill, agen, prompt, dan biaya AI.
 | Output | perubahan di repo sumber skill, laporan validasi, rencana dry-run, laporan drift, skill terpasang ulang setelah persetujuan |
 | Sebelumnya / berikutnya | - / - |
 | Tag | `skills` `library` `cli` `install` `sync` `retire` `governance` `skills-home` `drift` |
-| Versi · status | 2.0.0 · active |
+| Versi · status | 2.1.0 · active |
 | Verifikasi | statis lulus · evals 0/1 (2026-12-03) |
 | Lokasi | [skills/meta-skill-library/SKILL.md](skills/meta-skill-library/SKILL.md) |
 
@@ -1258,7 +1330,29 @@ Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, ha
 | Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/agent-handoff/SKILL.md](skills/agent-handoff/SKILL.md) |
 
-## 17. Role Agen
+## 17. Domain: media
+
+Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
+
+### media-penulis
+
+> Menulis, menyunting, dan mengaudit naskah tulisan agar tajam, konkret, manusiawi, dan mempertahankan suara asli penulis. Pakai saat user minta "tulis artikel", "buatkan esai/opini/newsletter", "sunting naskah ini", "audit tulisan saya", atau mengeluh draf terasa generik, klise, atau seperti buatan AI. Bukan untuk dokumen teknis berstruktur seperti PRD, ADR, atau dokumentasi API (pakai skill product-*, arch-*, doc-*), copy iklan atau caption SEO, maupun terjemahan.
+
+| Aspek | Keterangan |
+|---|---|
+| Cocok untuk | content-strategist, scriptwriter, tech-writer · fase any · tipe process |
+| Contoh permintaan | Sunting esai saya ini supaya tidak terasa seperti tulisan AI, tapi pertahankan gaya saya yang santai. |
+| Dependensi | Tidak ada tool atau library khusus. Butuh bahan mentah dari penulis (tesis, pengalaman, data) agar naskah tidak generik. Opsional: doc-html-render bila naskah diminta dalam bentuk HTML. |
+| Keterbatasan | Tidak mengarang anekdot, kutipan, atau data; tidak memverifikasi fakta; tidak menjamin lolos detektor AI; tidak menggantikan sudut pandang penulis; fokus Bahasa Indonesia, bahasa lain hanya sebatas pola umum. |
+| Input | Permintaan menulis (topik, tesis, pembaca, nada, detail nyata dari penulis) atau naskah mentah yang akan disunting; opsional contoh tulisan penulis sebagai acuan suara |
+| Output | Draf naskah bersih dengan penanda [ISI ...] untuk detail yang harus dari penulis, atau hasil audit berupa Temuan Pola Klise dan Versi Perbaikan; disampaikan di chat atau disimpan sebagai file bila diminta |
+| Sebelumnya / berikutnya | - / - |
+| Tag | `menulis` `editing` `naskah` `audit-gaya` `anti-klise` |
+| Versi · status | 0.2.0 · active |
+| Verifikasi | statis lulus · 2 test case, belum dijalankan |
+| Lokasi | [skills/media-penulis/SKILL.md](skills/media-penulis/SKILL.md) |
+
+## 18. Role Agen
 
 | Role | Wajib | Opsional | Tools | Serah terima ke |
 |---|---|---|---|---|
@@ -1274,7 +1368,7 @@ Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, ha
 | **scriptwriter** | `media-video-script` _(rencana)_ | `media-hook-ideation` _(rencana)_ | filesystem | video-editor |
 | **video-editor** | `media-storyboard` _(rencana)_, `media-voiceover` _(rencana)_, `media-video-editing` _(rencana)_ | `media-content-qa` _(rencana)_ | ffmpeg, image-generation, text-to-speech, filesystem | marketer |
 
-## 18. Skill Eksternal (vendor)
+## 19. Skill Eksternal (vendor)
 
 | Skill | Sumber | Versi/ref | Lisensi | Fungsi |
 |---|---|---|---|---|
@@ -1288,7 +1382,7 @@ Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, ha
 | `stitch::upload-to-stitch` | https://github.com/google-labs-code/stitch-skills | - | Apache-2.0 (LICENSE di root repo google-labs-code/stitch-skills, dicek 2026-11-28) | Upload local assets (images, mockups, extracted HTML, design markdown) to a Stitch project. ALWAYS use this skill when you need to upload visual assets, HTML pa |
 | `web-design-guidelines` | https://github.com/vercel-labs/agent-skills (impor dari salinan lokal ~/.agents/skills) | - | MIT (dinyatakan di README repo, dicek 2026-11-28; file LICENSE tidak terlihat) | Review UI code for Web Interface Guidelines compliance. Use when asked to "review my UI", "check accessibility", "audit design", "review UX", or "check my site  |
 
-## 19. Skill Direncanakan
+## 20. Skill Direncanakan
 
 | Skill | Domain | Dibutuhkan oleh |
 |---|---|---|
@@ -1303,29 +1397,30 @@ Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, ha
 | `media-voiceover` | media | paket:video-viral, role:video-editor |
 | `test-uat-release` | test | qa-test-strategy |
 
-## 20. Indeks Tag
+## 21. Indeks Tag
 
 | Tag | Skill |
 |---|---|
 | `a2ui` | `stack-dasa-ui` |
 | `acceptance-criteria` | `product-user-story`, `tool-rakit-new-task` |
 | `acceptance-testing` | `qa-uat-release` |
-| `accessibility` | `stack-dasa-ui`, `stack-picocss` |
+| `accessibility` | `design-form-ux`, `stack-dasa-ui`, `stack-picocss` |
 | `adr` | `arch-adr` |
 | `agent` | `dev-refactor-large-files`, `meta-agent-memory` |
 | `agents-md` | `doc-project-status`, `meta-project-bootstrap` |
 | `ai-cli` | `dev-ai-cli-integration` |
 | `alerting` | `ops-observability` |
 | `alpinejs` | `stack-alpinejs` |
+| `anti-klise` | `media-penulis` |
 | `api` | `doc-api` |
 | `api-contract` | `arch-design` |
 | `api-first` | `doc-api` |
-| `app-shell` | `stack-dasa-ui` |
-| `architecture` | `arch-design` |
+| `architecture` | `arch-design`, `product-blueprint-architect` |
 | `architecture-decision` | `arch-adr` |
 | `ask-human` | `agent-ask-human` |
 | `asvs` | `sec-baseline` |
 | `audit` | `meta-agent-memory`, `meta-ai-token-strategy` |
+| `audit-gaya` | `media-penulis` |
 | `audit-log` | `sec-baseline` |
 | `auto-layout` | `tool-figcraft` |
 | `automation` | `dev-ai-cli-integration` |
@@ -1336,9 +1431,12 @@ Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, ha
 | `bisect` | `dev-debugging` |
 | `blades` | `stack-blades` |
 | `blocker` | `tool-rakit-ask-human` |
+| `blueprint` | `product-blueprint-architect` |
 | `bootstrap` | `meta-project-bootstrap` |
+| `brainstorming` | `product-blueprint-architect` |
 | `branch` | `dev-git-workflow` |
 | `c4` | `arch-design` |
+| `capture` | `doc-workflow` |
 | `celery` | `stack-celery` |
 | `celery-beat` | `stack-celery` |
 | `changelog` | `ops-release`, `tool-rakit-release` |
@@ -1385,6 +1483,7 @@ Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, ha
 | `design-system` | `stack-dasa-ui`, `stack-django-cotton` |
 | `design-tool` | `tool-figcraft` |
 | `diff` | `dev-code-review` |
+| `discovery` | `product-blueprint-architect` |
 | `django` | `stack-celery`, `stack-django`, `stack-htmx`, `stack-pytest-django` |
 | `django-6` | `stack-django` |
 | `django-cotton` | `stack-django-cotton` |
@@ -1393,11 +1492,13 @@ Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, ha
 | `docker` | `ops-deploy-vps`, `stack-celery`, `stack-django`, `stack-docker` |
 | `docker-compose` | `stack-django` |
 | `dockerfile` | `stack-docker` |
-| `documentation` | `doc-api`, `doc-module`, `tool-context7` |
+| `documentation` | `doc-api`, `doc-module`, `doc-page`, `doc-workflow`, `tool-context7` |
+| `documentation-bundle` | `product-blueprint-architect` |
 | `drf` | `stack-drf` |
 | `drf-spectacular` | `doc-api` |
 | `drift` | `meta-skill-library` |
 | `e2e` | `qa-uat-release`, `tool-rakit-uat` |
+| `editing` | `media-penulis` |
 | `efficiency` | `meta-ai-token-strategy` |
 | `epic` | `product-user-story` |
 | `erd` | `arch-db-design`, `arch-design` |
@@ -1406,10 +1507,12 @@ Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, ha
 | `exception-handler` | `stack-drf` |
 | `factory-boy` | `stack-pytest-django` |
 | `fastapi` | `doc-api` |
+| `fieldset` | `design-form-ux` |
 | `figcraft` | `tool-figcraft` |
 | `fixtures` | `stack-pytest-django` |
 | `flutter` | `stack-flutter` |
-| `forms` | `stack-dasa-ui`, `stack-picocss` |
+| `form-validation` | `doc-page` |
+| `forms` | `design-form-ux`, `stack-dasa-ui`, `stack-picocss` |
 | `frontend` | `stack-alpinejs` |
 | `frozen-dependency` | `stack-picocss` |
 | `g2` | `tool-rakit-uat`, `tool-rakit-verify` |
@@ -1428,6 +1531,7 @@ Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, ha
 | `htmx` | `stack-alpinejs`, `stack-django`, `stack-django-cotton`, `stack-htmx`, `stack-pytest-django` |
 | `human-in-the-loop` | `tool-rakit-ask-human` |
 | `hypermedia` | `stack-htmx` |
+| `idea` | `doc-workflow` |
 | `idempotency` | `stack-celery` |
 | `idor` | `sec-baseline` |
 | `implementation-plan` | `dev-ai-assisted-workflow` |
@@ -1440,6 +1544,7 @@ Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, ha
 | `interactivity` | `stack-alpinejs`, `stack-htmx` |
 | `invest` | `product-user-story` |
 | `invoker-commands` | `stack-blades` |
+| `issue-analysis` | `doc-workflow` |
 | `kubernetes` | `ops-deploy-vps` |
 | `large-files` | `dev-refactor-large-files` |
 | `lead-agent` | `meta-package-runner` |
@@ -1454,6 +1559,7 @@ Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, ha
 | `maintainability` | `dev-code-patterns` |
 | `mcp` | `tool-context7`, `tool-figcraft`, `tool-rakit` |
 | `memory` | `meta-agent-memory` |
+| `menulis` | `media-penulis` |
 | `merge` | `dev-git-workflow` |
 | `mermaid` | `doc-html-render` |
 | `metrics` | `ops-observability` |
@@ -1470,12 +1576,14 @@ Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, ha
 | `multi-agent` | `meta-package-runner`, `tool-rakit-claim-ticket` |
 | `multi-stage` | `stack-docker` |
 | `multi-tenant` | `stack-django`, `stack-drf` |
+| `naskah` | `media-penulis` |
 | `nfr` | `arch-design` |
 | `nginx` | `ops-deploy-vps` |
 | `normalization` | `arch-db-design` |
 | `now-next-later` | `product-roadmap` |
 | `object-storage` | `stack-object-storage` |
 | `observability` | `ops-observability` |
+| `oklch` | `stack-dasa-ui` |
 | `on-call` | `ops-runbook` |
 | `onboarding` | `dev-ai-assisted-workflow`, `meta-developer-profile`, `meta-project-bootstrap` |
 | `openapi` | `doc-api`, `stack-drf` |
@@ -1486,6 +1594,7 @@ Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, ha
 | `owasp` | `sec-baseline` |
 | `package` | `meta-package-runner` |
 | `package-structure` | `dev-refactor-large-files` |
+| `page-analysis` | `doc-page` |
 | `pagination` | `stack-drf` |
 | `partial-update` | `stack-htmx` |
 | `partitioning` | `stack-postgresql` |
@@ -1541,6 +1650,7 @@ Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, ha
 | `retire` | `meta-skill-library` |
 | `retroactive-docs` | `doc-module` |
 | `retry` | `stack-celery` |
+| `reverse-engineering` | `doc-page`, `doc-workflow` |
 | `risk` | `sec-threat-model` |
 | `risk-based-testing` | `qa-test-strategy` |
 | `riverpod` | `stack-flutter` |
@@ -1576,6 +1686,7 @@ Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, ha
 | `stride` | `sec-threat-model` |
 | `subprocess` | `dev-ai-cli-integration` |
 | `success-metrics` | `product-prd` |
+| `suggestion` | `doc-workflow` |
 | `supply-chain` | `sec-baseline` |
 | `svg` | `doc-html-render` |
 | `swagger` | `doc-api` |
@@ -1602,22 +1713,25 @@ Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, ha
 | `trade-off` | `arch-adr` |
 | `trust-boundary` | `sec-threat-model` |
 | `uat` | `qa-uat-release`, `tool-rakit-uat` |
+| `ui` | `design-form-ux` |
 | `ui-spec` | `design-wireframe-spec` |
 | `unattended` | `agent-ask-human` |
 | `up-to-date-docs` | `tool-context7` |
+| `usability` | `doc-page` |
 | `user-story` | `product-user-story` |
-| `ux` | `design-wireframe-spec` |
+| `ux` | `design-form-ux`, `design-wireframe-spec` |
+| `validation` | `design-form-ux`, `product-blueprint-architect` |
 | `venv` | `stack-python-tooling` |
 | `verification` | `agent-handoff`, `dev-ai-assisted-workflow` |
 | `versioning` | `ops-release` |
 | `vps` | `ops-deploy-vps` |
 | `walkthrough` | `doc-module` |
 | `wireframe` | `design-wireframe-spec`, `tool-figcraft` |
-| `workflow` | `dev-ai-assisted-workflow`, `tool-rakit` |
+| `workflow` | `dev-ai-assisted-workflow`, `doc-page`, `doc-workflow`, `tool-rakit` |
 | `xdist` | `stack-pytest-django` |
 | `xss` | `sec-baseline` |
 
-## 21. Siklus Hidup Skill
+## 22. Siklus Hidup Skill
 
 | Aksi | Perintah |
 |---|---|

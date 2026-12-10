@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: form-pendaftaran-tanpa-aturan
+expected_outcome: |
+  Skill tidak mengarang aturan validasi secara pasti. Ia memetakan setiap field ke kategori (wajib, pilih salah satu, kondisional, opsional) dengan asumsi yang dinyatakan jelas sebagai asumsi, menandai hal yang perlu dikonfirmasi, lalu memberi struktur form yang terkelompok dan konsisten.

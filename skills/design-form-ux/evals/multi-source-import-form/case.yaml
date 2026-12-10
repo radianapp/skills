@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: multi-source-import-form
+expected_outcome: |
+  Review mengidentifikasi ketidakkonsistenan penanda wajib/opsional, menyarankan pembungkusan
+  4 sumber alternatif (OR-required) ke dalam Tabs atau Radio Control, mengelompokkan metadata
+  dalam fieldset terpisah, menambahkan hint pencegahan error untuk format wajib, dan menjaga
+  tab aktif saat validasi gagal (422).

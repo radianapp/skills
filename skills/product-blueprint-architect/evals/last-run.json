@@ -1,0 +1,218 @@
+{
+  "date": "2026-12-10",
+  "passed": 1,
+  "total": 3,
+  "unit": "case",
+  "status": "di bawah ambang",
+  "exit_code": 1,
+  "pass_rate": 0.3333333333333333,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
+  "cases": [
+    {
+      "case": "non-interactive-assumptions-and-handoff",
+      "score": 0.3333333333333333,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "02-complete-and-consistent",
+        "03-single-zip-and-handoff"
+      ],
+      "not_run": false
+    },
+    {
+      "case": "raw-idea-asks-before-writing",
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
+    },
+    {
+      "case": "stress-test-honest-verdict",
+      "score": 0.75,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "02-impact-and-fix"
+      ],
+      "not_run": false
+    }
+  ],
+  "runner": "claude plugin eval",
+  "model": "claude-sonnet-5-5",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json",
+  "previous": {
+    "date": "2026-12-10",
+    "passed": 1,
+    "total": 3,
+    "unit": "case",
+    "status": "di bawah ambang",
+    "exit_code": 1,
+    "pass_rate": 0.3333333333333333,
+    "mode": "cepat",
+    "mean_delta": null,
+    "threshold": 1,
+    "cases": [
+      {
+        "case": "non-interactive-assumptions-and-handoff",
+        "score": 0.3333333333333333,
+        "pass_rate": 0,
+        "delta": null,
+        "runs": 1,
+        "run_errors": 0,
+        "failed_graders": [
+          "02-complete-and-consistent",
+          "03-single-zip-and-handoff"
+        ],
+        "not_run": false
+      },
+      {
+        "case": "raw-idea-asks-before-writing",
+        "score": 1,
+        "pass_rate": 1,
+        "delta": null,
+        "runs": 1,
+        "run_errors": 0,
+        "failed_graders": [],
+        "not_run": false
+      },
+      {
+        "case": "stress-test-honest-verdict",
+        "score": 0.25,
+        "pass_rate": 0,
+        "delta": null,
+        "runs": 1,
+        "run_errors": 0,
+        "failed_graders": [
+          "02-impact-and-fix",
+          "03-verdict-stated",
+          "04-capacity-as-assumption"
+        ],
+        "not_run": false
+      }
+    ],
+    "runner": "claude plugin eval",
+    "model": "claude-sonnet-5-5",
+    "judge_model": "default (haiku)",
+    "details": "evals/results/last-run-result.json",
+    "previous": {
+      "date": "2026-12-10",
+      "passed": 1,
+      "total": 3,
+      "unit": "case",
+      "status": "di bawah ambang",
+      "exit_code": 1,
+      "pass_rate": 0.3333333333333333,
+      "mode": "cepat",
+      "mean_delta": null,
+      "threshold": 1,
+      "cases": [
+        {
+          "case": "non-interactive-assumptions-and-handoff",
+          "score": 0.3333333333333333,
+          "pass_rate": 0,
+          "delta": null,
+          "runs": 1,
+          "run_errors": 0,
+          "failed_graders": [
+            "02-complete-and-consistent",
+            "03-single-zip-and-handoff"
+          ],
+          "not_run": false
+        },
+        {
+          "case": "raw-idea-asks-before-writing",
+          "score": 1,
+          "pass_rate": 1,
+          "delta": null,
+          "runs": 1,
+          "run_errors": 0,
+          "failed_graders": [],
+          "not_run": false
+        },
+        {
+          "case": "stress-test-honest-verdict",
+          "score": 0.25,
+          "pass_rate": 0,
+          "delta": null,
+          "runs": 1,
+          "run_errors": 0,
+          "failed_graders": [
+            "02-impact-and-fix",
+            "03-verdict-stated",
+            "04-capacity-as-assumption"
+          ],
+          "not_run": false
+        }
+      ],
+      "runner": "claude plugin eval",
+      "model": "claude-sonnet-5-5",
+      "judge_model": "default (haiku)",
+      "details": "evals/results/last-run-result.json",
+      "previous": {
+        "date": "2026-12-10",
+        "passed": 1,
+        "total": 3,
+        "unit": "case",
+        "status": "di bawah ambang",
+        "exit_code": 1,
+        "pass_rate": 0.3333333333333333,
+        "mode": "lengkap",
+        "mean_delta": 0.3796296296296297,
+        "threshold": 1,
+        "cases": [
+          {
+            "case": "non-interactive-assumptions-and-handoff",
+            "score": 0.4444444444444444,
+            "pass_rate": 0,
+            "delta": 0.4444444444444444,
+            "runs": 3,
+            "run_errors": 0,
+            "failed_graders": [
+              "02-complete-and-consistent",
+              "03-single-zip-and-handoff"
+            ],
+            "not_run": false
+          },
+          {
+            "case": "raw-idea-asks-before-writing",
+            "score": 1,
+            "pass_rate": 1,
+            "delta": 0.44444444444444453,
+            "runs": 3,
+            "run_errors": 0,
+            "failed_graders": [],
+            "not_run": false
+          },
+          {
+            "case": "stress-test-honest-verdict",
+            "score": 0.5833333333333334,
+            "pass_rate": 0,
+            "delta": 0.25000000000000006,
+            "runs": 3,
+            "run_errors": 0,
+            "failed_graders": [
+              "02-impact-and-fix",
+              "03-verdict-stated",
+              "04-capacity-as-assumption"
+            ],
+            "not_run": false
+          }
+        ],
+        "runner": "claude plugin eval",
+        "model": "claude-sonnet-5-5",
+        "judge_model": "default (haiku)",
+        "details": "evals/results/last-run-result.json"
+      }
+    }
+  }
+}

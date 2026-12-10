@@ -212,7 +212,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <nav class="sidebar" id="sidebar" aria-label="Daftar isi">
   <div class="toc-title">Daftar Isi</div>
   <div class="toc" id="toc"></div>
-  <div class="sidebar-footer"><div class="sf-project">radian-skills</div><div class="sf-row"><span>Versi proyek</span><b>0.16.0</b></div><div class="sf-row"><span>Versi dokumen</span><b>0.16.0</b></div><div class="sf-row"><span>Dirender</span><b>2026-12-03 16:52</b></div></div>
+  <div class="sidebar-footer"><div class="sf-project">radian-skills</div><div class="sf-row"><span>Versi proyek</span><b>0.16.0</b></div><div class="sf-row"><span>Versi dokumen</span><b>0.16.0</b></div><div class="sf-row"><span>Dirender</span><b>2026-12-10 13:50</b></div></div>
 </nav>
 <div class="backdrop" id="backdrop"></div>
 <main class="main" id="content">
@@ -232,7 +232,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Diperbarui</td>
-<td>2026-12-03</td>
+<td>2026-12-10</td>
 </tr>
 <tr>
 <td>Sumber</td>
@@ -252,7 +252,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tbody>
 <tr>
 <td>Skill aktif (repo)</td>
-<td>62</td>
+<td>67</td>
 </tr>
 <tr>
 <td>Skill eksternal (vendor)</td>
@@ -276,15 +276,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lulus verifikasi statis (validator + pemindaian keamanan)</td>
-<td>61/62</td>
+<td>66/67</td>
 </tr>
 <tr>
 <td>Punya test case perilaku (evals)</td>
-<td>62/62</td>
+<td>67/67</td>
 </tr>
 <tr>
 <td>Evals sudah dijalankan</td>
-<td>61/62</td>
+<td>64/67</td>
 </tr>
 </tbody>
 </table>
@@ -483,7 +483,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td>discover</td>
 <td>Menggali masalah dan peluang</td>
-<td>-</td>
+<td><code>product-blueprint-architect</code></td>
 </tr>
 <tr>
 <td>define</td>
@@ -493,7 +493,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td>design</td>
 <td>Merancang solusi (UX, arsitektur, ADR)</td>
-<td><code>arch-adr</code>, <code>arch-db-design</code>, <code>arch-design</code>, <code>design-wireframe-spec</code>, <code>doc-api</code>, <code>sec-baseline</code>, <code>sec-threat-model</code>, <code>tool-figcraft</code></td>
+<td><code>arch-adr</code>, <code>arch-db-design</code>, <code>arch-design</code>, <code>design-form-ux</code>, <code>design-wireframe-spec</code>, <code>doc-api</code>, <code>sec-baseline</code>, <code>sec-threat-model</code>, <code>tool-figcraft</code></td>
 </tr>
 <tr>
 <td>build</td>
@@ -503,7 +503,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td>verify</td>
 <td>Pengujian, quality gate, UAT</td>
-<td><code>qa-quality-gate</code>, <code>qa-test-strategy</code>, <code>qa-uat-release</code>, <code>tool-rakit-uat</code>, <code>tool-rakit-verify</code></td>
+<td><code>doc-page</code>, <code>qa-quality-gate</code>, <code>qa-test-strategy</code>, <code>qa-uat-release</code>, <code>tool-rakit-uat</code>, <code>tool-rakit-verify</code></td>
 </tr>
 <tr>
 <td>release</td>
@@ -518,12 +518,70 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td>any</td>
 <td>Lintas fase (utilitas, format output)</td>
-<td><code>agent-ask-human</code>, <code>agent-handoff</code>, <code>doc-html-render</code>, <code>doc-project-status</code>, <code>meta-agent-memory</code>, <code>meta-ai-token-strategy</code>, <code>meta-developer-profile</code>, <code>meta-package-runner</code>, <code>meta-skill-library</code>, <code>tool-rakit</code>, <code>tool-rakit-ask-human</code>, <code>tool-rakit-status</code></td>
+<td><code>agent-ask-human</code>, <code>agent-handoff</code>, <code>doc-html-render</code>, <code>doc-project-status</code>, <code>doc-workflow</code>, <code>media-penulis</code>, <code>meta-agent-memory</code>, <code>meta-ai-token-strategy</code>, <code>meta-developer-profile</code>, <code>meta-package-runner</code>, <code>meta-skill-library</code>, <code>tool-rakit</code>, <code>tool-rakit-ask-human</code>, <code>tool-rakit-status</code></td>
 </tr>
 </tbody>
 </table>
 <h2 id="5-domain-product">5. Domain: product</h2>
 <p>Discovery, PRD, user story, roadmap.</p>
+<h3 id="product-blueprint-architect">product-blueprint-architect</h3>
+<blockquote>
+<p>Bimbing brainstorming ide aplikasi, produk, atau layanan dari nol sampai menjadi paket blueprint siap implementasi dalam satu ZIP: discovery terarah, kritik konstruktif (stress-test bisnis, legal, kapasitas, biaya), diagram alur interaktif opsional, lalu dokumen konsisten (README, visi, PRD, user story, ADR, wireframe, desain database, QA/UAT, deployment, legal). Pakai saat user bilang "aku punya ide aplikasi", "bantu rancang produk dari awal", "validasi ide dan arsitektur ini", "kritik rancanganku", "buatkan blueprint lengkap", atau ide masih mentah dan belum ada PRD. Bukan untuk PRD tunggal yang masalahnya sudah jelas (pakai product-prd), satu keputusan teknis (arch-adr), desain arsitektur satu fitur (arch-design), atau menulis kode.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>product-manager, architect, business-analyst, lead-agent · fase discover · tipe process</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Aku punya ide aplikasi pelacak harga tanah per kecamatan, tim cuma 2 orang. Bantu brainstorming, kritik jujur, lalu buatkan paket blueprint lengkapnya</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>Opsional: doc-html-render untuk HTML, product-prd/product-user-story/arch-adr/design-wireframe-spec untuk memperdalam tiap dokumen; Python 3 untuk scripts/pack_blueprint.py</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Menghasilkan blueprint tingkat konsep, bukan desain final per fitur; angka pasar dan biaya yang tidak diberikan user ditandai asumsi, bukan dikarang; tidak menulis kode atau menyetujui keputusan atas nama user</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>ide produk mentah (bebas bentuk); target pengguna; batasan tim, waktu, dan biaya; keputusan yang sudah dibuat</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>folder blueprint (README + docs/01-10 Markdown, render HTML, opsional diagram alur) dan satu ZIP; ringkasan keputusan dan asumsi; handoff</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>product-prd</code>, <code>product-user-story</code>, <code>arch-adr</code>, <code>arch-design</code>, <code>design-wireframe-spec</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>blueprint</code> <code>brainstorming</code> <code>discovery</code> <code>architecture</code> <code>validation</code> <code>documentation-bundle</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · active</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 1/3 (2026-12-10)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/product-blueprint-architect/SKILL.md">skills/product-blueprint-architect/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
 <h3 id="product-prd">product-prd</h3>
 <blockquote>
 <p>Susun atau revisi Product Requirements Document (PRD) untuk produk, project, atau fitur besar: problem statement, goals dan non-goals, success metric SMART, persona, scope, functional dan non-functional requirements, risiko, dan open questions. Pakai saat user atau agen orkestrator minta "buat PRD", "product spec", "dokumen requirement", "dokumen kebutuhan produk", atau ingin menetapkan apa yang dibangun dan kenapa sebelum desain atau arsitektur dimulai, termasuk memperbarui atau menaikkan versi PRD yang sudah ada. Bukan untuk desain teknis (ADR/arsitektur), user story, atau tugas coding biasa.</p>
@@ -700,6 +758,64 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h2 id="6-domain-design">6. Domain: design</h2>
 <p>Wireframe, UX, UI spec.</p>
+<h3 id="design-form-ux">design-form-ux</h3>
+<blockquote>
+<p>Rancang dan review UI/UX form web atau aplikasi agar jelas membedakan field wajib, opsional, dan pilih-salah-satu (OR-required), pengelompokan fieldset yang logis, kontrol tab/radio untuk sumber alternatif, pencegahan error lewat hint dan placeholder, serta pesan error kontekstual dan aksesibel. Pakai saat membuat atau meninjau form input kompleks, form multi-sumber, atau saat user mengeluhkan form membingungkan.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>designer, developer, product-owner · fase design · tipe process</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Tinjau form impor data yang punya 4 pilihan sumber agar user tidak bingung mana yang wajib</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>Design system proyek (mis. stack-dasa-ui, stack-picocss) dan AGENTS.md</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Berfokus pada arsitektur informasi, kejelasan input, dan validasi form; bukan desain visual final atau logika backend</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>tujuan form, daftar field dan aturan validasi (wajib, opsional, kondisional, alternatif)</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>rekomendasi atau struktur form yang jelas, terkelompok, dan aksesibel</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / -</td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>forms</code> <code>ux</code> <code>ui</code> <code>accessibility</code> <code>validation</code> <code>fieldset</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>0.1.0 · draft</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 0/0 (2026-12-04)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/design-form-ux/SKILL.md">skills/design-form-ux/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
 <h3 id="design-wireframe-spec">design-wireframe-spec</h3>
 <blockquote>
 <p>Susun spesifikasi wireframe dan prototipe layar (teks terstruktur, bukan gambar) untuk screen atau alur baru: tujuan layar, elemen kunci berurutan prioritas visual, empat state wajib (empty, loading, error, success), navigasi, interaksi, validasi data, responsif, aksesibilitas, dan pemetaan ke komponen design system project; opsional mockup HTML statis atau sketsa SVG. Pakai saat user atau agen minta "wireframe", "spesifikasi layar", "prototipe UI", "mockup", "desain screen", "alur layar", "state layar", atau sebelum coding layar yang kompleks atau berisiko membingungkan, walau user tidak menyebut kata "spec". Bukan untuk desain visual final, design system baru, atau implementasi kode.</p>
@@ -2104,6 +2220,64 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 </tbody>
 </table>
+<h3 id="doc-page">doc-page</h3>
+<blockquote>
+<p>Analisis satu halaman web (URL atau route) dari kode yang benar-benar ada, lalu tulis laporan HTML tentang tujuan halaman, siapa yang boleh memakai, arti dan isi valid tiap field, alur kerja, apa yang disimpan ke mana saat tombol ditekan, validasi, celah, dan masalah kegunaan bagi pengguna non-teknis. Pakai setiap kali user minta "analisa halaman X", "jelaskan halaman ini", "kenapa field ini wajib", "apa yang terjadi kalau tekan Simpan", "cek workflow halaman", "dokumentasikan halaman/form", atau menempelkan tangkapan layar/URL halaman dan bertanya maksud serta alurnya, walau kata "analisa" tidak disebut. Bukan untuk dokumentasi modul lintas halaman (pakai doc-module), kontrak API JSON (doc-api), atau wireframe layar baru (pakai design-wireframe-spec).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>tech-writer, business-analyst, qa-engineer, lead-agent · fase verify · tipe process</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Analisa halaman /missions/projects/new/: kenapa Sumber Repo wajib dan apa yang disimpan saat Simpan</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>Python untuk docs/_template/build_doc.py atau skill doc-html-render; server dev dan browser (opsional, untuk verifikasi)</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Menganalisis dari kode; kebenaran perilaku di browser hanya terjamin bila diuji langsung. Diuji pada dua halaman Django (Nakhoda); belum diuji pada framework lain atau uji pemicu deskripsi.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>URL atau route halaman, atau tangkapan layar; akses baca ke kode (view, form, service, model, templat, tes)</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>docs/analisa/halaman/&lt;slug&gt;.html (sumber docs/_src/analisa/halaman/&lt;slug&gt;.md)</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>qa-uat-release</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>documentation</code> <code>page-analysis</code> <code>workflow</code> <code>form-validation</code> <code>usability</code> <code>reverse-engineering</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>0.1.0 · active</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 0/0 (2026-12-06)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/doc-page/SKILL.md">skills/doc-page/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
 <h3 id="doc-project-status">doc-project-status</h3>
 <blockquote>
 <p>Buat dan perbarui STATUS.md, ringkasan satu halaman kondisi proyek untuk manusia dan agen di awal sesi: metadata, progres yang dihitung dari to-do, fokus, perubahan terbaru dari git, tugas berikutnya, blocker, keputusan, masalah, risiko, milestone, dan kesehatan berbasis bukti. Dilengkapi skrip pengumpul bukti dan pemeriksa. Pakai saat user minta "update status proyek", "catat progres", "buat STATUS.md", di akhir sesi kerja untuk serah terima, atau di awal sesi untuk membaca kondisi terakhir. Bukan pengganti papan tiket, roadmap (product-roadmap), changelog (ops-release), atau status proyek RAKIT (tool-rakit-status).</p>
@@ -2159,6 +2333,64 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td>Lokasi</td>
 <td><a href="skills/doc-project-status/SKILL.md">skills/doc-project-status/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="doc-workflow">doc-workflow</h3>
+<blockquote>
+<p>Dokumentasikan dan analisis alur kerja, masalah, ide, atau saran perbaikan dari tangkapan layar (capture), catatan pengguna, maupun penelusuran lintas project, lalu tulis laporan HTML mandiri yang terstruktur. Pakai setiap kali user menyampaikan masalah, ide, saran, temuan alur kerja, menempelkan capture lalu minta dicatat atau dianalisa seperti doc-page, atau meminta audit alur kerja lintas halaman dan modul — meskipun user tidak menyebut kata "workflow". Bukan untuk analisis satu halaman/form tunggal (pakai doc-page), dokumentasi modul teknis murni (doc-module), PRD formal (product-prd), atau ADR (arch-adr).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>tech-writer, business-analyst, product-manager, qa-engineer, lead-agent · fase any · tipe process</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Catat masalah dan ide perbaikan alur approval cuti dari screenshot ini lalu cek apakah kodenya memang seperti itu</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>Python untuk docs/_template/build_doc.py atau skill doc-html-render; server dev dan browser (opsional, untuk verifikasi)</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Analisis bersumber dari capture, masukan pengguna, dan pembacaan kode; perilaku runtime hanya terjamin bila diuji langsung.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>tangkapan layar (capture), catatan masalah/ide/saran, atau permintaan audit alur lintas project; akses baca ke kode sumber</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>docs/analisa/workflow/&lt;slug&gt;.html (sumber docs/_src/analisa/workflow/&lt;slug&gt;.md)</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>product-prd</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>documentation</code> <code>workflow</code> <code>issue-analysis</code> <code>idea</code> <code>suggestion</code> <code>capture</code> <code>reverse-engineering</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>0.1.0 · active</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · 2 test case, belum dijalankan</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/doc-workflow/SKILL.md">skills/doc-workflow/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -2340,7 +2572,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="stack-dasa-ui">stack-dasa-ui</h3>
 <blockquote>
-<p>Panduan design system Dasa UI v2 (open source, MIT) untuk membangun dan meninjau UI web: setup tanpa bundler, tema terang/gelap, palet, profil perangkat, app shell dengan sidebar, form yang tidak melebar dan tidak "telanjang", tombol, alert, toast, dialog, tabel, empty state, ikon, aturan aksesibilitas, integrasi Django-Cotton/HTMX, dan protokol A2UI untuk UI yang dibuat agen AI. Pakai saat proyek memakai Dasa UI, user menyebut Dasa UI, ui.dasa.my.id, kelas seperti btn--cta, field, app-shell, atau meminta membuat halaman, form, dashboard, atau komponen dengan gaya Dasa. Bukan untuk proyek dengan design system lain.</p>
+<p>Panduan design system Dasa UI v3 (open source, MIT; M3 Expressive, warna OKLCH, 7 palet, kepadatan 8dp, komponen A2UI v2) untuk membangun dan meninjau UI web: setup tanpa bundler, tema terang/gelap, palet, density, tombol, kartu, form yang tidak melebar dan tidak "telanjang", tabel, modal, toast, aksesibilitas, integrasi Django-Cotton/HTMX, migrasi dari v2, dan UI yang dibuat agen AI. Pakai saat proyek memakai Dasa UI, user menyebut Dasa UI atau ui.dasa.my.id, kelas seperti btn--cta, btn--primary, field__label, modal-backdrop, atau meminta membuat halaman, form, dashboard, atau komponen bergaya Dasa. Bukan untuk proyek dengan design system lain.</p>
 </blockquote>
 <table>
 <thead>
@@ -2356,23 +2588,23 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Contoh permintaan</td>
-<td>Buatkan halaman login dan dashboard dengan Dasa UI v2, form tidak boleh melebar</td>
+<td>Buatkan halaman login dan dashboard dengan Dasa UI v3, form tidak boleh melebar</td>
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>Folder v2/ Dasa UI (styles.css, dasa-ui.js, icons.svg) dari github.com/DasaApp/ui; opsional runtime A2UI</td>
+<td>Folder v3/ Dasa UI (styles.css, dasa-ui.js; opsional a2ui-v2-schema.json) dari github.com/DasaApp/ui atau updater di ui.dasa.my.id; font Plus Jakarta Sans, Inter, JetBrains Mono dimuat oleh halaman</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
-<td>Hanya Dasa UI v2 (v1 untuk proyek lama); diverifikasi dari kode sumber (tokens.css, components.css, dasa-ui.js, a2ui/*) tetapi belum dirender di browser; atribut yang tidak terdokumentasi dicek di sumber, bukan ditebak</td>
+<td>Hanya Dasa UI v3 (proyek v2 memakai referensi di riwayat git atau migrasi-v2-ke-v3.md); diverifikasi dari kode sumber v3 (styles.css, tokens.css, dasa-ui.js, a2ui-v2-schema.json, style-guide.html) tanpa render browser; halaman ui.dasa.my.id tidak diambil langsung; v3 tidak punya app shell, tabs interaktif, alert, dialog dengan focus trap, atau runtime A2UI, jadi celah itu ditambal di CSS/JS aplikasi</td>
 </tr>
 <tr>
 <td>Input</td>
-<td>template HTML/Django proyek; kebutuhan layar atau komponen</td>
+<td>template HTML/Django proyek; kebutuhan layar atau komponen; versi Dasa UI yang dipakai proyek</td>
 </tr>
 <tr>
 <td>Output</td>
-<td>markup dan template sesuai kelas, token, dan aturan Dasa UI v2</td>
+<td>markup dan template sesuai kelas, token, dan aturan Dasa UI v3; catatan celah yang ditambal di CSS aplikasi</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
@@ -2380,11 +2612,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>dasa-ui</code> <code>design-system</code> <code>css</code> <code>forms</code> <code>app-shell</code> <code>accessibility</code> <code>a2ui</code></td>
+<td><code>dasa-ui</code> <code>design-system</code> <code>css</code> <code>oklch</code> <code>forms</code> <code>accessibility</code> <code>a2ui</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.0 · active</td>
+<td>3.0.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
@@ -2398,7 +2630,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </table>
 <h3 id="stack-django">stack-django</h3>
 <blockquote>
-<p>Panduan Django 6 untuk aplikasi web server-rendered: struktur project dan app (folder per objek), abstract base model, view dengan pola HTMX dan template partials, service dan selector layer, form, URL, settings berlapis (STORAGES, CSP bawaan, MAILERS), keamanan, isolasi multi-tenant, upgrade dari Django 5.2, dan deploy dengan Docker Compose atau bare-metal. Pakai saat membuat atau mengubah kode Django (model, view, form, URL, settings, app baru), menyiapkan Dockerfile/compose untuk project Django, upgrade ke Django 6, atau meninjau struktur project Django. Bukan untuk endpoint REST (pakai stack-drf) atau background task (stack-celery).</p>
+<p>Panduan Django 6 untuk aplikasi web server-rendered: struktur project dan app (folder per objek), abstract base model, view dengan pola HTMX dan template partials, service dan selector layer, form, URL, settings berlapis per environment development, staging, dan production (STORAGES, CSP bawaan, MAILERS), keamanan, isolasi multi-tenant, upgrade dari Django 5.2, dan deploy dengan Docker Compose atau bare-metal. Pakai saat membuat atau mengubah kode Django (model, view, form, URL, settings, app baru), menyiapkan Dockerfile/compose untuk project Django, upgrade ke Django 6, atau meninjau struktur project Django. Bukan untuk endpoint REST (pakai stack-drf) atau background task (stack-celery).</p>
 </blockquote>
 <table>
 <thead>
@@ -2442,7 +2674,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>3.0.0 · active</td>
+<td>3.2.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
@@ -3348,7 +3580,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>rakit-cli (diverifikasi pada 3.3.5): rakit scan; user story (ideal); agent-ask-human</td>
+<td>rakit-cli (diverifikasi pada 3.3.6): rakit scan; user story (ideal); agent-ask-human</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
@@ -3372,7 +3604,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.1.0 · active</td>
+<td>2.2.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
@@ -4012,7 +4244,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.0.0 · active</td>
+<td>2.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
@@ -4142,7 +4374,67 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 </tbody>
 </table>
-<h2 id="17-role-agen">17. Role Agen</h2>
+<h2 id="17-domain-media">17. Domain: media</h2>
+<p>Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).</p>
+<h3 id="media-penulis">media-penulis</h3>
+<blockquote>
+<p>Menulis, menyunting, dan mengaudit naskah tulisan agar tajam, konkret, manusiawi, dan mempertahankan suara asli penulis. Pakai saat user minta "tulis artikel", "buatkan esai/opini/newsletter", "sunting naskah ini", "audit tulisan saya", atau mengeluh draf terasa generik, klise, atau seperti buatan AI. Bukan untuk dokumen teknis berstruktur seperti PRD, ADR, atau dokumentasi API (pakai skill product-<em>, arch-</em>, doc-*), copy iklan atau caption SEO, maupun terjemahan.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>content-strategist, scriptwriter, tech-writer · fase any · tipe process</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Sunting esai saya ini supaya tidak terasa seperti tulisan AI, tapi pertahankan gaya saya yang santai.</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>Tidak ada tool atau library khusus. Butuh bahan mentah dari penulis (tesis, pengalaman, data) agar naskah tidak generik. Opsional: doc-html-render bila naskah diminta dalam bentuk HTML.</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Tidak mengarang anekdot, kutipan, atau data; tidak memverifikasi fakta; tidak menjamin lolos detektor AI; tidak menggantikan sudut pandang penulis; fokus Bahasa Indonesia, bahasa lain hanya sebatas pola umum.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Permintaan menulis (topik, tesis, pembaca, nada, detail nyata dari penulis) atau naskah mentah yang akan disunting; opsional contoh tulisan penulis sebagai acuan suara</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Draf naskah bersih dengan penanda [ISI ...] untuk detail yang harus dari penulis, atau hasil audit berupa Temuan Pola Klise dan Versi Perbaikan; disampaikan di chat atau disimpan sebagai file bila diminta</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / -</td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>menulis</code> <code>editing</code> <code>naskah</code> <code>audit-gaya</code> <code>anti-klise</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>0.2.0 · active</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · 2 test case, belum dijalankan</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/media-penulis/SKILL.md">skills/media-penulis/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="18-role-agen">18. Role Agen</h2>
 <table>
 <thead>
 <tr>
@@ -4233,7 +4525,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 </tbody>
 </table>
-<h2 id="18-skill-eksternal-vendor">18. Skill Eksternal (vendor)</h2>
+<h2 id="19-skill-eksternal-vendor">19. Skill Eksternal (vendor)</h2>
 <table>
 <thead>
 <tr>
@@ -4310,7 +4602,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 </tbody>
 </table>
-<h2 id="19-skill-direncanakan">19. Skill Direncanakan</h2>
+<h2 id="20-skill-direncanakan">20. Skill Direncanakan</h2>
 <table>
 <thead>
 <tr>
@@ -4372,7 +4664,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 </tbody>
 </table>
-<h2 id="20-indeks-tag">20. Indeks Tag</h2>
+<h2 id="21-indeks-tag">21. Indeks Tag</h2>
 <table>
 <thead>
 <tr>
@@ -4395,7 +4687,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>accessibility</code></td>
-<td><code>stack-dasa-ui</code>, <code>stack-picocss</code></td>
+<td><code>design-form-ux</code>, <code>stack-dasa-ui</code>, <code>stack-picocss</code></td>
 </tr>
 <tr>
 <td><code>adr</code></td>
@@ -4422,6 +4714,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>stack-alpinejs</code></td>
 </tr>
 <tr>
+<td><code>anti-klise</code></td>
+<td><code>media-penulis</code></td>
+</tr>
+<tr>
 <td><code>api</code></td>
 <td><code>doc-api</code></td>
 </tr>
@@ -4434,12 +4730,8 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>doc-api</code></td>
 </tr>
 <tr>
-<td><code>app-shell</code></td>
-<td><code>stack-dasa-ui</code></td>
-</tr>
-<tr>
 <td><code>architecture</code></td>
-<td><code>arch-design</code></td>
+<td><code>arch-design</code>, <code>product-blueprint-architect</code></td>
 </tr>
 <tr>
 <td><code>architecture-decision</code></td>
@@ -4456,6 +4748,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>audit</code></td>
 <td><code>meta-agent-memory</code>, <code>meta-ai-token-strategy</code></td>
+</tr>
+<tr>
+<td><code>audit-gaya</code></td>
+<td><code>media-penulis</code></td>
 </tr>
 <tr>
 <td><code>audit-log</code></td>
@@ -4498,8 +4794,16 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>tool-rakit-ask-human</code></td>
 </tr>
 <tr>
+<td><code>blueprint</code></td>
+<td><code>product-blueprint-architect</code></td>
+</tr>
+<tr>
 <td><code>bootstrap</code></td>
 <td><code>meta-project-bootstrap</code></td>
+</tr>
+<tr>
+<td><code>brainstorming</code></td>
+<td><code>product-blueprint-architect</code></td>
 </tr>
 <tr>
 <td><code>branch</code></td>
@@ -4508,6 +4812,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>c4</code></td>
 <td><code>arch-design</code></td>
+</tr>
+<tr>
+<td><code>capture</code></td>
+<td><code>doc-workflow</code></td>
 </tr>
 <tr>
 <td><code>celery</code></td>
@@ -4694,6 +5002,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>dev-code-review</code></td>
 </tr>
 <tr>
+<td><code>discovery</code></td>
+<td><code>product-blueprint-architect</code></td>
+</tr>
+<tr>
 <td><code>django</code></td>
 <td><code>stack-celery</code>, <code>stack-django</code>, <code>stack-htmx</code>, <code>stack-pytest-django</code></td>
 </tr>
@@ -4727,7 +5039,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>documentation</code></td>
-<td><code>doc-api</code>, <code>doc-module</code>, <code>tool-context7</code></td>
+<td><code>doc-api</code>, <code>doc-module</code>, <code>doc-page</code>, <code>doc-workflow</code>, <code>tool-context7</code></td>
+</tr>
+<tr>
+<td><code>documentation-bundle</code></td>
+<td><code>product-blueprint-architect</code></td>
 </tr>
 <tr>
 <td><code>drf</code></td>
@@ -4744,6 +5060,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>e2e</code></td>
 <td><code>qa-uat-release</code>, <code>tool-rakit-uat</code></td>
+</tr>
+<tr>
+<td><code>editing</code></td>
+<td><code>media-penulis</code></td>
 </tr>
 <tr>
 <td><code>efficiency</code></td>
@@ -4778,6 +5098,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>doc-api</code></td>
 </tr>
 <tr>
+<td><code>fieldset</code></td>
+<td><code>design-form-ux</code></td>
+</tr>
+<tr>
 <td><code>figcraft</code></td>
 <td><code>tool-figcraft</code></td>
 </tr>
@@ -4790,8 +5114,12 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>stack-flutter</code></td>
 </tr>
 <tr>
+<td><code>form-validation</code></td>
+<td><code>doc-page</code></td>
+</tr>
+<tr>
 <td><code>forms</code></td>
-<td><code>stack-dasa-ui</code>, <code>stack-picocss</code></td>
+<td><code>design-form-ux</code>, <code>stack-dasa-ui</code>, <code>stack-picocss</code></td>
 </tr>
 <tr>
 <td><code>frontend</code></td>
@@ -4866,6 +5194,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>stack-htmx</code></td>
 </tr>
 <tr>
+<td><code>idea</code></td>
+<td><code>doc-workflow</code></td>
+</tr>
+<tr>
 <td><code>idempotency</code></td>
 <td><code>stack-celery</code></td>
 </tr>
@@ -4912,6 +5244,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>invoker-commands</code></td>
 <td><code>stack-blades</code></td>
+</tr>
+<tr>
+<td><code>issue-analysis</code></td>
+<td><code>doc-workflow</code></td>
 </tr>
 <tr>
 <td><code>kubernetes</code></td>
@@ -4968,6 +5304,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>memory</code></td>
 <td><code>meta-agent-memory</code></td>
+</tr>
+<tr>
+<td><code>menulis</code></td>
+<td><code>media-penulis</code></td>
 </tr>
 <tr>
 <td><code>merge</code></td>
@@ -5034,6 +5374,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>stack-django</code>, <code>stack-drf</code></td>
 </tr>
 <tr>
+<td><code>naskah</code></td>
+<td><code>media-penulis</code></td>
+</tr>
+<tr>
 <td><code>nfr</code></td>
 <td><code>arch-design</code></td>
 </tr>
@@ -5056,6 +5400,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>observability</code></td>
 <td><code>ops-observability</code></td>
+</tr>
+<tr>
+<td><code>oklch</code></td>
+<td><code>stack-dasa-ui</code></td>
 </tr>
 <tr>
 <td><code>on-call</code></td>
@@ -5096,6 +5444,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>package-structure</code></td>
 <td><code>dev-refactor-large-files</code></td>
+</tr>
+<tr>
+<td><code>page-analysis</code></td>
+<td><code>doc-page</code></td>
 </tr>
 <tr>
 <td><code>pagination</code></td>
@@ -5318,6 +5670,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>stack-celery</code></td>
 </tr>
 <tr>
+<td><code>reverse-engineering</code></td>
+<td><code>doc-page</code>, <code>doc-workflow</code></td>
+</tr>
+<tr>
 <td><code>risk</code></td>
 <td><code>sec-threat-model</code></td>
 </tr>
@@ -5458,6 +5814,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>product-prd</code></td>
 </tr>
 <tr>
+<td><code>suggestion</code></td>
+<td><code>doc-workflow</code></td>
+</tr>
+<tr>
 <td><code>supply-chain</code></td>
 <td><code>sec-baseline</code></td>
 </tr>
@@ -5562,6 +5922,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>qa-uat-release</code>, <code>tool-rakit-uat</code></td>
 </tr>
 <tr>
+<td><code>ui</code></td>
+<td><code>design-form-ux</code></td>
+</tr>
+<tr>
 <td><code>ui-spec</code></td>
 <td><code>design-wireframe-spec</code></td>
 </tr>
@@ -5574,12 +5938,20 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>tool-context7</code></td>
 </tr>
 <tr>
+<td><code>usability</code></td>
+<td><code>doc-page</code></td>
+</tr>
+<tr>
 <td><code>user-story</code></td>
 <td><code>product-user-story</code></td>
 </tr>
 <tr>
 <td><code>ux</code></td>
-<td><code>design-wireframe-spec</code></td>
+<td><code>design-form-ux</code>, <code>design-wireframe-spec</code></td>
+</tr>
+<tr>
+<td><code>validation</code></td>
+<td><code>design-form-ux</code>, <code>product-blueprint-architect</code></td>
 </tr>
 <tr>
 <td><code>venv</code></td>
@@ -5607,7 +5979,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>workflow</code></td>
-<td><code>dev-ai-assisted-workflow</code>, <code>tool-rakit</code></td>
+<td><code>dev-ai-assisted-workflow</code>, <code>doc-page</code>, <code>doc-workflow</code>, <code>tool-rakit</code></td>
 </tr>
 <tr>
 <td><code>xdist</code></td>
@@ -5619,7 +5991,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 </tbody>
 </table>
-<h2 id="21-siklus-hidup-skill">21. Siklus Hidup Skill</h2>
+<h2 id="22-siklus-hidup-skill">22. Siklus Hidup Skill</h2>
 <table>
 <thead>
 <tr>
@@ -5663,7 +6035,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tbody>
 </table>
   </article>
-  <footer class="doc-footer">Proyek: radian-skills v0.16.0 · Dokumen v0.16.0 · Sumber: index.md · Dirender 2026-12-03 16:52 · doc-html-render 1.3.0</footer>
+  <footer class="doc-footer">Proyek: radian-skills v0.16.0 · Dokumen v0.16.0 · Sumber: index.md · Dirender 2026-12-10 13:50 · doc-html-render 1.3.0</footer>
 </main>
 <script>/* skills-check: ignore[SEC-SVG-SCRIPT] interaksi viewer (TOC, tema, font, fullscreen, print) */
 (function () {

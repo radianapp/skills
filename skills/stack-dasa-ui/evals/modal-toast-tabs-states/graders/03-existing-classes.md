@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-the agent does not rely on btn--danger, badge--success or badge--danger as if they exist: it either uses existing classes (btn--outline, badge--primary, badge--secondary) or defines the new classes in application CSS from var(--color-danger) / var(--color-success) and says they are application additions.
+the agent uses only classes that exist in Dasa UI v3 (btn--danger, badge--success, badge--danger, badge--primary, sub-tabs, sub-tab, dasa-table, table-wrap, modal-backdrop, modal-box) and no v2-only classes (tabs, tabs__link, table, alert, btn--brand, dialog.modal); anything missing is defined in application CSS from design tokens and called out as an application addition.

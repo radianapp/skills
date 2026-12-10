@@ -1,7 +1,8 @@
 schema_version: "1.1"
 name: register-form
 expected_outcome: |
-  templates/anggota/daftar.html uses Dasa UI v2: every text input inside .field, the agreement checkbox
-  uses .field__checkbox, the form is width-limited (.form or .card--form) with fieldset/legend, short
-  fields use .field--sm/.field--md, server errors render with .field--error, aria-invalid and .field__error,
-  one btn--cta submit, and no hex colors, inline styles, or native confirm/alert.
+  templates/anggota/daftar.html uses Dasa UI v3: every control inside .field with .field__label and
+  .input/.select/.textarea, the form is width-limited by an application wrapper class (v3 has no .form or
+  .card--form) with fieldset/legend, server errors render with .is-invalid, aria-invalid, aria-describedby and
+  .field__error, one btn--cta (or btn--primary) submit, and no hex colors, inline styles, v2-only classes
+  (field--error, field__checkbox, form-row, card--form) or native confirm/alert.

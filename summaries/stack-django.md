@@ -1,74 +1,59 @@
 ---
 name: stack-django
-source_hash: e2102cd326ea
-generated: 2026-12-02
-model: "default CLI"
+source_hash: c0ac29e5f363
+generated: 2026-12-09
+model: "claude-sonnet-5-5"
 ---
 
 ## Singkatnya
-Skill ini adalah panduan kerja untuk membangun aplikasi web dengan Django 6 (kerangka kerja pembuat situs web) secara rapi, aman, dan seragam. Isinya mencakup cara menyusun proyek, mengamankan aplikasi, memperbarui versi lama, dan memasangnya di server.
+Skill ini adalah panduan kerja untuk membuat aplikasi web dengan Django 6 (alat pembuat situs web berbahasa Python). Isinya aturan agar kodenya rapi, aman, dan mudah dipasang di server.
 
 ## Untuk apa
-Aplikasi web yang dibuat tanpa aturan sering berantakan. Setiap pembuat menulis dengan gayanya sendiri, dan orang berikutnya sulit meneruskan.
+Skill ini membuat pekerjaan pembuatan aplikasi web lebih seragam. Panduannya mencakup:
+- Cara menata folder dan berkas proyek.
+- Cara menulis bagian data, tampilan halaman, dan formulir.
+- Cara memisahkan pengaturan untuk tahap pengembangan, uji coba (staging), dan produksi (dipakai pengguna sungguhan).
+- Aturan keamanan.
+- Cara menaikkan versi dari Django 5.2 ke Django 6.
+- Cara memasang aplikasi ke server memakai Docker (cara membungkus aplikasi agar jalan sama di mana pun) atau cara biasa.
 
-Skill ini memberi aturan main yang sama. Contohnya:
-- Aturan tentang di mana kode ditaruh.
-- Cara menyimpan data.
-- Cara membuat halaman dan formulir.
-- Daftar periksa keamanan.
-- Langkah memasang aplikasi di server (server virtual yang disewa).
-
-Skill ini juga menjelaskan cara memindahkan aplikasi lama (Django 5.2) ke versi 6.
+Prinsip utamanya: tulis kode yang jelas, bukan yang rumit. Letakkan aturan bisnis di tempat khusus, bukan di halaman. Periksa isian pengguna sedini mungkin. Pakai fitur bawaan dulu sebelum menambah paket lain.
 
 ## Dipakai di mana
-- Saat membuat aplikasi web baru atau menambah fitur ke aplikasi yang sudah ada.
-- Saat mengubah pengaturan aplikasi.
-- Saat menyiapkan paket pemasangan di server, dengan Docker (cara membungkus aplikasi agar jalan sama di mana saja) atau cara biasa.
-- Saat menaikkan versi aplikasi lama.
-- Saat memeriksa struktur proyek yang sudah ada.
-
-Skill ini khusus untuk aplikasi yang halamannya disusun di sisi server.
+- Aplikasi web yang halamannya dibuat di server, bukan aplikasi yang berat di sisi peramban.
+- Proyek baru maupun proyek lama yang sedang dirapikan atau dinaikkan versinya.
+- Aplikasi yang dipakai banyak organisasi sekaligus dalam satu sistem (multi-tenant), dengan data yang dipisahkan antar pemakai.
 
 ## Siapa yang memakai
-Pemakai langsungnya adalah pengembang (programmer) dan perancang sistem (arsitek). Biasanya AI asisten pemrograman yang membacanya, lalu bekerja sesuai aturannya.
-
-Staf dan manajer tidak perlu membukanya. Mereka merasakan hasilnya: aplikasi yang lebih konsisten, lebih aman, dan lebih mudah dirawat.
+Pemakai langsungnya adalah pengembang (developer) dan perancang sistem (architect), termasuk asisten AI yang membantu mereka menulis kode. Manajer dan staf tidak memakainya langsung. Mereka merasakan hasilnya: aplikasi yang lebih rapi, lebih aman, dan lebih mudah dirawat.
 
 ## Contoh kasus
-Bu Rina mengelola tim kecil yang membutuhkan aplikasi artikel internal. Pengembangnya meminta asisten AI menambah fitur "artikel" dan memasangnya di server perusahaan.
-
-Dengan skill ini, asisten menaruh data, logika, dan tampilan di tempat yang tepat. Formulir memeriksa isian sebelum data diproses. Daftar periksa keamanan dijalankan, termasuk kunci rahasia yang tidak ditulis di kode.
-
-Asisten lalu menyiapkan berkas pemasangan. Perintah di server dijalankan pengembang sendiri, setelah menimbang isinya.
-
-Hasilnya, aplikasi berjalan sesuai standar. Bila Bu Rina berganti pengembang, orang baru mudah mengerti susunannya.
+Sari adalah pengembang di sebuah tim kecil. Tim butuh modul "artikel" untuk portal internal. Sari meminta asisten AI membuatnya. Asisten membaca skill ini lalu membuat modul dengan susunan folder baku. Aturan penyimpanan dan pengolahan artikel ditaruh di tempat khusus. Pengaturan untuk uji coba dan produksi dipisah, dan berkas contoh pengaturan (`.env.sample`) disiapkan tanpa kata sandi asli. Terakhir, asisten menyiapkan berkas untuk Docker. Hasilnya, kode Sari mudah dibaca rekan satu tim. Pemasangan ke server pun mengikuti urutan yang sama setiap kali.
 
 ## Mengapa perlu
-- **Konsisten**: semua proyek mengikuti pola yang sama.
-- **Aman sejak awal**: pengamanan menjadi bawaan, bukan tambahan di akhir.
-- **Hemat waktu**: pengembang tidak perlu menimbang ulang hal dasar setiap kali.
-- **Mudah diteruskan**: orang lain bisa melanjutkan pekerjaan tanpa menebak-nebak.
-- **Pemasangan tertib**: urutan langkah di server sudah ditetapkan, sehingga risiko salah berkurang.
+- Aplikasi yang dibuat oleh orang berbeda tetap punya struktur yang sama.
+- Kesalahan umum, seperti kata sandi tersimpan di kode atau halaman yang tidak dijaga, dicegah lewat daftar periksa keamanan.
+- Uji coba dibuat semirip mungkin dengan produksi, sehingga masalah ketahuan sebelum aplikasi dirilis.
+- Pemasangan mengikuti urutan baku: bangun dari daftar paket yang terkunci, jalankan perubahan database sekali saja, lalu cek kesehatan aplikasi.
+- Versi yang dituju jelas: Django 6.2 (dukungan jangka panjang), dengan Django 6.1 dipakai sementara sampai versi itu rilis.
 
 ## Bekerja bersama skill lain
-- **stack-drf**: untuk jalur data antar-sistem (REST API). Skill ini sendiri tidak mengurusnya.
-- **stack-celery**: untuk pekerjaan latar belakang, misalnya kirim email massal atau tugas terjadwal.
-- **ops-deploy-vps**: untuk memasang aplikasi di server dengan cara biasa (tanpa Docker) dan mengamankan server.
+- **stack-drf**: dipakai bila aplikasi perlu pintu data untuk sistem lain (REST API).
+- **stack-celery**: mengurus tugas yang berjalan di latar belakang, misalnya kirim email massal.
+- **ops-deploy-vps**: panduan memasang ke server tanpa Docker, termasuk pengamanan server.
 
 ## Bahan masuk dan hasil
 **Yang perlu disiapkan**
-- Proyek Django yang sedang dikerjakan.
-- Penjelasan fitur yang diinginkan.
-- Aturan khusus proyek bila ada (aturan itu didahulukan dari skill ini).
+- Proyek Django yang sudah ada, atau gambaran fitur yang mau dibuat.
+- Aturan khusus proyek (berkas `AGENTS.md`, `CLAUDE.md`, atau catatan keputusan teknis). Aturan ini didahulukan bila berbeda dengan skill.
 
 **Yang didapat**
-- Kode Django yang mengikuti pola skill, disertai pengujian (test).
+- Kode Django yang mengikuti pola skill, lengkap dengan pengujian.
 - Berkas pemasangan Docker bila diminta.
-- Daftar periksa keamanan dan langkah pemasangan yang jelas.
+- Berkas contoh pengaturan (`.env.sample`) yang lengkap dan tanpa data rahasia.
 
 ## Tips dan batasan
-- Bacalah bagian yang relevan saja. Panduan detailnya dipisah per topik.
-- Skill ini tidak menggantikan aturan proyek. Bila aturan proyek berbeda, aturan proyek yang menang.
-- Sebelum menaikkan versi, pastikan semua paket tambahan mendukung versi baru. Contohnya, `django-celery-beat` per Desember 2026 belum mendukung Django 6.1.
-- **Tidak cocok** untuk membuat jalur data antar-sistem (pakai stack-drf), pekerjaan latar belakang (pakai stack-celery), atau proyek yang tidak memakai Django.
-- Perintah di server selalu dijalankan oleh pengguna. Asisten hanya menyiapkan berkas dan perintahnya.
+- Perintah di server, seperti menjalankan Docker atau mengatur layanan, tidak dijalankan oleh asisten AI. Pengguna sendiri yang menjalankannya.
+- Sebelum menaikkan versi Django, periksa dulu apakah semua paket tambahan sudah mendukung versi barunya. Jangan memaksa pemasangan.
+- Skill ini TIDAK cocok untuk API data (pakai stack-drf), tugas latar belakang (pakai stack-celery), atau proyek yang tidak memakai Django.
+- Skill ini bertumpu pada kombinasi tertentu: Django, HTMX, PicoCSS, PostgreSQL, Redis, Celery, dan penyimpanan S3/MinIO. Bila tumpukan teknologi proyek berbeda, sesuaikan dulu.

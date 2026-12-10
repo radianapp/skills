@@ -7,10 +7,13 @@ Jalankan tanpa argumen untuk menu interaktif, atau langsung:
   skill list | search <kata> | info <nama>
   skill new <nama> [--ai "deskripsi"]  buat skill baru dari template (atau disusun AI)
   skill edit <nama>                    buka di editor, lalu validasi otomatis
+  skill verify <nama> [--fix]          verifikasi kelengkapan & kualitas skill; bila ada masalah tawarkan perbaikan AI
+  skill activate <nama>                naikkan status skill dari draft ke active (setelah eval lulus)
   skill ai <nama> "instruksi"          minta AI (claude/codex/gemini) mengedit skill
   skill summarize <nama>|--all         ringkasan bahasa sederhana (non-teknis) lewat AI, disimpan di summaries/
   skill build                          validasi + catalog.json + index.html
   skill check [content|install|all|preflight] [--report]
+  skill fix                            panduan interaktif membereskan temuan install (sync + tidy)
   skill install [--target ...]         pasang ke AI agent (default dari skill.config.yaml)
   skill sync                           build → cek → preflight → install --prune (otomatis)
   skill tidy [list|restore <batch>]    rapikan folder agent: skill lama/kedaluwarsa diarsipkan (tanya per skill)
@@ -229,16 +232,240 @@ TODO: satu paragraf tujuan skill.
 '''
 
 
+def _parse_json_object(text: str) -> dict | None:
+    import json
+    m = re.search(r"\{[\s\S]*\}", text)
+    if not m:
+        return None
+    try:
+        data = json.loads(m.group(0))
+        return data if isinstance(data, dict) else None
+    except json.JSONDecodeError:
+        return None
+
+
+def suggest_domain_with_ai(name: str, description: str, tax: dict, agent: str, cfg: dict) -> dict | None:
+    domains_text = "\n".join(f"- {k}: {v}" for k, v in tax["domains"].items())
+    desc_line = f"\nDeskripsi tambahan: {description}" if description else ""
+    prompt = (
+        f"User ingin membuat skill baru dengan nama '{name}'.{desc_line}\n"
+        f"Namun '{name.split('-')[0]}' tidak ada di daftar domain taxonomy.yaml berikut:\n"
+        f"{domains_text}\n\n"
+        "Tugasmu:\n"
+        "1. Tentukan apakah skill ini paling cocok masuk ke salah satu domain yang sudah ada.\n"
+        "2. Hanya jika benar-benar tidak ada domain yang cocok, usulkan satu domain baru (huruf kecil, singkat, bahasa Inggris).\n"
+        "3. Sarankan nama skill lengkap berformat <domain>-<subjek> kebab-case.\n\n"
+        "Balas HANYA dengan satu objek JSON valid tanpa teks lain:\n"
+        '{"match": "existing" | "new", "domain": "<domain>", "suggested_name": "<domain>-<subjek>", '
+        '"new_domain_desc": "<deskripsi singkat domain baru jika match=new, kosong jika existing>", '
+        '"reason": "<alasan singkat 1-2 kalimat dalam bahasa Indonesia>"}'
+    )
+    cmd = ai_command_for(agent, cfg, prompt, readonly=True)
+    exe = shutil.which(cmd[0])
+    if exe:
+        cmd = [exe, *cmd[1:]]
+    try:
+        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if r.returncode != 0:
+        return None
+    data = _parse_json_object(r.stdout)
+    if not data:
+        return None
+    match = data.get("match")
+    domain = str(data.get("domain") or "").strip().lower()
+    suggested = str(data.get("suggested_name") or "").strip().lower()
+    if match not in ("existing", "new") or not re.fullmatch(r"[a-z0-9]+", domain):
+        return None
+    if match == "existing" and domain not in tax["domains"]:
+        return None
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", suggested) or not suggested.startswith(f"{domain}-"):
+        suggested = f"{domain}-{name}"
+    return {
+        "match": match,
+        "domain": domain,
+        "suggested_name": suggested,
+        "new_domain_desc": str(data.get("new_domain_desc") or "").strip(),
+        "reason": str(data.get("reason") or "").strip(),
+    }
+
+
+def add_domain_to_taxonomy(domain: str, desc: str) -> None:
+    tax_path = ROOT / "taxonomy.yaml"
+    lines = tax_path.read_text(encoding="utf-8").splitlines(keepends=True)
+    in_domains = False
+    insert_idx = len(lines)
+    for i, line in enumerate(lines):
+        if line.startswith("domains:"):
+            in_domains = True
+            continue
+        if in_domains and line.strip() and not line.startswith((" ", "\t", "#")):
+            insert_idx = i
+            while insert_idx > 0 and not lines[insert_idx - 1].strip():
+                insert_idx -= 1
+            break
+    clean_desc = desc.replace("\n", " ").strip()
+    lines.insert(insert_idx, f"  {domain}: {clean_desc}\n")
+    tax_path.write_text("".join(lines), encoding="utf-8")
+
+
+def resolve_unknown_domain(name: str, args, cfg: dict, tax: dict) -> tuple[str, str, dict]:
+    import yaml
+    domain = name.split("-")[0]
+    agent = getattr(args, "agent", None) or detect_ai(cfg)
+    if not agent:
+        sys.exit(
+            f"Nama harus <domain>-<subjek> kebab-case. Domain tersedia: {', '.join(tax['domains'])}\n"
+            "(AI CLI tidak ditemukan untuk saran otomatis; lihat docs/DOMAINS.md)"
+        )
+    print(f"Domain '{domain}' tidak ada di taxonomy.yaml. Meminta saran {agent}...", flush=True)
+    desc = getattr(args, "description", None) or getattr(args, "ai", None) or ""
+    suggestion = suggest_domain_with_ai(name, desc, tax, agent, cfg)
+    if not suggestion:
+        sys.exit(
+            f"Nama harus <domain>-<subjek> kebab-case. Domain tersedia: {', '.join(tax['domains'])}\n"
+            f"(Gagal mendapat saran dari {agent}; lihat docs/DOMAINS.md)"
+        )
+    rec_domain = suggestion["domain"]
+    rec_name = suggestion["suggested_name"]
+    if suggestion["match"] == "existing":
+        print(f"Saran AI ({agent}): masuk ke domain '{rec_domain}' -> '{rec_name}'")
+        if suggestion["reason"]:
+            print(f"Alasan: {suggestion['reason']}")
+        if args.dry_run:
+            print(f"[dry-run] akan memakai nama '{rec_name}' (domain '{rec_domain}')")
+            return rec_name, rec_domain, tax
+        if sys.stdin.isatty() and not args.yes:
+            ans = input(f"Gunakan nama '{rec_name}'? [Y/n] ").strip().lower()
+            if ans not in ("", "y", "ya", "yes"):
+                sys.exit("Dibatalkan. Pilih salah satu domain di taxonomy.yaml (lihat docs/DOMAINS.md).")
+            return rec_name, rec_domain, tax
+        if args.yes:
+            return rec_name, rec_domain, tax
+        sys.exit(f"Jalankan ulang: skill new {rec_name}")
+
+    rec_desc = suggestion["new_domain_desc"] or f"Skill untuk domain {rec_domain}"
+    print(f"Saran AI ({agent}): belum ada domain yang cocok. Usulan domain baru:")
+    print(f"  {rec_domain}: {rec_desc}")
+    print(f"  Nama skill: {rec_name}")
+    if suggestion["reason"]:
+        print(f"Alasan: {suggestion['reason']}")
+    if args.dry_run:
+        print(f"[dry-run] akan meminta persetujuan menambah domain '{rec_domain}' ke taxonomy.yaml lalu membuat '{rec_name}'")
+        return rec_name, rec_domain, tax
+    if not confirm(f"Tambahkan domain baru '{rec_domain}' ke taxonomy.yaml?", args.yes):
+        sys.exit("Dibatalkan. Pilih salah satu domain di taxonomy.yaml (lihat docs/DOMAINS.md).")
+    add_domain_to_taxonomy(rec_domain, rec_desc)
+    print(f"Ditambahkan ke taxonomy.yaml: {rec_domain}: {rec_desc}")
+    tax = yaml.safe_load((ROOT / "taxonomy.yaml").read_text(encoding="utf-8"))
+    return rec_name, rec_domain, tax
+
+
+def add_role_to_taxonomy(role: str) -> None:
+    tax_path = ROOT / "taxonomy.yaml"
+    lines = tax_path.read_text(encoding="utf-8").splitlines(keepends=True)
+    in_roles = False
+    insert_idx = len(lines)
+    for i, line in enumerate(lines):
+        if line.startswith("roles:"):
+            in_roles = True
+            continue
+        if in_roles and line.strip() and not line.startswith((" ", "\t", "#")):
+            insert_idx = i
+            while insert_idx > 0 and not lines[insert_idx - 1].strip():
+                insert_idx -= 1
+            break
+    lines.insert(insert_idx, f"  - {role}\n")
+    tax_path.write_text("".join(lines), encoding="utf-8")
+
+
+def _closest_role(role: str, valid_roles: list[str]) -> str | None:
+    import difflib
+    for vr in valid_roles:
+        if role in vr or vr in role:
+            return vr
+    matches = difflib.get_close_matches(role, valid_roles, n=1, cutoff=0.45)
+    return matches[0] if matches else None
+
+
+def resolve_unknown_roles(name: str, yes: bool = False) -> None:
+    import yaml
+    skill_md = ROOT / "skills" / name / "SKILL.md"
+    if not skill_md.is_file():
+        return
+    text = skill_md.read_text(encoding="utf-8")
+    m = re.match(r"^---\r?\n([\s\S]*?)\r?\n---", text)
+    if not m:
+        return
+    fm = yaml.safe_load(m.group(1)) or {}
+    raw_roles = str((fm.get("metadata") or {}).get("roles") or "")
+    roles = [r.strip() for r in raw_roles.split(",") if r.strip()]
+    if not roles:
+        return
+    tax = yaml.safe_load((ROOT / "taxonomy.yaml").read_text(encoding="utf-8"))
+    valid_roles = list(tax.get("roles") or [])
+    unknown = [r for r in roles if r not in valid_roles]
+    if not unknown:
+        return
+    if not sys.stdin.isatty() or yes:
+        for r in unknown:
+            c = _closest_role(r, valid_roles)
+            hint = f" (terdekat: '{c}')" if c else ""
+            print(f"INFO  role '{r}' belum ada di taxonomy.yaml{hint}.")
+        return
+    updated_roles = list(roles)
+    changed_skill = False
+    for r in unknown:
+        c = _closest_role(r, valid_roles)
+        print(f"\nRole '{r}' pada {name} belum ada di taxonomy.yaml.")
+        if c:
+            print(f"  [1] Ganti '{r}' -> '{c}' (sudah ada di taxonomy.yaml)")
+            print(f"  [2] Tambahkan '{r}' ke taxonomy.yaml")
+            print(f"  [3] Biarkan sebagai warning")
+            choice = input("Pilih [1/2/3, default 1]: ").strip() or "1"
+        else:
+            print(f"  [1] Tambahkan '{r}' ke taxonomy.yaml")
+            print(f"  [2] Biarkan sebagai warning")
+            raw_choice = input("Pilih [1/2, default 2]: ").strip() or "2"
+            choice = "2" if raw_choice == "1" else "3"
+        if choice == "1" and c:
+            updated_roles = [c if x == r else x for x in updated_roles]
+            # deduplicate preserving order
+            updated_roles = list(dict.fromkeys(updated_roles))
+            changed_skill = True
+        elif choice == "2":
+            if re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", r):
+                add_role_to_taxonomy(r)
+                valid_roles.append(r)
+                print(f"Ditambahkan ke taxonomy.yaml: - {r}")
+            else:
+                print(f"WARN  '{r}' tidak valid (harus kebab-case); dilewati.")
+    if changed_skill:
+        new_roles_str = ", ".join(updated_roles)
+        new_text = re.sub(
+            r"(^\s*roles:\s*)([\"']?).*?\2(\s*$)",
+            rf'\g<1>"{new_roles_str}"\g<3>',
+            text,
+            count=1,
+            flags=re.MULTILINE,
+        )
+        skill_md.write_text(new_text, encoding="utf-8")
+        print(f"Diperbarui roles di skills/{name}/SKILL.md -> \"{new_roles_str}\"")
+
+
 def cmd_new(args, cfg) -> int:
     name = args.name
-    d = ROOT / "skills" / name
-    if d.exists():
-        sys.exit(f"skills/{name} sudah ada. Pakai: skill edit {name}")
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
+        sys.exit("Nama skill harus kebab-case huruf kecil/angka (contoh: media-editorial-writing).")
     import yaml
     tax = yaml.safe_load((ROOT / "taxonomy.yaml").read_text(encoding="utf-8"))
     domain = name.split("-")[0]
-    if domain not in tax["domains"] or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
-        sys.exit(f"Nama harus <domain>-<subjek> kebab-case. Domain tersedia: {', '.join(tax['domains'])}")
+    if domain not in tax["domains"]:
+        name, domain, tax = resolve_unknown_domain(name, args, cfg, tax)
+    d = ROOT / "skills" / name
+    if d.exists():
+        sys.exit(f"skills/{name} sudah ada. Pakai: skill edit {name}")
     ask = lambda q, default: (input(f"{q} [{default}]: ").strip() or default) if sys.stdin.isatty() and not args.yes else default
     values = {
         "name": name, "domain": domain, "title": name.replace("-", " ").title(), "today": dt.date.today().isoformat(),
@@ -257,6 +484,7 @@ def cmd_new(args, cfg) -> int:
     if args.ai:
         args.instruction = [f"Tulis isi lengkap skill ini dari deskripsi berikut: {args.ai}"]
         return cmd_ai(args, cfg)
+    resolve_unknown_roles(name, yes=args.yes)
     print(f"Lanjut: skill edit {name}  atau  skill ai {name} \"isi skill ini untuk ...\"")
     return 0
 
@@ -273,6 +501,7 @@ def find_editor(cfg) -> list[str]:
 
 
 def validate_skill(name: str) -> int:
+    resolve_unknown_roles(name)
     rc = script("skills_catalog.py", "validate")
     rc |= script("skills_check.py", "content", str(ROOT / "skills" / name))
     try:
@@ -286,6 +515,184 @@ def validate_skill(name: str) -> int:
     return rc
 
 
+def _collect_skill_issues(name: str) -> tuple[list[str], list[str]]:
+    import yaml
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    # 1. Validasi katalog (termasuk frontmatter & taxonomy)
+    r_val = subprocess.run(
+        [PY, str(SCRIPTS / "skills_catalog.py"), "validate"],
+        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+    for line in (r_val.stdout + "\n" + r_val.stderr).splitlines():
+        s = line.strip()
+        if not s:
+            continue
+        if s.startswith("ERROR") and (name in s or r_val.returncode != 0):
+            errors.append(s)
+        elif s.startswith("WARN") and f"{name}:" in s:
+            warnings.append(s)
+    if r_val.returncode != 0 and not errors:
+        errors.append(f"skills_catalog.py validate gagal (exit {r_val.returncode})")
+
+    # 2. Pemeriksaan konten & keamanan
+    r_chk = subprocess.run(
+        [PY, str(SCRIPTS / "skills_check.py"), "content", str(ROOT / "skills" / name)],
+        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+    for line in (r_chk.stdout + "\n" + r_chk.stderr).splitlines():
+        s = line.strip()
+        if re.match(r"^(HIGH|MEDIUM)\s+(?!0\b)", s):
+            errors.append(f"skills_check: {s}")
+    if r_chk.returncode != 0 and not any(e.startswith("skills_check:") for e in errors):
+        errors.append(f"skills_check.py menemukan temuan (exit {r_chk.returncode})")
+
+    # 3. Kelengkapan SKILL.md, evals/, dan ringkasan
+    d = ROOT / "skills" / name
+    text = (d / "SKILL.md").read_text(encoding="utf-8")
+    lines = text.splitlines()
+    if len(lines) >= 500:
+        errors.append(f"SKILL.md terlalu panjang ({len(lines)} baris; batas < 500 baris, pindahkan detail ke references/)")
+
+    m = re.match(r"^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$", text)
+    if not m:
+        errors.append("Frontmatter YAML tidak ditemukan atau tidak valid")
+    else:
+        fm = yaml.safe_load(m.group(1)) or {}
+        meta = fm.get("metadata") or {}
+        desc = str(fm.get("description") or "")
+        if "TODO" in desc:
+            errors.append("Frontmatter 'description' masih berisi TODO")
+        for key in ("inputs", "outputs", "dependencies", "limitations", "example"):
+            val = str(meta.get(key) or "").strip()
+            if not val or "TODO" in val:
+                errors.append(f"metadata.{key} masih kosong atau berisi TODO")
+        body = m.group(2)
+        if re.search(r"(?m)^-\s*\[\s*\]\s*TODO\b|^TODO[:\s]*$", body):
+            errors.append("Isi SKILL.md masih mengandung TODO")
+        if str(meta.get("status") or "").strip() == "draft":
+            warnings.append(f"Status masih 'draft' (setelah siap & 'skill eval {name}' lulus, jalankan: skill activate {name})")
+
+    evals_dir = d / "evals"
+    has_evals = evals_dir.is_dir() and any(p.is_dir() for p in evals_dir.iterdir())
+    if not has_evals:
+        warnings.append("Belum ada test case di evals/<kasus>/")
+
+    try:
+        import skill_summary as ss
+        st = ss.state(name)
+        if st != "ada":
+            warnings.append(f"Ringkasan summaries/{name}.md {st} (jalankan: skill summarize {name})")
+    except ImportError:
+        pass
+
+    return errors, warnings
+
+
+def cmd_verify(args, cfg) -> int:
+    name = args.name
+    skill_dir(name)
+    errors, warnings = _collect_skill_issues(name)
+    print(f"=== Verifikasi: {name} ===")
+    for e in errors:
+        print(f"  ERROR  {e}")
+    for w in warnings:
+        print(f"  WARN   {w}")
+    if not errors and not warnings:
+        print(f"OK  Skill '{name}' sudah valid dan lengkap.")
+        return 0
+
+    fixable = errors + [w for w in warnings if "evals/" in w or "role '" in w or "TODO" in w]
+    if not fixable:
+        print(f"\nTidak ada error fatal pada '{name}'.")
+        return 0
+
+    agent = getattr(args, "agent", None) or detect_ai(cfg)
+    issues_text = "\n".join(f"- {x}" for x in fixable)
+    if args.dry_run:
+        print(f"\n[dry-run] agen: {agent or 'tidak ada AI CLI'}")
+        print(f"[dry-run] masalah yang akan diminta diperbaiki:\n{issues_text}")
+        return 1 if errors else 0
+
+    if not agent:
+        print("\nAI CLI tidak ditemukan (claude/codex/gemini). Perbaiki manual dengan: skill edit " + name)
+        return 1 if errors else 0
+
+    if not args.fix and not confirm(f"\nDitemukan {len(fixable)} hal yang perlu diperbaiki pada '{name}'. Minta {agent} memperbaikinya?", args.yes):
+        return 1 if errors else 0
+
+    args.instruction = [
+        f"Perbaiki semua masalah verifikasi pada skill '{name}' berikut ini tanpa mengubah maksud utamanya:\n{issues_text}\n"
+        "Pastikan description lengkap (apa + kapan dipakai + kapan tidak), metadata (inputs, outputs, dependencies, "
+        "limitations, example, roles dari taxonomy.yaml) terisi tanpa TODO, tidak ada TODO di body, dan tambahkan minimal "
+        "1 test case eval di evals/<kasus>/ jika belum ada."
+    ]
+    rc = cmd_ai(args, cfg)
+    if rc != 0:
+        return rc
+    print("\nVerifikasi ulang setelah perbaikan AI:")
+    errors2, warnings2 = _collect_skill_issues(name)
+    for e in errors2:
+        print(f"  ERROR  {e}")
+    for w in warnings2:
+        print(f"  WARN   {w}")
+    if not errors2 and not warnings2:
+        print(f"OK  Skill '{name}' sekarang sudah valid dan lengkap.")
+    return 1 if errors2 else 0
+
+
+def cmd_activate(args, _cfg) -> int:
+    import yaml
+    name = args.name
+    d = skill_dir(name)
+    skill_md = d / "SKILL.md"
+    text = skill_md.read_text(encoding="utf-8")
+    m = re.match(r"^---\r?\n([\s\S]*?)\r?\n---", text)
+    if not m:
+        sys.exit(f"Frontmatter YAML pada skills/{name}/SKILL.md tidak valid.")
+    fm = yaml.safe_load(m.group(1)) or {}
+    status = str((fm.get("metadata") or {}).get("status") or "").strip()
+    if status == "active":
+        print(f"Skill '{name}' sudah berstatus 'active'.")
+        return 0
+    errors, warnings = _collect_skill_issues(name)
+    if errors:
+        print(f"Skill '{name}' belum bisa diaktifkan karena masih ada error:")
+        for e in errors:
+            print(f"  ERROR  {e}")
+        print(f"Perbaiki dulu dengan: skill verify {name}")
+        return 1
+    no_eval = any("evals/" in w for w in warnings)
+    if no_eval and not args.force:
+        if not confirm(f"Skill '{name}' belum punya test case di evals/. Tetap aktifkan?", args.yes):
+            print(f"Tambahkan eval dulu atau jalankan: skill activate {name} --force")
+            return 1
+    if args.dry_run:
+        print(f"[dry-run] akan mengubah status '{status or 'kosong'}' -> 'active' pada skills/{name}/SKILL.md")
+        return 0
+    new_text, n = re.subn(
+        r"(^\s*status:\s*)(\S+)(\s*$)",
+        r"\g<1>active\g<3>",
+        text,
+        count=1,
+        flags=re.MULTILINE,
+    )
+    if n == 0:
+        sys.exit(f"Field 'metadata.status' tidak ditemukan di skills/{name}/SKILL.md.")
+    today = dt.date.today().isoformat()
+    new_text = re.sub(
+        r"(^\s*last-reviewed:\s*)([\"']?).*?\2(\s*$)",
+        rf'\g<1>"{today}"\g<3>',
+        new_text,
+        count=1,
+        flags=re.MULTILINE,
+    )
+    skill_md.write_text(new_text, encoding="utf-8")
+    print(f"Status skills/{name}/SKILL.md dinaikkan: {status or 'draft'} -> active.")
+    return validate_skill(name)
+
+
 def cmd_edit(args, cfg) -> int:
     d = skill_dir(args.name)
     run(find_editor(cfg) + [str(d / "SKILL.md")])
@@ -294,11 +701,15 @@ def cmd_edit(args, cfg) -> int:
 
 
 def ai_prompt(name: str, instruction: str) -> str:
+    import yaml
+    tax = yaml.safe_load((ROOT / "taxonomy.yaml").read_text(encoding="utf-8"))
+    roles_str = ", ".join(tax.get("roles") or [])
     return (f"Kamu mengedit skill `{name}` di repo skill ini (folder skills/{name}/).\n"
             f"Instruksi: {instruction}\n\n"
             "Aturan:\n"
             "- Baca AGENTS.md dan CONVENTIONS.md dulu, lalu ikuti (bahasa Indonesia, frontmatter standar, "
             "nama <domain>-<subjek>, metadata dependencies/limitations/example).\n"
+            f"- Untuk metadata.roles, pilih HANYA dari daftar taxonomy.yaml: {roles_str}.\n"
             "- Jika skill-creator tersedia, ikuti praktiknya (description yang memicu, progressive disclosure, evals).\n"
             "- Ubah hanya file di skills/" + name + "/ kecuali instruksi meminta lain.\n"
             "- Naikkan metadata.version sesuai SemVer dan perbarui last-reviewed.\n"
@@ -374,6 +785,66 @@ def cmd_build(_args, _cfg) -> int:
 def cmd_check(args, _cfg) -> int:
     extra = (["--report", "reports"] if args.report else []) + (["--verbose"] if args.verbose else [])
     return script("skills_check.py", args.mode, *extra)
+
+
+def cmd_fix(args, cfg) -> int:
+    import skills_check as sc
+    import yaml
+    _, findings = sc.check_install(cfg.get("scope", "user"), ROOT, [])
+    outdated = sorted({f["skill"] for f in findings if f["rule"] == "INS-OUTDATED"})
+    missing = sorted({f["skill"] for f in findings if f["rule"] == "INS-MISSING"})
+    need_tidy = sorted({
+        f["skill"] for f in findings
+        if f["rule"] in ("INS-LEGACY", "INS-BROKEN-LINK")
+        or (f["rule"] == "INS-DUPLICATE" and f["severity"] in ("HIGH", "MEDIUM"))
+    })
+    low_dup = sum(1 for f in findings if f["rule"] == "INS-DUPLICATE" and f["severity"] == "LOW")
+
+    drafts = []
+    for n in missing:
+        p = ROOT / "skills" / n / "SKILL.md"
+        if p.is_file():
+            m = re.match(r"^---\r?\n([\s\S]*?)\r?\n---", p.read_text(encoding="utf-8"))
+            if m:
+                fm = yaml.safe_load(m.group(1)) or {}
+                if str((fm.get("metadata") or {}).get("status") or "").strip() == "draft":
+                    drafts.append(n)
+    active_missing = [n for n in missing if n not in drafts]
+
+    print("=== Ringkasan Temuan Install ===")
+    if outdated:
+        print(f"  - {len(outdated)} skill kedaluwarsa ({', '.join(outdated[:5])}) -> perlu 'skill sync'")
+    if active_missing:
+        print(f"  - {len(active_missing)} skill active belum terpasang ({', '.join(active_missing[:5])}) -> perlu 'skill sync'")
+    if drafts:
+        print(f"  - {len(drafts)} skill masih 'draft' ({', '.join(drafts[:5])}) -> perlu 'skill activate <nama>' lalu 'skill sync'")
+    if need_tidy:
+        print(f"  - {len(need_tidy)} skill versi lama/duplikat konflik/link rusak ({', '.join(need_tidy[:5])}) -> perlu 'skill tidy'")
+    if low_dup:
+        print(f"  - {low_dup} temuan LOW INS-DUPLICATE adalah salinan identik / bawaan aplikasi lain (aman diabaikan).")
+
+    need_sync = bool(outdated or active_missing)
+    if not need_sync and not need_tidy:
+        if not drafts:
+            print("Semua instalasi skill sudah rapi. Tidak ada yang perlu diperbaiki.")
+        return 0
+
+    if args.dry_run:
+        if need_sync:
+            print("\n[dry-run] akan menjalankan: skill sync")
+        if need_tidy:
+            print("[dry-run] akan menjalankan: skill tidy")
+        return 0
+
+    rc = 0
+    if need_sync and confirm("\nJalankan 'skill sync' untuk memperbarui/memasang skill?", args.yes):
+        rc |= cmd_sync(args, cfg)
+    if need_tidy and confirm("\nJalankan 'skill tidy' untuk merapikan versi lama/duplikat?", args.yes):
+        tidy_args = argparse.Namespace(
+            action="run", batch=None, only=None, name=None, verbose=False, yes=args.yes, dry_run=args.dry_run
+        )
+        rc |= cmd_tidy(tidy_args, cfg)
+    return rc
 
 
 def install_args(args, cfg) -> list[str]:
@@ -979,8 +1450,10 @@ def cmd_hooks(args, cfg) -> int:
 MENU = [
     ("Lihat daftar skill", ["list"]), ("Cari skill", ["search", "?kata"]), ("Detail skill", ["info", "?nama"]),
     ("Buat skill baru", ["new", "?nama"]), ("Edit skill di editor", ["edit", "?nama"]),
+    ("Verifikasi skill (+ perbaikan AI)", ["verify", "?nama"]), ("Aktifkan skill (draft -> active)", ["activate", "?nama"]),
     ("Edit skill lewat AI", ["ai", "?nama", "?instruksi"]), ("Ringkasan bahasa sederhana", ["summarize", "?nama"]), ("Build katalog + index.html", ["build"]),
     ("Cek keamanan & format", ["check", "content"]), ("Preflight sebelum instal", ["check", "preflight"]),
+    ("Perbaiki temuan install (sync + tidy)", ["fix"]),
     ("Pasang ke AI agent", ["install"]), ("Rapikan folder agent (arsipkan skill lama)", ["tidy"]), ("Sinkron otomatis (build → cek → install)", ["sync"]),
     ("Pensiunkan skill", ["retire", "?nama", "--no-replacement"]), ("Pulihkan skill dari arsip", ["restore", "?nama"]),
     ("Daftar skill vendor", ["vendor", "list"]), ("Impor skill pihak ketiga", ["vendor", "add", "?path-atau-url-git"]),
@@ -1033,6 +1506,13 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--ai", metavar="DESKRIPSI", help="minta AI menulis isi skill")
     sp.add_argument("--agent", choices=list(AI_COMMANDS))
     add("edit", cmd_edit, "edit skill di editor").add_argument("name")
+    sp = add("verify", cmd_verify, "verifikasi kelengkapan & kualitas skill (+ perbaikan AI)")
+    sp.add_argument("name")
+    sp.add_argument("--fix", action="store_true", help="langsung perbaiki dengan AI bila ditemukan masalah")
+    sp.add_argument("--agent", choices=list(AI_COMMANDS))
+    sp = add("activate", cmd_activate, "naikkan status skill dari draft ke active")
+    sp.add_argument("name")
+    sp.add_argument("--force", action="store_true", help="aktifkan walau belum ada eval")
     sp = add("ai", cmd_ai, "edit skill lewat AI")
     sp.add_argument("name")
     sp.add_argument("instruction", nargs="+")
@@ -1047,6 +1527,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("mode", nargs="?", default="content", choices=["content", "install", "all", "preflight"])
     sp.add_argument("--report", action="store_true", help="tulis laporan ke reports/")
     sp.add_argument("--verbose", "-v", action="store_true", help="tampilkan juga rincian temuan LOW/INFO")
+    add("fix", cmd_fix, "panduan interaktif membereskan temuan install (sync + tidy)")
     sp = add("install", cmd_install, "pasang ke AI agent")
     sp.add_argument("--target", nargs="+")
     sp.add_argument("--scope", choices=["user", "project"])

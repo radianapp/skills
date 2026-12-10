@@ -1,60 +1,55 @@
-# Dasa UI v2: API JavaScript dan Atribut
+# API JavaScript dan Atribut Dasa UI v3
 
-Diverifikasi dari `dasa-ui.js` v2 (sekitar 250 baris, 2026-12-03). Dibaca lewat ringkasan
-sumber, belum dijalankan di browser. Bila perilaku penting, cek ulang di berkas yang dipakai.
+Diverifikasi dari `v3/dasa-ui.js` (±140 baris, IIFE yang memasang `window.DasaUI`) dan
+`css/tokens.css`. Runtime dimuat dengan `<script src=".../dasa-ui.js" defer>`; berjalan sendiri
+(`DasaUI.init()`) saat DOM siap.
 
-## Atribut data-*
+## Atribut di `<html>`
 
-| Atribut | Dipasang di | Perilaku |
+| Atribut | Nilai | Catatan |
 |---|---|---|
-| `data-alert-close` | tombol di dalam `.alert` | Klik menutup `.alert` terdekat |
-| `data-autoclose` | `.alert` | Angka positif = ms; `"false"`, `"0"`, atau tanpa atribut = mati; nilai lain = 5000 ms |
-| `data-modal-open` | pemicu | Nilai = id modal; klik membuka |
-| `data-modal-close` | tombol di dalam modal | Klik menutup modal terdekat |
-| `data-set-palette` | pemicu | Nilai = nama palet; `""` atau `"dasa"` mengembalikan default |
-| `data-palette` | `<html>` | Diset skrip; tidak disimpan (reload mengembalikan) |
-| `data-position` | `.toast-region` | Diset skrip |
+| `data-theme` | `light`, `dark` | Tanpa atribut: ikut `prefers-color-scheme` (CSS). `getEffectiveTheme()` di JS juga membaca OS |
+| `data-palette` | `dasa`, `mint`, `sky`, `peach`, `lavender`, `sakura`, `aqua` | 7 palet; mengubah `--seed-hue`, `--seed-chroma`, `--accent-hue`. Tidak ada `butter`/`lilac` (v2) |
+| `data-density` | `comfortable`, `compact` | `compact` → `--density-factor: 0.78` (menskalakan `--sp-*`) |
 
-## API (`window.DasaUI`)
+Tidak ada `data-device` (profil TV/compact/large v2). Untuk layar sangat besar atau TV, atur
+ukuran di CSS aplikasi.
 
-| Fungsi | Fungsi |
+## `DasaUI.*`
+
+| Metode | Fungsi |
 |---|---|
-| `toast(message, { type, title, duration, position })` | Toast; `type` default `"info"` |
-| `toast.position` | Posisi default (awal `"bottom-right"`) |
-| `dismissAlert(el)`, `initAlerts(root)` | Tutup atau inisialisasi alert |
-| `openModal(idOrEl, triggerEl)`, `closeModal(idOrEl)`, `initModals(root)` | Dialog |
-| `initTabs(root)` | Inisialisasi tabs |
+| `setTheme('light'\|'dark')` | Set atribut, simpan preferensi, sinkronkan tombol |
+| `toggleTheme()` | Balik tema efektif; mengembalikan tema baru |
+| `setPalette(nama)` | Set `data-palette` dan simpan (tanpa validasi nama) |
+| `setDensity('comfortable'\|'compact')` | Set `data-density` dan simpan |
+| `toast(pesan, durasiMs = 2800)` | Toast teks polos (`textContent`, aman dari HTML). Tanpa tipe/judul/tombol tutup. Kontainer `#toastStack` (`aria-live="polite"`) dibuat otomatis |
+| `initSplitButtons(scope)` | Pasang buka/tutup `.split-btn__menu` (`is-open`); dipanggil otomatis |
+| `initOtpInputs(selector = '.otp-row')` | Perilaku `.otp-input`; dipanggil otomatis |
+| `init()` | Muat preferensi, sinkron tombol, init split button dan OTP |
 
-`MutationObserver` pada `document.body` menginisialisasi node yang ditambahkan belakangan,
-termasuk hasil swap HTMX.
+Hal yang **tidak ada** di v3 (ada di v2): `DasaUI.openModal/closeModal`, `data-modal-open/close`,
+`data-alert-close`, tabs/dropdown/accordion otomatis, focus trap dialog, dan opsi `type` pada toast.
+Lakukan sendiri di JS aplikasi bila dibutuhkan, jangan memanggil metode yang tidak ada.
 
-## Event
+## Penyimpanan preferensi
 
-| Event | Target | Catatan |
-|---|---|---|
-| `dasa:alert-close` | `.alert` | Bubbles dan dapat dibatalkan (`preventDefault()`) sebelum menutup |
-| `dasa:alert-removed` | `document` | Setelah alert dihapus |
-| `dasa:palette-changed` | `document` | `detail.palette` |
+`localStorage` kunci `dasa_ui_v3_prefs` berisi `{theme, palette, density}`, dimuat saat `init()`
+(bisa menimpa atribut `<html>` dari server setelah halaman tampil, sehingga ada kedipan bila
+berbeda). `try/catch` melindungi dari penyimpanan yang diblokir. Untuk mencegah kedipan,
+set atribut dari preferensi pengguna di server dan samakan kunci bila perlu.
 
-## Dialog
+## Id yang dikenali runtime
 
-`openModal` memakai `showModal()` untuk `<dialog>`; untuk elemen lain menambah atribut `open`
-dan kelas `is-open`. Fokus pindah ke elemen fokus pertama lalu kembali ke pemicu saat ditutup;
-Tab terjebak di dalam modal. Esc ditangani `<dialog>` native; klik di luar `dialog.modal[open]`
-menutupnya.
+`#themeToggle` (atau `#index-theme-toggle`): ikon bulan/matahari, `aria-pressed`, `title`.
+`#densityToggle`: `aria-pressed` dan `title`. Runtime **tidak** memasang handler klik pada
+keduanya; panggil `DasaUI.toggleTheme()` / `DasaUI.setDensity()` dari JS aplikasi.
 
-## Tabs
+## Catatan implementasi
 
-`.tabs[role="tablist"]` berisi `.tabs__link[role="tab"]`; panel dicari lewat `aria-controls`
-dan disembunyikan dengan atribut `hidden`; kelas aktif `.tabs__link--active`; mengatur
-`aria-selected` dan `tabindex`; tombol panah kiri/kanan, Home, End.
-
-## Dropdown dan navigasi
-
-`details.dropdown[open]` menutup saat klik di luar atau Esc. Esc juga membatalkan centang
-`.navbar__toggle-input` dan `.sidebar-toggle-input`.
-
-## Toast
-
-Wadah `.toast-region` dengan `role="status"` dan `aria-live="polite"`; pesan dan judul
-dimasukkan dengan `textContent`; wadah kosong dihapus setelah `dasa:alert-removed`.
+- `toast` menyisipkan `message` sebagai teks; jangan berharap markup HTML di dalamnya.
+- Handler penutup menu split button dipasang di `document` setiap `initSplitButtons` dipanggil;
+  hindari memanggil berulang untuk scope yang sama.
+- Respons HTMX yang menyisipkan `.split-btn` atau `.otp-row` baru perlu memanggil
+  `DasaUI.initSplitButtons(el)` / `DasaUI.initOtpInputs()` pada `htmx:afterSwap`.
+- `prefers-reduced-motion: reduce` sudah dipatuhi di CSS (animasi dan transisi hampir nol).

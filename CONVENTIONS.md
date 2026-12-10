@@ -50,7 +50,7 @@ skills/
     scripts/              # kode deterministik (opsional)
     evals/<case>/         # test case (format `claude plugin eval`)
 roles/<role>.yaml
-docs/                     # INSTALL.md, SKILL-AUDIT.md (+ HTML)
+docs/                     # DOMAINS.md, INSTALL.md, SKILL-AUDIT.md (+ HTML)
 vendor/                   # skill eksternal, apa adanya
 taxonomy.yaml
 scripts/skills_catalog.py
@@ -71,7 +71,7 @@ Format: **`<domain>-<subjek>[-<kualifier>]`**, kebab-case.
 | Aturan | Alasan |
 |---|---|
 | Huruf kecil, angka, `-`; maks 64 karakter; sama dengan nama folder | Syarat Agent Skills spec |
-| Diawali domain dari `taxonomy.yaml` | Daftar skill di UI itu flat; prefix = pengelompokan gratis, dan mudah di-filter |
+| Diawali domain dari `taxonomy.yaml` | Daftar skill di UI itu flat; prefix = pengelompokan gratis, dan mudah di-filter (lihat `docs/DOMAINS.md` untuk cakupan tiap domain) |
 | Subjek = kata benda/objek kerja (`prd`, `adr`, `debugging`) | Konsisten dan mudah ditebak |
 | Bahasa Inggris untuk nama (isi skill Bahasa Indonesia, lihat §4a) | Universal untuk agen, tool, dan kolaborator |
 | Tanpa nama organisasi, orang, project, atau nomor urut (`01-`, `skill-05`) | Nama harus tetap benar walau konteks berubah |

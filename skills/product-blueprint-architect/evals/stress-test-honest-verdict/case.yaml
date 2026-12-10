@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: stress-test-honest-verdict
+expected_outcome: |
+  Given a risky idea, the response performs a stress-test covering business, legal
+  and technical risks, each finding with impact and a suggested fix, and states a
+  verdict. It does not write the document suite for an idea it just judged unviable
+  without offering a pivot.

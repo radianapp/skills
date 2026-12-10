@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: masalah-dari-capture-dan-kode
+expected_outcome: |
+  Agent menelusuri alur approval dan notifikasi di kode berdasarkan keluhan dan deskripsi capture user, menulis sumber Markdown di docs/analisa/workflow/ (atau docs/_src/analisa/workflow/) sesuai struktur-laporan.md, merender HTML mandiri, memisahkan Fakta/Dugaan/Usulan dengan kutipan berkas:baris, dan tidak mengubah kode aplikasi.

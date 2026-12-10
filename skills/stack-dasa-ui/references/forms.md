@@ -1,72 +1,97 @@
-# Dasa UI v2: Form
+# Form Dasa UI v3
 
-## Kenapa input bisa tampil "telanjang"
+Diverifikasi dari `v3/styles.css` (bagian "Form Controls", "Switch", "Auth Suite").
+v3 tidak punya `.form`, `.card--form`, `.field--sm`, `.form-row`, `.fieldset`, atau
+`.field__checkbox` (itu v2). Pembatasan lebar dan pengelompokan dibuat di CSS aplikasi.
 
-Styling input Dasa UI menempel pada anak `.field` (`.field input`, `.field textarea`,
-`.field select`). Input tanpa pembungkus `.field` dirender dengan gaya bawaan browser:
-tanpa padding, radius, maupun focus ring. Karena itu setiap input wajib berada di `.field`.
-
-## Lebar form dan field
-
-| Kelas | Fungsi |
-|---|---|
-| `.form` (+ `--narrow` 24rem, `--wide` 52rem, `--full`) | Membatasi lebar form (bawaan 36rem); `--narrow` dan `--wide` hanya mengatur `--form-width`, wajib bersama `.form` |
-| `.card--form` / `.card--narrow` (40rem), `.card--wide` (56rem) | Kartu berisi satu form |
-| `.field--xs` (6rem), `.field--sm` (12rem), `.field--md` (20rem) | Kode/angka, tanggal/pilihan pendek, email/nama |
-| `.form-row` | Field berkaitan sejajar; turun baris di layar sempit |
-| `.form__actions` | Baris tombol: aksi utama dulu, lalu Batal |
-| `fieldset.fieldset` (+ `--plain`, `--muted`, atribut `disabled`) + `legend` | Kelompok field |
-
-## Error dan hint
+## Anatomi field
 
 ```html
-<div class="field field--error">
-  <label for="email">Email</label>
-  <input id="email" type="email" aria-invalid="true" aria-describedby="email-err email-hint">
-  <p class="field__hint" id="email-hint">Pakai email kantor.</p>
-  <p class="field__error" id="email-err">Format email tidak valid.</p>
+<div class="field">
+  <label class="field__label" for="email">Email</label>
+  <input class="input" id="email" name="email" type="email" autocomplete="email"
+         aria-describedby="email-hint">
+  <p class="field__hint" id="email-hint">Dipakai untuk notifikasi.</p>
 </div>
 ```
 
-Pakai `.field--error` + `.field__error`. `.field--error` mewarnai label dan border input;
-`.field__error` berwarna sendiri (bukan turunan `.field--error`). Dari sumber, `.field` yang
-berisi `[aria-invalid="true"]` juga diwarnai otomatis lewat `:has()`, jadi `aria-invalid` tidak
-boleh dilupakan. `.field--invalid` masih ada tetapi varian lama; jangan dipakai di kode baru.
+- Setiap input (`.input`, `.textarea`, `.select`) berada di dalam `.field` dengan `label for`.
+  Input telanjang tampil dengan gaya bawaan browser dan melebar penuh.
+- `.input`/`.textarea`/`.select` berlebar 100% dari induk, jadi lebar form ditentukan pembungkus.
 
-## Checkbox dan radio
-
-```html
-<label class="field__checkbox"><input type="checkbox" name="aktif"> <span>Aktifkan</span></label>
-```
-
-Jangan membungkus checkbox dengan `.field`, karena gaya input teks ikut diterapkan.
-
-## Input mandiri (search bar, chat, filter)
+## Error
 
 ```html
-<form class="cluster" role="search">
-  <div class="field flex-1"><label class="visually-hidden" for="q">Cari</label><input id="q" type="search" name="q"></div>
-  <button class="btn btn--brand" type="submit">Cari</button>
-</form>
+<div class="field is-invalid">
+  <label class="field__label" for="nama">Nama</label>
+  <input class="input" id="nama" name="nama" aria-invalid="true" aria-describedby="nama-err">
+  <p class="field__error" id="nama-err">Nama wajib diisi.</p>
+</div>
 ```
 
-Tetap gunakan `.field` meski tanpa label terlihat; label disembunyikan dengan
-`.visually-hidden`, bukan dihapus.
+`.field__error` **tersembunyi** (`display: none`) sampai `.field` diberi `is-invalid`.
+Border merah hanya untuk `.input`; `.textarea` dan `.select` tidak ikut berubah, jadi tambahkan
+aturan di CSS aplikasi (`.field.is-invalid .textarea, .field.is-invalid .select`) dengan
+`var(--color-danger)`. Selalu set `aria-invalid="true"` dan `aria-describedby`; gaya saja tidak
+cukup untuk pembaca layar. Template Django: render `is-invalid` dari `field.errors`.
 
-## Django dan Django-Cotton
+## Lebar dan pengelompokan (CSS aplikasi)
 
-- Jangan merender `{{ form }}` mentah selebar kontainer. Render per field ke dalam
-  `.field`, kelompokkan dengan `fieldset` / `.form-row`.
-- Jika proyek punya komponen Cotton (mis. `<c-form.field :field="form.email" />`, lihat
-  `stack-django-cotton`), pakai komponen itu; komponen harus menghasilkan `.field`, label,
-  hint, dan error. Kirim `BoundField` secara eksplisit.
-- Error dari server: tambahkan `.field--error` dan `aria-invalid="true"` pada field
-  yang salah, dan pesan di `.field__error`.
+Form tidak boleh selebar halaman. Buat satu pembungkus di CSS aplikasi, hanya dengan token:
 
-## Kepadatan aplikasi
+```css
+.form-narrow { max-width: 560px; display: flex; flex-direction: column; gap: var(--sp-4); }
+.form-narrow .field--short { max-width: 220px; }
+.form-actions { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
+```
 
-Skala bawaan Dasa UI cocok untuk halaman pemasaran (H1 besar, body 16px). Antarmuka kerja
-yang padat (dashboard, admin) boleh menambah **lapisan kepadatan** di CSS aplikasi, misalnya
-kelas pembungkus shell yang mengecilkan body ke 14px dan merapatkan kartu, tombol, dan
-tabel. Lapisan ini hanya menimpa token/ukuran, tidak mengganti komponen. Jika kebutuhan
-yang sama muncul di banyak aplikasi, usulkan ke repo design system.
+```html
+<section class="card">
+  <form class="form-narrow" method="post">
+    <fieldset class="field-group"><legend>Data anggota</legend> … </fieldset>
+    <div class="form-actions">
+      <button type="submit" class="btn btn--cta btn--lg">Simpan</button>
+      <a class="btn btn--outline" href="…">Batal</a>
+    </div>
+  </form>
+</section>
+```
+
+Gunakan `fieldset` + `legend` untuk kelompok field. Usulkan pembungkus yang berguna ke repo
+design system supaya semua aplikasi seragam.
+
+## Checkbox, radio, switch
+
+- Checkbox/radio: tidak ada kelas khusus; bungkus `<label>` berisi input + teks dalam `.field`
+  atau baris flex, jangan taruh input tanpa label.
+- Toggle: `.switch` > `input[type=checkbox]` + `.switch__track` > `.switch__thumb` + teks.
+  Input disembunyikan visual (opacity 0, bukan `display:none`) sehingga tetap fokus-able,
+  tetapi **tidak ada indikator fokus** pada track; tambahkan
+  `.switch input:focus-visible + .switch__track { outline: 2.5px solid var(--color-primary); }`.
+
+## Pola khusus
+
+- **OTP**: `.otp-row` > 6 × `input.otp-input` (`inputmode="numeric"`, `maxlength="1"`,
+  `aria-label="Digit n"`); `DasaUI.initOtpInputs()` otomatis (angka saja, maju/mundur).
+  Tidak menangani paste kode utuh; tambahkan bila perlu.
+- **Kekuatan password**: `.strength-bar` > `.strength-bar__fill` (atur `width` dan warna dari JS).
+- **Pilihan kartu**: `.choice-card` + `is-selected` (gaya saja; pakai `<button>` atau radio
+  sungguhan agar bisa diakses keyboard).
+- **Wizard**: `.stepper` > `.step-pill` (`is-active`, `is-done`) > `.step-pill__num`.
+- **Form ringkas satu baris** (aksi sekunder): `display: grid` di CSS aplikasi, kolom turun
+  ke satu di mobile.
+
+## Pesan dan tombol
+
+- Satu tombol utama per form; `btn--cta` atau `btn--primary`. `btn--cta` putih di atas oranye
+  kontrasnya terbatas: pakai `btn--lg` dan periksa kontras bila teks kecil.
+- Keberhasilan: `DasaUI.toast("Tersimpan")`. Kegagalan validasi: tampilkan di field
+  (`is-invalid`) dan ringkasan di atas form; jangan hanya toast yang hilang sendiri.
+- Tanpa `alert()`, `confirm()`, `prompt()`, `hx-confirm`.
+
+## Django-Cotton / HTMX
+
+Buat komponen `<c-field>` yang menghasilkan struktur `.field` di atas (label, kontrol, hint,
+error dengan `is-invalid` + `aria-*`) agar halaman tidak menulis markup berulang. Untuk HTMX,
+render ulang `.field` dari server dengan error; indikator pemuatan (`.htmx-indicator`) tidak
+disediakan v3, tambahkan di CSS aplikasi.

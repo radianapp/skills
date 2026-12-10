@@ -4,15 +4,51 @@
 
 ### Pola Split Settings
 
+Tiga environment: **development** (laptop developer), **staging** (uji akhir sebelum rilis, meniru production), **production** (pengguna sungguhan).
+
 ```
 config/settings/
 ├── __init__.py
 ├── base.py          # semua environment; tanpa secret
-├── development.py   # DEBUG=True, tool dev
+├── development.py   # DEBUG=True, tool dev, storage dan email lokal
+├── staging.py       # turunan production: hardening sama, tapi data, secret, dan email terpisah
 └── production.py    # hardening HTTPS, logging ke stdout
 ```
 
-`manage.py`, `wsgi.py`, `asgi.py`, dan `config/celery.py` memakai default `config.settings.production`; developer set `DJANGO_SETTINGS_MODULE=config.settings.development` di `.env` lokal. Lupa set variabel lebih aman jatuh ke production (gagal keras karena `SECRET_KEY` wajib) daripada jatuh ke `DEBUG=True`.
+| Environment | `DJANGO_SETTINGS_MODULE` | `DEBUG` | HTTPS & cookie secure | Data dan layanan |
+|---|---|---|---|---|
+| development | `config.settings.development` | `True` | tidak wajib | DB lokal, storage di disk, email ke console |
+| staging | `config.settings.staging` | `False` | ya, sama dengan production | DB, bucket, dan secret **sendiri**; email tidak keluar ke pengguna nyata |
+| production | `config.settings.production` | `False` | ya | data nyata |
+
+Aturan pemilihan:
+
+- `manage.py`, `wsgi.py`, `asgi.py`, dan `config/celery.py` memakai default `config.settings.production`; developer set `DJANGO_SETTINGS_MODULE=config.settings.development` di `.env` lokal, server staging set `config.settings.staging`. Lupa set variabel lebih aman jatuh ke production (gagal keras karena `SECRET_KEY` wajib) daripada jatuh ke `DEBUG=True`.
+- Staging dibuat sebagai turunan production, bukan turunan development. Tujuannya staging menangkap masalah yang hanya muncul dengan `DEBUG=False`, HTTPS, CSP, dan `ManifestStaticFilesStorage`. Hanya hal yang memang harus beda yang ditimpa.
+- Jangan membuat cabang `if ENVIRONMENT == "staging"` di `base.py`. Perbedaan environment hidup di file environment-nya, supaya mudah dibaca dan dites.
+- Secret, database, bucket, dan broker staging tidak boleh sama dengan production. Staging yang menunjuk ke data production adalah insiden menunggu terjadi (email ke pelanggan nyata, data tertimpa).
+
+### File .env dan .env.sample
+
+Environment project dibaca dari file `.env` di root project (lewat `django-environ`, lihat `base.py` di bawah). Di samping itu **wajib** ada `.env.sample`: contoh isi `.env` yang di-commit, supaya developer baru dan server baru tahu variabel apa yang harus diisi.
+
+- `.env` berisi nilai asli, **tidak di-commit**: masukkan `.env` ke `.gitignore` dan `.dockerignore`. `.env.sample` di-commit (di `.gitignore` tulis `!.env.sample` bila ada pola `.env.*`).
+- `.env.sample` memuat **setiap** variabel yang dibaca kode (`env("...")`, `env.bool(...)`, dst.), diberi komentar singkat, dengan nilai contoh yang aman: placeholder seperti `ganti-dengan-nilai-acak`, atau default dev yang tidak rahasia. Jangan pernah menyalin nilai asli dari `.env` ke `.env.sample`.
+- Tambah variabel baru di kode berarti tambah barisnya di `.env.sample` pada perubahan yang sama. Review menolak perubahan yang menambah `env("X")` tanpa baris `X` di `.env.sample`.
+- Setup: `cp .env.sample .env`, lalu isi nilai asli. Satu `.env` per mesin/environment; staging dan production punya `.env` masing-masing (lihat aturan di atas).
+- Agent hanya membuat dan mengedit `.env.sample`. Agent tidak membaca, mencetak, atau membuat `.env` berisi nilai asli.
+- Tes sederhana yang menjaga keduanya sinkron: parse `.env.sample` dan pastikan setiap kunci yang dibaca `base.py` ada di sana.
+
+Contoh `.env.sample` untuk development:
+
+```
+# Salin ke .env lalu isi. Jangan commit .env.
+DJANGO_SETTINGS_MODULE=config.settings.development
+DEBUG=True
+SECRET_KEY=ganti-dengan-nilai-acak-panjang
+ALLOWED_HOSTS=localhost,127.0.0.1
+DATABASE_URL=postgres://app:app@localhost:5432/app
+```
 
 ### base.py (diuji di Django 6.1)
 
@@ -129,6 +165,11 @@ USE_TZ = True
 Untuk development tanpa S3, timpa di `development.py`:
 
 ```python
+from .base import *  # noqa: F401,F403
+
+ENVIRONMENT = "development"
+DEBUG = True
+
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
@@ -144,6 +185,7 @@ MAILERS = {"default": {"BACKEND": "django.core.mail.backends.console.EmailBacken
 from .base import *  # noqa: F401,F403
 from .base import env
 
+ENVIRONMENT = "production"
 DEBUG = False
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")  # hanya bila Nginx selalu menimpa header ini
 SECURE_SSL_REDIRECT = env.bool("SECURE_SSL_REDIRECT", default=True)
@@ -162,6 +204,55 @@ LOGGING = {
     "root": {"handlers": ["console"], "level": env("LOG_LEVEL", default="INFO")},
 }
 ```
+
+### staging.py
+
+```python
+# config/settings/staging.py: meniru production, bedanya hanya yang disengaja
+from .production import *  # noqa: F401,F403
+from .production import env
+
+ENVIRONMENT = "staging"  # label untuk log, monitoring, dan banner di template
+
+# Email jangan sampai ke pengguna nyata: kirim ke satu inbox uji (mis. Mailpit/Mailtrap) lewat SMTP_HOST staging,
+# atau tampung di log bila belum ada inbox uji
+MAILERS = {"default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"}}
+
+# Log lebih rinci daripada production
+LOGGING["root"]["level"] = env("LOG_LEVEL", default="DEBUG")  # noqa: F405
+
+# HSTS pendek: salah konfigurasi di domain staging tidak mengunci browser berbulan-bulan
+SECURE_HSTS_SECONDS = env.int("SECURE_HSTS_SECONDS", default=300)
+SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+```
+
+Yang **tidak** ditimpa: `DEBUG = False`, `SECURE_SSL_REDIRECT`, cookie secure, dan CSP. Itu justru alasan staging ada. Tambahkan `X-Robots-Tag: noindex` di Nginx staging (atau HTTP Basic Auth) agar mesin pencari tidak mengindeksnya. Tulis `ENVIRONMENT = "production"` di `production.py` dan `"development"` di `development.py` agar nilainya selalu terisi; baca lewat `settings.ENVIRONMENT`, bukan dengan membandingkan nama modul settings.
+
+Tes kecil agar ketiganya tidak rusak diam-diam (staging tidak boleh longgar):
+
+```python
+# tests/test_settings.py
+import importlib
+
+from django.test import SimpleTestCase
+
+
+class EnvironmentSettingsTest(SimpleTestCase):
+    def load(self, name):
+        return importlib.import_module(f"config.settings.{name}")
+
+    def test_staging_mirrors_production_hardening(self):
+        staging, prod = self.load("staging"), self.load("production")
+        self.assertFalse(staging.DEBUG)
+        self.assertTrue(staging.SESSION_COOKIE_SECURE and staging.CSRF_COOKIE_SECURE)
+        self.assertEqual(staging.SECURE_CSP, prod.SECURE_CSP)
+
+    def test_environment_labels(self):
+        for name in ("development", "staging", "production"):
+            self.assertEqual(self.load(name).ENVIRONMENT, name)
+```
+
+Jalankan dengan secret uji terisi (`SECRET_KEY`, `DATABASE_URL`, `S3_*` di environment CI), sebab `base.py` membacanya saat diimpor.
 
 Mulai dengan `SECURE_CSP_REPORT_ONLY` (isi sama) di project lama, cek pelanggaran di console browser, lalu pindah ke `SECURE_CSP`.
 

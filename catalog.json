@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03",
+  "generated": "2026-12-10",
   "version": "0.16.0",
   "repo": "radian-skills",
   "upstream": null,
@@ -218,6 +218,46 @@
         "total": 2,
         "status": "di bawah ambang",
         "model": "default CLI"
+      }
+    },
+    {
+      "name": "design-form-ux",
+      "source": "repo",
+      "description": "Rancang dan review UI/UX form web atau aplikasi agar jelas membedakan field wajib, opsional, dan pilih-salah-satu (OR-required), pengelompokan fieldset yang logis, kontrol tab/radio untuk sumber alternatif, pencegahan error lewat hint dan placeholder, serta pesan error kontekstual dan aksesibel. Pakai saat membuat atau meninjau form input kompleks, form multi-sumber, atau saat user mengeluhkan form membingungkan.",
+      "domain": "design",
+      "type": "process",
+      "phase": "design",
+      "version": "0.1.0",
+      "status": "draft",
+      "inputs": "tujuan form, daftar field dan aturan validasi (wajib, opsional, kondisional, alternatif)",
+      "outputs": "rekomendasi atau struktur form yang jelas, terkelompok, dan aksesibel",
+      "dependencies": "Design system proyek (mis. stack-dasa-ui, stack-picocss) dan AGENTS.md",
+      "limitations": "Berfokus pada arsitektur informasi, kejelasan input, dan validasi form; bukan desain visual final atau logika backend",
+      "example": "Tinjau form impor data yang punya 4 pilihan sumber agar user tidak bingung mana yang wajib",
+      "replaced-by": "",
+      "roles": [
+        "designer",
+        "developer",
+        "product-owner"
+      ],
+      "tags": [
+        "forms",
+        "ux",
+        "ui",
+        "accessibility",
+        "validation",
+        "fieldset"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/design-form-ux/SKILL.md",
+      "evals": {
+        "cases": 4,
+        "last_run": "2026-12-04",
+        "passed": 0,
+        "total": 0,
+        "status": "lulus",
+        "model": "claude-sonnet-5-5"
       }
     },
     {
@@ -697,6 +737,49 @@
       }
     },
     {
+      "name": "doc-page",
+      "source": "repo",
+      "description": "Analisis satu halaman web (URL atau route) dari kode yang benar-benar ada, lalu tulis laporan HTML tentang tujuan halaman, siapa yang boleh memakai, arti dan isi valid tiap field, alur kerja, apa yang disimpan ke mana saat tombol ditekan, validasi, celah, dan masalah kegunaan bagi pengguna non-teknis. Pakai setiap kali user minta \"analisa halaman X\", \"jelaskan halaman ini\", \"kenapa field ini wajib\", \"apa yang terjadi kalau tekan Simpan\", \"cek workflow halaman\", \"dokumentasikan halaman/form\", atau menempelkan tangkapan layar/URL halaman dan bertanya maksud serta alurnya, walau kata \"analisa\" tidak disebut. Bukan untuk dokumentasi modul lintas halaman (pakai doc-module), kontrak API JSON (doc-api), atau wireframe layar baru (pakai design-wireframe-spec).",
+      "domain": "doc",
+      "type": "process",
+      "phase": "verify",
+      "version": "0.1.0",
+      "status": "active",
+      "inputs": "URL atau route halaman, atau tangkapan layar; akses baca ke kode (view, form, service, model, templat, tes)",
+      "outputs": "docs/analisa/halaman/<slug>.html (sumber docs/_src/analisa/halaman/<slug>.md)",
+      "dependencies": "Python untuk docs/_template/build_doc.py atau skill doc-html-render; server dev dan browser (opsional, untuk verifikasi)",
+      "limitations": "Menganalisis dari kode; kebenaran perilaku di browser hanya terjamin bila diuji langsung. Diuji pada dua halaman Django (Nakhoda); belum diuji pada framework lain atau uji pemicu deskripsi.",
+      "example": "Analisa halaman /missions/projects/new/: kenapa Sumber Repo wajib dan apa yang disimpan saat Simpan",
+      "replaced-by": "",
+      "roles": [
+        "tech-writer",
+        "business-analyst",
+        "qa-engineer",
+        "lead-agent"
+      ],
+      "tags": [
+        "documentation",
+        "page-analysis",
+        "workflow",
+        "form-validation",
+        "usability",
+        "reverse-engineering"
+      ],
+      "next": [
+        "qa-uat-release"
+      ],
+      "requires": [],
+      "path": "skills/doc-page/SKILL.md",
+      "evals": {
+        "cases": 3,
+        "last_run": "2026-12-06",
+        "passed": 0,
+        "total": 0,
+        "status": "lulus",
+        "model": "claude-sonnet-5-5"
+      }
+    },
+    {
       "name": "doc-project-status",
       "source": "repo",
       "description": "Buat dan perbarui STATUS.md, ringkasan satu halaman kondisi proyek untuk manusia dan agen di awal sesi: metadata, progres yang dihitung dari to-do, fokus, perubahan terbaru dari git, tugas berikutnya, blocker, keputusan, masalah, risiko, milestone, dan kesehatan berbasis bukti. Dilengkapi skrip pengumpul bukti dan pemeriksa. Pakai saat user minta \"update status proyek\", \"catat progres\", \"buat STATUS.md\", di akhir sesi kerja untuk serah terima, atau di awal sesi untuk membaca kondisi terakhir. Bukan pengganti papan tiket, roadmap (product-roadmap), changelog (ops-release), atau status proyek RAKIT (tool-rakit-status).",
@@ -734,6 +817,90 @@
         "total": 3,
         "status": "di bawah ambang",
         "model": "default CLI"
+      }
+    },
+    {
+      "name": "doc-workflow",
+      "source": "repo",
+      "description": "Dokumentasikan dan analisis alur kerja, masalah, ide, atau saran perbaikan dari tangkapan layar (capture), catatan pengguna, maupun penelusuran lintas project, lalu tulis laporan HTML mandiri yang terstruktur. Pakai setiap kali user menyampaikan masalah, ide, saran, temuan alur kerja, menempelkan capture lalu minta dicatat atau dianalisa seperti doc-page, atau meminta audit alur kerja lintas halaman dan modul — meskipun user tidak menyebut kata \"workflow\". Bukan untuk analisis satu halaman/form tunggal (pakai doc-page), dokumentasi modul teknis murni (doc-module), PRD formal (product-prd), atau ADR (arch-adr).",
+      "domain": "doc",
+      "type": "process",
+      "phase": "any",
+      "version": "0.1.0",
+      "status": "active",
+      "inputs": "tangkapan layar (capture), catatan masalah/ide/saran, atau permintaan audit alur lintas project; akses baca ke kode sumber",
+      "outputs": "docs/analisa/workflow/<slug>.html (sumber docs/_src/analisa/workflow/<slug>.md)",
+      "dependencies": "Python untuk docs/_template/build_doc.py atau skill doc-html-render; server dev dan browser (opsional, untuk verifikasi)",
+      "limitations": "Analisis bersumber dari capture, masukan pengguna, dan pembacaan kode; perilaku runtime hanya terjamin bila diuji langsung.",
+      "example": "Catat masalah dan ide perbaikan alur approval cuti dari screenshot ini lalu cek apakah kodenya memang seperti itu",
+      "replaced-by": "",
+      "roles": [
+        "tech-writer",
+        "business-analyst",
+        "product-manager",
+        "qa-engineer",
+        "lead-agent"
+      ],
+      "tags": [
+        "documentation",
+        "workflow",
+        "issue-analysis",
+        "idea",
+        "suggestion",
+        "capture",
+        "reverse-engineering"
+      ],
+      "next": [
+        "product-prd"
+      ],
+      "requires": [],
+      "path": "skills/doc-workflow/SKILL.md",
+      "evals": {
+        "cases": 2,
+        "last_run": "",
+        "passed": null,
+        "total": null,
+        "status": "",
+        "model": ""
+      }
+    },
+    {
+      "name": "media-penulis",
+      "source": "repo",
+      "description": "Menulis, menyunting, dan mengaudit naskah tulisan agar tajam, konkret, manusiawi, dan mempertahankan suara asli penulis. Pakai saat user minta \"tulis artikel\", \"buatkan esai/opini/newsletter\", \"sunting naskah ini\", \"audit tulisan saya\", atau mengeluh draf terasa generik, klise, atau seperti buatan AI. Bukan untuk dokumen teknis berstruktur seperti PRD, ADR, atau dokumentasi API (pakai skill product-*, arch-*, doc-*), copy iklan atau caption SEO, maupun terjemahan.",
+      "domain": "media",
+      "type": "process",
+      "phase": "any",
+      "version": "0.2.0",
+      "status": "active",
+      "inputs": "Permintaan menulis (topik, tesis, pembaca, nada, detail nyata dari penulis) atau naskah mentah yang akan disunting; opsional contoh tulisan penulis sebagai acuan suara",
+      "outputs": "Draf naskah bersih dengan penanda [ISI ...] untuk detail yang harus dari penulis, atau hasil audit berupa Temuan Pola Klise dan Versi Perbaikan; disampaikan di chat atau disimpan sebagai file bila diminta",
+      "dependencies": "Tidak ada tool atau library khusus. Butuh bahan mentah dari penulis (tesis, pengalaman, data) agar naskah tidak generik. Opsional: doc-html-render bila naskah diminta dalam bentuk HTML.",
+      "limitations": "Tidak mengarang anekdot, kutipan, atau data; tidak memverifikasi fakta; tidak menjamin lolos detektor AI; tidak menggantikan sudut pandang penulis; fokus Bahasa Indonesia, bahasa lain hanya sebatas pola umum.",
+      "example": "Sunting esai saya ini supaya tidak terasa seperti tulisan AI, tapi pertahankan gaya saya yang santai.",
+      "replaced-by": "",
+      "roles": [
+        "content-strategist",
+        "scriptwriter",
+        "tech-writer"
+      ],
+      "tags": [
+        "menulis",
+        "editing",
+        "naskah",
+        "audit-gaya",
+        "anti-klise"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/media-penulis/SKILL.md",
+      "evals": {
+        "cases": 2,
+        "last_run": "",
+        "passed": null,
+        "total": null,
+        "status": "",
+        "model": ""
       }
     },
     {
@@ -958,7 +1125,7 @@
       "domain": "meta",
       "type": "meta",
       "phase": "any",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "status": "active",
       "inputs": "permintaan user tentang skill; variabel lingkungan SKILLS_HOME atau penanda instalasi",
       "outputs": "perubahan di repo sumber skill, laporan validasi, rencana dry-run, laporan drift, skill terpasang ulang setelah persetujuan",
@@ -1210,6 +1377,53 @@
         "total": 0,
         "status": "lulus",
         "model": "default CLI"
+      }
+    },
+    {
+      "name": "product-blueprint-architect",
+      "source": "repo",
+      "description": "Bimbing brainstorming ide aplikasi, produk, atau layanan dari nol sampai menjadi paket blueprint siap implementasi dalam satu ZIP: discovery terarah, kritik konstruktif (stress-test bisnis, legal, kapasitas, biaya), diagram alur interaktif opsional, lalu dokumen konsisten (README, visi, PRD, user story, ADR, wireframe, desain database, QA/UAT, deployment, legal). Pakai saat user bilang \"aku punya ide aplikasi\", \"bantu rancang produk dari awal\", \"validasi ide dan arsitektur ini\", \"kritik rancanganku\", \"buatkan blueprint lengkap\", atau ide masih mentah dan belum ada PRD. Bukan untuk PRD tunggal yang masalahnya sudah jelas (pakai product-prd), satu keputusan teknis (arch-adr), desain arsitektur satu fitur (arch-design), atau menulis kode.",
+      "domain": "product",
+      "type": "process",
+      "phase": "discover",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "ide produk mentah (bebas bentuk); target pengguna; batasan tim, waktu, dan biaya; keputusan yang sudah dibuat",
+      "outputs": "folder blueprint (README + docs/01-10 Markdown, render HTML, opsional diagram alur) dan satu ZIP; ringkasan keputusan dan asumsi; handoff",
+      "dependencies": "Opsional: doc-html-render untuk HTML, product-prd/product-user-story/arch-adr/design-wireframe-spec untuk memperdalam tiap dokumen; Python 3 untuk scripts/pack_blueprint.py",
+      "limitations": "Menghasilkan blueprint tingkat konsep, bukan desain final per fitur; angka pasar dan biaya yang tidak diberikan user ditandai asumsi, bukan dikarang; tidak menulis kode atau menyetujui keputusan atas nama user",
+      "example": "Aku punya ide aplikasi pelacak harga tanah per kecamatan, tim cuma 2 orang. Bantu brainstorming, kritik jujur, lalu buatkan paket blueprint lengkapnya",
+      "replaced-by": "",
+      "roles": [
+        "product-manager",
+        "architect",
+        "business-analyst",
+        "lead-agent"
+      ],
+      "tags": [
+        "blueprint",
+        "brainstorming",
+        "discovery",
+        "architecture",
+        "validation",
+        "documentation-bundle"
+      ],
+      "next": [
+        "product-prd",
+        "product-user-story",
+        "arch-adr",
+        "arch-design",
+        "design-wireframe-spec"
+      ],
+      "requires": [],
+      "path": "skills/product-blueprint-architect/SKILL.md",
+      "evals": {
+        "cases": 3,
+        "last_run": "2026-12-10",
+        "passed": 1,
+        "total": 3,
+        "status": "di bawah ambang",
+        "model": "claude-sonnet-5-5"
       }
     },
     {
@@ -1689,17 +1903,17 @@
     {
       "name": "stack-dasa-ui",
       "source": "repo",
-      "description": "Panduan design system Dasa UI v2 (open source, MIT) untuk membangun dan meninjau UI web: setup tanpa bundler, tema terang/gelap, palet, profil perangkat, app shell dengan sidebar, form yang tidak melebar dan tidak \"telanjang\", tombol, alert, toast, dialog, tabel, empty state, ikon, aturan aksesibilitas, integrasi Django-Cotton/HTMX, dan protokol A2UI untuk UI yang dibuat agen AI. Pakai saat proyek memakai Dasa UI, user menyebut Dasa UI, ui.dasa.my.id, kelas seperti btn--cta, field, app-shell, atau meminta membuat halaman, form, dashboard, atau komponen dengan gaya Dasa. Bukan untuk proyek dengan design system lain.",
+      "description": "Panduan design system Dasa UI v3 (open source, MIT; M3 Expressive, warna OKLCH, 7 palet, kepadatan 8dp, komponen A2UI v2) untuk membangun dan meninjau UI web: setup tanpa bundler, tema terang/gelap, palet, density, tombol, kartu, form yang tidak melebar dan tidak \"telanjang\", tabel, modal, toast, aksesibilitas, integrasi Django-Cotton/HTMX, migrasi dari v2, dan UI yang dibuat agen AI. Pakai saat proyek memakai Dasa UI, user menyebut Dasa UI atau ui.dasa.my.id, kelas seperti btn--cta, btn--primary, field__label, modal-backdrop, atau meminta membuat halaman, form, dashboard, atau komponen bergaya Dasa. Bukan untuk proyek dengan design system lain.",
       "domain": "stack",
       "type": "knowledge",
       "phase": "build",
-      "version": "2.0.0",
+      "version": "3.0.0",
       "status": "active",
-      "inputs": "template HTML/Django proyek; kebutuhan layar atau komponen",
-      "outputs": "markup dan template sesuai kelas, token, dan aturan Dasa UI v2",
-      "dependencies": "Folder v2/ Dasa UI (styles.css, dasa-ui.js, icons.svg) dari github.com/DasaApp/ui; opsional runtime A2UI",
-      "limitations": "Hanya Dasa UI v2 (v1 untuk proyek lama); diverifikasi dari kode sumber (tokens.css, components.css, dasa-ui.js, a2ui/*) tetapi belum dirender di browser; atribut yang tidak terdokumentasi dicek di sumber, bukan ditebak",
-      "example": "Buatkan halaman login dan dashboard dengan Dasa UI v2, form tidak boleh melebar",
+      "inputs": "template HTML/Django proyek; kebutuhan layar atau komponen; versi Dasa UI yang dipakai proyek",
+      "outputs": "markup dan template sesuai kelas, token, dan aturan Dasa UI v3; catatan celah yang ditambal di CSS aplikasi",
+      "dependencies": "Folder v3/ Dasa UI (styles.css, dasa-ui.js; opsional a2ui-v2-schema.json) dari github.com/DasaApp/ui atau updater di ui.dasa.my.id; font Plus Jakarta Sans, Inter, JetBrains Mono dimuat oleh halaman",
+      "limitations": "Hanya Dasa UI v3 (proyek v2 memakai referensi di riwayat git atau migrasi-v2-ke-v3.md); diverifikasi dari kode sumber v3 (styles.css, tokens.css, dasa-ui.js, a2ui-v2-schema.json, style-guide.html) tanpa render browser; halaman ui.dasa.my.id tidak diambil langsung; v3 tidak punya app shell, tabs interaktif, alert, dialog dengan focus trap, atau runtime A2UI, jadi celah itu ditambal di CSS/JS aplikasi",
+      "example": "Buatkan halaman login dan dashboard dengan Dasa UI v3, form tidak boleh melebar",
       "replaced-by": "",
       "roles": [
         "developer",
@@ -1709,8 +1923,8 @@
         "dasa-ui",
         "design-system",
         "css",
+        "oklch",
         "forms",
-        "app-shell",
         "accessibility",
         "a2ui"
       ],
@@ -1731,11 +1945,11 @@
     {
       "name": "stack-django",
       "source": "repo",
-      "description": "Panduan Django 6 untuk aplikasi web server-rendered: struktur project dan app (folder per objek), abstract base model, view dengan pola HTMX dan template partials, service dan selector layer, form, URL, settings berlapis (STORAGES, CSP bawaan, MAILERS), keamanan, isolasi multi-tenant, upgrade dari Django 5.2, dan deploy dengan Docker Compose atau bare-metal. Pakai saat membuat atau mengubah kode Django (model, view, form, URL, settings, app baru), menyiapkan Dockerfile/compose untuk project Django, upgrade ke Django 6, atau meninjau struktur project Django. Bukan untuk endpoint REST (pakai stack-drf) atau background task (stack-celery).",
+      "description": "Panduan Django 6 untuk aplikasi web server-rendered: struktur project dan app (folder per objek), abstract base model, view dengan pola HTMX dan template partials, service dan selector layer, form, URL, settings berlapis per environment development, staging, dan production (STORAGES, CSP bawaan, MAILERS), keamanan, isolasi multi-tenant, upgrade dari Django 5.2, dan deploy dengan Docker Compose atau bare-metal. Pakai saat membuat atau mengubah kode Django (model, view, form, URL, settings, app baru), menyiapkan Dockerfile/compose untuk project Django, upgrade ke Django 6, atau meninjau struktur project Django. Bukan untuk endpoint REST (pakai stack-drf) atau background task (stack-celery).",
       "domain": "stack",
       "type": "knowledge",
       "phase": "build",
-      "version": "3.0.0",
+      "version": "3.2.0",
       "status": "active",
       "inputs": "project Django dan fitur yang dikerjakan",
       "outputs": "kode Django sesuai pola, dengan test; Dockerfile dan compose.yaml bila diminta",
@@ -1764,7 +1978,7 @@
       "requires": [],
       "path": "skills/stack-django/SKILL.md",
       "evals": {
-        "cases": 2,
+        "cases": 4,
         "last_run": "2026-12-02",
         "passed": 0,
         "total": 2,
@@ -2409,11 +2623,11 @@
       "domain": "tool",
       "type": "tool",
       "phase": "define",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "status": "active",
       "inputs": "ide atau user story (US-xxx); modul terkait",
       "outputs": "to-do di TASKS.md; draf tiket di backlog RAKIT; laporan kunci tiket",
-      "dependencies": "rakit-cli (diverifikasi pada 3.3.5): rakit scan; user story (ideal); agent-ask-human",
+      "dependencies": "rakit-cli (diverifikasi pada 3.3.6): rakit scan; user story (ideal); agent-ask-human",
       "limitations": "Bukan pengganti PRD atau user story. rakit scan mengirim ke server hanya bila token dan URL terpasang; tidak ada perintah CLI untuk mengisi allowed_paths (diatur di Web Console atau tiket).",
       "example": "Daftarkan US-003 ke backlog RAKIT",
       "replaced-by": "",

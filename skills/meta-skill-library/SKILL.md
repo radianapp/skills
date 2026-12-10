@@ -14,7 +14,7 @@ description: >-
   menjalankan sync tanpa persetujuan. Alat bantu: scripts/library_probe.py
   (find, drift).
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   status: active
   domain: meta
   type: meta
@@ -28,7 +28,7 @@ metadata:
   dependencies: "Repo pustaka skill dengan scripts/skill_cli.py; Python 3.9+ dan pyyaml; Python 3.9+ untuk scripts/library_probe.py; agent-ask-human (meminta persetujuan)"
   limitations: "Tidak mengubah skill pihak ketiga di vendor/; operasi yang mengubah atau menghapus selalu lewat dry-run dan konfirmasi user; nama perintah CLI bisa berubah (cek --help). Alat bantu diuji di Linux; belum diuji pada repo overlay sungguhan."
   example: "Tambahkan aturan aria-label untuk tombol ikon di skill stack-dasa-ui"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-10"
 ---
 
 # Skill Library
@@ -112,8 +112,9 @@ Nama perintah dan opsi bisa berubah; bila ragu jalankan `$CLI --help` atau `$CLI
 
 ## Skill baru
 
-1. Nama `<domain>-<subjek>` kebab-case; `domain` harus ada di `taxonomy.yaml` (CLI menolak yang lain).
-   Bila user menyebut nama dengan domain yang tidak ada, usulkan domain terdekat dan sebutkan koreksinya.
+1. Nama `<domain>-<subjek>` kebab-case; `domain` harus ada di `taxonomy.yaml` (CLI menolak yang lain; panduan cakupan ada di `docs/DOMAINS.md`).
+   - Bila user belum menentukan domain atau menyebut domain yang tidak ada di `taxonomy.yaml`, analisis kemampuan skill terlebih dahulu lalu sarankan domain terdekat yang sudah ada.
+   - Bila tidak ada domain yang cocok, usulkan nama dan cakupan domain baru kepada user dan minta persetujuan sebelum menambahkannya ke `taxonomy.yaml` (dan `docs/DOMAINS.md`).
 2. Baca `SKILL.md` skill-creator bila tersedia, dan ikuti (deskripsi memuat apa dan kapan dipakai,
    isi < 500 baris, detail ke `references/`, eval).
 3. `$CLI new <nama> --description "..." --dry-run`, tunjukkan rencananya, lalu jalankan tanpa

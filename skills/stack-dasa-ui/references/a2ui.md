@@ -1,57 +1,43 @@
-# Dasa UI v2: A2UI v1.0
+# Dasa UI v3: A2UI v2
 
 A2UI (Agent-to-User Interface) adalah protokol agar agen AI **mendeklarasikan** UI dalam
 JSON, lalu klien merendernya dengan komponen Dasa UI. Agen tidak pernah mengirim HTML atau
 JavaScript mentah.
 
-## Kapan dipakai
+## Apa yang dibawa v3 (dan apa yang tidak)
 
-- Panel AI di aplikasi yang perlu menampilkan form, tabel, statistik, atau dialog hasil agen.
-- Bukan untuk halaman biasa yang ditulis developer (pakai markup Dasa UI langsung).
+Folder `v3/` hanya berisi:
 
-## Pesan
+- `a2ui-v2-schema.json` (versi skema `2.0.0`): 4 komponen agentik baru.
+- `css/a2ui.css` (juga sudah tergabung di `styles.css`): gaya untuk keempatnya.
 
-| Pesan | Fungsi |
-|---|---|
-| `createSurface` | Membuka area UI dengan `catalogId`, palet/tema, dan pohon komponen awal |
-| `updateComponents` | Menambah atau memperbarui komponen |
-| `updateDataModel` | Mengubah data lewat JSON Pointer tanpa merender ulang input aktif |
-| `deleteSurface` | Menutup area UI |
+Folder `v3/` **tidak** berisi runtime/renderer, `catalog.json`, atau `mapping.json`. Pesan dasar
+(`createSurface`, `updateComponents`, `updateDataModel`, `deleteSurface`), katalog dasar, dan
+runtime renderer berasal dari paket A2UI v1.0 di `v2/a2ui/`. Jadi untuk surface yang dirender
+otomatis, proyek memuat runtime v2 bersama gaya v3, dan renderer harus dipetakan ke 4 komponen di
+bawah (pemetaan itu belum ada di v3; verifikasi atau tulis sendiri, jangan dianggap tersedia).
+Bila tidak memakai renderer, 4 komponen bisa ditulis langsung sebagai markup.
 
-- Binding data: `{ "@path": "/user/email" }`.
-- Validasi: `checks` berisi `condition` (mis. `{ "@call": "email", ... }`) dan `message`.
-- Aksi: `renderer.js` memancarkan `a2ui:action` (bubbles) dari tombol dengan
-  `e.detail = { componentId, action }` **hanya bila renderer dipakai tanpa runtime**. Dengan
-  runtime, klik tombol memanggil `runtime.dispatchAction(surfaceId, componentId, action)` dan
-  tidak ada event DOM. Pilih salah satu jalur dan teruskan hasilnya ke backend (mis. view
-  Django) yang membalas pesan baru untuk `processMessages`.
-- Katalog dasar `v2/a2ui/catalog.json` (18 komponen): Text, Image, Icon, Video, AudioPlayer,
-  Row, Column, List, Card, Tabs, Modal, Divider, Button, TextField, CheckBox, ChoicePicker,
-  Slider, DateTimeInput. Ekstensi `v2/a2ui/dasa-extensions.json` (18 komponen, `extends`
-  katalog dasar): Navbar, Sidebar, AppShell, Accordion, Dropdown, Avatar, Badge, Alert,
-  Toast, EmptyState, Skeleton, Stat, Table, Pagination, Breadcrumb, Tooltip, Fieldset,
-  Switch. Total 36. Skema dan contoh pesan ada di file JSON itu.
+## Empat komponen A2UI v2
 
-## File
+| Komponen (`type`) | Properti | Markup / kelas v3 |
+|---|---|---|
+| `ProgressState` | `label` (wajib), `step`, `totalSteps` | `.ai-progress` > `.ai-dot` + teks. Menggantikan spinner generik dengan status spesifik |
+| `ConfirmationCard` | `title`, `parameters[{label,value}]`, `confirmLabel`, `actionId` (wajib); `severity` (`warning`/`danger`/`info`), `cancelLabel` (default "Batalkan") | `.a2ui-confirm` > judul + `.a2ui-params` (`.a2ui-param__k`, `.a2ui-param__v`) + `.ai-actions` berisi tombol. Persetujuan manusia sebelum aksi yang tak bisa dibalik |
+| `LivingLayout` | `headline` (wajib), `badge`, `summary`, `metrics[]`, `citations[{label,url?}]` | `.living-layout` (garis kiri aksen) + `.citation-row` > `button.citation-chip` |
+| `ResultActionBar` | `actions[]`: `refine`, `retry`, `undo`, `manual_fallback` | `.ai-actions` berisi tombol `btn--sm` |
 
-```html
-<link rel="stylesheet" href="/static/dasa/v2/styles.css">
-<dasa-a2ui-surface id="ai-panel" mapping-url="/static/dasa/v2/a2ui/mapping.json"></dasa-a2ui-surface>
-<!-- atribut yang diamati: palette, theme, device; mapping-url hanya dibaca saat memuat mapping -->
-<script src="/static/dasa/v2/dasa-ui.js"></script>
-<script src="/static/dasa/v2/a2ui/runtime.js"></script>
-<script src="/static/dasa/v2/a2ui/functions.js"></script>
-<script src="/static/dasa/v2/a2ui/renderer.js"></script>
-<script src="/static/dasa/v2/a2ui/surface-element.js"></script>
-```
-
-Katalog untuk LLM: `v2/a2ui/catalog.json` + `v2/a2ui/dasa-extensions.json`.
+Pola chat: `.chat-layout` > `.chat-sidebar` (`.chat-prompt-chip`) + `.chat-main` > `.chat-stream`
+(`.msg-user`, `.msg-ai`) + `.chat-composer`.
 
 ## Aturan keamanan
 
-- Agen hanya boleh memakai komponen yang terdaftar di katalog.
-- Validasi pesan di backend sebelum diteruskan ke klien; tolak komponen tak dikenal.
+- Agen hanya boleh memakai komponen yang terdaftar (4 di atas + katalog dasar yang dipakai).
+- Validasi pesan di backend sebelum diteruskan ke klien; tolak komponen atau `type` tak dikenal.
+- `ConfirmationCard`: aksi benar-benar dijalankan hanya setelah backend menerima `actionId` dari
+  klik pengguna dan memeriksa ulang izin; kartu bukan otorisasi. `parameters` yang ditampilkan
+  harus sama dengan yang akan dieksekusi.
+- `citations[].url`: validasi skema (`https:` atau path relatif), tolak `javascript:`. Sisipkan
+  teks dengan `textContent`, bukan `innerHTML`.
 - Jangan memasukkan data rahasia ke data model yang dikirim ke browser.
-- Renderer menyisipkan teks dengan `textContent`, tetapi nilai seperti `href` dan `src` masuk lewat `setAttribute`; validasi skema URL (`https:`/path relatif) di backend, tolak `javascript:`. (Perilaku renderer dari ringkasan sumber; belum diuji.)
-- File runtime lain (`runtime.js`, `functions.js`, `mapping.json`) belum diperiksa isinya.
-- Catat versi protokol (0.9 vs 1.0) yang dipakai agen.
+- Catat versi skema (`2.0.0`) dan protokol dasar yang dipakai agen.

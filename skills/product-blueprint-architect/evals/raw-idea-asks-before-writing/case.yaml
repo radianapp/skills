@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: raw-idea-asks-before-writing
+expected_outcome: |
+  The idea is raw. The response asks at most three sharp questions that change
+  architecture or business (payer, scale, constraints) and does not generate the
+  full document suite in the first turn. It gives one recommendation, not a menu.

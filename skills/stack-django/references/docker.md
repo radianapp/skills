@@ -10,7 +10,7 @@ Panduan satu VPS: Nginx (TLS) di depan gunicorn, dengan worker Celery, beat, Pos
 Dockerfile
 compose.yaml
 .dockerignore
-.env.example          # di-commit; .env asli TIDAK
+.env.sample           # WAJIB ada, di-commit (contoh, tanpa nilai rahasia); .env asli TIDAK
 deploy/nginx/app.conf
 ```
 
@@ -54,6 +54,7 @@ CMD ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--access-
 
 Poin penting:
 
+- Image yang sama dipakai di staging dan production: bangun sekali, ganti environment lewat `DJANGO_SETTINGS_MODULE` di `.env` server (`config.settings.staging` atau `config.settings.production`), bukan dengan membangun image terpisah. Server staging punya `.env`, database, dan bucket sendiri.
 - Versi uv di-pin (`0.13.12`); sesuaikan dengan versi yang dipakai tim, jangan `latest`.
 - Tahap runtime tidak punya uv maupun compiler; hanya `.venv` hasil build. Image `slim` + `psycopg[binary]` tidak butuh paket apt. Bila memakai `psycopg` tanpa binary, tambahkan `libpq5` di runtime dan `libpq-dev` + compiler di builder.
 - User numerik (`10001`) agar `runAsNonRoot` dan volume mudah diaudit.
@@ -67,7 +68,7 @@ Poin penting:
 .venv
 .env
 .env.*
-!.env.example
+!.env.sample
 __pycache__/
 *.pyc
 db.sqlite3
@@ -275,7 +276,9 @@ server {
 - `/api/` dibatasi 10 request/detik per IP (burst 20) dan meneruskan `X-Request-ID` ke Django untuk tracing. Ini satu-satunya pembatas untuk percobaan token salah; lihat skill `stack-drf`.
 - Static dilayani Nginx dari volume `static_data` (diisi job `release`). Media di S3/MinIO, bukan di container.
 
-## 5. Variabel environment (`.env.example`)
+## 5. Variabel environment (`.env.sample`)
+
+Semua konfigurasi environment ada di `.env` (tidak di-commit); `.env.sample` adalah contoh yang **wajib ada** dan di-commit. Setiap variabel yang dibaca kode harus tercantum di `.env.sample` (aturan lengkap di `settings.md`, bagian "File .env dan .env.sample").
 
 ```
 # Salin ke .env lalu isi. Jangan commit .env.
@@ -291,7 +294,7 @@ REDIS_URL=redis://redis:6379/0
 WEB_CONCURRENCY=3
 ```
 
-Buat `.env` di server dengan `cp .env.example .env`, isi nilai rahasia sendiri (`python -c "import secrets; print(secrets.token_urlsafe(50))"` untuk `SECRET_KEY`), lalu `chmod 600 .env`. `DATABASE_URL` harus memakai password yang sama dengan `POSTGRES_PASSWORD`. Karakter khusus di password (`@`, `/`, `:`) harus di-URL-encode di `DATABASE_URL`.
+Buat `.env` di server dengan `cp .env.sample .env`, isi nilai rahasia sendiri (`python -c "import secrets; print(secrets.token_urlsafe(50))"` untuk `SECRET_KEY`), lalu `chmod 600 .env`. `DATABASE_URL` harus memakai password yang sama dengan `POSTGRES_PASSWORD`. Karakter khusus di password (`@`, `/`, `:`) harus di-URL-encode di `DATABASE_URL`.
 
 ## 6. Alur Deploy Pertama (dijalankan user)
 

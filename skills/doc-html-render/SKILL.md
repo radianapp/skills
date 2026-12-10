@@ -169,6 +169,8 @@ Ubah warna dan tipografi lewat tema (lihat di atas), bukan dengan mengedit templ
 Perubahan tampilan menaikkan versi minor skill; perubahan placeholder menaikkan
 versi major karena memutus template milik project.
 
+Di toolbar ada tombol Markdown yang digunakan untuk konversi dari file HTML ini ke format Markdown. Teks Markdown ini bisa di-download atau preview di kotak dialog dengan RichText.
+
 ## Handoff
 
 Skill lain yang menghasilkan dokumen cukup menutup pekerjaannya dengan:

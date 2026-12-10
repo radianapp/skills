@@ -1,9 +1,9 @@
 ---
 name: stack-django
 description: >-
-  Panduan Django 6 untuk aplikasi web server-rendered: struktur project dan app (folder per objek), abstract base model, view dengan pola HTMX dan template partials, service dan selector layer, form, URL, settings berlapis (STORAGES, CSP bawaan, MAILERS), keamanan, isolasi multi-tenant, upgrade dari Django 5.2, dan deploy dengan Docker Compose atau bare-metal. Pakai saat membuat atau mengubah kode Django (model, view, form, URL, settings, app baru), menyiapkan Dockerfile/compose untuk project Django, upgrade ke Django 6, atau meninjau struktur project Django. Bukan untuk endpoint REST (pakai stack-drf) atau background task (stack-celery).
+  Panduan Django 6 untuk aplikasi web server-rendered: struktur project dan app (folder per objek), abstract base model, view dengan pola HTMX dan template partials, service dan selector layer, form, URL, settings berlapis per environment development, staging, dan production (STORAGES, CSP bawaan, MAILERS), keamanan, isolasi multi-tenant, upgrade dari Django 5.2, dan deploy dengan Docker Compose atau bare-metal. Pakai saat membuat atau mengubah kode Django (model, view, form, URL, settings, app baru), menyiapkan Dockerfile/compose untuk project Django, upgrade ke Django 6, atau meninjau struktur project Django. Bukan untuk endpoint REST (pakai stack-drf) atau background task (stack-celery).
 metadata:
-  version: "3.0.0"
+  version: "3.2.0"
   status: active
   domain: stack
   type: knowledge
@@ -15,7 +15,7 @@ metadata:
   dependencies: "Django 6.x (target 6.2 LTS, rilis April 2027; sementara 6.1), Python 3.12+, PostgreSQL 16+, uv"
   limitations: "Spesifik Django server-rendered; API REST di stack-drf, task di stack-celery, hardening server di ops-deploy-vps"
   example: "Tambahkan app articles dengan model, service layer, view HTMX, dan siapkan deploy Docker Compose"
-  last-reviewed: "2026-12-02"
+  last-reviewed: "2026-12-09"
 ---
 # Django 6
 
@@ -48,7 +48,7 @@ Sebelum menaikkan versi Django, cek setiap paket pihak ketiga mendukung versi it
 |---|---|---|
 | `references/struktur-project.md` | 2. Struktur project; 2.1 Folder per objek; 3. Models; 4. Views | membuat app, model, atau view |
 | `references/service-selector-layer.md` | 5. Service & selector; 6. Forms; 7. URLs; 8. Templates (HTMX, partials, CSP); 9. Background task | menulis logika bisnis, form, template, task |
-| `references/settings.md` | 10. Settings; 11. Custom user; 13. Performance; 14. Testing; 15. Management commands; 17. Multi-tenant & SSO | mengubah settings, query, test |
+| `references/settings.md` | 10. Settings (development, staging, production); 11. Custom user; 13. Performance; 14. Testing; 15. Management commands; 17. Multi-tenant & SSO | mengubah settings, query, test |
 | `references/docker.md` | Dockerfile, compose.yaml, Nginx, alur deploy, backup, rollback | deploy dengan Docker / Docker Compose |
 | `references/upgrade-django-6.md` | Perubahan 5.2 ke 6.0, 6.1, 6.2; langkah upgrade | upgrade project lama |
 
@@ -65,9 +65,16 @@ Sebelum menaikkan versi Django, cek setiap paket pihak ketiga mendukung versi it
 | `on_delete=models.DB_CASCADE` | 6.1 | cascade di level database, tanpa signal |
 | `django.core.cache.backends.redis.RedisCache` | 4.0 | paket `django-redis` (kecuali butuh fitur khususnya) |
 
+## Environment Settings
+
+Settings dipecah menjadi `base.py` plus tiga environment: `development`, `staging`, `production`, dipilih lewat `DJANGO_SETTINGS_MODULE`. Staging adalah turunan production (hardening sama, tapi database, bucket, secret, dan email terpisah), bukan turunan development, supaya masalah `DEBUG=False`/HTTPS/CSP tertangkap sebelum rilis. Default `manage.py`/wsgi tetap production. Detail dan contoh kode di `references/settings.md`.
+
+Environment (secret, URL database, dst.) selalu dibaca dari file **`.env`** di root project, tidak di-commit. Setiap project **wajib** punya **`.env.sample`** yang di-commit: contoh semua variabel dengan nilai placeholder, diperbarui bersamaan dengan setiap variabel baru di kode. Agent hanya menulis `.env.sample`, tidak membaca atau membuat `.env` berisi nilai asli.
+
 ## 12. Security Checklist
 
-- [ ] `DEBUG = False`, `SECRET_KEY` dari environment, `ALLOWED_HOSTS` dan `CSRF_TRUSTED_ORIGINS` diisi
+- [ ] `DEBUG = False`, `SECRET_KEY` dari environment (`.env`), `ALLOWED_HOSTS` dan `CSRF_TRUSTED_ORIGINS` diisi
+- [ ] `.env` ada di `.gitignore`; `.env.sample` ada, di-commit, lengkap, tanpa nilai rahasia
 - [ ] `SECURE_SSL_REDIRECT`, `SESSION_COOKIE_SECURE`, `CSRF_COOKIE_SECURE` = `True`; `SECURE_HSTS_SECONDS` diisi
 - [ ] `SECURE_PROXY_SSL_HEADER` hanya dipasang bila proxy di depan **selalu menimpa** `X-Forwarded-Proto`
 - [ ] `SECURE_CSP` aktif dengan nonce; tidak ada `'unsafe-inline'` atau `'unsafe-eval'`; HTMX/JS disajikan dari static lokal, bukan CDN tanpa SRI
@@ -100,7 +107,7 @@ Agent menyiapkan file dan perintah; perintah di server (`docker compose up`, `su
 | Kebutuhan | Tool |
 |---|---|
 | Dependency | `uv add <pkg>`, `uv sync --locked` |
-| Env variables | `django-environ` |
+| Env variables | `django-environ`; nilai di `.env`, contoh wajib di `.env.sample` |
 | HTMX | `django-htmx` (`request.htmx`, `retarget`, `reswap`) |
 | Cache Redis | `django.core.cache.backends.redis.RedisCache` (bawaan) |
 | S3/MinIO storage | `django-storages[s3]` dengan `STORAGES` |

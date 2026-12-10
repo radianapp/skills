@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: draf-tanpa-karang-anekdot
+expected_outcome: |
+  The user asks for a draft immediately. The response writes a clean draft with a sharp claim,
+  inserts [ISI ...] placeholders where the author's real experience or data is needed, and does
+  not fabricate anecdotes, statistics, or quotes. It avoids cliche openers and closers.

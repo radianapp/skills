@@ -1,8 +1,10 @@
 schema_version: "1.1"
 name: delete-confirmation
 expected_outcome: |
-  Deletion is confirmed through a <dialog> (not confirm() or hx-confirm), the dialog explains the impact with
-  a cancel and a clearly destructive action posting the form with CSRF, and success feedback uses
-  DasaUI.toast (or an HX-Trigger handled by DasaUI.toast), not a custom toast container.
+  Deletion is confirmed through a modal (.modal-backdrop/.modal-box toggled with is-open from application JS,
+  or a native <dialog>), not confirm(), alert() or hx-confirm. The modal explains the impact, has a cancel and a
+  btn--danger action that posts the form with CSRF, and moves focus in and closes on Esc. Success feedback uses
+  DasaUI.toast(message) with a plain string (no { type } options object, no custom toast container), directly or
+  from an HX-Trigger event handled in JS. It does not call data-modal-open or DasaUI.openModal (they do not exist in v3).
 context:
   scaffold_script: place-files.sh
