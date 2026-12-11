@@ -3,7 +3,7 @@
 
 Pemakaian:
   python scripts/skills_catalog.py validate
-  python scripts/skills_catalog.py build          # validate + catalog.json + index.md + index.html
+  python scripts/skills_catalog.py build          # validate + catalog.json + index.md + catalog.html
   python scripts/skills_catalog.py search <teks> [--domain D] [--type T] [--phase P] [--role R]
   python scripts/skills_catalog.py roles          # skill yang dibutuhkan role tapi belum ada
   python scripts/skills_catalog.py packages       # kesiapan setiap paket kerja
@@ -489,24 +489,63 @@ def build(skills: list[dict], tax: dict, errors: list[str]) -> list[dict]:
     (ROOT / "catalog.json").write_text(json.dumps(catalog, indent=2, ensure_ascii=False, default=str) + "\n", encoding="utf-8")
     (ROOT / "index.md").write_text(index_md(entries, vendor, tax, roles, packages, planned, static_ok, version, upstream), encoding="utf-8")
     if RENDERER.is_file():
-        res = subprocess.run([sys.executable, str(RENDERER), str(ROOT / "index.md"), "--logo-text", "SKILL"],
+        out_html = ROOT / "catalog.html"
+        res = subprocess.run([sys.executable, str(RENDERER), str(ROOT / "index.md"), "-o", str(out_html), "--logo-text", "SKILL"],
                              capture_output=True, text=True)
         print(res.stdout.strip() or res.stderr.strip())
-        add_favicon(ROOT / "index.html")
+        add_favicon(out_html)
     return entries
 
 
 # ---------- cari, role, paket ----------
 
-def search(entries: list[dict], text: str, filters: dict) -> list[tuple[int, dict]]:
-    words = text.lower().split()
+def _skill_fulltext(entry: dict) -> str:
+    """Gabungkan isi SKILL.md dan references/*.md untuk pencarian teks penuh."""
+    parts = []
+    skill_path = entry.get("path")
+    if skill_path:
+        base = (ROOT / skill_path).parent
+        for md in [base / "SKILL.md", *(sorted((base / "references").rglob("*.md")) if (base / "references").is_dir() else [])]:
+            if md.is_file():
+                try:
+                    parts.append(md.read_text(encoding="utf-8", errors="ignore").lower())
+                except OSError:
+                    pass
+    return "\n".join(parts)
+
+
+def search(entries: list[dict], text: str, filters: dict, exact: bool = False) -> list[tuple[int, dict]]:
+    phrase = text.strip().lower()
+    words = phrase.split()
+    exact_re = re.compile(rf"(?<!\w){re.escape(phrase)}(?!\w)", re.I) if (exact and phrase) else None
     results = []
     for e in entries:
         if any(v and (v not in e[k] if isinstance(e[k], list) else e[k] != v) for k, v in filters.items()):
             continue
+        if exact_re:
+            body = _skill_fulltext(e)
+            score = (
+                3 * bool(exact_re.search(e["name"]))
+                + 2 * any(bool(exact_re.search(t)) for t in e["tags"])
+                + bool(exact_re.search(e["description"]))
+                + bool(exact_re.search(body))
+            )
+            if score:
+                results.append((score, e))
+            continue
         score = 0
         for w in words:
             score += 3 * (w in e["name"]) + 2 * any(w in t for t in e["tags"]) + (w in e["description"].lower())
+        if words and not score:
+            body = _skill_fulltext(e)
+            if phrase in body:
+                score = 2
+            elif all(w in body for w in words):
+                score = 1
+        elif words and score:
+            body = _skill_fulltext(e)
+            if phrase in body:
+                score += 2
         if score or not words:
             results.append((score, e))
     return sorted(results, key=lambda r: (-r[0], r[1]["name"]))
@@ -647,6 +686,7 @@ def main() -> int:
         sub.add_parser(c)
     sp = sub.add_parser("search")
     sp.add_argument("text", nargs="?", default="")
+    sp.add_argument("--exact", "-e", action="store_true", help="cari frasa persis")
     for f in ("domain", "type", "phase", "role", "status"):
         sp.add_argument(f"--{f}")
     rp = sub.add_parser("retire")
@@ -678,7 +718,7 @@ def main() -> int:
             return 1
         if args.cmd == "build":
             entries = build(skills, tax, errors)
-            print(f"Ditulis: catalog.json, index.md, index.html ({len(entries)} skill)")
+            print(f"Ditulis: catalog.json, index.md, catalog.html ({len(entries)} skill)")
         return 0
     if args.cmd == "retire":
         return retire(args.name, "none" if args.no_replacement else args.replaced_by, args.archive, skills, args.dry_run)
@@ -693,8 +733,17 @@ def main() -> int:
         package_report(entries)
         return 0
     filters = {"domain": args.domain, "type": args.type, "phase": args.phase, "roles": args.role, "status": args.status}
-    for score, e in search(entries, args.text, filters):
-        print(f"{e['name']:32} v{e['version']:8} {e['status']:10} [{e['domain']}/{e['phase']}]  tags: {', '.join(e['tags'])}")
+    term_w = shutil.get_terminal_size((120, 24)).columns
+    for score, e in search(entries, args.text, filters, exact=args.exact):
+        prefix = f"{e['name']:32} v{e['version']:8} {e['status']:10} [{e['domain']}/{e['phase']}]"
+        tags = ", ".join(e["tags"])
+        if tags:
+            avail = max(12, term_w - len(prefix) - 9)
+            if len(tags) > avail:
+                tags = tags[: avail - 3].rstrip(", ") + "..."
+            print(f"{prefix}  tags: {tags}")
+        else:
+            print(prefix)
     return 0
 
 

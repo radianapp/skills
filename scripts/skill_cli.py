@@ -4,12 +4,16 @@
 Jalankan tanpa argumen untuk menu interaktif, atau langsung:
 
   skill doctor                         cek lingkungan (Python, paket, git, Mermaid, AI CLI)
-  skill list | search <kata> | info <nama>
+  skill list [--domain D] [--status S] daftar skill (contoh: --status draft)
+  skill domains                        daftar domain valid dari taxonomy.yaml
+  skill drafts [list|verify|activate]  daftar, verifikasi, dan aktifkan skill berstatus draft
   skill new <nama> [--ai "deskripsi"]  buat skill baru dari template (atau disusun AI)
+  skill import <file.md> [--name X]    impor file SKILL.md yang sudah lengkap (+ validasi & koreksi AI)
   skill edit <nama>                    buka di editor, lalu validasi otomatis
   skill verify <nama> [--fix]          verifikasi kelengkapan & kualitas skill; bila ada masalah tawarkan perbaikan AI
   skill activate <nama>                naikkan status skill dari draft ke active (setelah eval lulus)
-  skill ai <nama> "instruksi"          minta AI (claude/codex/gemini) mengedit skill
+  skill ai <nama> "instruksi"          minta AI (claude/codex/gemini/agy) mengedit skill
+  skill ai-cli [list|use <nama>]       lihat AI CLI tersedia & ganti AI aktif di skill.config.yaml
   skill summarize <nama>|--all         ringkasan bahasa sederhana (non-teknis) lewat AI, disimpan di summaries/
   skill build                          validasi + catalog.json + index.html
   skill check [content|install|all|preflight] [--report]
@@ -20,7 +24,7 @@ Jalankan tanpa argumen untuk menu interaktif, atau langsung:
   skill retire <nama> --replaced-by X | --no-replacement [--archive]
   skill restore <nama>                 pulihkan dari archive/
   skill vendor add|list|verify|update  skill pihak ketiga
-  skill find <kata>                    cari di katalog lokal lalu ekosistem (npx skills find)
+  skill find <kata> [--local]          cari di katalog lokal (atau + ekosistem npx skills find)
   skill eval <nama>                    jalankan test case skill (claude plugin eval); laporan di evals/last-run.md
   skill render <file.md>               Markdown → HTML
   skill ui [--port 8765]               Skill Manager lokal di browser (library, verifikasi, toggle per AI, edit, test, laporan)
@@ -60,11 +64,41 @@ AI_COMMANDS = {  # {prompt} diganti teks prompt; sesuaikan di skill.config.yaml 
                "--allowedTools", "Read,Edit,Write,Glob,Grep,Bash(python scripts/*),Bash(python3 scripts/*)"],
     "codex": ["codex", "exec", "--full-auto", "{prompt}"],
     "gemini": ["gemini", "-p", "{prompt}", "--approval-mode", "auto_edit"],
+    "agy": ["agy", "-p", "{prompt}", "--mode", "auto"],
 }
 AI_READONLY = {  # tugas yang hanya membaca (mis. saran skenario uji): hak minimum
     "claude": ["claude", "-p", "{prompt}", "--allowedTools", "Read,Glob,Grep"],
+    "agy": ["agy", "-p", "{prompt}", "--mode", "auto"],
 }
-AI_MODEL_FLAG = {"claude": "--model", "codex": "-m", "gemini": "-m"}  # cek dengan `<cli> --help` bila versi CLI berubah
+AI_MODEL_FLAG = {"claude": "--model", "codex": "-m", "gemini": "-m", "agy": "--model"}  # cek dengan `<cli> --help` bila versi CLI berubah
+
+
+def _infer_model_agent(model: str) -> str | None:
+    """Tebak pemilik vendor dari nama model agar model Claude tidak dikirim ke Gemini/Codex atau sebaliknya."""
+    m = model.strip().lower()
+    if not m:
+        return None
+    if any(k in m for k in ("claude", "sonnet", "opus", "haiku")):
+        return "claude"
+    if "gemini" in m:
+        return "gemini"
+    if any(k in m for k in ("gpt", "codex")) or re.match(r"^o[134](-|$)", m):
+        return "codex"
+    return None
+
+
+def resolve_ai_model(agent: str, cfg: dict) -> str:
+    """Ambil ai_model yang kompatibel dengan agent; kembalikan '' bila model milik vendor lain."""
+    per_agent = cfg.get("ai_models")
+    if isinstance(per_agent, dict) and agent in per_agent:
+        return str(per_agent.get(agent) or "").strip()
+    model = str(cfg.get("ai_model") or "").strip()
+    if agent == "agy":
+        return model
+    owner = _infer_model_agent(model)
+    if owner and owner != agent:
+        return ""
+    return model
 
 
 def ai_command_for(agent: str, cfg: dict, prompt: str, readonly: bool = False) -> list[str]:
@@ -72,7 +106,7 @@ def ai_command_for(agent: str, cfg: dict, prompt: str, readonly: bool = False) -
 
     ai_command di config menimpa semuanya; di sana tulis {model} bila ingin memakai ai_model.
     """
-    model = str(cfg.get("ai_model") or "").strip()
+    model = resolve_ai_model(agent, cfg)
     if cfg.get("ai_command"):
         template = shlex.split(cfg["ai_command"])
     else:
@@ -132,7 +166,7 @@ def detect_ai(cfg: dict) -> str | None:
     want = cfg.get("ai_agent", "auto")
     if want != "auto":
         return want if shutil.which(want) or cfg.get("ai_command") else None
-    for name in ("claude", "codex", "gemini"):
+    for name in ("claude", "codex", "gemini", "agy"):
         if shutil.which(name):
             return name
     return None
@@ -150,12 +184,12 @@ def cmd_doctor(_args, cfg) -> int:
             rows.append((f"paket {mod}", f"tidak ada → pip install {'pyyaml' if mod == 'yaml' else mod} ({why})", mod == "jsonschema"))
     hints = {"mmdc": "opsional, diagram Mermaid → npm install -g @mermaid-js/mermaid-cli",
              "npx": "opsional, skill find → pasang Node.js LTS", "claude": "AI edit & eval → Claude Code",
-             "codex": "opsional, AI edit", "gemini": "opsional, AI edit"}
-    for tool in ("git", "mmdc", "npx", "claude", "codex", "gemini"):
+             "codex": "opsional, AI edit", "gemini": "opsional, AI edit", "agy": "opsional, Antigravity CLI"}
+    for tool in ("git", "mmdc", "npx", "claude", "codex", "gemini", "agy"):
         path = shutil.which(tool)
         rows.append((tool, path or f"tidak ada ({hints.get(tool, 'wajib')})", bool(path) or (None if tool != "git" else False)))
     ai = detect_ai(cfg)
-    rows.append(("AI untuk 'skill ai'", ai or "tidak ada (pasang Claude Code, Codex, atau Gemini CLI)", True if ai else None))
+    rows.append(("AI untuk 'skill ai'", ai or "tidak ada (pasang Claude Code, Codex, Gemini CLI, atau Antigravity CLI)", True if ai else None))
     rows.append(("Model AI", cfg.get("ai_model") or "default CLI (patok lewat ai_model di skill.config.yaml agar hasil konsisten)", True if cfg.get("ai_model") else None))
     rows.append(("Konfigurasi", str(CONFIG_FILE.name) if CONFIG_FILE.is_file() else "default (buat skill.config.yaml)", True))
     rows.append(("Repo", skills_repo.repo_id(), True))
@@ -172,12 +206,39 @@ def cmd_doctor(_args, cfg) -> int:
 
 
 def cmd_list(args, _cfg) -> int:
-    extra = ["--domain", args.domain] if getattr(args, "domain", None) else []
+    extra = []
+    if getattr(args, "domain", None):
+        extra += ["--domain", args.domain]
+    if getattr(args, "status", None):
+        extra += ["--status", args.status]
     return script("skills_catalog.py", "search", "", *extra)
 
 
+def cmd_domains(_args, _cfg) -> int:
+    """Tampilkan daftar domain valid dari taxonomy.yaml."""
+    import yaml
+    tax = yaml.safe_load((ROOT / "taxonomy.yaml").read_text(encoding="utf-8"))
+    domains: dict = tax.get("domains") or {}
+    counts: dict[str, int] = {d: 0 for d in domains}
+    skills_root = ROOT / "skills"
+    if skills_root.is_dir():
+        for p in skills_root.iterdir():
+            if (p / "SKILL.md").is_file():
+                prefix = p.name.split("-")[0]
+                if prefix in counts:
+                    counts[prefix] += 1
+    width = max((len(d) for d in domains), default=8)
+    print(f"Domain valid di taxonomy.yaml ({len(domains)}):")
+    for d, desc in domains.items():
+        print(f"  {d:{width}}  ({counts[d]:2} skill)  {desc}")
+    print("\nLihat skill per domain : skill list --domain <domain>")
+    print("Buat skill baru        : skill new <domain>-<subjek>")
+    return 0
+
+
 def cmd_search(args, _cfg) -> int:
-    return script("skills_catalog.py", "search", " ".join(args.text))
+    extra = ["--exact"] if getattr(args, "exact", False) else []
+    return script("skills_catalog.py", "search", " ".join(args.text), *extra)
 
 
 def cmd_info(args, _cfg) -> int:
@@ -454,6 +515,226 @@ def resolve_unknown_roles(name: str, yes: bool = False) -> None:
         print(f"Diperbarui roles di skills/{name}/SKILL.md -> \"{new_roles_str}\"")
 
 
+def _parse_import_source(raw_text: str) -> tuple[dict, str, str | None]:
+    """Parse frontmatter YAML dari file SKILL.md sumber. Kembalikan (fm, body, yaml_error)."""
+    import yaml
+    m = re.match(r"^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$", raw_text)
+    if not m:
+        return {}, raw_text, "Frontmatter YAML (--- ... ---) tidak ditemukan."
+    fm_raw, body = m.group(1), m.group(2)
+    try:
+        fm = yaml.safe_load(fm_raw)
+        if not isinstance(fm, dict):
+            return {}, body, "Frontmatter YAML harus berupa mapping key-value."
+        return fm, body, None
+    except yaml.YAMLError as exc:
+        # Fallback: coba ambil name & description secara regex bila YAML rusak agar AI bisa memperbaikinya
+        fallback: dict = {}
+        nm = re.search(r"(?m)^\s*name:\s*([\"']?)([^\n\"']+)\1\s*$", fm_raw)
+        if nm:
+            fallback["name"] = nm.group(2).strip()
+        dm = re.search(r"(?m)^\s*description:\s*([\"']?)([^\n\"']+)\1\s*$", fm_raw)
+        if dm:
+            fallback["description"] = dm.group(2).strip()
+        return fallback, body, f"Sintaks YAML frontmatter bermasalah: {exc}"
+
+
+def _rewrite_name_and_domain(text: str, name: str, domain: str) -> str:
+    """Perbarui field name dan metadata.domain di frontmatter tanpa merusak isi lain."""
+    m = re.match(r"^(---\r?\n)([\s\S]*?)(\r?\n---\r?\n?[\s\S]*)$", text)
+    if not m:
+        return text
+    prefix, fm_raw, suffix = m.group(1), m.group(2), m.group(3)
+    fm_raw, n_name = re.subn(
+        r"(?m)^([ \t]*name:[ \t]*)([\"']?).*?\2([ \t]*)$",
+        rf"\g<1>{name}\g<3>",
+        fm_raw,
+        count=1,
+    )
+    if n_name == 0:
+        fm_raw = f"name: {name}\n" + fm_raw
+    fm_raw, _ = re.subn(
+        r"(?m)^([ \t]+domain:[ \t]*)([\"']?).*?\2([ \t]*)$",
+        rf"\g<1>{domain}\g<3>",
+        fm_raw,
+        count=1,
+    )
+    return prefix + fm_raw + suffix
+
+
+def _import_ai_prompt(name: str, issues: list[str], tax: dict) -> str:
+    domains_str = ", ".join(tax.get("domains") or [])
+    types_str = ", ".join(tax.get("types") or [])
+    phases_str = ", ".join(tax.get("phases") or [])
+    statuses_str = ", ".join(tax.get("statuses") or [])
+    roles_str = ", ".join(tax.get("roles") or [])
+    issues_block = ""
+    if issues:
+        issues_block = "Temuan validasi awal yang wajib diperbaiki:\n" + "\n".join(f"- {x}" for x in issues) + "\n\n"
+    return (
+        f"File skill baru saja di-import ke skills/{name}/SKILL.md.\n"
+        "Tugasmu: validasi menyeluruh dan koreksi langsung file tersebut bila ada kesalahan "
+        "(domain, metadata, sintaks YAML/Markdown, konvensi repo) tanpa mengubah maksud utamanya.\n\n"
+        f"{issues_block}"
+        "Aturan yang wajib dipenuhi (baca AGENTS.md, CONVENTIONS.md, dan taxonomy.yaml):\n"
+        f"- name harus sama dengan nama folder '{name}', kebab-case, max 64 karakter.\n"
+        f"- metadata.domain harus cocok dengan prefix '{name.split('-')[0]}' dan ada di taxonomy.yaml ({domains_str}).\n"
+        f"- metadata.type harus salah satu dari: {types_str}.\n"
+        f"- metadata.phase harus salah satu dari: {phases_str}.\n"
+        f"- metadata.status harus salah satu dari: {statuses_str}.\n"
+        f"- metadata.roles harus dipilih HANYA dari daftar taxonomy.yaml: {roles_str} (ganti role tidak dikenal ke yang paling dekat).\n"
+        "- Semua nilai di metadata bertipe string; metadata.version format SemVer (mis. \"1.0.0\"); metadata.last-reviewed format YYYY-MM-DD.\n"
+        "- Field wajib di metadata: version, status, domain, type, phase, roles, tags, inputs, outputs, dependencies, limitations, example, last-reviewed.\n"
+        "- description <= 1024 karakter, tanpa '<' atau '>', jelas memuat apa + kapan dipakai + kapan tidak.\n"
+        "- Top-level frontmatter hanya key portabel (name, description, license, compatibility, metadata, allowed-tools).\n"
+        "- Isi Bahasa Indonesia dengan istilah teknis tetap Inggris, bebas nama organisasi/orang/project atau path lokal.\n"
+        "- Jika body >= 500 baris, pindahkan detail ke skills/" + name + "/references/.\n"
+        "- Perbaiki sintaks YAML atau Markdown yang rusak jika ada.\n"
+        "- Setelah mengedit, jalankan: python scripts/skills_catalog.py validate dan "
+        f"python scripts/skills_check.py content skills/{name}; pastikan tidak ada error maupun temuan HIGH/MEDIUM.\n"
+        "- Akhiri dengan ringkasan koreksi yang dilakukan."
+    )
+
+
+def _print_import_next_steps(name: str) -> None:
+    """Tampilkan ringkasan proses lanjutan yang belum selesai setelah import."""
+    import yaml
+    d = ROOT / "skills" / name
+    errors, warnings = _collect_skill_issues(name)
+    evals_dir = d / "evals"
+    has_evals = evals_dir.is_dir() and any((p / "prompt.md").is_file() for p in evals_dir.iterdir() if p.is_dir())
+
+    status = ""
+    skill_md = d / "SKILL.md"
+    if skill_md.is_file():
+        m = re.match(r"^---\r?\n([\s\S]*?)\r?\n---", skill_md.read_text(encoding="utf-8"))
+        if m:
+            try:
+                fm = yaml.safe_load(m.group(1)) or {}
+                status = str((fm.get("metadata") or {}).get("status") or "").strip()
+            except yaml.YAMLError:
+                pass
+
+    summary_state = "belum"
+    try:
+        import skill_summary as ss
+        summary_state = ss.state(name)
+    except ImportError:
+        pass
+
+    print(f"\n=== Status & Proses Berikutnya untuk '{name}' ===")
+    if errors:
+        print(f"  [ ] Perbaiki {len(errors)} error validasi: skill verify {name} --fix  atau  skill edit {name}")
+    else:
+        print("  [x] Validasi format & keamanan konten lulus")
+
+    if has_evals:
+        print(f"  [x] Test case evals/ tersedia (jalankan uji: skill eval {name})")
+    else:
+        print(f"  [ ] Belum ada test case di skills/{name}/evals/<kasus>/ (tambah lalu jalankan: skill eval {name})")
+
+    if status == "active":
+        print("  [x] Status skill sudah 'active'")
+    elif has_evals:
+        print(f"  [ ] Aktifkan skill: skill eval {name} && skill activate {name}")
+    else:
+        print(f"  [ ] Aktifkan skill: skill activate {name} --force  (atau tambah evals/ dulu)")
+
+    if summary_state == "ada":
+        print(f"  [x] Ringkasan non-teknis summaries/{name}.md sudah ada")
+    else:
+        print(f"  [ ] Ringkasan non-teknis {summary_state}: skill summarize {name}")
+
+    print("  [ ] Perbarui katalog & pasang ke AI agent: skill sync  (atau hanya katalog: skill build)")
+
+
+def cmd_import(args, cfg) -> int:
+    import yaml
+    src = Path(args.file).expanduser()
+    if src.is_dir():
+        src = src / "SKILL.md"
+    if not src.is_file():
+        sys.exit(f"File tidak ditemukan: {args.file}")
+
+    raw_text = src.read_text(encoding="utf-8")
+    fm, _body, yaml_err = _parse_import_source(raw_text)
+    agent = None if args.no_ai else (args.agent or detect_ai(cfg))
+
+    if yaml_err and not agent and not args.name:
+        sys.exit(f"{yaml_err}\n(AI CLI tidak tersedia untuk memperbaiki otomatis; perbaiki manual atau gunakan --name.)")
+
+    raw_name = args.name or fm.get("name") or ""
+    name = str(raw_name).strip().lower()
+    if not name:
+        sys.exit("Header 'name' tidak ditemukan di frontmatter. Gunakan --name <nama> untuk menentukannya.")
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name) or len(name) > 64:
+        sys.exit(f"Nama skill '{name}' harus kebab-case huruf kecil/angka (max 64 karakter).")
+
+    tax = yaml.safe_load((ROOT / "taxonomy.yaml").read_text(encoding="utf-8"))
+    domain = name.split("-")[0]
+    orig_name = name
+    if domain not in tax["domains"]:
+        # Beri konteks deskripsi dari frontmatter agar saran domain AI akurat
+        if not getattr(args, "description", None) and fm.get("description"):
+            args.description = str(fm["description"])
+        name, domain, tax = resolve_unknown_domain(name, args, cfg, tax)
+
+    dest_dir = ROOT / "skills" / name
+    dest_file = dest_dir / "SKILL.md"
+    if dest_dir.exists() and not args.force:
+        if args.dry_run:
+            print(f"WARN  skills/{name} sudah ada (akan butuh konfirmasi atau --force untuk menimpa).")
+        elif not confirm(f"skills/{name} sudah ada. Timpa dengan file import?", args.yes):
+            return 1
+
+    content = raw_text
+    if name != str(fm.get("name") or "").strip() or name != orig_name:
+        content = _rewrite_name_and_domain(content, name, domain)
+
+    if args.dry_run:
+        print(f"[dry-run] sumber : {src}")
+        print(f"[dry-run] tujuan : skills/{name}/SKILL.md")
+        if yaml_err:
+            print(f"[dry-run] catatan: {yaml_err}")
+        if agent:
+            print(f"[dry-run] AI ({agent}) akan memvalidasi & mengoreksi skills/{name}/SKILL.md terhadap taxonomy & konvensi.")
+        else:
+            print("[dry-run] AI CLI tidak tersedia / --no-ai; hanya validasi lokal setelah salin.")
+        return 0
+
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    dest_file.write_text(content, encoding="utf-8")
+    src_refs = src.parent / "references"
+    if Path(args.file).expanduser().is_dir() and src_refs.is_dir() and not (dest_dir / "references").exists():
+        shutil.copytree(src_refs, dest_dir / "references")
+    print(f"Diimpor ke skills/{name}/SKILL.md.")
+
+    errors, warnings = ([yaml_err] if yaml_err else []), []
+    if not yaml_err:
+        errors, warnings = _collect_skill_issues(name)
+    for e in errors:
+        print(f"  ERROR  {e}")
+    for w in warnings:
+        print(f"  WARN   {w}")
+
+    if agent:
+        all_issues = errors + [w for w in warnings if "evals/" not in w and "summaries/" not in w]
+        prompt = _import_ai_prompt(name, all_issues, tax)
+        cmd = ai_command_for(agent, cfg, prompt)
+        print(f"\nMemvalidasi & mengoreksi dengan AI ({agent})...", flush=True)
+        rc = run(cmd)
+        print("\nValidasi ulang setelah pemeriksaan AI:")
+        val_rc = validate_skill(name)
+        _print_import_next_steps(name)
+        return rc or val_rc
+
+    if not args.no_ai:
+        print("\nINFO  AI CLI tidak ditemukan (claude/codex/gemini/agy); melanjutkan validasi lokal.")
+    val_rc = validate_skill(name)
+    _print_import_next_steps(name)
+    return val_rc
+
+
 def cmd_new(args, cfg) -> int:
     name = args.name
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
@@ -571,13 +852,27 @@ def _collect_skill_issues(name: str) -> tuple[list[str], list[str]]:
         body = m.group(2)
         if re.search(r"(?m)^-\s*\[\s*\]\s*TODO\b|^TODO[:\s]*$", body):
             errors.append("Isi SKILL.md masih mengandung TODO")
-        if str(meta.get("status") or "").strip() == "draft":
-            warnings.append(f"Status masih 'draft' (setelah siap & 'skill eval {name}' lulus, jalankan: skill activate {name})")
-
     evals_dir = d / "evals"
     has_evals = evals_dir.is_dir() and any(p.is_dir() for p in evals_dir.iterdir())
-    if not has_evals:
+    eval_passed = False
+    if has_evals:
+        last_run = evals_dir / "last-run.json"
+        if last_run.is_file():
+            try:
+                lr = json.loads(last_run.read_text(encoding="utf-8"))
+                eval_passed = lr.get("total") and lr.get("passed") == lr.get("total")
+            except ValueError:
+                pass
+    else:
         warnings.append("Belum ada test case di evals/<kasus>/")
+
+    if m and str((yaml.safe_load(m.group(1)) or {}).get("metadata", {}).get("status") or "").strip() == "draft":
+        if eval_passed:
+            warnings.append(f"Status masih 'draft' (eval sudah lulus). Jalankan: skill activate {name}")
+        elif has_evals:
+            warnings.append(f"Status masih 'draft'. Jalankan: skill eval {name} && skill activate {name}  (atau paksa: skill activate {name} --force)")
+        else:
+            warnings.append(f"Status masih 'draft' (belum terpasang ke AI agent). Jalankan: skill activate {name} --force  (atau tambah evals/ lalu: skill eval {name})")
 
     try:
         import skill_summary as ss
@@ -605,7 +900,7 @@ def cmd_verify(args, cfg) -> int:
 
     fixable = errors + [w for w in warnings if "evals/" in w or "role '" in w or "TODO" in w]
     if not fixable:
-        print(f"\nTidak ada error fatal pada '{name}'.")
+        print(f"\nValidasi format selesai (0 error). Ikuti perintah pada WARN di atas.")
         return 0
 
     agent = getattr(args, "agent", None) or detect_ai(cfg)
@@ -693,6 +988,95 @@ def cmd_activate(args, _cfg) -> int:
     return validate_skill(name)
 
 
+def _list_draft_skills() -> list[dict]:
+    import yaml
+    drafts = []
+    skills_root = ROOT / "skills"
+    if not skills_root.is_dir():
+        return drafts
+    for d in sorted(skills_root.iterdir()):
+        sm = d / "SKILL.md"
+        if not sm.is_file():
+            continue
+        text = sm.read_text(encoding="utf-8")
+        m = re.match(r"^---\r?\n([\s\S]*?)\r?\n---", text)
+        if not m:
+            continue
+        try:
+            fm = yaml.safe_load(m.group(1)) or {}
+        except yaml.YAMLError:
+            continue
+        meta = fm.get("metadata") or {}
+        if str(meta.get("status") or "").strip() != "draft":
+            continue
+        ev = d / "evals"
+        has_evals = ev.is_dir() and any((p / "prompt.md").is_file() for p in ev.iterdir() if p.is_dir())
+        eval_ok = False
+        if has_evals and (ev / "last-run.json").is_file():
+            try:
+                lr = json.loads((ev / "last-run.json").read_text(encoding="utf-8"))
+                eval_ok = bool(lr.get("total")) and lr.get("passed") == lr.get("total")
+            except ValueError:
+                pass
+        drafts.append({"name": d.name, "domain": str(meta.get("domain") or ""), "has_evals": has_evals, "eval_ok": eval_ok})
+    return drafts
+
+
+def cmd_drafts(args, cfg) -> int:
+    """List, verifikasi, dan aktifkan skill berstatus draft."""
+    action = getattr(args, "action", "list") or "list"
+    drafts = _list_draft_skills()
+    if not drafts:
+        print("Tidak ada skill berstatus 'draft'.")
+        return 0
+
+    if action == "list":
+        print(f"Ditemukan {len(drafts)} skill berstatus 'draft':")
+        for item in drafts:
+            name = item["name"]
+            errors, _ = _collect_skill_issues(name)
+            if errors:
+                state = f"{len(errors)} error -> skill verify {name} --fix"
+            elif item["eval_ok"]:
+                state = f"eval lulus -> skill activate {name}"
+            elif item["has_evals"]:
+                state = f"ada evals -> skill eval {name} && skill activate {name}"
+            else:
+                state = f"belum ada evals -> skill activate {name} --force"
+            print(f"  {name:32} {state}")
+        print("\nVerifikasi semua draft : skill drafts verify [--fix]")
+        print("Verifikasi & aktifkan  : skill drafts activate [--fix] [--force]")
+        return 0
+
+    rc_all = 0
+    activated = 0
+    for item in drafts:
+        name = item["name"]
+        print(f"\n--- [{name}] ---")
+        v_args = argparse.Namespace(
+            name=name,
+            fix=getattr(args, "fix", False),
+            agent=getattr(args, "agent", None),
+            yes=args.yes,
+            dry_run=args.dry_run,
+        )
+        rc = cmd_verify(v_args, cfg)
+        rc_all |= rc
+        if action == "activate" and rc == 0:
+            a_args = argparse.Namespace(
+                name=name,
+                force=getattr(args, "force", False),
+                yes=args.yes,
+                dry_run=args.dry_run,
+            )
+            if cmd_activate(a_args, cfg) == 0:
+                activated += 1
+
+    if action == "activate" and activated > 0 and not args.dry_run:
+        print(f"\n{activated} skill diaktifkan. Jalankan 'skill sync' untuk memperbarui katalog & memasang ke AI agent.")
+    return rc_all
+
+
 def cmd_edit(args, cfg) -> int:
     d = skill_dir(args.name)
     run(find_editor(cfg) + [str(d / "SKILL.md")])
@@ -732,6 +1116,90 @@ def cmd_ai(args, cfg) -> int:
     rc = run(cmd)
     print("\nValidasi hasil AI:")
     return rc or validate_skill(args.name)
+
+
+def _update_config_value(text: str, key: str, value: str, quote: bool = False) -> str:
+    formatted = f'"{value}"' if quote else value
+    pattern = rf'(?m)^({re.escape(key)}:[ \t]*)("[^"]*"|\'[^\']*\'|\S*)(.*)$'
+    new_text, n = re.subn(pattern, rf"\g<1>{formatted}\g<3>", text, count=1)
+    if n > 0:
+        return new_text
+    sep = "" if not text or text.endswith("\n") else "\n"
+    return f"{text}{sep}{key}: {formatted}\n"
+
+
+def cmd_ai_cli(args, cfg) -> int:
+    """Tampilkan daftar AI CLI yang didukung/tersedia atau ganti ai_agent di skill.config.yaml."""
+    action = getattr(args, "action", "list") or "list"
+    if action == "list":
+        configured = str(cfg.get("ai_agent") or "auto")
+        active = detect_ai(cfg)
+        model = str(cfg.get("ai_model") or "").strip()
+        custom_cmd = str(cfg.get("ai_command") or "").strip()
+        print("AI CLI yang didukung:")
+        for name in AI_COMMANDS:
+            path = shutil.which(name)
+            status = path if path else "tidak terpasang di PATH"
+            mark = "  <-- aktif" if name == active else ""
+            state = "OK" if path else "--"
+            print(f"  {state}  {name:7}  {status}{mark}")
+        print(f"\nKonfigurasi (skill.config.yaml):")
+        print(f"  ai_agent   : {configured}" + (f" (terdeteksi: {active})" if configured == "auto" and active else ""))
+        eff_model = resolve_ai_model(active, cfg) if active else model
+        model_note = ""
+        if model and active and not eff_model:
+            model_note = f" (milik {_infer_model_agent(model)}; diabaikan untuk {active} -> pakai default CLI)"
+        print(f"  ai_model   : {model or '(kosong = default masing-masing CLI)'}{model_note}")
+        if custom_cmd:
+            print(f"  ai_command : {custom_cmd}")
+        print("\nGanti AI aktif: skill ai-cli use <claude|codex|gemini|agy|auto> [--model <id>]")
+        print("Atau per perintah: --agent <claude|codex|gemini|agy>")
+        return 0
+
+    target = getattr(args, "target", None)
+    allowed = ["auto", *AI_COMMANDS.keys()]
+    if not target or target not in allowed:
+        sys.exit(f"Sebutkan target AI: {', '.join(allowed)} (contoh: skill ai-cli use gemini)")
+
+    if target != "auto" and not shutil.which(target) and not cfg.get("ai_command"):
+        print(f"WARN  '{target}' belum ditemukan di PATH mesin ini.")
+        if not args.dry_run and not confirm(f"Tetap set ai_agent: {target} di skill.config.yaml?", args.yes):
+            return 1
+
+    model_arg = getattr(args, "model", None)
+    auto_clear_model = False
+    cur_model = str(cfg.get("ai_model") or "").strip()
+    if model_arg is None and cur_model:
+        owner = _infer_model_agent(cur_model)
+        eff_target = detect_ai({**cfg, "ai_agent": target}) if target == "auto" else target
+        if owner and eff_target and owner != eff_target:
+            auto_clear_model = True
+
+    if args.dry_run:
+        print(f"[dry-run] akan mengubah ai_agent -> {target} di {CONFIG_FILE.name}")
+        if model_arg is not None:
+            print(f"[dry-run] akan mengubah ai_model -> {model_arg or '(kosong/default CLI)'}")
+        elif auto_clear_model:
+            print(f"[dry-run] ai_model '{cur_model}' milik {_infer_model_agent(cur_model)} akan dikosongkan ke default {target}")
+        return 0
+
+    text = CONFIG_FILE.read_text(encoding="utf-8") if CONFIG_FILE.is_file() else ""
+    text = _update_config_value(text, "ai_agent", target, quote=False)
+    if model_arg is not None:
+        text = _update_config_value(text, "ai_model", model_arg.strip(), quote=True)
+    elif auto_clear_model:
+        text = _update_config_value(text, "ai_model", "", quote=True)
+    CONFIG_FILE.write_text(text, encoding="utf-8")
+
+    print(f"OK  ai_agent di {CONFIG_FILE.name} diubah ke '{target}'.")
+    if model_arg is not None:
+        print(f"OK  ai_model di {CONFIG_FILE.name} diubah ke '{model_arg.strip() or '(default CLI)'}'.")
+    elif auto_clear_model:
+        print(f"INFO  ai_model '{cur_model}' dikosongkan agar {target} memakai model default-nya.")
+    new_cfg = load_config()
+    active = detect_ai(new_cfg)
+    print(f"AI aktif sekarang: {active or 'tidak ada di PATH'}")
+    return 0
 
 
 def cmd_summarize(args, cfg) -> int:
@@ -918,8 +1386,11 @@ def cmd_vendor(args, _cfg) -> int:
 
 def cmd_find(args, _cfg) -> int:
     query = " ".join(args.text)
+    extra = ["--exact"] if getattr(args, "exact", False) else []
     print("== Katalog lokal")
-    script("skills_catalog.py", "search", query)
+    rc = script("skills_catalog.py", "search", query, *extra)
+    if args.local:
+        return rc
     print("\n== Ekosistem (skills.sh)")
     if shutil.which("npx"):
         run(["npx", "--yes", "skills", "find", query])
@@ -1145,8 +1616,40 @@ def write_eval_report(d: Path, name: str, results_json: Path, record: dict | Non
 def cmd_eval(args, cfg) -> int:
     d = skill_dir(args.name)
     cases = [c for c in (d / "evals").iterdir() if (c / "prompt.md").is_file()] if (d / "evals").is_dir() else []
-    if not cases:
-        sys.exit(f"'{args.name}' belum punya test case di evals/. Minta AI: skill ai {args.name} \"buat 2-3 test case evals\"")
+    if not cases or getattr(args, "init", False):
+        agent = getattr(args, "agent", None) or detect_ai(cfg)
+        want_init = getattr(args, "init", False)
+        if not want_init and not cases and agent and sys.stdin.isatty():
+            want_init = confirm(f"'{args.name}' belum punya test case di evals/. Buat 2-3 test case otomatis dengan {agent} sekarang?", args.yes)
+        if want_init:
+            if not agent:
+                sys.exit("Tidak ada AI CLI (claude/codex/gemini/agy). Buat test case manual di skills/" + args.name + "/evals/<kasus>/prompt.md")
+            ai_args = argparse.Namespace(
+                name=args.name,
+                agent=getattr(args, "agent", None),
+                yes=args.yes,
+                dry_run=args.dry_run,
+                instruction=[
+                    f"Buat 2-3 test case eval di skills/{args.name}/evals/<kasus-kebab-case>/ "
+                    "(masing-masing berisi prompt.md, case.yaml, dan graders/01-*.md) sesuai format skill lain di repo ini. "
+                    "Jangan ubah SKILL.md kecuali ada kesalahan nyata."
+                ],
+            )
+            rc = cmd_ai(ai_args, cfg)
+            if args.dry_run or rc != 0:
+                return rc
+            cases = [c for c in (d / "evals").iterdir() if (c / "prompt.md").is_file()] if (d / "evals").is_dir() else []
+            if not cases:
+                return 1
+            print(f"\nTest case dibuat ({len(cases)} kasus). Jalankan uji: skill eval {args.name}")
+            if not confirm(f"Jalankan 'skill eval {args.name}' sekarang?", args.yes):
+                return 0
+        elif not cases:
+            sys.exit(
+                f"'{args.name}' belum punya test case di evals/.\n"
+                f"Buat otomatis dengan AI : skill eval {args.name} --init\n"
+                "Atau lewat UI           : skill ui (tab Test -> Saran skenario dari AI)"
+            )
     if args.report_only:
         results_json = d / "evals" / "results" / "last-run-result.json"
         if not results_json.is_file():
@@ -1448,10 +1951,10 @@ def cmd_hooks(args, cfg) -> int:
 # ---------- menu ----------
 
 MENU = [
-    ("Lihat daftar skill", ["list"]), ("Cari skill", ["search", "?kata"]), ("Detail skill", ["info", "?nama"]),
-    ("Buat skill baru", ["new", "?nama"]), ("Edit skill di editor", ["edit", "?nama"]),
+    ("Lihat daftar skill", ["list"]), ("Daftar domain valid", ["domains"]), ("Daftar skill draft", ["drafts", "list"]), ("Cari skill", ["search", "?kata"]), ("Detail skill", ["info", "?nama"]),
+    ("Buat skill baru", ["new", "?nama"]), ("Impor file SKILL.md (+ validasi AI)", ["import", "?path-file-skill.md"]), ("Edit skill di editor", ["edit", "?nama"]),
     ("Verifikasi skill (+ perbaikan AI)", ["verify", "?nama"]), ("Aktifkan skill (draft -> active)", ["activate", "?nama"]),
-    ("Edit skill lewat AI", ["ai", "?nama", "?instruksi"]), ("Ringkasan bahasa sederhana", ["summarize", "?nama"]), ("Build katalog + index.html", ["build"]),
+    ("Edit skill lewat AI", ["ai", "?nama", "?instruksi"]), ("Daftar & ganti AI CLI", ["ai-cli", "list"]), ("Ringkasan bahasa sederhana", ["summarize", "?nama"]), ("Build katalog + index.html", ["build"]),
     ("Cek keamanan & format", ["check", "content"]), ("Preflight sebelum instal", ["check", "preflight"]),
     ("Perbaiki temuan install (sync + tidy)", ["fix"]),
     ("Pasang ke AI agent", ["install"]), ("Rapikan folder agent (arsipkan skill lama)", ["tidy"]), ("Sinkron otomatis (build → cek → install)", ["sync"]),
@@ -1497,14 +2000,30 @@ def build_parser() -> argparse.ArgumentParser:
         return sp
 
     add("doctor", cmd_doctor, "cek lingkungan")
-    add("list", cmd_list, "daftar skill").add_argument("--domain")
-    add("search", cmd_search, "cari skill").add_argument("text", nargs="+")
+    sp = add("list", cmd_list, "daftar skill")
+    sp.add_argument("--domain")
+    sp.add_argument("--status", choices=["draft", "active", "deprecated", "archived"])
+    add("domains", cmd_domains, "daftar domain valid dari taxonomy.yaml")
+    sp = add("drafts", cmd_drafts, "daftar, verifikasi, dan aktifkan skill berstatus draft")
+    sp.add_argument("action", nargs="?", default="list", choices=["list", "verify", "activate"])
+    sp.add_argument("--fix", action="store_true", help="perbaiki masalah dengan AI bila ditemukan")
+    sp.add_argument("--force", action="store_true", help="untuk activate: aktifkan walau belum ada eval")
+    sp.add_argument("--agent", choices=list(AI_COMMANDS))
+    sp = add("search", cmd_search, "cari skill")
+    sp.add_argument("text", nargs="+")
+    sp.add_argument("--exact", "-e", action="store_true", help="cari frasa persis (tidak dipecah per kata)")
     add("info", cmd_info, "detail skill").add_argument("name")
     sp = add("new", cmd_new, "buat skill baru")
     sp.add_argument("name")
     sp.add_argument("--description")
     sp.add_argument("--ai", metavar="DESKRIPSI", help="minta AI menulis isi skill")
     sp.add_argument("--agent", choices=list(AI_COMMANDS))
+    sp = add("import", cmd_import, "impor file SKILL.md (+ validasi & koreksi AI)")
+    sp.add_argument("file", help="path ke file skill.md / SKILL.md atau folder skill")
+    sp.add_argument("--name", help="nama skill baru (default: dari frontmatter name)")
+    sp.add_argument("--agent", choices=list(AI_COMMANDS))
+    sp.add_argument("--no-ai", action="store_true", help="lewati validasi & koreksi AI")
+    sp.add_argument("--force", action="store_true", help="timpa jika skills/<nama> sudah ada")
     add("edit", cmd_edit, "edit skill di editor").add_argument("name")
     sp = add("verify", cmd_verify, "verifikasi kelengkapan & kualitas skill (+ perbaikan AI)")
     sp.add_argument("name")
@@ -1517,6 +2036,10 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("name")
     sp.add_argument("instruction", nargs="+")
     sp.add_argument("--agent", choices=list(AI_COMMANDS))
+    sp = add("ai-cli", cmd_ai_cli, "daftar AI CLI tersedia & ganti AI aktif")
+    sp.add_argument("action", nargs="?", default="list", choices=["list", "use", "switch"])
+    sp.add_argument("target", nargs="?", help="untuk use/switch: auto, claude, codex, gemini, atau agy")
+    sp.add_argument("--model", help="opsional: sekalian set ai_model di skill.config.yaml (kosongkan \"\" untuk default CLI)")
     sp = add("summarize", cmd_summarize, "buat ringkasan bahasa sederhana lewat AI (summaries/)")
     sp.add_argument("names", nargs="*", help="nama skill (kosong + --all = semua yang belum/usang)")
     sp.add_argument("--all", action="store_true", help="semua skill yang ringkasannya belum ada atau usang")
@@ -1548,9 +2071,14 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("vendor", cmd_vendor, "skill pihak ketiga")
     sp.add_argument("action", choices=["add", "list", "verify", "update"])
     sp.add_argument("rest", nargs=argparse.REMAINDER)
-    add("find", cmd_find, "cari skill lokal + ekosistem").add_argument("text", nargs="+")
+    sp = add("find", cmd_find, "cari skill lokal + ekosistem")
+    sp.add_argument("text", nargs="+")
+    sp.add_argument("--local", "-l", action="store_true", help="cari di katalog lokal saja (tanpa npx skills find)")
+    sp.add_argument("--exact", "-e", action="store_true", help="cari frasa persis pada katalog lokal")
     sp = add("eval", cmd_eval, "jalankan test case (cepat: 1 run; --full: 3 run + tanpa skill)")
     sp.add_argument("name")
+    sp.add_argument("--init", action="store_true", help="buat 2-3 test case evals dengan AI bila belum ada")
+    sp.add_argument("--agent", choices=list(AI_COMMANDS), help="AI CLI untuk --init")
     sp.add_argument("--full", action="store_true", help="eval lengkap: run default tiap case (3) + pembanding tanpa skill; lebih lama dan mahal")
     sp.add_argument("--lang", choices=list(EVAL_LANGS), help="bahasa evals/last-run.md (default: eval_report_lang di config, lalu id)")
     sp.add_argument("--report-only", action="store_true", help="tulis ulang evals/last-run.md dari hasil terakhir tanpa menjalankan eval (gratis)")

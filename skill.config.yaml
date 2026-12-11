@@ -21,8 +21,8 @@ scope: user                 # user = semua project; project = satu repo
 mode: copy                  # copy | link
 include_vendor: true        # ikut pasang skill pihak ketiga di vendor/
 prune: true                 # hapus skill yang dulu dipasang tapi sudah tidak ada di repo
-ai_agent: auto              # auto | claude | codex | gemini (untuk 'skill ai' dan 'skill new --ai')
-ai_model: "claude-sonnet-5-5"                # patok model AI (mis. ID model lengkap dari `claude --help`); kosong = default CLI di mesin ini.
+ai_agent: agy              # auto | claude | codex | gemini (untuk 'skill ai' dan 'skill new --ai')
+ai_model: ""                # patok model AI (mis. ID model lengkap dari `claude --help`); kosong = default CLI di mesin ini.
                             # Patok agar saran skenario dan eval konsisten antar mesin; alias seperti "sonnet" ikut berubah ke model terbaru.
 ai_judge_model: ""          # model juri LLM untuk 'skill eval'; kosong = default claude plugin eval (haiku)
 eval_allow_tools: ""        # kosong = Write,Edit (Windows) atau Write,Edit,Bash (Linux/macOS, butuh sandbox)

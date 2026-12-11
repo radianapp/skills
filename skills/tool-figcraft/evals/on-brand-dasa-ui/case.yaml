@@ -1,7 +1,7 @@
 schema_version: "1.1"
 name: on-brand-dasa-ui
 expected_outcome: |
-  The agent uses on-brand mode: it identifies Dasa UI v2 from AGENTS.md, reads stack-dasa-ui, registers tokens
+  The agent uses on-brand mode: it identifies Dasa UI v3 from AGENTS.md, reads stack-dasa-ui, registers tokens
   (variables/styles or a Token frame) before drawing, applies the documented brand colors and fonts, draws the form
   with labelled fields in a constrained-width card (not full width), and does not invent values that the skill does
   not document (radius, spacing); it marks them unknown or reads them from the project's styles.css.

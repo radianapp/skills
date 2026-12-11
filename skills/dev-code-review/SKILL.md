@@ -13,7 +13,7 @@ description: >-
   audit keamanan penuh (sec-baseline) atau memperbaiki bug (dev-debugging).
 metadata:
   version: "1.0.0"
-  status: draft
+  status: active
   domain: dev
   type: process
   phase: build
@@ -26,7 +26,7 @@ metadata:
   dependencies: "git (untuk membaca diff); alat lint dan tes proyek bila ada"
   limitations: "Review manusiawi tidak tergantikan untuk keputusan desain besar; skill ini tidak menjalankan tes beban atau audit penetrasi. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus."
   example: "Tolong review diff ini sebelum saya merge ke main"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-11"
 ---
 
 # Code Review

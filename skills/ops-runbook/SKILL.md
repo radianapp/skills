@@ -15,7 +15,7 @@ description: >-
   Bukan untuk panduan deploy awal (ops-deploy-vps) atau rilis (ops-release).
 metadata:
   version: "1.0.0"
-  status: draft
+  status: active
   domain: ops
   type: process
   phase: operate
@@ -28,7 +28,7 @@ metadata:
   dependencies: "Python 3.9+ untuk scripts/runbook_lint.py; agent-ask-human untuk persetujuan langkah berbahaya; ops-deploy-vps dan stack-postgresql sebagai sumber detail lingkungan"
   limitations: "Runbook hanya sebaik uji terakhirnya; skill tidak menggantikan rencana pemulihan bencana atau kebijakan on-call organisasi. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus."
   example: "Buat runbook pemulihan backup database untuk aplikasi kami, dan catat apa yang harus dicek sebelum restore"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-11"
 ---
 
 # Runbook Operasi

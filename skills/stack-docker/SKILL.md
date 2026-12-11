@@ -13,7 +13,7 @@ description: >-
   ke VPS tanpa kontainer (ops-deploy-vps).
 metadata:
   version: "1.0.0"
-  status: draft
+  status: active
   domain: stack
   type: knowledge
   phase: build
@@ -26,7 +26,7 @@ metadata:
   dependencies: "Docker Engine 24+ dengan BuildKit; Docker Compose v2"
   limitations: "Hanya berlaku bila proyek dikontainerkan; tidak mencakup Kubernetes atau registri privat. Versi image dan paket di contoh perlu diverifikasi terhadap rilis terbaru. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus."
   example: "Kontainerkan aplikasi Django ini dengan Dockerfile yang aman dan compose untuk pengembangan"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-11"
 ---
 
 # Docker

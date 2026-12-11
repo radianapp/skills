@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: multimodal-composer-spec
+expected_outcome: |
+  Rancangan UI/UX composer multimodal memisahkan mode Tanya AI (mic speech-to-text ke input,
+  lampiran sebagai konteks prompt) dan mode Catatan (mic audio + berkas + URL menjadi 1 catatan
+  terpadu dengan kanvas bersih saat kirim), menyediakan staging pratinjau sebelum kirim,
+  auto-select & chip untuk perintah slash, visualisasi mic real-time, tombol kirim disabled saat
+  kosong, serta urutan kronologis auto-scroll ke bawah.

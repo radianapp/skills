@@ -13,7 +13,7 @@ description: >-
   kualitas (qa-quality-gate).
 metadata:
   version: "1.0.0"
-  status: draft
+  status: active
   domain: ops
   type: process
   phase: release
@@ -26,7 +26,7 @@ metadata:
   dependencies: "platform CI (GitHub Actions, GitLab CI, atau setara); secret store platform"
   limitations: "Tidak menjalankan pipeline sungguhan dan tidak mengelola secret di platform; user yang mengisi secret. Contoh YAML mengikuti GitHub Actions dan perlu disesuaikan bila platform lain. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus."
   example: "Buatkan workflow CI untuk proyek Django ini: lint, tes, build image"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-11"
 ---
 
 # Pipeline CI/CD

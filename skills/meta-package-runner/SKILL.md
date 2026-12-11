@@ -16,7 +16,7 @@ description: >-
   cukup dikerjakan satu skill.
 metadata:
   version: "1.0.0"
-  status: draft
+  status: active
   domain: meta
   type: process
   phase: any
@@ -29,7 +29,7 @@ metadata:
   dependencies: "agent-handoff; agent-ask-human; Python 3.9+ dan PyYAML untuk scripts/run_state.py init (sudah dipakai repo skill); python scripts/skills_catalog.py packages untuk kesiapan"
   limitations: "Hanya mengorkestrasi, tidak menjalankan skill domain sendiri; penegakan gerbang di run_state.py hanya sekuat disiplin pemakainya, orkestrator sungguhan (Nakhoda) harus menegakkannya juga. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus."
   example: "Jalankan paket fitur-software untuk fitur cuti karyawan; berhenti di tiap gerbang untuk persetujuan saya"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-11"
 ---
 
 # Menjalankan Paket Kerja

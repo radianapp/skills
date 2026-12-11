@@ -19,29 +19,21 @@ Nilai tidak boleh dikarang; ambil dari skill stack atau berkas CSS proyek.
 5. **Verifikasi dengan screenshot** terhadap contoh nyata (style guide atau halaman proyek) dan
    laporkan selisih yang diketahui.
 
-## Dasa UI v2 (dari `stack-dasa-ui`)
+## Dasa UI v3 (dari `stack-dasa-ui`)
 
 | Unsur | Nilai yang terdokumentasi |
 |---|---|
-| Teks utama | navy `#00092C` |
-| Heading dan nav aktif | `#142B4F` |
-| Biru (aksi, tautan) | `#086AD8`, hover `#378CFF` |
-| Oranye (CTA) | `#FF5F00`, hover `#D94F00` |
-| Teks oranye kecil di latar terang | `#C24100` (tombol oranye berteks putih: teks tebal ≥ 18px) |
-| Heading dan tombol | Montserrat |
-| Navigasi dan label UI | DM Sans |
-| Paragraf panjang | Roboto |
-| Ukuran | H1 26-36, H2 20-26, H3 17-20, body 16, label UI 14, caption 12 px |
-| Latar, permukaan, border | token adaptif terang/gelap; ambil nilainya dari `styles.css` v2 |
+| Font display (`--font-display`) | Plus Jakarta Sans |
+| Font isi dan UI (`--font-body`) | Inter |
+| Font kode (`--font-mono`) | JetBrains Mono |
+| Warna palet | OKLCH dinamis dari seed hue `data-palette` (`dasa`, `mint`, `sky`, `peach`, `lavender`, `sakura`, `aqua`); ambil nilai persis dari `v3/styles.css` proyek |
+| Token warna | `--color-primary`, `-primary-hover`, `-primary-container`, `-on-primary`, `-secondary`, `-secondary-text` (teks oranye di latar terang), `-bg`, `-surface`, `-surface-low`, `-surface-high`, `-border`, `-ink`, `-heading`, `-muted`, `-success`, `-warning`, `-danger` |
+| Bentuk & bayangan | `--radius-xs\|sm\|md\|lg\|xl\|pill` (pill pada `.btn`, besar pada `.card`), `--shadow-xs\|sm\|md\|float` |
+| Spasi & density | `--sp-1`..`--sp-7` dikali `--density-factor` (`data-density`: `comfortable` \| `compact`) |
 
-Aturan struktur yang ikut digambar: input selalu di dalam `.field` (label di atas, ruang
-cukup), form dibatasi lebarnya (`.form` atau kartu form), bukan selebar layar; layar aplikasi
-memakai app shell (sidebar permanen di desktop, drawer di perangkat kecil) dan topbar;
-tanpa dialog native, konfirmasi berupa dialog di dalam halaman; tema terang dan gelap
-dengan warna brand tetap sama.
+Aturan struktur yang ikut digambar: input selalu di dalam `.field` dengan `.field__label` (tidak "telanjang"), form dibatasi lebarnya (`.form-narrow` atau kartu form), bukan selebar layar; v3 memakai top bar (`.showcase-bar`) dan grid (`.container`, `.grid-2/3/4`, `.bento-grid`), tanpa sidebar/app shell bawaan; tanpa dialog native, konfirmasi berupa modal (`.modal-backdrop` > `.modal-box`) atau `<dialog>`; mendukung `data-theme="light|dark"` dengan token yang sama.
 
-Radius sudut, jarak, dan warna latar tidak tercantum di skill; ambil dari `v2/styles.css`
-proyek (`--radius-*`, `--stack-gap`, `--color-*`) atau tandai "tidak diketahui".
+Nilai numerik persis (warna OKLCH/hex tiap palet, radius piksel, dan jarak `--sp-*`) tidak tercantum di skill; ambil dari `v3/styles.css` proyek atau tandai "tidak diketahui".
 Font belum terpasang di FigCraft: bila tidak tersedia, pakai pengganti terdekat dan laporkan.
 
 ## Setelah selesai

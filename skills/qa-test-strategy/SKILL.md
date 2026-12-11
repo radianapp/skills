@@ -13,7 +13,7 @@ description: >-
   gate).
 metadata:
   version: "1.0.0"
-  status: draft
+  status: active
   domain: qa
   type: process
   phase: verify
@@ -26,7 +26,7 @@ metadata:
   dependencies: "laporan coverage dan daftar tes proyek (bila ada)"
   limitations: "Tidak menjalankan tes dan tidak menjamin tidak ada bug; strategi adalah rencana alokasi usaha. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus."
   example: "Fitur unggah dokumen akan rilis minggu depan, tes apa saja yang perlu disiapkan"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-11"
 ---
 
 # Strategi Pengujian

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-palette="dasa" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>User Guide Interaktif — Radian Skills</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23142B4F' width='64' height='64' rx='15'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round' d='M44 22C44 17 39 14 32 14C25 14 20 17.5 20 23C20 28.5 25 30 32 32C39 34 44 35.5 44 41C44 46.5 39 50 32 50C25 50 20 47 20 42'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dasa-navy-ink: #00092C;
+    --dasa-navy-heading: #142B4F;
+    --bg: #FFFAF7;
+    --bg-soft: #F3F2ED;
+    --surface: #FFFFFF;
+    --fg: var(--dasa-navy-ink);
+    --heading: var(--dasa-navy-heading);
+    --muted: #475569;
+    --border: #E2E4EA;
+    --accent: #086AD8;
+    --accent-soft: #E8F1FC;
+    --cta: #FF5F00;
+    --accent-text: #C24100;
+    --ok: #0F766E;
+    --ok-soft: #DCFCE7;
+    --code-bg: #142B4F;
+    --code-fg: #F3F2ED;
+    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --radius: 16px;
+  }
+
+  /* 7 Palet Pastel Dasa UI v3 (Light) */
+  [data-palette="mint"]     { --bg: #F6FEFC; --bg-soft: #EAF8F4; --accent: #0D9488; --accent-soft: #CCFBF1; --cta: #0F766E; --accent-text: #0F766E; }
+  [data-palette="sky"]      { --bg: #F7FBFF; --bg-soft: #ECF5FE; --accent: #0284C7; --accent-soft: #E0F2FE; --cta: #0369A1; --accent-text: #0369A1; }
+  [data-palette="peach"]    { --bg: #FFF9F5; --bg-soft: #FFF0E6; --accent: #EA580C; --accent-soft: #FFEDD5; --cta: #EA580C; --accent-text: #C24100; }
+  [data-palette="lavender"] { --bg: #FAF8FF; --bg-soft: #F1ECFE; --accent: #7C3AED; --accent-soft: #EDE9FE; --cta: #6D28D9; --accent-text: #6D28D9; }
+  [data-palette="sakura"]   { --bg: #FFF8FB; --bg-soft: #FDECF4; --accent: #DB2777; --accent-soft: #FCE7F3; --cta: #BE185D; --accent-text: #BE185D; }
+  [data-palette="aqua"]     { --bg: #F5FEFF; --bg-soft: #E8FAFC; --accent: #0891B2; --accent-soft: #CFFAFE; --cta: #0E7490; --accent-text: #0E7490; }
+
+  /* Dark Mode */
+  [data-theme="dark"] {
+    --bg: #05081C; --bg-soft: #0B1430; --surface: #101C3D;
+    --fg: #F3F2ED; --heading: #FFFFFF; --muted: #AEB4C4; --border: #1E3159;
+    --accent: #378CFF; --accent-soft: #10254D; --accent-text: #FF8A47;
+    --ok: #5EEAD4; --ok-soft: #11323A; --code-bg: #080E24; --code-fg: #E8EEF9;
+  }
+  [data-theme="dark"][data-palette="mint"]     { --accent: #2DD4BF; --accent-soft: #113537; --accent-text: #5EEAD4; }
+  [data-theme="dark"][data-palette="sky"]      { --accent: #38BDF8; --accent-soft: #0E2A47; --accent-text: #7DD3FC; }
+  [data-theme="dark"][data-palette="peach"]    { --accent: #FB923C; --accent-soft: #3B1F14; --accent-text: #FDBA74; }
+  [data-theme="dark"][data-palette="lavender"] { --accent: #A78BFA; --accent-soft: #261C4D; --accent-text: #C4B5FD; }
+  [data-theme="dark"][data-palette="sakura"]   { --accent: #F472B6; --accent-soft: #3D1730; --accent-text: #F9A8D4; }
+  [data-theme="dark"][data-palette="aqua"]     { --accent: #22D3EE; --accent-soft: #0F2F3D; --accent-text: #67E8F9; }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-body); background: var(--bg); color: var(--fg); line-height: 1.6; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1, h2, h3 { font-family: var(--font-display); color: var(--heading); letter-spacing: -0.02em; }
+  code { font-family: var(--font-mono); font-size: 0.86em; color: var(--accent); }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header ala Dasa UI v3 */
+  .site-header {
+    position: sticky; top: 0; z-index: 30;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--heading); flex-shrink: 0; }
+  .brand:hover { text-decoration: none; }
+  .brand-icon { width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
+  .badge-pill { font-size: 0.74rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); }
+  .nav-pill { display: inline-flex; align-items: center; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 4px 8px; }
+  .nav-pill a { padding: 6px 12px; border-radius: 999px; color: var(--fg); font-weight: 500; font-size: 0.88rem; white-space: nowrap; }
+  .nav-pill a:hover { background: var(--bg-soft); color: var(--accent); text-decoration: none; }
+  .nav-pill a.is-current { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .nav-controls { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .palette-select {
+    appearance: none; -webkit-appearance: none;
+    background: var(--surface); color: var(--heading); border: 1px solid var(--border);
+    border-radius: 999px; padding: 7px 28px 7px 14px;
+    font-family: var(--font-body); font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+    background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+  }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--heading); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .icon-btn:hover { background: var(--bg-soft); }
+  @media (max-width: 980px) {
+    .nav { flex-wrap: wrap; padding: 10px 0; }
+    .nav-pill { order: 3; width: 100%; overflow-x: auto; }
+  }
+
+  main { padding: 32px 0 64px; }
+  h1 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 8px; }
+  .lead { color: var(--muted); max-width: 72ch; margin: 0 0 24px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 22px; }
+  .svg-wrap { overflow-x: auto; padding: 8px 0; }
+  svg.flow { width: 100%; min-width: 820px; height: auto; display: block; }
+  .flow-line { stroke: var(--accent); stroke-width: 2.4; fill: none; stroke-dasharray: 8 6; animation: dash 18s linear infinite; }
+  .flow-line.ok { stroke: var(--ok); }
+  @keyframes dash { to { stroke-dashoffset: -280; } }
+  .node { cursor: pointer; }
+  .node:hover rect.box { stroke: var(--accent); fill: var(--accent-soft); }
+  .node.active rect.box { stroke: var(--accent); stroke-width: 2.5; fill: var(--accent-soft); }
+  .pulse { animation: pulse 2.2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 0.95; } 50% { opacity: 0.4; } }
+  @media (prefers-reduced-motion: reduce) { .flow-line, .pulse { animation: none; } }
+
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tabs { display: inline-flex; background: var(--bg-soft); padding: 4px; border-radius: 999px; border: 1px solid var(--border); }
+  .tab { border: 0; background: transparent; color: var(--muted); padding: 8px 16px; border-radius: 999px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+  .tab.active { background: var(--accent); color: #fff; }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+  .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+  .step-card.highlight { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .step-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .step-num { font-size: 0.78rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; }
+  h2 { font-size: 1.25rem; margin: 0 0 12px; }
+  h3 { font-size: 1.05rem; margin: 0; }
+  .cmd-box {
+    position: relative; background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 56px 10px 12px; margin: 10px 0; font-family: var(--font-mono); font-size: 0.83rem;
+    overflow-x: auto; white-space: pre; color: var(--code-fg);
+  }
+  .copy-btn {
+    position: absolute; top: 6px; right: 6px; background: rgba(255,255,255,0.12); color: #fff;
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 3px 10px; font-size: 0.74rem; cursor: pointer;
+  }
+  .copy-btn:hover { background: var(--accent); border-color: var(--accent); }
+  .ui-path { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 0 10px 10px 0; font-size: 0.9rem; margin: 10px 0; }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+  .hidden { display: none; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; }
+
+  /* Footer ala Dasa UI v3 */
+  .site-footer { border-top: 1px solid var(--border); background: var(--bg); padding: 28px 0; font-size: 0.88rem; color: var(--muted); }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  .footer-links a { color: var(--muted); font-weight: 500; }
+  .footer-links a:hover { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../index.html">
+      <span class="brand-icon">S</span>
+      <span>Radian Skills</span>
+      <span class="badge-pill">User Guide</span>
+    </a>
+
+    <nav class="nav-pill" aria-label="Navigasi utama">
+      <a href="../index.html">Beranda</a>
+      <a href="USER-GUIDE.html" class="is-current">User Guide</a>
+      <a href="../catalog.html">Daftar Skill</a>
+      <a href="OPEN-SOURCE-AUDIT.md">Audit Open Source</a>
+    </nav>
+
+    <div class="nav-controls">
+      <select class="palette-select" id="palette-select" aria-label="Pilih palet warna pastel Dasa UI v3">
+        <option value="dasa">Palet: Dasa</option>
+        <option value="mint">Palet: Mint</option>
+        <option value="sky">Palet: Sky</option>
+        <option value="peach">Palet: Peach</option>
+        <option value="lavender">Palet: Lavender</option>
+        <option value="sakura">Palet: Sakura</option>
+        <option value="aqua">Palet: Aqua</option>
+      </select>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Ganti tema terang atau gelap" title="Ganti tema Terang / Gelap">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Panduan Interaktif Penggunaan Radian Skills</h1>
+  <p class="lead">
+    Klik salah satu tahap pada diagram alur di bawah untuk menyorot panduan langkahnya, lalu pilih mode
+    <strong>CLI</strong> atau <strong>Web UI (Skill Manager)</strong>.
+  </p>
+
+  <section class="card">
+    <div class="toolbar" style="margin-bottom: 8px;">
+      <h2>Siklus Hidup Skill (Klik node untuk sorot tahap)</h2>
+      <span class="muted">Buat/Impor → Edit → Verifikasi → Test (Eval) → Aktifkan → Pasang</span>
+    </div>
+    <div class="svg-wrap">
+      <svg class="flow" viewBox="0 0 980 190" role="img" aria-label="Diagram alur siklus hidup skill">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+          </marker>
+          <marker id="arrow-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ok)" />
+          </marker>
+        </defs>
+
+        <path class="flow-line" d="M 155 82 L 185 82" marker-end="url(#arrow)" />
+        <path class="flow-line" d="M 315 82 L 345 82" marker-end="url(#arrow)" />
+        <path class="flow-line" d="M 475 82 L 505 82" marker-end="url(#arrow)" />
+        <path class="flow-line" d="M 635 82 L 665 82" marker-end="url(#arrow)" />
+        <path class="flow-line ok" d="M 795 82 L 825 82" marker-end="url(#arrow-ok)" />
+        <path class="flow-line" style="stroke:var(--cta); opacity:0.7" d="M 570 124 C 570 165, 250 165, 250 124" marker-end="url(#arrow)" />
+        <text x="410" y="172" text-anchor="middle" fill="var(--accent-text)" font-size="11" font-family="Inter, system-ui">Jika eval gagal / ada temuan → perbaiki lalu uji ulang</text>
+
+        <g class="node active" data-step="1" onclick="focusStep(1)">
+          <rect class="box" x="20" y="40" width="135" height="84" rx="12" fill="var(--bg-soft)" stroke="var(--accent)" stroke-width="1.8" />
+          <circle class="pulse" cx="38" cy="58" r="5" fill="var(--cta)" />
+          <text x="88" y="63" text-anchor="middle" fill="var(--heading)" font-size="13" font-weight="700">1. Buat / Impor</text>
+          <text x="88" y="84" text-anchor="middle" fill="var(--muted)" font-size="11">new / import</text>
+          <text x="88" y="104" text-anchor="middle" fill="var(--accent-text)" font-size="10">status: draft</text>
+        </g>
+
+        <g class="node" data-step="2" onclick="focusStep(2)">
+          <rect class="box" x="185" y="40" width="130" height="84" rx="12" fill="var(--bg-soft)" stroke="var(--border)" stroke-width="1.8" />
+          <text x="250" y="63" text-anchor="middle" fill="var(--heading)" font-size="13" font-weight="700">2. Edit &amp; AI</text>
+          <text x="250" y="84" text-anchor="middle" fill="var(--muted)" font-size="11">edit / ai / ai-cli</text>
+          <text x="250" y="104" text-anchor="middle" fill="var(--accent)" font-size="10">SKILL.md &lt; 500 baris</text>
+        </g>
+
+        <g class="node" data-step="3" onclick="focusStep(3)">
+          <rect class="box" x="345" y="40" width="130" height="84" rx="12" fill="var(--bg-soft)" stroke="var(--border)" stroke-width="1.8" />
+          <text x="410" y="63" text-anchor="middle" fill="var(--heading)" font-size="13" font-weight="700">3. Verifikasi</text>
+          <text x="410" y="84" text-anchor="middle" fill="var(--muted)" font-size="11">verify --fix</text>
+          <text x="410" y="104" text-anchor="middle" fill="var(--accent)" font-size="10">format &amp; keamanan</text>
+        </g>
+
+        <g class="node" data-step="4" onclick="focusStep(4)">
+          <rect class="box" x="505" y="40" width="130" height="84" rx="12" fill="var(--bg-soft)" stroke="var(--border)" stroke-width="1.8" />
+          <text x="570" y="63" text-anchor="middle" fill="var(--heading)" font-size="13" font-weight="700">4. Test (Eval)</text>
+          <text x="570" y="84" text-anchor="middle" fill="var(--muted)" font-size="11">eval --init / eval</text>
+          <text x="570" y="104" text-anchor="middle" fill="var(--accent)" font-size="10">uji skenario nyata</text>
+        </g>
+
+        <g class="node" data-step="5" onclick="focusStep(5)">
+          <rect class="box" x="665" y="40" width="130" height="84" rx="12" fill="var(--bg-soft)" stroke="var(--border)" stroke-width="1.8" />
+          <text x="730" y="63" text-anchor="middle" fill="var(--heading)" font-size="13" font-weight="700">5. Aktifkan</text>
+          <text x="730" y="84" text-anchor="middle" fill="var(--muted)" font-size="11">activate / drafts</text>
+          <text x="730" y="104" text-anchor="middle" fill="var(--ok)" font-size="10">status: active</text>
+        </g>
+
+        <g class="node" data-step="6" onclick="focusStep(6)">
+          <rect class="box" x="825" y="40" width="135" height="84" rx="12" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.8" />
+          <circle class="pulse" cx="843" cy="58" r="5" fill="var(--ok)" />
+          <text x="893" y="63" text-anchor="middle" fill="var(--heading)" font-size="13" font-weight="700">6. Pasang (Sync)</text>
+          <text x="893" y="84" text-anchor="middle" fill="var(--ok)" font-size="11">build + install</text>
+          <text x="893" y="104" text-anchor="middle" fill="var(--ok)" font-size="10">siap dipakai agent</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="tabs" role="tablist">
+      <button class="tab active" onclick="setMode('cli', this)">Mode CLI (Terminal)</button>
+      <button class="tab" onclick="setMode('ui', this)">Mode Web UI (Skill Manager)</button>
+      <button class="tab" onclick="setMode('both', this)">Tampilkan Keduanya</button>
+    </div>
+    <div class="muted">Jalankan Web UI: <code>.\skill.ps1 ui</code> → buka <code>http://127.0.0.1:8765</code></div>
+  </div>
+
+  <div class="steps-grid">
+    <article class="step-card highlight" id="step-1">
+      <div class="step-head">
+        <h3>1. Buat Baru atau Impor Skill</h3>
+        <span class="step-num">Tahap 1</span>
+      </div>
+      <div class="mode-cli">
+        <p class="muted">Cek domain valid dulu, lalu buat dari template atau impor file <code>SKILL.md</code> yang sudah jadi (otomatis divalidasi AI bila tersedia).</p>
+        <div class="cmd-box">.\skill.ps1 domains
+.\skill.ps1 new doc-panduan --ai "panduan ..."
+.\skill.ps1 import path\ke\SKILL.md</div>
+      </div>
+      <div class="mode-ui hidden">
+        <div class="ui-path">
+          Buka menu kiri <b>Library</b> → klik tombol biru <b>Skill baru...</b> di kanan atas.<br>
+          Isi input: <b>Nama</b> (<code>&lt;domain&gt;-&lt;subjek&gt;</code>), <b>Deskripsi</b>, pilih <b>Type</b>, <b>Phase</b>, <b>Roles</b>, <b>Tags</b>, lalu klik <b>Buat</b>.
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" id="step-2">
+      <div class="step-head">
+        <h3>2. Edit &amp; Pilih AI CLI</h3>
+        <span class="step-num">Tahap 2</span>
+      </div>
+      <div class="mode-cli">
+        <p class="muted">Edit manual di editor atau minta AI menyempurnakan. Ganti AI aktif kapan saja lewat <code>ai-cli</code>.</p>
+        <div class="cmd-box">.\skill.ps1 ai-cli list
+.\skill.ps1 ai-cli use agy
+.\skill.ps1 edit doc-panduan
+.\skill.ps1 ai doc-panduan "lengkapi gotchas"</div>
+      </div>
+      <div class="mode-ui hidden">
+        <div class="ui-path">
+          Di menu <b>Library</b> → klik kartu skill → pilih tab <b>Edit</b>.<br>
+          Ubah isi <code>SKILL.md</code> pada editor teks, lalu klik <b>Simpan</b>. Untuk cek konfigurasi AI aktif, lihat pojok kiri bawah sidebar.
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" id="step-3">
+      <div class="step-head">
+        <h3>3. Verifikasi Format &amp; Keamanan</h3>
+        <span class="step-num">Tahap 3</span>
+      </div>
+      <div class="mode-cli">
+        <p class="muted">Pastikan 0 error pada frontmatter, taxonomy, dan pemindaian keamanan konten.</p>
+        <div class="cmd-box">.\skill.ps1 verify doc-panduan --fix
+.\skill.ps1 check content</div>
+      </div>
+      <div class="mode-ui hidden">
+        <div class="ui-path">
+          Buka detail skill → tab <b>Temuan</b> untuk melihat error/warning, lalu klik <b>Perbaiki dengan AI</b>.<br>
+          Atau buka menu kiri <b>Verifikasi</b> untuk memindai seluruh repositori sekaligus.
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" id="step-4">
+      <div class="step-head">
+        <h3>4. Buat &amp; Jalankan Test (Eval)</h3>
+        <span class="step-num">Tahap 4</span>
+      </div>
+      <div class="mode-cli">
+        <p class="muted">Buat 2–3 test case di <code>evals/</code> dengan AI jika belum ada, lalu jalankan evaluasi.</p>
+        <div class="cmd-box">.\skill.ps1 eval doc-panduan --init
+.\skill.ps1 eval doc-panduan
+.\skill.ps1 eval doc-panduan --full</div>
+      </div>
+      <div class="mode-ui hidden">
+        <div class="ui-path">
+          Buka detail skill → tab <b>Test</b> → klik <b>Saran skenario dari AI</b>.<br>
+          Setelah skenario muncul, klik <b>Simpan test case</b> → lalu klik <b>Eval cepat…</b> atau <b>Eval lengkap…</b>.
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" id="step-5">
+      <div class="step-head">
+        <h3>5. Aktifkan Status (Draft → Active)</h3>
+        <span class="step-num">Tahap 5</span>
+      </div>
+      <div class="mode-cli">
+        <p class="muted">Skill berstatus <code>draft</code> tidak ikut terpasang ke agent. Lihat semua draft lalu aktifkan.</p>
+        <div class="cmd-box">.\skill.ps1 drafts
+.\skill.ps1 activate doc-panduan
+.\skill.ps1 drafts activate --fix</div>
+      </div>
+      <div class="mode-ui hidden">
+        <div class="ui-path">
+          Buka detail skill → tab <b>Aksi</b> → klik <b>Aktifkan (active)</b>.<br>
+          Atau di tab <b>Ringkasan</b>, klik <b>Buat ringkasan</b> untuk membuat ringkasan non-teknis di <code>summaries/</code>.
+        </div>
+      </div>
+    </article>
+
+    <article class="step-card" id="step-6">
+      <div class="step-head">
+        <h3>6. Build &amp; Pasang ke AI Agent</h3>
+        <span class="step-num">Tahap 6</span>
+      </div>
+      <div class="mode-cli">
+        <p class="muted">Bangun katalog (<code>catalog.html</code>, <code>catalog.json</code>) dan pasang ke Claude, Codex, Gemini, Antigravity, dll.</p>
+        <div class="cmd-box">.\skill.ps1 sync
+.\skill.ps1 search "form inline" --exact
+.\skill.ps1 list --status draft</div>
+      </div>
+      <div class="mode-ui hidden">
+        <div class="ui-path">
+          Buka menu kiri <b>AI Agent</b> untuk cek folder tujuan, lalu buka <b>Install &amp; Backup</b> → klik <b>Sync otomatis</b> (atau <b>Install ke agent</b>).
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <section class="card" style="margin-top: 24px;">
+    <h2>Referensi Cepat Perintah CLI</h2>
+    <table>
+      <thead>
+        <tr><th>Perintah</th><th>Kegunaan</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>skill doctor</code></td><td>Cek Python, paket YAML/Markdown, git, dan AI CLI yang terpasang</td></tr>
+        <tr><td><code>skill domains</code></td><td>Daftar 16 domain valid dari <code>taxonomy.yaml</code> beserta jumlah skill</td></tr>
+        <tr><td><code>skill list [--domain D] [--status draft]</code></td><td>Daftar skill (tampilan ringkas 1 baris per skill)</td></tr>
+        <tr><td><code>skill search &lt;kata&gt; [--exact]</code></td><td>Cari skill hingga ke isi <code>SKILL.md</code>; gunakan <code>--exact</code> untuk frasa persis</td></tr>
+        <tr><td><code>skill find &lt;kata&gt; [--local] [--exact]</code></td><td>Cari skill di katalog lokal saja (<code>--local</code>) atau + ekosistem</td></tr>
+        <tr><td><code>skill import &lt;file.md&gt; [--force]</code></td><td>Impor file <code>SKILL.md</code> lengkap + validasi &amp; koreksi otomatis via AI</td></tr>
+        <tr><td><code>skill drafts [list|verify|activate]</code></td><td>Daftar, verifikasi, dan aktifkan skill berstatus <code>draft</code></td></tr>
+        <tr><td><code>skill ai-cli [list|use &lt;nama&gt;]</code></td><td>Lihat AI CLI tersedia dan pindah AI aktif (<code>claude</code>, <code>codex</code>, <code>gemini</code>, <code>agy</code>, <code>auto</code>)</td></tr>
+        <tr><td><code>skill eval &lt;nama&gt; [--init] [--full]</code></td><td>Buat test case (<code>--init</code>) dan jalankan evaluasi skill</td></tr>
+        <tr><td><code>skill ui [--port 8765]</code></td><td>Buka Web Skill Manager lokal di browser</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 <a href="https://radian.web.id" target="_blank" rel="noopener">Radian</a> · Open Source (<a href="../LICENSE">MIT License</a>) · Desain <a href="https://ui.dasa.my.id" target="_blank" rel="noopener">Dasa UI v3</a></span>
+    <div class="footer-links">
+      <a href="../index.html">Beranda</a>
+      <a href="../about.html">About</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../catalog.html">Daftar Skill</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('theme-toggle');
+  const paletteSel = document.getElementById('palette-select');
+
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+    try { localStorage.setItem('dasa_theme', t); } catch (_) {}
+  }
+  function applyPalette(p) {
+    root.setAttribute('data-palette', p);
+    paletteSel.value = p;
+    try { localStorage.setItem('dasa_palette', p); } catch (_) {}
+  }
+  try {
+    const savedTheme = localStorage.getItem('dasa_theme');
+    applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+    const savedPal = localStorage.getItem('dasa_palette');
+    if (savedPal) applyPalette(savedPal);
+  } catch (_) {}
+
+  themeBtn.addEventListener('click', () => {
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+  paletteSel.addEventListener('change', () => applyPalette(paletteSel.value));
+
+  function focusStep(n) {
+    document.querySelectorAll('.node').forEach(el => el.classList.toggle('active', Number(el.dataset.step) === n));
+    document.querySelectorAll('.step-card').forEach(el => el.classList.remove('highlight'));
+    const card = document.getElementById('step-' + n);
+    if (card) {
+      card.classList.add('highlight');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+  function setMode(mode, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    const showCli = mode === 'cli' || mode === 'both';
+    const showUi = mode === 'ui' || mode === 'both';
+    document.querySelectorAll('.mode-cli').forEach(el => el.classList.toggle('hidden', !showCli));
+    document.querySelectorAll('.mode-ui').forEach(el => el.classList.toggle('hidden', !showUi));
+  }
+  document.querySelectorAll('.cmd-box').forEach(box => {
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.type = 'button';
+    btn.textContent = 'Salin';
+    btn.onclick = async () => {
+      const text = box.innerText.replace(/Salin$|Tersalin!$/, '').trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Tersalin!';
+        setTimeout(() => btn.textContent = 'Salin', 1400);
+      } catch (_) {}
+    };
+    box.appendChild(btn);
+  });
+</script>
+</body>
+</html>

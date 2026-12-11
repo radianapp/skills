@@ -13,7 +13,7 @@ description: >-
   mcp figcraft tidak tersedia, jelaskan cara menyambung, jangan berpura-pura
   sudah menggambar.
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   status: active
   domain: tool
   type: tool
@@ -27,7 +27,7 @@ metadata:
   dependencies: "design-wireframe-spec; aplikasi FigCraft desktop dengan server MCP (figcraft-cli mcp)"
   limitations: "Butuh aplikasi FigCraft (Rust, sumber terbuka, bukan Figma) terpasang dan berjalan di komputer user; nama tool dan perintah bergantung versi FigCraft; hasil visual perlu ditinjau manusia; tidak untuk plugin atau MCP Figma"
   example: "Gambarkan wireframe layar login di FigCraft dari spesifikasi docs/wireframe/login.md"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-10"
 ---
 
 # FigCraft lewat MCP

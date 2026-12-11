@@ -132,6 +132,7 @@ def start_job(title: str, cmd: list[str], cwd: Path = ROOT, then=None) -> dict:
                 job["result"] = then(job)
             except Exception as exc:  # noqa: BLE001
                 job["log"] += f"\nGalat pasca-proses: {exc}\n"
+                job["rc"] = job["rc"] or 1
         job["status"] = "done" if job["rc"] == 0 else "failed"
 
     threading.Thread(target=work, daemon=True).start()
@@ -482,7 +483,7 @@ def ai_command(prompt: str) -> list[str]:
     cfg = sc.load_config()
     agent = sc.detect_ai(cfg)
     if not agent:
-        raise ApiError("Tidak ada AI CLI (claude, codex, gemini) di PATH.")
+        raise ApiError("Tidak ada AI CLI (claude, codex, gemini, agy) di PATH.")
     return sc.ai_command_for(agent, cfg, prompt, readonly=True)  # claude: hanya baca; model sesuai ai_model
 
 

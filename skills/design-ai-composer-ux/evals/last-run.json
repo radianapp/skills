@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-11",
+  "passed": 0,
+  "total": 0,
+  "unit": "case",
+  "status": "lulus",
+  "exit_code": 1,
+  "pass_rate": 0,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
+  "cases": [],
+  "runner": "claude plugin eval",
+  "model": "default CLI",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json"
+}

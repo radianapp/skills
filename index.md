@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Version | 0.16.0 |
-| Diperbarui | 2026-12-10 |
+| Diperbarui | 2026-12-11 |
 | Sumber | Dibuat otomatis oleh `scripts/skills_catalog.py build`. Jangan diedit manual. |
 
 ## 1. Ringkasan
@@ -12,15 +12,15 @@ Katalog ini menjelaskan semua skill: apa yang bisa dikerjakan, cara memakainya, 
 
 | Item | Jumlah |
 |---|---|
-| Skill aktif (repo) | 67 |
+| Skill aktif (repo) | 69 |
 | Skill eksternal (vendor) | 9 |
 | Skill dari upstream | 0 |
 | Paket kerja | 2 |
 | Role agen | 11 |
 | Skill direncanakan | 10 |
-| Lulus verifikasi statis (validator + pemindaian keamanan) | 66/67 |
-| Punya test case perilaku (evals) | 67/67 |
-| Evals sudah dijalankan | 64/67 |
+| Lulus verifikasi statis (validator + pemindaian keamanan) | 69/69 |
+| Punya test case perilaku (evals) | 68/69 |
+| Evals sudah dijalankan | 65/69 |
 
 ## 2. Cara Memakai Skill
 
@@ -87,12 +87,12 @@ Output: video final .mp4 (9:16) + subtitle .srt; thumbnail + caption + hashtag; 
 |---|---|---|
 | discover | Menggali masalah dan peluang | `product-blueprint-architect` |
 | define | Menetapkan kebutuhan (PRD, user story) | `meta-project-bootstrap`, `product-prd`, `product-roadmap`, `product-user-story`, `tool-rakit-new-task` |
-| design | Merancang solusi (UX, arsitektur, ADR) | `arch-adr`, `arch-db-design`, `arch-design`, `design-form-ux`, `design-wireframe-spec`, `doc-api`, `sec-baseline`, `sec-threat-model`, `tool-figcraft` |
+| design | Merancang solusi (UX, arsitektur, ADR) | `arch-adr`, `arch-db-design`, `arch-design`, `design-ai-composer-ux`, `design-form-ux`, `design-wireframe-spec`, `doc-api`, `sec-baseline`, `sec-threat-model`, `tool-figcraft` |
 | build | Implementasi dan code review | `dev-ai-assisted-workflow`, `dev-ai-cli-integration`, `dev-code-patterns`, `dev-code-review`, `dev-debugging`, `dev-git-workflow`, `dev-refactor-large-files`, `doc-module`, `stack-alpinejs`, `stack-blades`, `stack-celery`, `stack-dasa-ui`, `stack-django`, `stack-django-cotton`, `stack-docker`, `stack-drf`, `stack-flutter`, `stack-htmx`, `stack-object-storage`, `stack-picocss`, `stack-postgresql`, `stack-pytest-django`, `stack-python-tooling`, `tool-context7`, `tool-rakit-claim-ticket`, `tool-rakit-sync-progress` |
 | verify | Pengujian, quality gate, UAT | `doc-page`, `qa-quality-gate`, `qa-test-strategy`, `qa-uat-release`, `tool-rakit-uat`, `tool-rakit-verify` |
 | release | Rilis dan deploy | `ops-ci-cd`, `ops-deploy-vps`, `ops-release`, `tool-rakit-release` |
 | operate | Operasional, monitoring, insiden | `ops-observability`, `ops-runbook` |
-| any | Lintas fase (utilitas, format output) | `agent-ask-human`, `agent-handoff`, `doc-html-render`, `doc-project-status`, `doc-workflow`, `media-penulis`, `meta-agent-memory`, `meta-ai-token-strategy`, `meta-developer-profile`, `meta-package-runner`, `meta-skill-library`, `tool-rakit`, `tool-rakit-ask-human`, `tool-rakit-status` |
+| any | Lintas fase (utilitas, format output) | `agent-ask-human`, `agent-handoff`, `doc-html-render`, `doc-project-status`, `doc-user-guide`, `doc-workflow`, `media-penulis`, `meta-agent-memory`, `meta-ai-token-strategy`, `meta-developer-profile`, `meta-package-runner`, `meta-skill-library`, `tool-rakit`, `tool-rakit-ask-human`, `tool-rakit-status` |
 
 ## 5. Domain: product
 
@@ -174,6 +174,24 @@ Discovery, PRD, user story, roadmap.
 
 Wireframe, UX, UI spec.
 
+### design-ai-composer-ux
+
+> Rancang dan review UI/UX input prompt AI (composer) serta tampilan hasilnya: popover perintah slash dengan auto-select dan chip, pratinjau lampiran multimodal sebelum dikirim (gambar clipboard, berkas, URL, audio), pemisahan alur mode Tanya AI vs simpan catatan, visualisasi mikrofon real-time, tombol kirim kontekstual, urutan kronologis auto-scroll, serta detail catatan dan pratinjau lampiran inline dengan toggle RAW/Code. Pakai saat membangun atau meninjau input prompt AI, chat composer multimodal, atau halaman detail hasil catatan dan lampirannya.
+
+| Aspek | Keterangan |
+|---|---|
+| Cocok untuk | designer, developer · fase design · tipe process |
+| Contoh permintaan | Buatkan atau review UI/UX input prompt AI multimodal beserta tampilan hasil dan detail lampirannya |
+| Dependensi | design-wireframe-spec (opsional untuk wireframe layar baru) |
+| Keterbatasan | Berfokus pada pola interaksi UI/UX composer dan tampilan hasil; implementasi CSS/JS/backend mengikuti stack proyek dan aturan CSP yang berlaku. |
+| Input | spesifikasi fitur atau template/komponen composer dan tampilan hasil AI |
+| Output | rancangan atau kode UI/UX composer multimodal dan tampilan detail hasil yang konsisten |
+| Sebelumnya / berikutnya | - / - |
+| Tag | `design` `ui` `ux` `composer` `prompt` `multimodal` `a2ui` |
+| Versi · status | 0.1.0 · active |
+| Verifikasi | statis lulus · evals 0/0 (2026-12-11) |
+| Lokasi | [skills/design-ai-composer-ux/SKILL.md](skills/design-ai-composer-ux/SKILL.md) |
+
 ### design-form-ux
 
 > Rancang dan review UI/UX form web atau aplikasi agar jelas membedakan field wajib, opsional, dan pilih-salah-satu (OR-required), pengelompokan fieldset yang logis, kontrol tab/radio untuk sumber alternatif, pencegahan error lewat hint dan placeholder, serta pesan error kontekstual dan aksesibel. Pakai saat membuat atau meninjau form input kompleks, form multi-sumber, atau saat user mengeluhkan form membingungkan.
@@ -188,7 +206,7 @@ Wireframe, UX, UI spec.
 | Output | rekomendasi atau struktur form yang jelas, terkelompok, dan aksesibel |
 | Sebelumnya / berikutnya | - / - |
 | Tag | `forms` `ux` `ui` `accessibility` `validation` `fieldset` |
-| Versi · status | 0.1.0 · draft |
+| Versi · status | 0.1.0 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-04) |
 | Lokasi | [skills/design-form-ux/SKILL.md](skills/design-form-ux/SKILL.md) |
 
@@ -246,7 +264,7 @@ Arsitektur, ADR, system design, integrasi.
 | Output | ERD teks (Mermaid), DDL atau model, rencana indeks, rencana migrasi bertahap, risiko |
 | Sebelumnya / berikutnya | - / `stack-postgresql`, `arch-adr`, `ops-runbook` |
 | Tag | `database` `schema` `erd` `normalization` `migration` `indexes` `constraints` |
-| Versi · status | 1.0.0 · draft |
+| Versi · status | 1.0.0 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/arch-db-design/SKILL.md](skills/arch-db-design/SKILL.md) |
 
@@ -340,7 +358,7 @@ Membaca kode, menulis kode, refactor, debug, code review.
 | Output | laporan review berperingkat dengan file:baris, alasan, dan saran; keputusan setuju atau minta perubahan |
 | Sebelumnya / berikutnya | - / `dev-git-workflow`, `qa-quality-gate`, `sec-baseline` |
 | Tag | `code-review` `pull-request` `diff` `security` `quality` |
-| Versi · status | 1.0.0 · draft |
+| Versi · status | 1.0.0 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/dev-code-review/SKILL.md](skills/dev-code-review/SKILL.md) |
 
@@ -358,13 +376,13 @@ Membaca kode, menulis kode, refactor, debug, code review.
 | Output | akar masalah terdokumentasi, perbaikan minimal, tes regresi, ringkasan bukti |
 | Sebelumnya / berikutnya | - / `dev-code-review`, `qa-quality-gate` |
 | Tag | `debugging` `root-cause` `reproduction` `regression-test` `bisect` `logs` |
-| Versi · status | 1.0.0 · draft |
+| Versi · status | 1.0.0 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/dev-debugging/SKILL.md](skills/dev-debugging/SKILL.md) |
 
 ### dev-git-workflow
 
-> Alur kerja git yang aman untuk manusia dan agen AI: penamaan branch, commit kecil dengan pesan Conventional Commits, memeriksa status dan diff sebelum commit, tidak pernah mengomit rahasia atau berkas besar hasil generate, tidak memakai --no-verify, force push, reset --hard, clean -fd atau branch -D tanpa persetujuan eksplisit, menyelesaikan konflik merge dengan mempertahankan maksud kedua sisi lalu menjalankan tes, deskripsi pull request, dan tag rilis. Pakai saat user minta commit, push, merge, rebase, membuat branch atau PR, menyelesaikan konflik, atau "bersihkan history", walau tidak menyebut kata git. Bukan untuk deploy (ops-deploy-vps) atau rilis versi penuh (ops-release).
+> Alur kerja git yang aman untuk manusia dan agen AI: penamaan branch, commit kecil dengan pesan Conventional Commits, memeriksa status dan diff sebelum commit, tidak pernah mengomit rahasia atau berkas besar hasil generate, tidak memakai opsi melewati hook commit, force push, reset --hard, clean -fd atau branch -D tanpa persetujuan eksplisit, menyelesaikan konflik merge dengan mempertahankan maksud kedua sisi lalu menjalankan tes, deskripsi pull request, dan tag rilis. Pakai saat user minta commit, push, merge, rebase, membuat branch atau PR, menyelesaikan konflik, atau "bersihkan history", walau tidak menyebut kata git. Bukan untuk deploy (ops-deploy-vps) atau rilis versi penuh (ops-release).
 
 | Aspek | Keterangan |
 |---|---|
@@ -376,8 +394,8 @@ Membaca kode, menulis kode, refactor, debug, code review.
 | Output | commit, branch, atau PR yang bersih; laporan tindakan git yang dijalankan dan yang ditolak atau ditunda |
 | Sebelumnya / berikutnya | - / `dev-code-review`, `ops-release`, `ops-ci-cd` |
 | Tag | `git` `commit` `branch` `merge` `rebase` `pull-request` `conflict` |
-| Versi · status | 1.0.0 · draft |
-| Verifikasi | statis BELUM lulus · evals 0/0 (2026-12-03) |
+| Versi · status | 1.0.1 · active |
+| Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/dev-git-workflow/SKILL.md](skills/dev-git-workflow/SKILL.md) |
 
 ### dev-refactor-large-files
@@ -434,7 +452,7 @@ Strategi test, quality gate, UAT.
 | Output | dokumen strategi uji (risiko, lapisan, kriteria masuk dan keluar, tidak diuji, ukuran kecukupan) |
 | Sebelumnya / berikutnya | - / `stack-pytest-django`, `qa-quality-gate`, `test-uat-release` _(rencana)_ |
 | Tag | `test-strategy` `risk-based-testing` `test-plan` `coverage` `test-pyramid` |
-| Versi · status | 1.0.0 · draft |
+| Versi · status | 1.0.0 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/qa-test-strategy/SKILL.md](skills/qa-test-strategy/SKILL.md) |
 
@@ -474,7 +492,7 @@ Deploy, release, infrastruktur, observability, incident.
 | Output | berkas workflow CI/CD, ringkasan keputusan (tahap, gerbang, izin, rahasia), daftar risiko yang tersisa |
 | Sebelumnya / berikutnya | - / `ops-deploy-vps`, `ops-release`, `qa-quality-gate` |
 | Tag | `ci-cd` `github-actions` `pipeline` `secrets` `least-privilege` `deployment` |
-| Versi · status | 1.0.0 · draft |
+| Versi · status | 1.0.0 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/ops-ci-cd/SKILL.md](skills/ops-ci-cd/SKILL.md) |
 
@@ -510,7 +528,7 @@ Deploy, release, infrastruktur, observability, incident.
 | Output | rencana observability (log, metrik, health, SLO, alert), perubahan kode logging, daftar alert dengan runbook |
 | Sebelumnya / berikutnya | - / `ops-runbook`, `sec-baseline` |
 | Tag | `observability` `logging` `metrics` `tracing` `slo` `alerting` `health-check` |
-| Versi · status | 1.0.0 · draft |
+| Versi · status | 1.0.0 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/ops-observability/SKILL.md](skills/ops-observability/SKILL.md) |
 
@@ -546,7 +564,7 @@ Deploy, release, infrastruktur, observability, incident.
 | Output | runbook Markdown (heading baku) yang lolos runbook_lint; saat insiden: catatan kronologi dan hasil tiap langkah |
 | Sebelumnya / berikutnya | - / `ops-deploy-vps`, `ops-release`, `doc-html-render` |
 | Tag | `runbook` `incident` `recovery` `rollback` `backup-restore` `operations` `on-call` |
-| Versi · status | 1.0.0 · draft |
+| Versi · status | 1.0.0 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/ops-runbook/SKILL.md](skills/ops-runbook/SKILL.md) |
 
@@ -586,7 +604,7 @@ Security review, threat model, hardening.
 | Output | dokumen model ancaman (Markdown, lalu HTML via doc-html-render): aset, batas, tabel ancaman, mitigasi, risiko sisa; daftar kebutuhan keamanan yang diturunkan |
 | Sebelumnya / berikutnya | - / `arch-adr`, `sec-baseline`, `qa-quality-gate` |
 | Tag | `threat-model` `stride` `trust-boundary` `risk` `security-design` `mitigation` |
-| Versi · status | 1.0.0 · draft |
+| Versi · status | 1.0.0 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/sec-threat-model/SKILL.md](skills/sec-threat-model/SKILL.md) |
 
@@ -614,7 +632,7 @@ Dokumentasi modul, API, runbook.
 
 ### doc-html-render
 
-> Render dokumen Markdown (PRD, user story, ADR, laporan, spesifikasi, catatan teknis) menjadi satu file HTML mandiri yang nyaman dibaca dan dibagikan: sidebar daftar isi otomatis (bab dan sub bab), tombol hamburger di dekat logo, tema terang/gelap, perbesar/perkecil huruf, layar penuh, dan cetak. Mendukung tema visual organisasi (mis. Dasa UI v2) lewat konfigurasi per project, ilustrasi SVG animasi, dan diagram Mermaid. Pakai setiap kali skill lain selesai menghasilkan dokumen untuk dibaca manusia, atau saat user minta dokumen "versi HTML", "bisa dibuka di browser", "rapi untuk dibagikan atau dicetak", atau ingin memastikan HTML tidak basi terhadap Markdown-nya (mode --check untuk CI). Konten aktif dari Markdown dibuang dan halaman membawa CSP sendiri. Bukan untuk membangun website atau aplikasi web.
+> Render dokumen Markdown (PRD, user story, ADR, laporan, spesifikasi, catatan teknis) menjadi satu file HTML mandiri yang nyaman dibaca dan dibagikan: sidebar daftar isi otomatis (bab dan sub bab), tombol hamburger di dekat logo, tema terang/gelap, perbesar/perkecil huruf, layar penuh, dan cetak. Mendukung tema visual organisasi (mis. Dasa UI v3) lewat konfigurasi per project, ilustrasi SVG animasi, dan diagram Mermaid. Pakai setiap kali skill lain selesai menghasilkan dokumen untuk dibaca manusia, atau saat user minta dokumen "versi HTML", "bisa dibuka di browser", "rapi untuk dibagikan atau dicetak", atau ingin memastikan HTML tidak basi terhadap Markdown-nya (mode --check untuk CI). Konten aktif dari Markdown dibuang dan halaman membawa CSP sendiri. Bukan untuk membangun website atau aplikasi web.
 
 | Aspek | Keterangan |
 |---|---|
@@ -626,7 +644,7 @@ Dokumentasi modul, API, runbook.
 | Output | file .html mandiri di samping file .md |
 | Sebelumnya / berikutnya | - / - |
 | Tag | `html` `render` `output-format` `toc` `dark-mode` `print` `theme` `svg` `mermaid` `csp` |
-| Versi · status | 1.3.0 · active |
+| Versi · status | 1.4.0 · active |
 | Verifikasi | statis lulus · evals 1/2 (2026-12-03) |
 | Lokasi | [skills/doc-html-render/SKILL.md](skills/doc-html-render/SKILL.md) |
 
@@ -683,6 +701,24 @@ Dokumentasi modul, API, runbook.
 | Versi · status | 2.0.0 · active |
 | Verifikasi | statis lulus · evals 0/3 (2026-12-03) |
 | Lokasi | [skills/doc-project-status/SKILL.md](skills/doc-project-status/SKILL.md) |
+
+### doc-user-guide
+
+> Menyusun paket dokumentasi pengguna akhir (User Guide, Alur Kerja End-to-End, FAQ/Troubleshooting, Glosarium, Panduan Admin, dan modul bantuan opsional) melalui reverse-engineering codebase yang sudah ada serta merapikan dokumen mentah yang tersebar atau minim. Pakai saat user minta "buat user guide dari kode", "dokumentasi pengguna", "reverse-engineer dokumentasi", "rapikan dokumentasi acak", "buat panduan pemakaian/FAQ/help center", atau ingin membuat panduan lengkap dari landing page, autentikasi (login/register/lupa password), dashboard, hingga fitur utama aplikasi. Bukan untuk dokumentasi teknis developer (pakai doc-module), kontrak API (doc-api), atau PRD/ADR sebelum kode ada.
+
+| Aspek | Keterangan |
+|---|---|
+| Cocok untuk | tech-writer, product-manager, developer, content-strategist · fase any · tipe process |
+| Contoh permintaan | Reverse-engineer codebase aplikasi ini menjadi paket User Guide lengkap dari login, dashboard, fitur utama, sampai FAQ dan troubleshooting dalam format HTML |
+| Dependensi | Opsional: doc-html-render untuk merender Markdown ke HTML mandiri (mis. tema dasa-ui-v3) |
+| Keterbatasan | Tidak bisa menebak SOP manual, SLA dukungan, atau kebijakan bisnis di luar kode; tangkapan layar asli tidak otomatis terbuat tanpa menjalankan aplikasi; dokumentasi perlu diperbarui ulang saat ada rilis fitur besar |
+| Input | codebase aplikasi (atau dokumen/screenshot mentah yang tersebar); target pembaca; konteks bisnis opsional di luar kode |
+| Output | paket Markdown dokumentasi pengguna (docs/user-guide/) yang terverifikasi ke kode, plus opsional HTML mandiri via doc-html-render dan satu ZIP |
+| Sebelumnya / berikutnya | - / - |
+| Tag | `user-guide` `documentation-recovery` `reverse-engineering` `diataxis` `help-center` `faq` `onboarding` |
+| Versi · status | 1.0.1 · active |
+| Verifikasi | statis lulus · tanpa test case |
+| Lokasi | [skills/doc-user-guide/SKILL.md](skills/doc-user-guide/SKILL.md) |
 
 ### doc-workflow
 
@@ -805,12 +841,12 @@ Pengetahuan teknologi spesifik (framework, library, database).
 | Cocok untuk | developer, designer · fase build · tipe knowledge |
 | Contoh permintaan | Buat komponen Cotton tombol dan modal yang meneruskan atribut hx-* |
 | Dependensi | django-cotton 2.9, Django 6.x |
-| Keterbatasan | Hanya template server-side Django; nama kelas Dasa UI di contoh dicek terhadap sumber v2 tetapi tidak dirender di browser |
+| Keterbatasan | Hanya template server-side Django; nama kelas Dasa UI di contoh dicek terhadap sumber v3 tetapi tidak dirender di browser |
 | Input | template Django dan design system proyek |
 | Output | komponen Cotton dan layout yang kompatibel CSP |
 | Sebelumnya / berikutnya | - / `stack-htmx` |
 | Tag | `django-cotton` `components` `templates` `htmx` `csp` `design-system` |
-| Versi · status | 3.0.1 · active |
+| Versi · status | 3.0.2 · active |
 | Verifikasi | statis lulus · evals 0/2 (2026-12-03) |
 | Lokasi | [skills/stack-django-cotton/SKILL.md](skills/stack-django-cotton/SKILL.md) |
 
@@ -828,7 +864,7 @@ Pengetahuan teknologi spesifik (framework, library, database).
 | Output | Dockerfile, .dockerignore, compose.yaml, catatan keamanan dan perintah verifikasi |
 | Sebelumnya / berikutnya | - / `ops-ci-cd`, `ops-deploy-vps`, `sec-baseline` |
 | Tag | `docker` `dockerfile` `compose` `multi-stage` `containers` `secrets` |
-| Versi · status | 1.0.0 · draft |
+| Versi · status | 1.0.0 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/stack-docker/SKILL.md](skills/stack-docker/SKILL.md) |
 
@@ -972,7 +1008,7 @@ Pengetahuan teknologi spesifik (framework, library, database).
 | Output | pyproject.toml, berkas kunci dependensi, konfigurasi ruff dan pytest, pre-commit, perintah standar (Makefile atau skrip), laporan temuan dependensi |
 | Sebelumnya / berikutnya | - / `ops-ci-cd`, `stack-pytest-django`, `dev-code-review` |
 | Tag | `python` `pyproject` `venv` `ruff` `pytest` `dependencies` `lockfile` `pip-audit` |
-| Versi · status | 1.0.0 · draft |
+| Versi · status | 1.0.0 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/stack-python-tooling/SKILL.md](skills/stack-python-tooling/SKILL.md) |
 
@@ -1012,7 +1048,7 @@ Cara memakai tool / MCP / aplikasi tertentu.
 | Output | desain di dokumen .figcraft, ekspor PNG/SVG/PDF, catatan berkas dan id node untuk ditautkan ke spesifikasi |
 | Sebelumnya / berikutnya | `design-wireframe-spec` / `dev-ai-assisted-workflow` |
 | Tag | `figcraft` `mcp` `wireframe` `mockup` `auto-layout` `design-tool` |
-| Versi · status | 1.2.0 · active |
+| Versi · status | 1.2.1 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/tool-figcraft/SKILL.md](skills/tool-figcraft/SKILL.md) |
 
@@ -1250,7 +1286,7 @@ Skill tentang skill, agen, prompt, dan biaya AI.
 | Output | run.json (status tiap tahap), artefak tiap tahap, handoff per tahap, laporan akhir |
 | Sebelumnya / berikutnya | - / `agent-handoff`, `agent-ask-human`, `doc-html-render` |
 | Tag | `orchestration` `package` `stages` `gate` `lead-agent` `delegation` `multi-agent` |
-| Versi · status | 1.0.0 · draft |
+| Versi · status | 1.0.0 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/meta-package-runner/SKILL.md](skills/meta-package-runner/SKILL.md) |
 
@@ -1268,7 +1304,7 @@ Skill tentang skill, agen, prompt, dan biaya AI.
 | Output | rencana berkas (buat, gabung, lewati), AGENTS.md, CLAUDE.md, .gitignore, .env.example, README, daftar skill yang disarankan |
 | Sebelumnya / berikutnya | - / `product-prd`, `arch-adr`, `dev-git-workflow` |
 | Tag | `bootstrap` `agents-md` `repo-structure` `onboarding` `skills` |
-| Versi · status | 1.0.0 · draft |
+| Versi · status | 1.0.0 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/meta-project-bootstrap/SKILL.md](skills/meta-project-bootstrap/SKILL.md) |
 
@@ -1308,7 +1344,7 @@ Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, ha
 | Output | pertanyaan ringkas ke manusia (chat atau catatan JSON), atau keputusan sendiri dengan asumsi yang dinyatakan |
 | Sebelumnya / berikutnya | - / `doc-project-status` |
 | Tag | `escalation` `ask-human` `clarification` `handoff` `unattended` `safety` |
-| Versi · status | 1.0.0 · draft |
+| Versi · status | 1.0.0 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/agent-ask-human/SKILL.md](skills/agent-ask-human/SKILL.md) |
 
@@ -1326,7 +1362,7 @@ Protokol kerja agen (task, klaim tiket, status, progres, eskalasi ke manusia, ha
 | Output | berkas handoff (Markdown untuk manusia, JSON untuk agen) yang lolos handoff_lint; untuk penerima: laporan hasil verifikasi klaim dan rencana lanjut |
 | Sebelumnya / berikutnya | - / `doc-project-status`, `meta-agent-memory` |
 | Tag | `handoff` `context` `session` `delegation` `continuity` `verification` |
-| Versi · status | 1.0.0 · draft |
+| Versi · status | 1.0.0 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/agent-handoff/SKILL.md](skills/agent-handoff/SKILL.md) |
 
@@ -1401,7 +1437,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 
 | Tag | Skill |
 |---|---|
-| `a2ui` | `stack-dasa-ui` |
+| `a2ui` | `design-ai-composer-ux`, `stack-dasa-ui` |
 | `acceptance-criteria` | `product-user-story`, `tool-rakit-new-task` |
 | `acceptance-testing` | `qa-uat-release` |
 | `accessibility` | `design-form-ux`, `stack-dasa-ui`, `stack-picocss` |
@@ -1452,6 +1488,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `commit` | `dev-git-workflow` |
 | `components` | `stack-django-cotton` |
 | `compose` | `stack-docker` |
+| `composer` | `design-ai-composer-ux` |
 | `conflict` | `dev-git-workflow` |
 | `constraints` | `arch-db-design` |
 | `containers` | `stack-docker` |
@@ -1480,8 +1517,10 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `dependencies` | `stack-python-tooling` |
 | `deploy` | `ops-deploy-vps` |
 | `deployment` | `ops-ci-cd` |
+| `design` | `design-ai-composer-ux` |
 | `design-system` | `stack-dasa-ui`, `stack-django-cotton` |
 | `design-tool` | `tool-figcraft` |
+| `diataxis` | `doc-user-guide` |
 | `diff` | `dev-code-review` |
 | `discovery` | `product-blueprint-architect` |
 | `django` | `stack-celery`, `stack-django`, `stack-htmx`, `stack-pytest-django` |
@@ -1494,6 +1533,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `dockerfile` | `stack-docker` |
 | `documentation` | `doc-api`, `doc-module`, `doc-page`, `doc-workflow`, `tool-context7` |
 | `documentation-bundle` | `product-blueprint-architect` |
+| `documentation-recovery` | `doc-user-guide` |
 | `drf` | `stack-drf` |
 | `drf-spectacular` | `doc-api` |
 | `drift` | `meta-skill-library` |
@@ -1506,6 +1546,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `evidence` | `tool-rakit-uat`, `tool-rakit-verify` |
 | `exception-handler` | `stack-drf` |
 | `factory-boy` | `stack-pytest-django` |
+| `faq` | `doc-user-guide` |
 | `fastapi` | `doc-api` |
 | `fieldset` | `design-form-ux` |
 | `figcraft` | `tool-figcraft` |
@@ -1527,6 +1568,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `handoff` | `agent-ask-human`, `agent-handoff`, `doc-project-status`, `meta-agent-memory` |
 | `headless` | `dev-ai-cli-integration` |
 | `health-check` | `ops-observability` |
+| `help-center` | `doc-user-guide` |
 | `html` | `doc-html-render` |
 | `htmx` | `stack-alpinejs`, `stack-django`, `stack-django-cotton`, `stack-htmx`, `stack-pytest-django` |
 | `human-in-the-loop` | `tool-rakit-ask-human` |
@@ -1576,6 +1618,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `multi-agent` | `meta-package-runner`, `tool-rakit-claim-ticket` |
 | `multi-stage` | `stack-docker` |
 | `multi-tenant` | `stack-django`, `stack-drf` |
+| `multimodal` | `design-ai-composer-ux` |
 | `naskah` | `media-penulis` |
 | `nfr` | `arch-design` |
 | `nginx` | `ops-deploy-vps` |
@@ -1585,7 +1628,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `observability` | `ops-observability` |
 | `oklch` | `stack-dasa-ui` |
 | `on-call` | `ops-runbook` |
-| `onboarding` | `dev-ai-assisted-workflow`, `meta-developer-profile`, `meta-project-bootstrap` |
+| `onboarding` | `dev-ai-assisted-workflow`, `doc-user-guide`, `meta-developer-profile`, `meta-project-bootstrap` |
 | `openapi` | `doc-api`, `stack-drf` |
 | `operations` | `ops-runbook` |
 | `orchestration` | `meta-package-runner` |
@@ -1620,6 +1663,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `progress` | `doc-project-status`, `tool-rakit-status`, `tool-rakit-sync-progress` |
 | `project-health` | `doc-project-status` |
 | `project-structure` | `stack-django` |
+| `prompt` | `design-ai-composer-ux` |
 | `prototype` | `design-wireframe-spec` |
 | `pull-request` | `dev-code-review`, `dev-git-workflow` |
 | `pyproject` | `stack-python-tooling` |
@@ -1650,7 +1694,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `retire` | `meta-skill-library` |
 | `retroactive-docs` | `doc-module` |
 | `retry` | `stack-celery` |
-| `reverse-engineering` | `doc-page`, `doc-workflow` |
+| `reverse-engineering` | `doc-page`, `doc-user-guide`, `doc-workflow` |
 | `risk` | `sec-threat-model` |
 | `risk-based-testing` | `qa-test-strategy` |
 | `riverpod` | `stack-flutter` |
@@ -1713,13 +1757,14 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `trade-off` | `arch-adr` |
 | `trust-boundary` | `sec-threat-model` |
 | `uat` | `qa-uat-release`, `tool-rakit-uat` |
-| `ui` | `design-form-ux` |
+| `ui` | `design-ai-composer-ux`, `design-form-ux` |
 | `ui-spec` | `design-wireframe-spec` |
 | `unattended` | `agent-ask-human` |
 | `up-to-date-docs` | `tool-context7` |
 | `usability` | `doc-page` |
+| `user-guide` | `doc-user-guide` |
 | `user-story` | `product-user-story` |
-| `ux` | `design-form-ux`, `design-wireframe-spec` |
+| `ux` | `design-ai-composer-ux`, `design-form-ux`, `design-wireframe-spec` |
 | `validation` | `design-form-ux`, `product-blueprint-architect` |
 | `venv` | `stack-python-tooling` |
 | `verification` | `agent-handoff`, `dev-ai-assisted-workflow` |

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: note-detail-preview-spec
+expected_outcome: |
+  Rancangan halaman detail catatan menyembunyikan metadata teknis dalam komponen collapse/expand
+  default tertutup dengan ikon chevron, menampilkan ikon tipe per lampiran, cuplikan 5 baris
+  atau pemutar audio inline, serta modal Preview tanpa download dengan tombol RAW/Code.

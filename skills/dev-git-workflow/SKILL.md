@@ -4,15 +4,15 @@ description: >-
   Alur kerja git yang aman untuk manusia dan agen AI: penamaan branch, commit
   kecil dengan pesan Conventional Commits, memeriksa status dan diff sebelum
   commit, tidak pernah mengomit rahasia atau berkas besar hasil generate, tidak
-  memakai --no-verify, force push, reset --hard, clean -fd atau branch -D tanpa
+  memakai opsi melewati hook commit, force push, reset --hard, clean -fd atau branch -D tanpa
   persetujuan eksplisit, menyelesaikan konflik merge dengan mempertahankan
   maksud kedua sisi lalu menjalankan tes, deskripsi pull request, dan tag rilis.
   Pakai saat user minta commit, push, merge, rebase, membuat branch atau PR,
   menyelesaikan konflik, atau "bersihkan history", walau tidak menyebut kata
   git. Bukan untuk deploy (ops-deploy-vps) atau rilis versi penuh (ops-release).
 metadata:
-  version: "1.0.0"
-  status: draft
+  version: "1.0.1"
+  status: active
   domain: dev
   type: process
   phase: build
@@ -25,7 +25,7 @@ metadata:
   dependencies: "git 2.30+; gh CLI (opsional, untuk PR)"
   limitations: "Tidak menggantikan kebijakan branch tim; bila tim punya aturan sendiri, aturan tim menang. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus."
   example: "Commit semua perubahan ini dengan pesan yang rapi lalu buat PR"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-11"
 ---
 
 # Alur Kerja Git

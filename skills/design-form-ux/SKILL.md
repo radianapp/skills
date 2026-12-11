@@ -9,7 +9,7 @@ description: >-
   saat user mengeluhkan form membingungkan.
 metadata:
   version: "0.1.0"
-  status: draft
+  status: active
   domain: design
   type: process
   phase: design
@@ -20,7 +20,7 @@ metadata:
   dependencies: "Design system proyek (mis. stack-dasa-ui, stack-picocss) dan AGENTS.md"
   limitations: "Berfokus pada arsitektur informasi, kejelasan input, dan validasi form; bukan desain visual final atau logika backend"
   example: "Tinjau form impor data yang punya 4 pilihan sumber agar user tidak bingung mana yang wajib"
-  last-reviewed: "2026-12-04"
+  last-reviewed: "2026-12-11"
 ---
 
 # Design Form UX

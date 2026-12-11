@@ -29,7 +29,7 @@ pesannya sama, buat SVG statis.
 2. **Warna dari variabel tema dengan fallback**: `fill: var(--accent, #2563eb)`,
    teks `var(--fg, #1f2328)`, latar node `var(--bg-soft, #f6f7f9)`, garis
    `var(--border, #d8dde3)`. Dengan begitu SVG otomatis cocok untuk tema terang,
-   gelap, dan tema organisasi (mis. `dasa-ui-v2`). Tulis warna di `<style>` atau
+   gelap, dan tema organisasi (mis. `dasa-ui-v3`). Tulis warna di `<style>` atau
    atribut `style`, bukan atribut `fill="var(...)"` (atribut presentasi tidak
    mendukung `var()`).
 3. **Prefix semua class, id, dan nama `@keyframes`** dengan nama file

@@ -8,7 +8,7 @@ description: >-
   komponen UI di template Django, layout halaman, atau partial HTMX berbasis Cotton,
   atau saat user menyebut django-cotton, c-vars, atau render_component.
 metadata:
-  version: "3.0.1"
+  version: "3.0.2"
   status: active
   domain: stack
   type: knowledge
@@ -20,9 +20,9 @@ metadata:
   requires: ""
   next: "stack-htmx"
   dependencies: "django-cotton 2.9, Django 6.x"
-  limitations: "Hanya template server-side Django; nama kelas Dasa UI di contoh dicek terhadap sumber v2 tetapi tidak dirender di browser"
+  limitations: "Hanya template server-side Django; nama kelas Dasa UI di contoh dicek terhadap sumber v3 tetapi tidak dirender di browser"
   example: "Buat komponen Cotton tombol dan modal yang meneruskan atribut hx-*"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-10"
 ---
 # Django-Cotton
 

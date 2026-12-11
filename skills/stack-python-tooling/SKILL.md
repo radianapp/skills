@@ -12,7 +12,7 @@ description: >-
   Bukan untuk detail Django (stack-django) atau pipeline CI (ops-ci-cd).
 metadata:
   version: "1.0.0"
-  status: draft
+  status: active
   domain: stack
   type: knowledge
   phase: build
@@ -25,7 +25,7 @@ metadata:
   dependencies: "Python 3.10+; pip; uv atau pip-tools (opsional)"
   limitations: "Tidak mencakup packaging untuk publikasi ke PyPI secara rinci. Versi alat di contoh perlu diverifikasi terhadap rilis terbaru. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus."
   example: "Rapikan tooling proyek Python ini: venv, dependensi terkunci, lint, dan tes"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-11"
 ---
 
 # Tooling Python

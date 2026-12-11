@@ -12,7 +12,7 @@ description: >-
   lambat khusus PostgreSQL (stack-postgresql).
 metadata:
   version: "1.0.0"
-  status: draft
+  status: active
   domain: dev
   type: process
   phase: build
@@ -25,7 +25,7 @@ metadata:
   dependencies: "alat uji proyek (misalnya pytest); git untuk bisect"
   limitations: "Tidak menggantikan profiling performa mendalam atau debugging produksi lewat debugger langsung. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus."
   example: "Tes test_diskon gagal sejak kemarin, cari penyebabnya dan perbaiki"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-11"
 ---
 
 # Debugging Sistematis

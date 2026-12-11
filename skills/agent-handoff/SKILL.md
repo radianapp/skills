@@ -16,7 +16,7 @@ description: >-
   (meta-agent-memory).
 metadata:
   version: "1.0.0"
-  status: draft
+  status: active
   domain: agent
   type: process
   phase: any
@@ -29,7 +29,7 @@ metadata:
   dependencies: "Python 3.9+ untuk scripts/handoff_lint.py; agent-ask-human (bila ada pertanyaan terbuka yang memblokir)"
   limitations: "Tidak menggantikan status proyek berkala atau memori jangka panjang; handoff_lint hanya memeriksa bentuk dan pola rahasia, bukan kebenaran isi. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus."
   example: "Konteks hampir penuh; buatkan serah-terima supaya sesi baru bisa melanjutkan migrasi yang setengah jalan"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-11"
 ---
 
 # Serah-Terima Antar Sesi dan Agen

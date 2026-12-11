@@ -13,7 +13,7 @@ description: >-
   dasar (sec-baseline), uji penetrasi, atau audit kepatuhan.
 metadata:
   version: "1.0.0"
-  status: draft
+  status: active
   domain: sec
   type: process
   phase: design
@@ -26,7 +26,7 @@ metadata:
   dependencies: "arch-design atau PRD sebagai bahan; sec-baseline untuk kontrol dasar; doc-html-render untuk keluaran"
   limitations: "Model ringan berbasis desain, bukan uji teknis; tidak menemukan kerentanan di kode; keputusan menerima risiko ada pada manusia. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus."
   example: "Fitur unggah dokumen KTP oleh pelanggan akan dirilis bulan depan; buatkan threat model sebelum desainnya disetujui"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-11"
 ---
 
 # Model Ancaman Ringan

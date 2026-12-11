@@ -1,21 +1,36 @@
 <!doctype html>
-<html lang="id" data-theme="light">
+<html lang="id" data-theme="light" data-palette="dasa" data-density="comfortable">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="skillui-token" content="__TOKEN__">
 <title>Skill Manager</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#00092C;--head:#142B4F;--blue:#086AD8;--blue2:#378CFF;--orange:#FF5F00;
 --bg:#FFFAF7;--soft:#F3F2ED;--fg:#00092C;--muted:#4a4f5e;--border:#E0E0E0;--card:#fff;--accent:#086AD8;--accent-soft:#E8F1FC;
 --ok:#087443;--okbg:#E7F6EC;--bad:#B42318;--badbg:#FEECEA;--warn:#B54708;--warnbg:#FFF4E5;--side:#fff;
---font:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--disp:Montserrat,var(--font)}
+--font:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--disp:"Plus Jakarta Sans",var(--font);--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+[data-palette="mint"]{--bg:#F6FEFC;--soft:#EAF8F4;--accent:#0D9488;--accent-soft:#CCFBF1}
+[data-palette="sky"]{--bg:#F7FBFF;--soft:#ECF5FE;--accent:#0284C7;--accent-soft:#E0F2FE}
+[data-palette="peach"]{--bg:#FFF9F5;--soft:#FFF0E6;--accent:#EA580C;--accent-soft:#FFEDD5}
+[data-palette="lavender"]{--bg:#FAF8FF;--soft:#F1ECFE;--accent:#7C3AED;--accent-soft:#EDE9FE}
+[data-palette="sakura"]{--bg:#FFF8FB;--soft:#FDECF4;--accent:#DB2777;--accent-soft:#FCE7F3}
+[data-palette="aqua"]{--bg:#F5FEFF;--soft:#E8FAFC;--accent:#0891B2;--accent-soft:#CFFAFE}
 [data-theme=dark]{--bg:#05081C;--soft:#0B1430;--fg:#F3F2ED;--head:#fff;--muted:#AEB4C4;--border:#1E3159;--card:#0B1430;
 --accent:#378CFF;--accent-soft:#101C3D;--ok:#4ADE80;--okbg:#0f2a1c;--bad:#FF8A80;--badbg:#341414;--warn:#FDBA74;--warnbg:#33210c;--side:#080F26}
+[data-theme=dark][data-palette="mint"]{--accent:#2DD4BF;--accent-soft:#113537}
+[data-theme=dark][data-palette="sky"]{--accent:#38BDF8;--accent-soft:#0E2A47}
+[data-theme=dark][data-palette="peach"]{--accent:#FB923C;--accent-soft:#3B1F14}
+[data-theme=dark][data-palette="lavender"]{--accent:#A78BFA;--accent-soft:#261C4D}
+[data-theme=dark][data-palette="sakura"]{--accent:#F472B6;--accent-soft:#3D1730}
+[data-theme=dark][data-palette="aqua"]{--accent:#22D3EE;--accent-soft:#0F2F3D}
 *{box-sizing:border-box}body{margin:0;font:14px/1.5 var(--font);background:var(--bg);color:var(--fg)}
 h1,h2,h3{font-family:var(--disp);color:var(--head);margin:0 0 .5em}h1{font-size:22px}h2{font-size:17px}h3{font-size:15px}
-a{color:var(--accent)}code,pre,textarea.mono{font-family:ui-monospace,Consolas,monospace}
+a{color:var(--accent)}code,pre,textarea.mono{font-family:var(--mono)}
 code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12.5px}
 pre{background:var(--soft);padding:10px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:12.5px;max-height:420px;margin:8px 0}
 #app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
@@ -119,10 +134,23 @@ async function refresh(){await guard(async()=>{await load();render()})}
 function renderNav(){
   $('#nav').innerHTML = `<div class="brand"><i>S</i>Skill Manager</div>` +
     NAV.map(([k,l]) => `<button class="nv ${S.page===k && !S.detail?'on':''}" data-p="${k}">${l}${k==='library'&&S.skills.length?`<span class="badge">${S.skills.length}</span>`:''}</button>`).join('') +
-    `<div class="sp"></div><button class="nv" id="theme">Tema: terang/gelap</button>
+    `<div class="sp"></div>
+     <select id="pal" aria-label="Palet Dasa UI v3" style="margin-bottom:6px">
+       <option value="dasa">Palet: Dasa</option>
+       <option value="mint">Palet: Mint</option>
+       <option value="sky">Palet: Sky</option>
+       <option value="peach">Palet: Peach</option>
+       <option value="lavender">Palet: Lavender</option>
+       <option value="sakura">Palet: Sakura</option>
+       <option value="aqua">Palet: Aqua</option>
+     </select>
+     <button class="nv" id="theme">Tema: terang/gelap</button>
      <div class="ft">${esc(S.overview?.repo||'')} v${esc(S.overview?.version||'')}<br>${S.overview?.ai_cli?('AI CLI: '+esc(S.overview.ai_cli)+'<br>Model: '+(S.overview.ai_model?esc(S.overview.ai_model):'<span title="Belum dipatok: ikut default CLI. Set ai_model di skill.config.yaml">default CLI</span>')):'AI CLI tidak ditemukan'}</div>`;
   $('#nav').querySelectorAll('[data-p]').forEach(b => b.onclick = () => {S.page = b.dataset.p; S.detail = null; render()});
-  $('#theme').onclick = () => {const h=document.documentElement;h.dataset.theme = h.dataset.theme==='dark'?'light':'dark'};
+  const pal = $('#pal');
+  pal.value = document.documentElement.dataset.palette || 'dasa';
+  pal.onchange = () => { document.documentElement.dataset.palette = pal.value; try{localStorage.setItem('dasa_palette', pal.value)}catch(_){} };
+  $('#theme').onclick = () => {const h=document.documentElement;h.dataset.theme = h.dataset.theme==='dark'?'light':'dark'; try{localStorage.setItem('dasa_theme', h.dataset.theme)}catch(_){}};
 }
 function render(){renderNav(); const m=$('#main'); if(S.detail){return renderDetail(m)} ({dashboard,guide,library,agents,presets,packages,install,verify,archive,reports}[S.page])(m)}
 

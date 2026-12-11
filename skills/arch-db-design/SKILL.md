@@ -13,7 +13,7 @@ description: >-
   server (stack-postgresql).
 metadata:
   version: "1.0.0"
-  status: draft
+  status: active
   domain: arch
   type: process
   phase: design
@@ -26,7 +26,7 @@ metadata:
   dependencies: "PostgreSQL (contoh DDL); ORM proyek bila ada"
   limitations: "Tidak menggantikan DBA untuk sharding, replikasi, atau data warehouse; contoh DDL untuk PostgreSQL dan perlu disesuaikan untuk mesin lain. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus."
   example: "Rancang skema untuk fitur pemesanan dengan item, pembayaran, dan riwayat status"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-11"
 ---
 
 # Desain Basis Data

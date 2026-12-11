@@ -8,3 +8,13 @@ results/
 *.webm
 # <<< RAKIT
 backups/
+
+__pycache__/
+*.py[cod]
+Claude outputs/
+skills.zip
+.rakit/
+.agents/
+.claude/
+TASKS.md
+rakit.yml

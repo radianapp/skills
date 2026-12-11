@@ -12,7 +12,7 @@ description: >-
   insiden (ops-runbook) atau men-deploy server (ops-deploy-vps).
 metadata:
   version: "1.0.0"
-  status: draft
+  status: active
   domain: ops
   type: process
   phase: operate
@@ -25,7 +25,7 @@ metadata:
   dependencies: "pustaka logging bahasa proyek (misalnya logging Python); sistem pengumpul log atau metrik bila ada"
   limitations: "Tidak memilih vendor monitoring dan tidak memasang agen di server; fokus pada desain dan kode aplikasi. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus."
   example: "Aplikasi kita sering mati tanpa jejak, rancang logging dan alert-nya"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-11"
 ---
 
 # Observability

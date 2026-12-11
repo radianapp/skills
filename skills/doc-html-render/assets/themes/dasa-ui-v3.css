@@ -1,0 +1,55 @@
+/* Tema: Dasa UI v3
+   Font mengikuti Dasa UI v3 (skill stack-dasa-ui): --font-display Plus Jakarta Sans,
+   --font-body/--font-ui Inter, --font-mono JetBrains Mono.
+   Palet warna memakai warna merek Dasa (navy #00092C/#142B4F, biru #086AD8, oranye #FF5F00,
+   latar #FFFAF7, dark mode navy #05081C/#0B1430/#101C3D/#1E3159).
+   Hanya token yang dipakai (warna, font, ukuran heading); komponen Dasa UI tidak disertakan,
+   sehingga dokumen tetap mandiri dan bisa dibuka offline.
+   @fonts https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap
+   Font web hanya dimuat dengan opsi --web-fonts (atau web_fonts: true di .doc-html-render.yaml);
+   tanpa itu dipakai font sistem sebagai cadangan. */
+:root {
+  color-scheme: light;
+  --dasa-navy-ink: #00092C; --dasa-navy-heading: #142B4F;
+  --dasa-blue-500: #086AD8; --dasa-blue-400: #378CFF;
+  --dasa-orange-500: #FF5F00; --dasa-orange-600: #D94F00; --dasa-orange-text: #C24100;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-copy: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --bg: #FFFAF7; --bg-soft: #F3F2ED; --fg: var(--dasa-navy-ink); --heading: var(--dasa-navy-heading);
+  --muted: #333333; --border: #E0E0E0;
+  --accent: var(--dasa-blue-500); --accent-fg: #FFFFFF; --accent-soft: #E8F1FC; --code-bg: #F3F2ED;
+  --logo-bg: var(--dasa-navy-heading); --logo-fg: #FFFFFF; --quote-border: var(--dasa-orange-500);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #05081C; --bg-soft: #0B1430; --fg: #F3F2ED; --heading: #FFFFFF;
+  --muted: #AEB4C4; --border: #1E3159;
+  --accent: var(--dasa-blue-400); --accent-fg: #05081C; --accent-soft: #101C3D; --code-bg: #101C3D;
+  /* teks gelap di atas oranye: kontras aman untuk teks kecil */
+  --logo-bg: var(--dasa-orange-500); --logo-fg: var(--dasa-navy-ink);
+}
+/* 7 Palet Pastel Dasa UI v3 */
+[data-palette="mint"]     { --bg: #F6FEFC; --bg-soft: #EAF8F4; --accent: #0D9488; --accent-soft: #CCFBF1; --logo-bg: #0F766E; }
+[data-palette="sky"]      { --bg: #F7FBFF; --bg-soft: #ECF5FE; --accent: #0284C7; --accent-soft: #E0F2FE; --logo-bg: #0369A1; }
+[data-palette="peach"]    { --bg: #FFF9F5; --bg-soft: #FFF0E6; --accent: #EA580C; --accent-soft: #FFEDD5; --logo-bg: #C24100; }
+[data-palette="lavender"] { --bg: #FAF8FF; --bg-soft: #F1ECFE; --accent: #7C3AED; --accent-soft: #EDE9FE; --logo-bg: #6D28D9; }
+[data-palette="sakura"]   { --bg: #FFF8FB; --bg-soft: #FDECF4; --accent: #DB2777; --accent-soft: #FCE7F3; --logo-bg: #BE185D; }
+[data-palette="aqua"]     { --bg: #F5FEFF; --bg-soft: #E8FAFC; --accent: #0891B2; --accent-soft: #CFFAFE; --logo-bg: #0E7490; }
+[data-theme="dark"][data-palette="mint"]     { --accent: #2DD4BF; --accent-soft: #113537; }
+[data-theme="dark"][data-palette="sky"]      { --accent: #38BDF8; --accent-soft: #0E2A47; }
+[data-theme="dark"][data-palette="peach"]    { --accent: #FB923C; --accent-soft: #3B1F14; }
+[data-theme="dark"][data-palette="lavender"] { --accent: #A78BFA; --accent-soft: #261C4D; }
+[data-theme="dark"][data-palette="sakura"]   { --accent: #F472B6; --accent-soft: #3D1730; }
+[data-theme="dark"][data-palette="aqua"]     { --accent: #22D3EE; --accent-soft: #0F2F3D; }
+.content h1 { font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem); font-weight: 700; }
+.content h2 { font-size: clamp(1.25rem, 1rem + .8vw, 1.625rem); font-weight: 700; }
+.content h3 { font-size: clamp(1.0625rem, .95rem + .4vw, 1.25rem); font-weight: 700; }
+.toc a.active { color: var(--heading); }
+* { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+@media print {
+  :root, [data-theme="dark"] { --bg: #fff; --fg: #00092C; --heading: #142B4F; --muted: #333; --border: #ccc; }
+}

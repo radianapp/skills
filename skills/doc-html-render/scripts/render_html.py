@@ -5,7 +5,7 @@ Halaman berisi sidebar daftar isi (## bab, ### sub bab), hamburger di dekat logo
 tema terang/gelap, perbesar/perkecil huruf, layar penuh, dan cetak.
 
 Fitur render:
-  - Tema visual (--theme atau `theme:` di .doc-html-render.yaml), mis. dasa-ui-v2
+  - Tema visual (--theme atau `theme:` di .doc-html-render.yaml), mis. dasa-ui-v3
   - Gambar lokal disematkan: SVG di-inline (animasi & warna tema ikut), lainnya data URI
   - Blok ```mermaid dirender ke SVG jika `mmdc` (Mermaid CLI) tersedia
   - Konten aktif dari Markdown dibuang (<script>, atribut on*, URL javascript:, iframe, meta, base)
@@ -14,7 +14,7 @@ Fitur render:
 
 Pemakaian:
   python render_html.py docs/prd/cuti.md                       # -> docs/prd/cuti.html
-  python render_html.py docs/prd/cuti.md --logo-text PRD --theme dasa-ui-v2
+  python render_html.py docs/prd/cuti.md --logo-text PRD --theme dasa-ui-v3
   python render_html.py a.md b.md
   python render_html.py --list-themes
 
@@ -39,7 +39,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 SKILL_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_TEMPLATE = SKILL_DIR / "assets" / "template.html"
 THEMES_DIR = SKILL_DIR / "assets" / "themes"

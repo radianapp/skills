@@ -3,7 +3,7 @@
 # Opsi di command line selalu menang atas file ini.
 project: Aplikasi Cuti      # nama proyek di footer sidebar (default: nama folder repo)
 project_version: 1.4.0     # opsional; default dibaca dari VERSION, pyproject.toml, package.json, pubspec.yaml
-theme: dasa-ui-v2          # nama tema di assets/themes/ atau path file .css relatif terhadap file ini
+theme: dasa-ui-v3          # nama tema di assets/themes/ atau path file .css relatif terhadap file ini
 logo: docs/assets/logo.svg # opsional; relatif terhadap file ini
 logo_text: DOC             # dipakai jika logo tidak ada
 web_fonts: false           # true = muat font web tema (butuh internet saat dibuka)

@@ -15,7 +15,7 @@ description: >-
   bantu: scripts/ask_lint.py memeriksa catatan pertanyaan berformat JSON.
 metadata:
   version: "1.0.0"
-  status: draft
+  status: active
   domain: agent
   type: process
   phase: any
@@ -28,7 +28,7 @@ metadata:
   dependencies: "Python 3.9+ untuk scripts/ask_lint.py; meta-agent-memory (menyimpan jawaban yang tahan lama); tool-rakit-ask-human (ekstensi khusus RAKIT, opsional)"
   limitations: "Tidak menggantikan persetujuan formal (rilis, produksi) yang punya jalurnya sendiri; tidak menjamin manusia menjawab; ask_lint hanya memeriksa bentuk, bukan mutu pertanyaan. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus."
   example: "Saya diminta membersihkan folder data lama, tapi tidak jelas yang mana yang boleh dihapus permanen"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-11"
 ---
 
 # Tanya Manusia

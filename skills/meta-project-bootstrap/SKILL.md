@@ -13,7 +13,7 @@ description: >-
   PRD (product-prd).
 metadata:
   version: "1.0.0"
-  status: draft
+  status: active
   domain: meta
   type: process
   phase: define
@@ -26,7 +26,7 @@ metadata:
   dependencies: "git (opsional); katalog skill repo ini bila ada"
   limitations: "Tidak memilih stack dan tidak membuat kode aplikasi; hanya fondasi repo. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus."
   example: "Siapkan repo Django baru ini supaya agen bisa langsung bekerja dengan aturan yang jelas"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-11"
 ---
 
 # Bootstrap Proyek

@@ -5,14 +5,14 @@ description: >-
   teknis) menjadi satu file HTML mandiri yang nyaman dibaca dan dibagikan:
   sidebar daftar isi otomatis (bab dan sub bab), tombol hamburger di dekat logo,
   tema terang/gelap, perbesar/perkecil huruf, layar penuh, dan cetak.
-  Mendukung tema visual organisasi (mis. Dasa UI v2) lewat konfigurasi per
+  Mendukung tema visual organisasi (mis. Dasa UI v3) lewat konfigurasi per
   project, ilustrasi SVG animasi, dan diagram Mermaid. Pakai setiap kali skill lain selesai menghasilkan dokumen untuk dibaca manusia, atau
   saat user minta dokumen "versi HTML", "bisa dibuka di browser", "rapi untuk
   dibagikan atau dicetak", atau ingin memastikan HTML tidak basi terhadap
   Markdown-nya (mode --check untuk CI). Konten aktif dari Markdown dibuang dan
   halaman membawa CSP sendiri. Bukan untuk membangun website atau aplikasi web.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   status: active
   domain: doc
   type: tool
@@ -24,7 +24,7 @@ metadata:
   dependencies: "Python 3.9+ dan paket markdown; Mermaid CLI (opsional); file .doc-html-render.yaml (opsional)"
   limitations: "Bukan pembuat website; font web butuh internet; diagram Mermaid butuh mmdc; gambar dari URL eksternal tidak dimuat, diganti tautan (CSP img-src data:). Diuji di Linux dengan Python-Markdown 3.11 dan Chromium; belum di Windows, Firefox, atau Safari."
   example: "Jadikan docs/prd/cuti.md versi HTML yang bisa dicetak"
-  last-reviewed: "2026-12-03"
+  last-reviewed: "2026-12-10"
 ---
 
 # Doc HTML Render
@@ -69,7 +69,7 @@ dengan tampilan yang sama untuk semua dokumen.
 | `--logo` | File logo (svg/png) yang disematkan ke HTML | tidak ada |
 | `-o`, `--output` | Path HTML tujuan (hanya untuk satu input) | di samping `.md` |
 | `--lang` | Atribut bahasa halaman | `id` |
-| `--theme` | Tema visual: nama di `assets/themes/` (`dasa-ui-v2`) atau path `.css` | `default` |
+| `--theme` | Tema visual: nama di `assets/themes/` (`dasa-ui-v3`, `dasa-ui-v2`) atau path `.css` | `default` |
 | `--web-fonts` | Muat font web milik tema (butuh internet saat dibuka) | mati |
 | `--template` | Template HTML milik project | `assets/template.html` |
 | `--list-themes` | Tampilkan tema yang tersedia | |
@@ -88,7 +88,7 @@ Skill ini netral; aturan gaya ditetapkan oleh project, bukan oleh skill. Letakka
 ```yaml
 project: Aplikasi Cuti     # nama proyek di footer sidebar (default: nama folder repo)
 project_version: 1.4.0     # opsional; default dari VERSION/pyproject.toml/package.json/pubspec.yaml
-theme: dasa-ui-v2          # semua dokumen project memakai gaya Dasa UI v2
+theme: dasa-ui-v3          # semua dokumen project memakai gaya Dasa UI v3
 logo: docs/assets/logo.svg
 logo_text: DOC
 web_fonts: false
@@ -102,7 +102,8 @@ renderer dengan `--logo-text`, dan tema serta logo project ikut otomatis.
 | Tema | Isi |
 |---|---|
 | `default` | Netral, biru, font sistem |
-| `dasa-ui-v2` | Token Dasa UI v2: navy `#00092C`/`#142B4F`, biru `#086AD8`, oranye `#FF5F00`, latar `#FFFAF7`; dark mode navy (`#05081C`, `#0B1430`, `#101C3D`, `#1E3159`); DM Sans (heading dan UI), Roboto (isi), sesuai tokens.css v2 dan skill `stack-dasa-ui` |
+| `dasa-ui-v3` | Tema Dasa UI v3 (rekomendasi): warna merek Dasa (navy `#00092C`/`#142B4F`, biru `#086AD8`, oranye `#FF5F00`, latar `#FFFAF7`; dark mode `#05081C`–`#1E3159`); Plus Jakarta Sans (display), Inter (UI dan isi), JetBrains Mono (kode), sesuai skill `stack-dasa-ui` |
+| `dasa-ui-v2` | Warisan v2: palet sama dengan DM Sans (heading dan UI) dan Roboto (isi) |
 
 **Menambah tema organisasi lain**: buat `assets/themes/<nama>.css` yang hanya
 menimpa CSS variables (`--bg`, `--fg`, `--heading`, `--accent`, `--logo-bg`,
