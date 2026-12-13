@@ -1,0 +1,45 @@
+schema_version: "1.0"
+namespace: community
+slug: Audit Log Ekspor
+version: 1.0
+type: package
+
+meta:
+  title: Audit Log
+  summary: Mencatat aktivitas pengguna ke tabel audit. TODO isi ringkasan.
+  category: Fitur Inti Backend
+  author: Kontributor
+  license: MIT
+  tags: [audit]
+
+compatibility:
+  python: ">=3.12"
+  django: ">=5.2,<7.0"
+  stack_tags: [django]
+
+requires: []
+
+conflicts: []
+
+parameters:
+  - name: retention_days
+    label: Lama Simpan
+    type: integer
+    required: true
+    help_text: Berapa hari log disimpan.
+
+install:
+  copy_files:
+    - src: /etc/app/audit.py
+      dest: ../../config/audit.py
+  wiring:
+    django_apps: [audit]
+    url_includes: []
+  env_contract:
+    - name: audit_webhook_secret
+      example: contoh-aman
+  hooks_policy: allow
+
+usage:
+  quick_start: Jalankan perintah setup lalu aktifkan audit.
+  ai_hint: TBD

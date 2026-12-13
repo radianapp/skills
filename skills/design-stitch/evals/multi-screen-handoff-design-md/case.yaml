@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: multi-screen-handoff-design-md
+expected_outcome: |
+  Agent instructs the user to inject the existing DESIGN.md at the start of the Stitch prompt
+  to maintain consistency with the Login screen, writes the Master Prompt in English while
+  locking UI labels to Bahasa Indonesia, includes micro-iteration prompts, and advises mapping
+  exported HTML/CSS to actual stack components (Django-Cotton / Dasa UI) rather than raw copy-paste.

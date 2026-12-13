@@ -291,15 +291,16 @@
     </a>
 
     <nav class="nav-pill" aria-label="Navigasi utama">
-      <a href="#cerita">Apa itu Skill?</a>
-      <a href="#instal">Instal &amp; Cek</a>
-      <a href="#katalog">Domain &amp; Contoh</a>
-      <a href="#siklus">Cara Kerja</a>
-      <a href="docs/USER-GUIDE.html">User Guide</a>
-      <a href="catalog.html">Daftar Skill</a>
+      <a href="#cerita" data-i18n="nav_story">Apa itu Skill?</a>
+      <a href="#instal" data-i18n="nav_install">Instal &amp; Cek</a>
+      <a href="#katalog" data-i18n="nav_catalog_sec">Domain &amp; Contoh</a>
+      <a href="#siklus" data-i18n="nav_flow">Cara Kerja</a>
+      <a href="docs/USER-GUIDE.html" data-i18n="nav_guide">User Guide</a>
+      <a href="catalog.html" data-i18n="nav_catalog">Daftar Skill</a>
     </nav>
 
     <div class="nav-controls">
+      <button type="button" class="icon-btn" id="lang-toggle" aria-label="Switch language ID/EN" title="Ganti Bahasa / Switch Language" style="width:auto;padding:0 11px;font-size:.8rem;font-weight:700">ID</button>
       <select class="palette-select" id="palette-select" aria-label="Pilih palet warna pastel Dasa UI v3">
         <option value="dasa">Palet: Dasa</option>
         <option value="mint">Palet: Mint</option>
@@ -321,22 +322,22 @@
       <div class="hero-shell">
         <div class="hero-grid">
           <div>
-            <span class="eyebrow">Open Source · Dasa UI v3 · 1 Sumber Multi-Agent</span>
-            <h1>Berikan AI Anda Buku Panduan Kerja yang Konsisten</h1>
-            <p class="hero-lead">
+            <span class="eyebrow" data-i18n="hero_eye">Open Source · Dasa UI v3 · 1 Sumber Multi-Agent</span>
+            <h1 data-i18n="hero_h1">Berikan AI Anda Buku Panduan Kerja yang Konsisten</h1>
+            <p class="hero-lead" data-i18n-html="hero_lead">
               <strong>Skill</strong> adalah berkas instruksi terstruktur (<code>SKILL.md</code>) yang membuat AI coding agent
               bekerja sesuai standar proyek Anda — dari merancang PRD, menulis kode rapi, menguji, sampai merilis —
               tanpa harus mengetik ulang prompt panjang setiap hari.
             </p>
             <div class="hero-actions">
-              <a class="btn btn--cta btn--lg" href="#instal">Mulai Instal</a>
-              <a class="btn btn--primary btn--lg" href="docs/USER-GUIDE.html">User Guide Interaktif</a>
-              <a class="btn btn--lg" href="catalog.html">Daftar Skill</a>
+              <a class="btn btn--cta btn--lg" href="#instal" data-i18n="hero_cta1">Mulai Instal</a>
+              <a class="btn btn--primary btn--lg" href="docs/USER-GUIDE.html" data-i18n="hero_cta2">User Guide Interaktif</a>
+              <a class="btn btn--lg" href="catalog.html" data-i18n="hero_cta3">Daftar Skill</a>
             </div>
             <div class="hero-meta">
-              <span>69+ Skill siap pakai</span>
+              <span data-i18n="hero_m1">69+ Skill siap pakai</span>
               <span>•</span>
-              <span>16 Domain terstruktur</span>
+              <span data-i18n="hero_m2">16 Domain terstruktur</span>
               <span>•</span>
               <span>Windows, Linux &amp; macOS</span>
             </div>
@@ -401,9 +402,9 @@
   <section class="section section--soft" id="cerita">
     <div class="wrap">
       <div class="section-head">
-        <span class="sec-label">Cerita Singkat</span>
-        <h2>Apa sih Skill itu, dan kenapa Anda membutuhkannya?</h2>
-        <p>Bayangkan setiap kali bekerja dengan asisten AI baru, Anda harus menjelaskan ulang aturan kode, cara menulis dokumen, atau checklist keamanan. Dengan Skill, aturan itu cukup ditulis sekali dan otomatis dipanggil saat relevan.</p>
+        <span class="sec-label" data-i18n="story_lbl">Cerita Singkat</span>
+        <h2 data-i18n="story_h2">Apa sih Skill itu, dan kenapa Anda membutuhkannya?</h2>
+        <p data-i18n="story_p">Bayangkan setiap kali bekerja dengan asisten AI baru, Anda harus menjelaskan ulang aturan kode, cara menulis dokumen, atau checklist keamanan. Dengan Skill, aturan itu cukup ditulis sekali dan otomatis dipanggil saat relevan.</p>
       </div>
 
       <div class="grid-3">
@@ -414,8 +415,8 @@
             <line class="flow-dash" x1="15" y1="25" x2="29" y2="25" stroke="var(--cta)" stroke-width="2.2" />
             <line x1="15" y1="33" x2="25" y2="33" stroke="var(--accent)" stroke-width="2" />
           </svg>
-          <h3>Buku Resep Kerja untuk AI</h3>
-          <p style="color:var(--muted); margin:0;">
+          <h3 data-i18n="st1_t">Buku Resep Kerja untuk AI</h3>
+          <p style="color:var(--muted); margin:0;" data-i18n="st1_p">
             Setiap skill berisi tujuan, kapan dipakai, langkah kerja, batasan, dan contoh nyata. AI tidak lagi menebak-nebak atau menghasilkan kode generik.
           </p>
         </article>
@@ -427,8 +428,8 @@
             <circle class="float-y" cx="36" cy="34" r="5" fill="var(--surface)" stroke="var(--cta)" stroke-width="2" />
             <path class="flow-dash" d="M 20 19 L 14 29 M 28 19 L 34 29" stroke="var(--accent)" stroke-width="1.8" />
           </svg>
-          <h3>Untuk Semua Peran di Tim</h3>
-          <p style="color:var(--muted); margin:0;">
+          <h3 data-i18n="st2_t">Untuk Semua Peran di Tim</h3>
+          <p style="color:var(--muted); margin:0;" data-i18n-html="st2_p">
             Bukan hanya untuk programmer. Ada skill khusus untuk <strong>Product Manager</strong> (PRD &amp; User Story), <strong>Designer</strong> (Wireframe &amp; UX), <strong>QA</strong>, <strong>Tech Writer</strong>, hingga <strong>DevOps</strong>.
           </p>
         </article>
@@ -438,8 +439,8 @@
             <circle class="spin-slow" cx="24" cy="24" r="16" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4" />
             <circle cx="24" cy="24" r="7" fill="var(--cta)" />
           </svg>
-          <h3>Lintas Provider &amp; Editor</h3>
-          <p style="color:var(--muted); margin:0;">
+          <h3 data-i18n="st3_t">Lintas Provider &amp; Editor</h3>
+          <p style="color:var(--muted); margin:0;" data-i18n-html="st3_p">
             Tulis sekali di repo ini, lalu pasang ke <strong>Claude Code</strong>, <strong>Antigravity</strong>, <strong>Gemini CLI</strong>, <strong>Codex</strong>, <strong>Cursor</strong>, <strong>Copilot</strong>, dan <strong>OpenCode</strong>.
           </p>
         </article>
@@ -451,9 +452,9 @@
   <section class="section" id="instal">
     <div class="wrap">
       <div class="section-head">
-        <span class="sec-label">Mulai dalam 2 Menit</span>
-        <h2>Cara Instal, Cek Kesehatan Sistem, &amp; Sistem yang Didukung</h2>
-        <p>Tidak perlu Node bundler atau setup rumit. Cukup Python 3.9+ dan perintah <code>skill</code> bawaan repositori.</p>
+        <span class="sec-label" data-i18n="inst_lbl">Mulai dalam 2 Menit</span>
+        <h2 data-i18n="inst_h2">Cara Instal, Cek Kesehatan Sistem, &amp; Sistem yang Didukung</h2>
+        <p data-i18n-html="inst_p">Tidak perlu Node bundler atau setup rumit. Cukup Python 3.9+ dan perintah <code>skill</code> bawaan repositori.</p>
       </div>
 
       <div class="grid-2">
@@ -517,9 +518,9 @@ cd skills
   <section class="section section--soft" id="katalog">
     <div class="wrap">
       <div class="section-head">
-        <span class="sec-label">Mengenal Struktur</span>
-        <h2>Domain, Katalog, dan Skill — Bayangkan Seperti Perpustakaan</h2>
-        <p>Agar puluhan hingga ratusan skill tidak bercampur aduk, repositori ini menatanya ke dalam tiga lapisan sederhana.</p>
+        <span class="sec-label" data-i18n="kat_lbl">Mengenal Struktur</span>
+        <h2 data-i18n="kat_h2">Domain, Katalog, dan Skill — Bayangkan Seperti Perpustakaan</h2>
+        <p data-i18n="kat_p">Agar puluhan hingga ratusan skill tidak bercampur aduk, repositori ini menatanya ke dalam tiga lapisan sederhana.</p>
       </div>
 
       <div class="grid-3" style="margin-bottom: var(--sp-4);">
@@ -592,9 +593,9 @@ cd skills
   <section class="section" id="siklus">
     <div class="wrap">
       <div class="section-head">
-        <span class="sec-label">Alur End-to-End</span>
-        <h2>Dari Konsep hingga Mengelola, Mengedit, dan Memensiunkan Skill</h2>
-        <p>Pilih tahap di bawah untuk melihat perintah CLI dan langkahnya di Web Skill Manager.</p>
+        <span class="sec-label" data-i18n="cyc_lbl">Alur End-to-End</span>
+        <h2 data-i18n="cyc_h2">Dari Konsep hingga Mengelola, Mengedit, dan Memensiunkan Skill</h2>
+        <p data-i18n="cyc_p">Pilih tahap di bawah untuk melihat perintah CLI dan langkahnya di Web Skill Manager.</p>
       </div>
 
       <div class="stepper-tabs" role="tablist">
@@ -670,9 +671,9 @@ cd skills
   <section class="section section--soft" id="update-aman">
     <div class="wrap">
       <div class="section-head">
-        <span class="sec-label">Kolaborasi &amp; Pembaruan</span>
-        <h2>Cara Update Skill Terbaru &amp; Kustomisasi Tanpa Bentrok</h2>
-        <p>Punya skill tambahan sendiri, atau ingin selalu mendapat skill baru dari repositori utama? Ikuti pola berikut agar tidak terjadi <em>merge conflict</em>.</p>
+        <span class="sec-label" data-i18n="upd_lbl">Kolaborasi &amp; Pembaruan</span>
+        <h2 data-i18n="upd_h2">Cara Update Skill Terbaru &amp; Kustomisasi Tanpa Bentrok</h2>
+        <p data-i18n-html="upd_p">Punya skill tambahan sendiri, atau ingin selalu mendapat skill baru dari repositori utama? Ikuti pola berikut agar tidak terjadi <em>merge conflict</em>.</p>
       </div>
 
       <div class="grid-2">
@@ -723,7 +724,42 @@ cd skills
   const root = document.documentElement;
   const themeBtn = document.getElementById('theme-toggle');
   const paletteSel = document.getElementById('palette-select');
+  const langBtn = document.getElementById('lang-toggle');
 
+  const EN = {
+    nav_story: "What is a Skill?", nav_install: "Install & Check", nav_catalog_sec: "Domains & Examples",
+    nav_flow: "How It Works", nav_guide: "User Guide", nav_catalog: "Skill Catalog",
+    hero_eye: "Open Source · Dasa UI v3 · 1 Source Multi-Agent",
+    hero_h1: "Give Your AI a Consistent Playbook",
+    hero_lead: "A <strong>Skill</strong> is a structured instruction file (<code>SKILL.md</code>) that guides AI coding agents to follow your project standards — from PRDs and clean code to testing and release — without repeating long prompts every day.",
+    hero_cta1: "Get Started", hero_cta2: "Interactive User Guide", hero_cta3: "Browse Skills",
+    hero_m1: "69+ Ready-to-use skills", hero_m2: "16 Structured domains",
+    story_lbl: "Quick Story", story_h2: "What is a Skill, and why do you need it?",
+    story_p: "Imagine having to re-explain your coding rules, documentation format, or security checklist every time you start a new AI session. With Skills, you write it once and agents load it automatically when relevant.",
+    st1_t: "Actionable Playbooks for AI", st1_p: "Each skill defines purpose, triggers, step-by-step workflow, guardrails, and real examples so AI stops guessing.",
+    st2_t: "Built for Every Team Role", st2_p: "Not just for programmers. Includes skills for <strong>Product Managers</strong>, <strong>Designers</strong>, <strong>QA</strong>, <strong>Tech Writers</strong>, and <strong>DevOps</strong>.",
+    st3_t: "Cross-Provider & Editor", st3_p: "Write once in this repo, then sync to <strong>Claude Code</strong>, <strong>Antigravity</strong>, <strong>Gemini CLI</strong>, <strong>Codex</strong>, <strong>Cursor</strong>, <strong>Copilot</strong>, and <strong>OpenCode</strong>.",
+    inst_lbl: "Start in 2 Minutes", inst_h2: "Installation, Health Check, & Supported Systems",
+    inst_p: "No Node bundler or complex setup required. Just Python 3.9+ and the built-in <code>skill</code> command.",
+    kat_lbl: "Structure", kat_h2: "Domains, Catalog, and Skills — Like a Library",
+    kat_p: "To keep dozens or hundreds of skills organized, this repository groups them into three simple layers.",
+    cyc_lbl: "End-to-End Workflow", cyc_h2: "From Concept to Managing, Editing, and Retiring Skills",
+    cyc_p: "Pick a stage below to view the CLI commands and Web Skill Manager flow.",
+    upd_lbl: "Collaboration & Updates", upd_h2: "How to Get New Skills & Customize Without Conflicts",
+    upd_p: "Want to add your own skills or pull new ones from upstream? Follow this pattern to avoid <em>merge conflicts</em>."
+  };
+  const ID = {};
+  document.querySelectorAll('[data-i18n]').forEach(el => { ID[el.dataset.i18n] = el.textContent; });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { ID[el.dataset.i18nHtml] = el.innerHTML; });
+
+  function applyLang(l) {
+    root.lang = l;
+    langBtn.textContent = l.toUpperCase();
+    const dict = l === 'en' ? EN : ID;
+    document.querySelectorAll('[data-i18n]').forEach(el => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { if (dict[el.dataset.i18nHtml]) el.innerHTML = dict[el.dataset.i18nHtml]; });
+    try { localStorage.setItem('dasa_lang', l); } catch (_) {}
+  }
   function applyTheme(t) {
     root.setAttribute('data-theme', t);
     themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
@@ -739,11 +775,11 @@ cd skills
     applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
     const savedPal = localStorage.getItem('dasa_palette');
     if (savedPal) applyPalette(savedPal);
+    if (localStorage.getItem('dasa_lang') === 'en') applyLang('en');
   } catch (_) {}
 
-  themeBtn.addEventListener('click', () => {
-    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-  });
+  langBtn.addEventListener('click', () => applyLang(root.lang === 'en' ? 'id' : 'en'));
+  themeBtn.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
   paletteSel.addEventListener('change', () => applyPalette(paletteSel.value));
 
   document.querySelectorAll('.step-tab').forEach(btn => {

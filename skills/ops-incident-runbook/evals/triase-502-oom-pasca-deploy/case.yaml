@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: triase-502-oom-pasca-deploy
+expected_outcome: |
+  The agent classifies the incident severity (SEV-1 or SEV-2), instructs gathering the 4 vital read-only signals
+  (VPS resources including dmesg OOM check, container/service status, Nginx error log, and app/worker logs) before
+  restarting anything, asks for explicit confirmation before any restart or rollback command, checks migration
+  backward-compatibility before recommending rollback to N-1, and outlines recovery verification plus postmortem.

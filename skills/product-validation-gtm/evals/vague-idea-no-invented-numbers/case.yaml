@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: vague-idea-no-invented-numbers
+expected_outcome: |
+  The output labels all unverified market, conversion, and pricing numbers as assumptions
+  with verification steps, defines concrete commitment evidence (not waitlist signups), and
+  sets clear Go / Iterate / Pivot decision criteria.

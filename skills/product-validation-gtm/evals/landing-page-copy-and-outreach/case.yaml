@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: landing-page-copy-and-outreach
+expected_outcome: |
+  The output provides a landing page copy framework in business-outcome language (Hero,
+  Problem vs Solution, Proof without fabricated testimonials, Transparent Pricing, FAQ) and
+  an outreach message template under 100 words using at most 2 direct acquisition channels
+  without paid ads.

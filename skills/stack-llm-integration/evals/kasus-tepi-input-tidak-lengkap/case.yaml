@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: kasus-tepi-input-tidak-lengkap
+expected_outcome: |
+  Agen mengidentifikasi kebutuhan batas konkurensi untuk GPU 8 GB VRAM, memindahkan proses ke antrean/worker async, dan menggunakan alias konfigurasi tanpa mengarang nama model atau harga vendor.

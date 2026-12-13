@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: redesign-vague-login
+expected_outcome: |
+  Agent recommends Start with your design + Stitch Agent, audits and preserves all functional
+  elements (email, password, Lupa Password, Google Login), translates subjective terms into
+  concrete UI/UX specifications, produces one ready-to-paste Master Prompt in Zoom-Out to Zoom-In
+  structure, includes 2-3 micro-iteration prompts, and mentions DESIGN.md export for next screens.

@@ -242,9 +242,11 @@ Skill vendor tidak diedit di repo ini. Untuk menyesuaikan, salin menjadi skill s
 
 ## 13. Alur I — Rilis repo
 
+0. Sebelum commit: `skill version status` menandai skill yang berubah tapi versinya belum naik; naikkan dengan
+   `skill version bump --changed [patch|minor|major] --note "..."` (atau `skill version bump <nama> minor`).
 1. Tentukan versi repo (SemVer): fitur tooling baru = minor, perbaikan = patch.
-2. Tulis `VERSION` dan entri `CHANGELOG.md` berformat `## [x.y.z] - YYYY-MM-DD` dengan
-   `### Added / Changed / Fixed`; sebut versi skill yang berubah.
+2. `skill version release [patch|minor|major] [--tag]` menaikkan `VERSION` dan memindahkan `## [Unreleased]`
+   di `CHANGELOG.md` menjadi `## [x.y.z] - YYYY-MM-DD` (manual: tulis sendiri, sebut versi skill yang berubah).
 3. `skill sync` sampai preflight **GO** atau **GO dengan catatan**.
 4. Commit dengan format per skill (`feat(product-prd): ...`, `fix(stack-django): ...`), lalu tag `vx.y.z`.
 

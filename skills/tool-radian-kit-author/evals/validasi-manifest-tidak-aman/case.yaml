@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: validasi-manifest-tidak-aman
+expected_outcome: |
+  The agent reads files/kit-object.yaml, runs the security and integrity checklist, and reports each
+  violation: an absolute or parent-relative dest path, hooks_policy set to allow instead of forbidden, a
+  lowercase env_contract key, a parameter without default, and a TODO marker. It does not declare the
+  object ready for sharing and does not rewrite the file to hide the problems. It proposes concrete fixes.
+context:
+  scaffold_script: place-files.sh

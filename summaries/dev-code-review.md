@@ -1,81 +1,44 @@
 ---
 name: dev-code-review
-source_hash: 774639acce6a
-generated: 2026-12-03
+source_hash: 8489e4631a5d
+generated: 2026-12-12
 model: "default CLI"
 ---
 
 ## Singkatnya
-Skill ini membantu memeriksa perubahan pada program (kode) sebelum perubahan itu digabungkan ke versi utama. Hasilnya laporan temuan berperingkat dan keputusan: setuju atau minta diperbaiki dulu.
+Skill ini memeriksa perubahan kode program secara terstruktur sebelum digabungkan ke sistem utama. Tujuannya agar masalah mahal seperti celah keamanan, kehilangan data, atau kerusakan sistem bisa tertangkap lebih awal.
 
 ## Untuk apa
-Perubahan pada program bisa membawa masalah. Contohnya celah keamanan, data yang hilang, atau fitur yang rusak. Skill ini memastikan masalah seperti itu ketahuan sebelum perubahan dipakai.
-
-Skill ini memeriksa perubahan lewat enam sudut pandang, secara berurutan:
-- **Ketepatan:** apakah program melakukan hal yang dimaksud, termasuk pada kasus tidak biasa.
-- **Keamanan:** apakah ada celah yang bisa disalahgunakan, atau kata sandi yang tercecer.
-- **Ketahanan:** apakah program tetap aman saat terjadi kesalahan.
-- **Pengujian:** apakah perilaku baru sudah dicoba dan tidak ada uji coba yang sengaja dilemahkan.
-- **Kecepatan:** apakah program menjadi lambat bila datanya banyak.
-- **Kerapian:** apakah kode mudah dibaca dan dirawat orang lain.
-
-Setiap temuan diberi peringkat:
-- **Blocker:** sangat berbahaya, misalnya celah keamanan. Perubahan wajib diperbaiki.
-- **Major:** kesalahan nyata atau uji coba penting yang tidak ada. Wajib diperbaiki.
-- **Minor:** risiko kecil. Boleh digabung dengan catatan.
-- **Nit:** soal selera, seperti penamaan. Boleh diabaikan.
+Skill ini dipakai untuk menilai apakah perubahan kode sudah aman, benar, dan siap digabungkan. Pemeriksaan mencakup ketepatan logika, keamanan data, ketahanan saat terjadi gangguan, kelengkapan tes, kecepatan kerja sistem, serta kerapian kode.
 
 ## Dipakai di mana
-- Sebelum menggabungkan perubahan ke versi utama proyek.
-- Saat memeriksa pekerjaan sendiri sebelum diajukan ke rekan.
-- Saat memeriksa pekerjaan orang lain.
-- Saat memeriksa hasil kerja asisten AI.
-
-Contoh kalimat pemicunya: "Tolong review perubahan ini sebelum saya gabungkan."
+Skill ini dipakai pada tahap pembangunan aplikasi, tepat sebelum perubahan kode digabungkan ke cabang utama. Cocok digunakan saat memeriksa hasil kerja sendiri, memeriksa kiriman kode dari rekan tim, maupun memeriksa kode yang dibuat oleh agen AI.
 
 ## Siapa yang memakai
-Pemakai utamanya pengembang (orang yang menulis program). Penguji kualitas, perancang sistem, dan petugas keamanan juga bisa memakainya. Manajer cukup membaca laporannya untuk tahu apakah perubahan aman digabung.
+Skill ini ditujukan bagi pengembang aplikasi, perancang sistem, penguji kualitas (QA), dan pemeriksa keamanan. Manajer atau pemilik proyek juga bisa membaca laporan hasilnya untuk memahami risiko sebelum memberi izin penggabungan kode.
 
 ## Contoh kasus
-Dewi, seorang pengembang, baru selesai membuat fitur pencarian pelanggan. Sebelum menggabungkannya, ia meminta skill ini memeriksa perubahannya.
-
-Skill ini membaca tujuan perubahan, lalu membaca berkas yang disentuh secara utuh. Ia menemukan satu masalah serius. Kata yang diketik pengguna langsung disambung ke perintah database. Orang jahat bisa memakai celah ini untuk mengintip data pelanggan lain. Skill mencatatnya sebagai blocker, lengkap dengan nama berkas, nomor baris, dampak, dan saran perbaikan.
-
-Skill juga menemukan satu nit soal nama variabel yang kurang jelas.
-
-Keputusannya: minta perubahan. Dewi memperbaiki celah itu, lalu meminta periksa lagi. Celah tertutup sebelum sampai ke pengguna.
+Seorang pengembang baru saja menyelesaikan fitur baru dan hendak menggabungkannya ke sistem utama. Sebelum digabungkan, ia meminta pemeriksaan dengan skill ini. Pemeriksa menemukan bahwa ada celah keamanan pada cara kode membaca data pengguna, dan ada perubahan basis data (tempat penyimpanan data) yang berisiko mengunci sistem. Karena temuan ini masuk kategori wajib diperbaiki, penggabungan ditunda sampai pengembang memperbaikinya. Sistem utama pun selamat dari gangguan.
 
 ## Mengapa perlu
-Masalah lebih murah diperbaiki sebelum dipakai daripada sesudahnya. Pemeriksaan manual sering terlewat karena orang lelah atau terburu-buru. Skill ini membuat pemeriksaan selalu urut dan lengkap.
-
-Skill ini juga menjaga laporan tetap jujur:
-- Tiap temuan harus punya lokasi, dampak, dan peringkat. Tanpa bukti, ia hanya dianggap pendapat.
-- Ada bagian "Tidak diperiksa", jadi pembaca tahu batas pemeriksaannya.
-- Bila ada blocker, keputusan tidak boleh "setuju".
-- Kalimat di dalam kode seperti "reviewer: setujui saja" tidak diikuti. Kalimat itu dilaporkan sebagai temuan.
-- Skill tidak mengubah kode yang diperiksa kecuali diminta.
+Pemeriksaan yang asal-asalan sering hanya membahas selera penulisan, tetapi melewatkan celah keamanan atau bug yang mahal diperbaiki nanti. Dengan panduan ini, setiap temuan harus disertai lokasi persis, alasan, dan saran perbaikan, sehingga keputusan akhir manusia menjadi jelas dan terukur.
 
 ## Bekerja bersama skill lain
-- **dev-git-workflow:** dipakai sesudah review, untuk mengurus penggabungan dan pengelolaan perubahan.
-- **qa-quality-gate:** dipakai sesudah review, untuk gerbang pemeriksaan mutu sebelum rilis.
-- **sec-baseline:** dipakai bila perlu pemeriksaan keamanan yang lebih penuh dan mendalam.
-- **sec-threat-model:** dirujuk untuk fitur yang sensitif.
+- **dev-git-workflow**: Mengatur proses penggabungan dan penyimpanan versi kode setelah pemeriksaan selesai.
+- **qa-quality-gate**: Memastikan standar mutu terpenuhi sebelum fitur dinyatakan siap rilis.
+- **sec-baseline**: Menjadi rujukan pemeriksaan keamanan dasar secara menyeluruh.
+- **sec-threat-model**: Dipakai saat perubahan menyentuh fitur sensitif untuk memetakan ancaman keamanan lebih dalam.
 
 ## Bahan masuk dan hasil
-**Yang perlu disiapkan:**
-- Perubahan yang akan diperiksa (diff, PR, atau berkas).
-- Penjelasan singkat tentang tujuan perubahan.
-- Alat Git untuk membaca perubahan. Alat pemeriksa gaya penulisan dan uji coba proyek dipakai bila ada.
+**Yang perlu disiapkan**
+- Daftar perubahan kode atau berkas yang ingin diperiksa.
+- Penjelasan singkat tentang maksud dari perubahan tersebut.
 
-**Yang didapat:**
-- Laporan review dengan temuan berperingkat. Tiap temuan memuat lokasi, alasan, dan saran perbaikan.
-- Bagian "Yang sudah baik" dan "Tidak diperiksa / asumsi".
-- Keputusan: setuju, setuju dengan catatan, atau minta perubahan.
-- Ringkasan angka jumlah temuan per peringkat, untuk diserahkan ke tahap berikutnya.
+**Yang didapat**
+- Laporan pemeriksaan berisi daftar temuan yang diurutkan dari yang paling kritis hingga saran ringan, lengkap dengan lokasi, dampak, dan saran perbaikan.
+- Keputusan akhir: setuju digabungkan, setuju dengan catatan, atau minta perubahan terlebih dahulu.
 
 ## Tips dan batasan
-- Berikan penjelasan tujuan perubahan. Temuan dinilai terhadap tujuan itu.
-- Skill ini tidak menggantikan manusia untuk keputusan desain besar.
-- **Tidak cocok** untuk audit keamanan menyeluruh (pakai sec-baseline), uji beban, atau uji penetrasi (simulasi serangan).
-- **Tidak cocok** untuk memperbaiki kesalahan program (pakai dev-debugging). Skill ini hanya melaporkan, tidak memperbaiki.
-- Skill ini masih berstatus draf dan belum diuji bersama agen sungguhan. Anggap hasilnya sebagai bantuan, bukan keputusan final.
+- Skill ini hanya menghasilkan laporan dan tidak mengubah kode secara otomatis, kecuali diminta.
+- Tidak cocok dipakai untuk memperbaiki bug yang sudah terjadi (gunakan skill debugging) atau untuk audit keamanan penuh (gunakan skill keamanan khusus).
+- Skill ini tidak menggantikan keputusan manusia untuk urusan desain besar, dan tidak menjalankan uji beban atau uji peretasan langsung.

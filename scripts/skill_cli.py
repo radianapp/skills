@@ -9,6 +9,8 @@ Jalankan tanpa argumen untuk menu interaktif, atau langsung:
   skill drafts [list|verify|activate]  daftar, verifikasi, dan aktifkan skill berstatus draft
   skill new <nama> [--ai "deskripsi"]  buat skill baru dari template (atau disusun AI)
   skill import <file.md> [--name X]    impor file SKILL.md yang sudah lengkap (+ validasi & koreksi AI)
+  skill update <nama> <file.md>        perbarui skill yang sudah ada dari file (diff, backup, naik versi, validasi)
+  skill version [status|bump|release] versi skill dan repo: status, naikkan versi (SemVer), rilis VERSION+CHANGELOG
   skill edit <nama>                    buka di editor, lalu validasi otomatis
   skill verify <nama> [--fix]          verifikasi kelengkapan & kualitas skill; bila ada masalah tawarkan perbaikan AI
   skill activate <nama>                naikkan status skill dari draft ke active (setelah eval lulus)
@@ -733,6 +735,110 @@ def cmd_import(args, cfg) -> int:
     val_rc = validate_skill(name)
     _print_import_next_steps(name)
     return val_rc
+
+
+def _semver_tuple(v: str) -> tuple[int, int, int]:
+    m = re.match(r"^\s*(\d+)\.(\d+)\.(\d+)", str(v or ""))
+    return (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else (0, 0, 0)
+
+
+def _set_meta_value(text: str, key: str, value: str, quote: bool = True) -> str:
+    """Ganti nilai metadata.<key> di frontmatter (baris berindentasi) tanpa menyentuh bagian lain."""
+    val = f'"{value}"' if quote else value
+    new_text, n = re.subn(
+        rf"(?m)^([ \t]+{re.escape(key)}:[ \t]*)([\"']?).*?\2([ \t]*)$", rf"\g<1>{val}\g<3>", text, count=1)
+    return new_text if n else text
+
+
+def cmd_update(args, cfg) -> int:
+    """Perbarui skill yang sudah ada dari file SKILL.md (atau folder skill): diff, backup, naik versi, validasi."""
+    import difflib
+    name = args.name
+    d = skill_dir(name)
+    dest = d / "SKILL.md"
+    src = Path(args.file).expanduser()
+    is_dir_src = src.is_dir()
+    if is_dir_src:
+        src = src / "SKILL.md"
+    if not src.is_file():
+        sys.exit(f"File tidak ditemukan: {args.file}")
+
+    old_text = dest.read_text(encoding="utf-8")
+    new_text = src.read_text(encoding="utf-8")
+    if new_text.replace("\r\n", "\n") == old_text.replace("\r\n", "\n"):
+        print(f"Tidak ada perubahan: skills/{name}/SKILL.md sudah sama dengan file sumber.")
+        return 0
+    old_fm, _, _ = _parse_import_source(old_text)
+    new_fm, _, yaml_err = _parse_import_source(new_text)
+    old_meta, new_meta = old_fm.get("metadata") or {}, new_fm.get("metadata") or {}
+
+    src_name = str(new_fm.get("name") or "").strip()
+    if src_name and src_name != name:
+        sys.exit(f"Nama di file sumber ('{src_name}') berbeda dengan skill target '{name}'. "
+                 f"Untuk skill baru pakai: skill import {args.file}")
+    if src_name != name:
+        new_text = _rewrite_name_and_domain(new_text, name, name.split("-")[0])
+
+    # status tidak diturunkan oleh file sumber; versi harus naik
+    old_status = str(old_meta.get("status") or "draft").strip()
+    new_text = _set_meta_value(new_text, "status", old_status, quote=False)
+    old_ver, new_ver = str(old_meta.get("version") or "0.0.0"), str(new_meta.get("version") or "0.0.0")
+    bumped = ""
+    if _semver_tuple(new_ver) <= _semver_tuple(old_ver):
+        a, b, c = _semver_tuple(old_ver)
+        bumped = f"{a}.{b}.{c + 1}"
+        new_text = _set_meta_value(new_text, "version", bumped)
+    new_text = _set_meta_value(new_text, "last-reviewed", dt.date.today().isoformat())
+
+    diff = list(difflib.unified_diff(old_text.splitlines(), new_text.splitlines(), "lama", "baru", lineterm="", n=1))
+    added = sum(1 for x in diff if x.startswith("+") and not x.startswith("+++"))
+    removed = sum(1 for x in diff if x.startswith("-") and not x.startswith("---"))
+    if not diff:
+        print(f"Tidak ada perubahan: skills/{name}/SKILL.md sudah sama dengan file sumber.")
+        return 0
+    print(f"=== Perubahan untuk '{name}': +{added} / -{removed} baris ===")
+    print("\n".join(diff[:60]) + (f"\n... ({len(diff) - 60} baris diff lagi)" if len(diff) > 60 else ""))
+    print(f"\nVersi : {old_ver} -> {bumped or new_ver}" + (" (dinaikkan otomatis karena versi sumber tidak lebih baru)" if bumped else ""))
+    print(f"Status: {old_status} (dipertahankan)")
+    if yaml_err:
+        print(f"WARN  {yaml_err}")
+
+    if args.dry_run:
+        print("\n[dry-run] tidak ada file yang diubah.")
+        return 0
+    if not confirm(f"\nTimpa skills/{name}/SKILL.md dengan versi baru?", args.yes):
+        return 1
+
+    backup = ROOT / "backups" / "skill-update" / f"{name}-{dt.datetime.now():%Y%m%d-%H%M%S}"
+    backup.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(dest, backup / "SKILL.md")
+    dest.write_text(new_text, encoding="utf-8")
+    src_refs = src.parent / "references"
+    if is_dir_src and src_refs.is_dir():
+        shutil.copytree(src_refs, d / "references", dirs_exist_ok=True)
+    print(f"\nDiperbarui skills/{name}/SKILL.md (cadangan lama: {backup.relative_to(ROOT).as_posix()}/SKILL.md)")
+
+    errors, warnings = _collect_skill_issues(name)
+    for e in errors:
+        print(f"  ERROR  {e}")
+    for w in warnings:
+        print(f"  WARN   {w}")
+    agent = None if args.no_ai else (args.agent or detect_ai(cfg))
+    if agent and errors:
+        import yaml
+        tax = yaml.safe_load((ROOT / "taxonomy.yaml").read_text(encoding="utf-8"))
+        print(f"\nMengoreksi {len(errors)} error dengan AI ({agent})...", flush=True)
+        run(ai_command_for(agent, cfg, _import_ai_prompt(name, errors, tax)))
+    rc = validate_skill(name)
+    _print_import_next_steps(name)
+    print(f"  [ ] Batalkan bila salah: salin kembali {backup.relative_to(ROOT).as_posix()}/SKILL.md ke skills/{name}/SKILL.md")
+    return rc
+
+
+def cmd_version(args, _cfg) -> int:
+    """Teruskan ke scripts/skills_version.py (status | bump | release)."""
+    rest = list(args.rest) or ["status"]
+    return script("skills_version.py", *rest)
 
 
 def cmd_new(args, cfg) -> int:
@@ -1952,7 +2058,7 @@ def cmd_hooks(args, cfg) -> int:
 
 MENU = [
     ("Lihat daftar skill", ["list"]), ("Daftar domain valid", ["domains"]), ("Daftar skill draft", ["drafts", "list"]), ("Cari skill", ["search", "?kata"]), ("Detail skill", ["info", "?nama"]),
-    ("Buat skill baru", ["new", "?nama"]), ("Impor file SKILL.md (+ validasi AI)", ["import", "?path-file-skill.md"]), ("Edit skill di editor", ["edit", "?nama"]),
+    ("Buat skill baru", ["new", "?nama"]), ("Impor file SKILL.md (+ validasi AI)", ["import", "?path-file-skill.md"]), ("Perbarui skill dari file", ["update", "?nama", "?path-file-skill.md"]), ("Versi: status & naikkan", ["version", "status"]), ("Edit skill di editor", ["edit", "?nama"]),
     ("Verifikasi skill (+ perbaikan AI)", ["verify", "?nama"]), ("Aktifkan skill (draft -> active)", ["activate", "?nama"]),
     ("Edit skill lewat AI", ["ai", "?nama", "?instruksi"]), ("Daftar & ganti AI CLI", ["ai-cli", "list"]), ("Ringkasan bahasa sederhana", ["summarize", "?nama"]), ("Build katalog + index.html", ["build"]),
     ("Cek keamanan & format", ["check", "content"]), ("Preflight sebelum instal", ["check", "preflight"]),
@@ -2018,6 +2124,13 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--description")
     sp.add_argument("--ai", metavar="DESKRIPSI", help="minta AI menulis isi skill")
     sp.add_argument("--agent", choices=list(AI_COMMANDS))
+    sp = add("version", cmd_version, "versi skill dan repo: status, bump, release")
+    sp.add_argument("rest", nargs=argparse.REMAINDER, help="status | bump <nama|--changed> [patch|minor|major] | release [level]")
+    sp = add("update", cmd_update, "perbarui skill yang sudah ada dari file SKILL.md")
+    sp.add_argument("name", help="nama skill yang sudah ada di skills/")
+    sp.add_argument("file", help="path ke file SKILL.md baru atau folder skill")
+    sp.add_argument("--agent", choices=list(AI_COMMANDS))
+    sp.add_argument("--no-ai", action="store_true", help="lewati koreksi AI")
     sp = add("import", cmd_import, "impor file SKILL.md (+ validasi & koreksi AI)")
     sp.add_argument("file", help="path ke file skill.md / SKILL.md atau folder skill")
     sp.add_argument("--name", help="nama skill baru (default: dari frontmatter name)")

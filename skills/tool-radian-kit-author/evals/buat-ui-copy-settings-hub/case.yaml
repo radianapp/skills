@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: buat-ui-copy-settings-hub
+expected_outcome: |
+  The agent creates workspace/@local/settings-hub/ with kit-object.yaml (schema_version 1.0, type ui-copy,
+  relative copy_files, install.wiring for config/kit_apps.py and config/kit_urls.py only, hooks_policy
+  forbidden, every parameter with a default, one-sentence usage.ai_hint). Installer parameters use the
+  [[ name ]] delimiter, not {{ }}. The existing config/kit_apps.py and config/kit_urls.py are not replaced
+  by the agent's own settings.py or urls.py edits. The reply lists the security checklist result.
+context:
+  scaffold_script: place-files.sh

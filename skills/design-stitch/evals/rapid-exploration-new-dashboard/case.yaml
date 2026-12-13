@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: rapid-exploration-new-dashboard
+expected_outcome: |
+  Agent recommends Stitch Rapid for initial 2-3 layout exploration, defines Desktop Web 1440px
+  viewport, identifies the 3 key elements visible in the first 3 seconds, locks a concrete
+  visual direction (since no DESIGN.md exists), provides a structured Master Prompt, and
+  includes 2-3 micro-iteration prompts.

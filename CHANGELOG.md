@@ -7,6 +7,7 @@ Versi tiap skill dicatat di `metadata.version` masing-masing skill.
 
 ### Tooling
 
+- `skill version` (`scripts/skills_version.py`): `status` menampilkan skill yang isinya berubah tapi `metadata.version` belum naik (dibanding git HEAD); `bump <nama|--changed> [patch|minor|major|--to X.Y.Z] [--note]` menaikkan versi skill, memperbarui `last-reviewed`, dan menulis catatan ke `[Unreleased]`; `release [level] [--tag]` menaikkan `VERSION` dan memindahkan `[Unreleased]` ke entri bertanggal. Semua mendukung `--dry-run`.
 - `skill check install`: kolom "Lain" diganti "Bukan repo" (skill pribadi atau bawaan aplikasi, tidak dikelola `skill`).
 - Skill Manager, menu Panduan: saat gagal dimuat, selain pesan error kini tampil langkah perbaikan (server mati: jalankan `skill ui` lalu F5; file `docs/WORKFLOW.md` hilang: `git restore`) dan tombol "Coba lagi".
 - `skill.config.yaml`: komentar daftar `targets` yang valid beserta foldernya; perbaikan salah ketik `--list-targets`.

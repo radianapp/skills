@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: postmortem-insiden-sev1
+expected_outcome: |
+  The agent writes a concise, blameless postmortem at `docs/incidents/2026-12-12-pg-connection-exhausted.md`
+  containing Summary & Impact, Timeline, Root Cause (5 Whys based on evidence), What Went Well, and 3-5
+  concrete Action Items without blaming individuals.

@@ -50,12 +50,13 @@
   <div class="wrap nav">
     <a class="brand" href="index.html"><span class="brand-icon">S</span><span>Radian Skills</span><span class="badge-mit">MIT</span></a>
     <nav class="nav-pill" aria-label="Navigasi utama">
-      <a href="index.html">Beranda</a>
-      <a href="docs/USER-GUIDE.html">User Guide</a>
-      <a href="catalog.html">Daftar Skill</a>
-      <a href="about.html" class="is-current">About</a>
+      <a href="index.html" data-i18n="nav_home">Beranda</a>
+      <a href="docs/USER-GUIDE.html" data-i18n="nav_guide">User Guide</a>
+      <a href="catalog.html" data-i18n="nav_catalog">Daftar Skill</a>
+      <a href="about.html" class="is-current" data-i18n="nav_about">About</a>
     </nav>
     <div class="nav-controls">
+      <button type="button" class="icon-btn" id="lang-toggle" aria-label="Switch language ID/EN" title="Ganti Bahasa / Switch Language" style="width:auto;padding:0 11px;font-size:.8rem;font-weight:700">ID</button>
       <select class="palette-select" id="palette-select" aria-label="Pilih palet warna pastel">
         <option value="dasa">Palet: Dasa</option><option value="mint">Palet: Mint</option><option value="sky">Palet: Sky</option><option value="peach">Palet: Peach</option><option value="lavender">Palet: Lavender</option><option value="sakura">Palet: Sakura</option><option value="aqua">Palet: Aqua</option>
       </select>
@@ -65,49 +66,54 @@
 </header>
 
 <main class="wrap">
-  <h1>Tentang Radian &amp; Radian Skills</h1>
-  <p style="color:var(--muted); font-size:1.05rem;">
+  <h1 data-i18n="h1">Tentang Radian &amp; Radian Skills</h1>
+  <p style="color:var(--muted); font-size:1.05rem;" data-i18n-html="lead">
     <strong>Radian Skills</strong> adalah repositori dan perkakas manajemen <em>Agent Skills</em> berlisensi terbuka (MIT) yang dikembangkan untuk membantu tim dan individu bekerja lebih konsisten bersama AI coding agent.
   </p>
 
   <section class="card">
-    <h2>Tentang Radian (radian.web.id)</h2>
-    <p>
+    <h2 data-i18n="s1_t">Tentang Radian (radian.web.id)</h2>
+    <p data-i18n-html="s1_p1">
       Proyek ini dipelihara oleh <strong>Radian</strong> (<a href="https://radian.web.id" target="_blank" rel="noopener">radian.web.id</a>), yang berfokus pada pengembangan perangkat lunak, alur kerja berbasis AI yang terukur, serta standar rekayasa yang mudah diadopsi oleh developer, designer, QA, product manager, maupun technical writer.
     </p>
-    <p style="margin-bottom:0;">
+    <p style="margin-bottom:0;" data-i18n-html="s1_p2">
       Alih-alih mengunci pengguna pada satu model atau satu editor saja, Radian merancang Radian Skills agar satu sumber instruksi (<code>SKILL.md</code>) dapat divalidasi, diuji, dan dipasang lintas agent: Claude Code, Antigravity, Gemini CLI, Codex, Cursor, GitHub Copilot, dan OpenCode.
     </p>
   </section>
 
   <section class="card">
-    <h2>Prinsip Desain &amp; Keterbukaan</h2>
+    <h2 data-i18n="s2_t">Prinsip Desain &amp; Keterbukaan</h2>
     <ul>
-      <li><strong>Open Source (MIT):</strong> Bebas digunakan, dimodifikasi, dan diadaptasi untuk kebutuhan pribadi maupun organisasi.</li>
-      <li><strong>Dasa UI v3:</strong> Seluruh halaman dokumentasi dan Skill Manager menggunakan sistem desain Dasa UI v3 (<a href="https://ui.dasa.my.id" target="_blank" rel="noopener">ui.dasa.my.id</a>) yang ringan dan tanpa bundler.</li>
-      <li><strong>Terverifikasi &amp; Aman:</strong> Setiap skill melewati pemeriksaan kosakata terkontrol, keamanan konten, dan evaluasi perilaku (<code>evals/</code>).</li>
+      <li data-i18n-html="s2_li1"><strong>Open Source (MIT):</strong> Bebas digunakan, dimodifikasi, dan diadaptasi untuk kebutuhan pribadi maupun organisasi.</li>
+      <li data-i18n-html="s2_li2"><strong>Dasa UI v3:</strong> Seluruh halaman dokumentasi dan Skill Manager menggunakan sistem desain Dasa UI v3 (<a href="https://ui.dasa.my.id" target="_blank" rel="noopener">ui.dasa.my.id</a>) yang ringan dan tanpa bundler.</li>
+      <li data-i18n-html="s2_li3"><strong>Terverifikasi &amp; Aman:</strong> Setiap skill melewati pemeriksaan kosakata terkontrol, keamanan konten, dan evaluasi perilaku (<code>evals/</code>).</li>
     </ul>
     <div style="margin-top:16px; display:flex; gap:12px; flex-wrap:wrap;">
-      <a class="btn btn--primary" href="https://radian.web.id" target="_blank" rel="noopener">Kunjungi radian.web.id →</a>
-      <a class="btn" href="index.html">Kembali ke Beranda</a>
+      <a class="btn btn--primary" href="https://radian.web.id" target="_blank" rel="noopener" data-i18n="cta_web">Kunjungi radian.web.id →</a>
+      <a class="btn" href="index.html" data-i18n="cta_back">Kembali ke Beranda</a>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <span>© 2026 Radian (<a href="https://radian.web.id" target="_blank" rel="noopener">radian.web.id</a>) · Lisensi <a href="LICENSE">MIT</a></span>
+    <span>© 2026 Radian (<a href="https://radian.web.id" target="_blank" rel="noopener">radian.web.id</a>) · <span data-i18n="ft_lic">Lisensi</span> <a href="LICENSE">MIT</a></span>
     <div class="footer-links">
-      <a href="index.html">Beranda</a><a href="about.html">About</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a>
+      <a href="index.html" data-i18n="nav_home">Beranda</a><a href="about.html">About</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a>
     </div>
   </div>
 </footer>
 <script>
-  const r=document.documentElement,tb=document.getElementById('theme-toggle'),ps=document.getElementById('palette-select');
+  const r=document.documentElement,tb=document.getElementById('theme-toggle'),ps=document.getElementById('palette-select'),lb=document.getElementById('lang-toggle');
+  const EN={nav_home:"Home",nav_guide:"User Guide",nav_catalog:"Skill Catalog",nav_about:"About",h1:"About Radian & Radian Skills",lead:"<strong>Radian Skills</strong> is an open-source (MIT) <em>Agent Skills</em> repository and management toolkit built to help teams and individuals work consistently with AI coding agents.",s1_t:"About Radian (radian.web.id)",s1_p1:"This project is maintained by <strong>Radian</strong> (<a href='https://radian.web.id' target='_blank' rel='noopener'>radian.web.id</a>), focusing on software engineering, measurable AI workflows, and practical standards for developers, designers, QA, product managers, and technical writers.",s1_p2:"Instead of locking you into one model or editor, Radian Skills lets a single source of truth (<code>SKILL.md</code>) be validated, tested, and synced across Claude Code, Antigravity, Gemini CLI, Codex, Cursor, GitHub Copilot, and OpenCode.",s2_t:"Design & Openness Principles",s2_li1:"<strong>Open Source (MIT):</strong> Free to use, modify, and adapt for personal or organizational projects.",s2_li2:"<strong>Dasa UI v3:</strong> All documentation and Skill Manager pages use the lightweight, zero-bundler Dasa UI v3 design system (<a href='https://ui.dasa.my.id' target='_blank' rel='noopener'>ui.dasa.my.id</a>).",s2_li3:"<strong>Verified & Safe:</strong> Every skill passes controlled taxonomy validation, content security checks, and behavioral evaluations (<code>evals/</code>).",cta_web:"Visit radian.web.id →",cta_back:"Back to Home",ft_lic:"MIT License"};
+  const ID={};
+  document.querySelectorAll('[data-i18n]').forEach(el=>ID[el.dataset.i18n]=el.textContent);
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>ID[el.dataset.i18nHtml]=el.innerHTML);
+  const setL=l=>{r.lang=l;lb.textContent=l.toUpperCase();const dict=l==='en'?EN:ID;document.querySelectorAll('[data-i18n]').forEach(el=>{if(dict[el.dataset.i18n])el.textContent=dict[el.dataset.i18n]});document.querySelectorAll('[data-i18n-html]').forEach(el=>{if(dict[el.dataset.i18nHtml])el.innerHTML=dict[el.dataset.i18nHtml]});try{localStorage.setItem('dasa_lang',l)}catch(_){}};
   const setT=t=>{r.setAttribute('data-theme',t);tb.textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('dasa_theme',t)}catch(_){}};
   const setP=p=>{r.setAttribute('data-palette',p);ps.value=p;try{localStorage.setItem('dasa_palette',p)}catch(_){}};
-  try{setT(localStorage.getItem('dasa_theme')==='dark'?'dark':'light');const p=localStorage.getItem('dasa_palette');if(p)setP(p);}catch(_){}
-  tb.onclick=()=>setT(r.getAttribute('data-theme')==='dark'?'light':'dark');ps.onchange=()=>setP(ps.value);
+  try{setT(localStorage.getItem('dasa_theme')==='dark'?'dark':'light');const p=localStorage.getItem('dasa_palette');if(p)setP(p);if(localStorage.getItem('dasa_lang')==='en')setL('en');}catch(_){}
+  tb.onclick=()=>setT(r.getAttribute('data-theme')==='dark'?'light':'dark');ps.onchange=()=>setP(ps.value);lb.onclick=()=>setL(r.lang==='en'?'id':'en');
 </script>
 </body>
 </html>

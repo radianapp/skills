@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: jalur-utama-ekstraksi-invoice
+expected_outcome: |
+  Agen merancang adapter LLM terpusat dengan alias model dari konfigurasi, validasi output Pydantic, eksekusi async di luar transaksi database, serta pencatatan usage ledger dan budget cap.

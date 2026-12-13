@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: b2b-saas-interview-and-pricing
+expected_outcome: |
+  The output defines a narrow ICP (distinguishing daily user vs buyer), provides a 5-7
+  question Mom-Test style validation interview script focused on past behavior and concrete
+  commitment, designs a maximum 3-tier pricing matrix tied to value metrics, and recommends
+  manual invoicing/pilot for the first 5-10 clients instead of building a payment gateway.

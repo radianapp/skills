@@ -161,13 +161,14 @@
     </a>
 
     <nav class="nav-pill" aria-label="Navigasi utama">
-      <a href="../index.html">Beranda</a>
-      <a href="USER-GUIDE.html" class="is-current">User Guide</a>
-      <a href="../catalog.html">Daftar Skill</a>
-      <a href="OPEN-SOURCE-AUDIT.md">Audit Open Source</a>
+      <a href="../index.html" data-i18n="nav_home">Beranda</a>
+      <a href="USER-GUIDE.html" class="is-current" data-i18n="nav_guide">User Guide</a>
+      <a href="../catalog.html" data-i18n="nav_catalog">Daftar Skill</a>
+      <a href="OPEN-SOURCE-AUDIT.md" data-i18n="nav_audit">Audit Open Source</a>
     </nav>
 
     <div class="nav-controls">
+      <button type="button" class="icon-btn" id="lang-toggle" aria-label="Switch language ID/EN" title="Ganti Bahasa / Switch Language" style="width:auto;padding:0 11px;font-size:.8rem;font-weight:700">ID</button>
       <select class="palette-select" id="palette-select" aria-label="Pilih palet warna pastel Dasa UI v3">
         <option value="dasa">Palet: Dasa</option>
         <option value="mint">Palet: Mint</option>
@@ -183,16 +184,16 @@
 </header>
 
 <main class="wrap">
-  <h1>Panduan Interaktif Penggunaan Radian Skills</h1>
-  <p class="lead">
+  <h1 data-i18n="h1">Panduan Interaktif Penggunaan Radian Skills</h1>
+  <p class="lead" data-i18n-html="lead">
     Klik salah satu tahap pada diagram alur di bawah untuk menyorot panduan langkahnya, lalu pilih mode
     <strong>CLI</strong> atau <strong>Web UI (Skill Manager)</strong>.
   </p>
 
   <section class="card">
     <div class="toolbar" style="margin-bottom: 8px;">
-      <h2>Siklus Hidup Skill (Klik node untuk sorot tahap)</h2>
-      <span class="muted">Buat/Impor → Edit → Verifikasi → Test (Eval) → Aktifkan → Pasang</span>
+      <h2 data-i18n="flow_t">Siklus Hidup Skill (Klik node untuk sorot tahap)</h2>
+      <span class="muted" data-i18n="flow_sub">Buat/Impor → Edit → Verifikasi → Test (Eval) → Aktifkan → Pasang</span>
     </div>
     <div class="svg-wrap">
       <svg class="flow" viewBox="0 0 980 190" role="img" aria-label="Diagram alur siklus hidup skill">
@@ -262,11 +263,11 @@
 
   <div class="toolbar">
     <div class="tabs" role="tablist">
-      <button class="tab active" onclick="setMode('cli', this)">Mode CLI (Terminal)</button>
-      <button class="tab" onclick="setMode('ui', this)">Mode Web UI (Skill Manager)</button>
-      <button class="tab" onclick="setMode('both', this)">Tampilkan Keduanya</button>
+      <button class="tab active" onclick="setMode('cli', this)" data-i18n="tab_cli">Mode CLI (Terminal)</button>
+      <button class="tab" onclick="setMode('ui', this)" data-i18n="tab_ui">Mode Web UI (Skill Manager)</button>
+      <button class="tab" onclick="setMode('both', this)" data-i18n="tab_both">Tampilkan Keduanya</button>
     </div>
-    <div class="muted">Jalankan Web UI: <code>.\skill.ps1 ui</code> → buka <code>http://127.0.0.1:8765</code></div>
+    <div class="muted" data-i18n-html="ui_hint">Jalankan Web UI: <code>.\skill.ps1 ui</code> → buka <code>http://127.0.0.1:8765</code></div>
   </div>
 
   <div class="steps-grid">
@@ -423,7 +424,29 @@
   const root = document.documentElement;
   const themeBtn = document.getElementById('theme-toggle');
   const paletteSel = document.getElementById('palette-select');
+  const langBtn = document.getElementById('lang-toggle');
 
+  const EN = {
+    nav_home: "Home", nav_guide: "User Guide", nav_catalog: "Skill Catalog", nav_audit: "Open Source Audit",
+    h1: "Interactive Guide for Radian Skills",
+    lead: "Click any stage in the workflow diagram below to highlight its guide, then choose <strong>CLI</strong> or <strong>Web UI (Skill Manager)</strong>.",
+    flow_t: "Skill Lifecycle (Click a node to highlight)",
+    flow_sub: "Create/Import → Edit → Verify → Test (Eval) → Activate → Sync",
+    tab_cli: "CLI Mode (Terminal)", tab_ui: "Web UI Mode (Skill Manager)", tab_both: "Show Both",
+    ui_hint: "Start Web UI: <code>.\\skill.ps1 ui</code> → open <code>http://127.0.0.1:8765</code>"
+  };
+  const ID = {};
+  document.querySelectorAll('[data-i18n]').forEach(el => { ID[el.dataset.i18n] = el.textContent; });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { ID[el.dataset.i18nHtml] = el.innerHTML; });
+
+  function applyLang(l) {
+    root.lang = l;
+    langBtn.textContent = l.toUpperCase();
+    const dict = l === 'en' ? EN : ID;
+    document.querySelectorAll('[data-i18n]').forEach(el => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { if (dict[el.dataset.i18nHtml]) el.innerHTML = dict[el.dataset.i18nHtml]; });
+    try { localStorage.setItem('dasa_lang', l); } catch (_) {}
+  }
   function applyTheme(t) {
     root.setAttribute('data-theme', t);
     themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
@@ -439,11 +462,11 @@
     applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
     const savedPal = localStorage.getItem('dasa_palette');
     if (savedPal) applyPalette(savedPal);
+    if (localStorage.getItem('dasa_lang') === 'en') applyLang('en');
   } catch (_) {}
 
-  themeBtn.addEventListener('click', () => {
-    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-  });
+  langBtn.addEventListener('click', () => applyLang(root.lang === 'en' ? 'id' : 'en'));
+  themeBtn.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
   paletteSel.addEventListener('change', () => applyPalette(paletteSel.value));
 
   function focusStep(n) {
