@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13",
+  "generated": "2026-12-26",
   "version": "0.16.0",
   "repo": "radian-skills",
   "upstream": null,
@@ -303,16 +303,16 @@
     {
       "name": "design-stitch",
       "source": "repo",
-      "description": "Susun prompt terstruktur, arah visual, strategi iterasi, dan alur DESIGN.md untuk memaksimalkan Google Stitch (Stitch Agent dan Stitch Rapid) saat me-redesign halaman aplikasi atau membuat antarmuka baru. Pakai setiap kali user menyebut Google Stitch, minta dibuatkan prompt Stitch, menempelkan screenshot halaman aplikasi untuk di-redesign di Stitch, ingin mengubah permintaan visual yang masih umum (\"kekinian\", \"tidak ribet\", \"enak dilihat\", \"mudah digunakan\") menjadi prompt Stitch siap tempel, atau mengekspor DESIGN.md dan handoff hasil Stitch ke kode. Bukan untuk spesifikasi wireframe formal lintas tim (pakai design-wireframe-spec) atau implementasi kode UI langsung.",
+      "description": "Susun prompt terstruktur, arah visual, strategi iterasi, dan alur DESIGN.md untuk memaksimalkan Google Stitch (Stitch Agent dan Stitch Rapid) saat me-redesign halaman aplikasi atau membuat antarmuka baru. Pakai setiap kali user menyebut Google Stitch, minta dibuatkan prompt Stitch, menempelkan screenshot halaman aplikasi untuk di-redesign di Stitch, ingin mengubah permintaan visual yang masih umum (\"kekinian\", \"tidak ribet\", \"enak dilihat\", \"mudah digunakan\") menjadi prompt Stitch siap tempel, atau mengekspor DESIGN.md dan handoff hasil Stitch ke kode. Bukan untuk spesifikasi wireframe formal lintas tim (pakai design-wireframe-spec), validasi kontras WCAG dan kompilasi token DESIGN.md (pakai tool-radian-design), atau implementasi kode UI langsung.",
       "domain": "design",
       "type": "tool",
       "phase": "design",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "status": "active",
       "inputs": "Screenshot halaman lama atau deskripsi layar, tujuan pengguna, elemen fungsional wajib, dan arah visual atau DESIGN.md proyek",
       "outputs": "Rekomendasi mode Stitch, Master Prompt terstruktur siap tempel, 2-3 prompt iterasi mikro, dan panduan handoff DESIGN.md",
       "dependencies": "Google Stitch (opsional: DESIGN.md proyek atau screenshot referensi)",
-      "limitations": "Tidak menghasilkan spesifikasi wireframe formal lintas tim (pakai design-wireframe-spec) dan tidak menulis kode komponen UI produksi secara langsung",
+      "limitations": "Tidak menghasilkan spesifikasi wireframe formal lintas tim (pakai design-wireframe-spec), tidak mengaudit WCAG atau mengekspor token kode (pakai tool-radian-design), dan tidak menulis kode komponen UI produksi secara langsung",
       "example": "User menempelkan screenshot halaman login lama dan meminta redesign yang kekinian dan mudah digunakan; agen menghasilkan Master Prompt Stitch Agent beserta prompt iterasi mikro",
       "replaced-by": "",
       "roles": [
@@ -327,7 +327,10 @@
         "prompt-engineering",
         "design-system"
       ],
-      "next": [],
+      "next": [
+        "tool-radian-design",
+        "tool-radian-kit-use"
+      ],
       "requires": [],
       "path": "skills/design-stitch/SKILL.md",
       "evals": {
@@ -1201,16 +1204,16 @@
     {
       "name": "meta-project-bootstrap",
       "source": "repo",
-      "description": "Siapkan repositori baru atau yang belum siap agar langsung bisa dikerjakan manusia dan agen AI: struktur direktori, README, AGENTS.md (aturan kerja: perintah build dan test, konvensi, batas yang tidak boleh disentuh, definisi selesai), CLAUDE.md yang menunjuk ke AGENTS.md, .gitignore, .env.example berisi nama variabel saja, dan pilihan skill yang dipasang sesuai stack. Berkas yang sudah ada digabung, tidak ditimpa, dan rahasia tidak pernah dibaca atau disalin. Pakai saat memulai proyek baru, saat repo lama belum punya AGENTS.md, saat user bilang \"siapkan repo ini untuk kerja bareng AI\", \"setup proyek\", atau \"bootstrap\". Bukan untuk memilih stack (arch-adr) atau menulis PRD (product-prd).",
+      "description": "Siapkan repositori baru atau yang belum siap agar langsung bisa dikerjakan manusia dan agen AI: struktur direktori, README, AGENTS.md (aturan kerja: perintah build dan test, konvensi, batas yang tidak boleh disentuh, definisi selesai), CLAUDE.md yang menunjuk ke AGENTS.md, .gitignore, contoh berkas env (.env.sample atau .env.example) berisi nama variabel saja, dan pilihan skill yang dipasang sesuai stack. Berkas yang sudah ada digabung, tidak ditimpa, dan rahasia tidak pernah dibaca atau disalin. Pakai saat memulai proyek baru, saat repo lama belum punya AGENTS.md, saat user bilang \"siapkan repo ini untuk kerja bareng AI\", \"setup proyek\", atau \"bootstrap\". Bukan untuk memilih stack (arch-adr), menulis PRD (product-prd), atau merakit template dan komponen aplikasi dengan radian-kit (pakai tool-radian-kit-use lebih dulu).",
       "domain": "meta",
       "type": "process",
       "phase": "define",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "status": "active",
       "inputs": "repo (kosong atau sudah ada); stack dan jenis proyek dari user atau dari berkas yang ada",
-      "outputs": "rencana berkas (buat, gabung, lewati), AGENTS.md, CLAUDE.md, .gitignore, .env.example, README, daftar skill yang disarankan",
+      "outputs": "rencana berkas (buat, gabung, lewati), AGENTS.md, CLAUDE.md, .gitignore, .env.sample/.env.example, README, daftar skill yang disarankan",
       "dependencies": "git (opsional); katalog skill repo ini bila ada",
-      "limitations": "Tidak memilih stack dan tidak membuat kode aplikasi; hanya fondasi repo. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus.",
+      "limitations": "Tidak memilih stack dan tidak membuat kode aplikasi; hanya fondasi tata kelola repo. Bila proyek memakai radian-kit, jalankan tool-radian-kit-use terlebih dahulu.",
       "example": "Siapkan repo Django baru ini supaya agen bisa langsung bekerja dengan aturan yang jelas",
       "replaced-by": "",
       "roles": [
@@ -1226,6 +1229,7 @@
         "skills"
       ],
       "next": [
+        "tool-radian-kit-use",
         "product-prd",
         "arch-adr",
         "dev-git-workflow"
@@ -1332,16 +1336,16 @@
     {
       "name": "ops-deploy-vps",
       "source": "repo",
-      "description": "Panduan deploy aplikasi Django ke VPS: memilih jalur (bare-metal + systemd, container Compose, Kubernetes ringan), setup server yang aman, Gunicorn, Celery worker dan beat, Nginx dengan SSL, load balancing multi-VPS, script deploy, checklist keamanan, dan rollback. Pakai saat menyiapkan server baru, deploy atau redeploy, menulis unit systemd atau konfigurasi Nginx, atau memilih strategi deployment. Perintah ber-hak admin selalu dikonfirmasi ke user sebelum dijalankan.",
+      "description": "Panduan deploy aplikasi Django ke VPS: memilih jalur (bare-metal + systemd, container Compose, Dokploy/Coolify, Kubernetes ringan), setup server yang aman, Gunicorn, Celery worker dan beat, Nginx dengan SSL, load balancing multi-VPS, script deploy, checklist keamanan, dan rollback. Pakai saat menyiapkan server baru, deploy atau redeploy, menulis unit systemd atau konfigurasi Nginx, deploy via Dokploy/Coolify, atau memilih strategi deployment. Perintah ber-hak admin selalu dikonfirmasi ke user sebelum dijalankan.",
       "domain": "ops",
       "type": "process",
       "phase": "release",
-      "version": "2.1.0",
+      "version": "2.3.0",
       "status": "active",
       "inputs": "aplikasi siap rilis, akses server, domain",
       "outputs": "server terkonfigurasi, service berjalan, langkah rollback",
       "dependencies": "Akses SSH ke server, domain, aplikasi Django siap rilis; konfirmasi user untuk perintah sudo",
-      "limitations": "Fokus VPS + systemd/Compose; Kubernetes hanya ringkas; tidak mengelola DNS/cloud provider",
+      "limitations": "Fokus VPS + systemd/Compose/Dokploy/Coolify; Kubernetes hanya ringkas; tidak mengelola DNS/cloud provider",
       "example": "Siapkan deploy aplikasi Django ke VPS Ubuntu baru dengan Nginx dan SSL",
       "replaced-by": "",
       "roles": [
@@ -1356,6 +1360,8 @@
         "gunicorn",
         "ssl",
         "docker",
+        "dokploy",
+        "coolify",
         "kubernetes"
       ],
       "next": [],
@@ -1589,6 +1595,55 @@
         "total": 3,
         "status": "di bawah ambang",
         "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "name": "product-marketing-sales",
+      "source": "repo",
+      "description": "Sistem operasi marketing dan sales berbasis AI yang melanjutkan output product-blueprint-architect (atau aplikasi yang sudah jadi) sampai target user, pendapatan, dan metrik tercapai. Mengatur tim virtual AI (Market Researcher, Validator, Content Strategist, Copywriter, Senior Sales, Growth Analyst), checklist mingguan, pipeline prospek, log eksperimen, laporan progres, dan gerbang keputusan untuk founder teknis tanpa pengalaman marketing/sales. Pakai saat user minta \"buatkan strategi marketing/sales\", \"pasarkan aplikasi ini\", \"lanjutkan blueprint ke marketing/sales\", \"kejar target user/pendapatan\", \"buat sprint marketing mingguan\", \"bantu jualan aplikasi saya\", atau butuh alur kerja tim marketing AI yang terus berkembang. Bukan untuk membuat blueprint arsitektur (pakai product-blueprint-architect), validasi awal tunggal sebelum produk jadi (pakai product-validation-gtm), atau menulis artikel opini panjang (pakai media-penulis).",
+      "domain": "product",
+      "type": "process",
+      "phase": "release",
+      "version": "1.0.2",
+      "status": "active",
+      "inputs": "folder blueprint (docs/blueprint/) atau deskripsi aplikasi yang sudah jadi; target angka (user, MRR, konversi); batasan waktu dan anggaran founder",
+      "outputs": "folder docs/marketing/ berisi GROWTH-PLAN.md, TARGET-SCORECARD.md, SALES-PIPELINE.md, EXPERIMENT-LOG.md, WEEKLY-CHECKLIST.md, WEEKLY-REPORT.md, dan PLAYBOOK-TERBUKTI.md",
+      "dependencies": "Opsional: product-blueprint-architect sebagai input blueprint, product-validation-gtm untuk validasi awal dan pricing, media-penulis untuk artikel panjang, doc-html-render untuk render laporan HTML",
+      "limitations": "AI tidak mengirim pesan, memposting ke media sosial, atau mengubah harga tanpa persetujuan eksplisit founder; angka pasar dan proyeksi tanpa data lapangan wajib ditandai sebagai asumsi",
+      "example": "Lanjutkan blueprint aplikasi saya menjadi rencana marketing dan sales mingguan yang dikerjakan tim AI sampai target 20 klien berbayar tercapai",
+      "replaced-by": "",
+      "roles": [
+        "product-owner",
+        "marketer",
+        "product-manager",
+        "lead-agent"
+      ],
+      "tags": [
+        "marketing",
+        "sales",
+        "growth",
+        "execution",
+        "sprint",
+        "pipeline",
+        "metrics",
+        "ai-team",
+        "blueprint-continuation"
+      ],
+      "next": [
+        "product-validation-gtm",
+        "media-penulis",
+        "doc-html-render",
+        "product-roadmap"
+      ],
+      "requires": [],
+      "path": "skills/product-marketing-sales/SKILL.md",
+      "evals": {
+        "cases": 3,
+        "last_run": "2026-12-14",
+        "passed": 0,
+        "total": 3,
+        "status": "di bawah ambang",
+        "model": "claude-haiku-5-5"
       }
     },
     {
@@ -2742,6 +2797,48 @@
       }
     },
     {
+      "name": "tool-radian-design",
+      "source": "repo",
+      "description": "Pakai Radian Design (CLI radian-design dan Local Web Studio) untuk merancang, mengaudit kontras WCAG, menghasilkan OKLCH ramp, menguji Specimen Canvas, dan mengekspor DESIGN.md ke token kode (theme.css, dasa-ui, tailwind, tokens.json) secara lokal tanpa Node.js. Pakai saat user menyebut radian-design, minta validasi atau auto-fix kontras WCAG pada DESIGN.md, ingin mengekspor DESIGN.md ke Dasa UI/Tailwind/CSS/W3C tokens, ingin mengekstrak draf DESIGN.md dari screenshot lewat Studio lokal, atau menjembatani hasil Google Stitch ke radian-kit. Bukan untuk menyusun prompt redesign Google Stitch (pakai design-stitch), wireframe formal lintas tim (pakai design-wireframe-spec), atau menulis kode komponen UI produksi (pakai stack-dasa-ui atau stack-flutter).",
+      "domain": "tool",
+      "type": "tool",
+      "phase": "design",
+      "version": "0.1.0",
+      "status": "active",
+      "inputs": "Berkas DESIGN.md, theme.css, tokens.json, warna primer/netral, atau screenshot referensi UI beserta target stack ekspor",
+      "outputs": "Laporan audit skema dan kontras WCAG, berkas DESIGN.md tervalidasi, serta berkas token hasil ekspor (dasa-ui, theme.css, tailwind.theme.json, atau tokens.json)",
+      "dependencies": "radian-design CLI (uv tool install radian-design, Python 3.11+)",
+      "limitations": "Fokus pada validasi, studio visual lokal, dan kompilasi token DESIGN.md (v0.1); belum mencakup codebase drift audit atau MCP server (rencana v0.2), dan tidak menulis markup komponen UI produksi",
+      "example": "Audit kontras WCAG pada DESIGN.md proyek ini dengan radian-design lint --fix lalu ekspor tokennya ke format Dasa UI",
+      "replaced-by": "",
+      "roles": [
+        "designer",
+        "developer",
+        "architect"
+      ],
+      "tags": [
+        "radian-design",
+        "design-md",
+        "oklch",
+        "wcag",
+        "design-system",
+        "dasa-ui",
+        "tailwind",
+        "tokens"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/tool-radian-design/SKILL.md",
+      "evals": {
+        "cases": 2,
+        "last_run": "2026-12-26",
+        "passed": 0,
+        "total": 0,
+        "status": "lulus",
+        "model": "claude-haiku-5-5"
+      }
+    },
+    {
       "name": "tool-radian-kit-author",
       "source": "repo",
       "description": "Rancang, buat, dan validasi Base Template (Copier) serta Komponen multi-stack (Django, FastAPI, Flutter, Next.js/React, Laravel) untuk radian-kit sesuai kontrak manifest deklaratif kit-object.yaml v1.1 dan StackAdapter. Pakai setiap kali user minta \"buat komponen radian-kit\", \"buat base template baru\", \"tulis kit-object.yaml\", \"jadikan halaman/fitur ini objek kit\", atau menyiapkan objek untuk workspace @local/@official/@community. Bukan untuk membangun fitur biasa di dalam satu proyek tanpa format radian-kit.",
@@ -2781,6 +2878,45 @@
         "total": null,
         "status": "",
         "model": ""
+      }
+    },
+    {
+      "name": "tool-radian-kit-use",
+      "source": "repo",
+      "description": "Pakai radian-kit untuk merakit proyek dan komponen (Django, FastAPI, Flutter) lewat MCP (jalur utama) atau CLI (cadangan): cari komponen di katalog, rencanakan, minta konfirmasi manusia, pasang, lalu verifikasi, tanpa menulis ulang boilerplate. Pakai saat proyek punya kit.yaml atau kit.lock.toml, saat user menyebut radian-kit, kit init, kit add, \"pasang komponen\", \"buat proyek dari template\", atau saat tool MCP radian-kit (search_objects, plan_project, apply_project) tersedia. Bukan untuk membuat objek katalog baru (pakai tool-radian-kit-author) dan bukan untuk tiket RAKIT (pakai tool-rakit).",
+      "domain": "tool",
+      "type": "tool",
+      "phase": "build",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "Direktori proyek (kosong, berisi blueprint, atau proyek berjalan dengan kit.yaml), kebutuhan template atau komponen, dan pilihan parameter/preset",
+      "outputs": "Rencana pemasangan yang disetujui manusia, komponen terpasang pada Isolated Registry, kit.lock.toml terbarui, serta laporan hasil verify_project",
+      "dependencies": "radian-kit CLI (kit) atau MCP Server lokal (kit mcp)",
+      "limitations": "Hanya merakit fondasi dan komponen kode; tidak mengelola tiket, lease, atau gerbang mutu (itu tugas RAKIT), dan tidak membuat objek katalog baru (pakai tool-radian-kit-author)",
+      "example": "Pasang komponen @official/auth-rbac ke proyek Django ini lewat MCP radian-kit, tampilkan rencana dulu sebelum apply",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "architect",
+        "lead-agent"
+      ],
+      "tags": [
+        "radian-kit",
+        "mcp",
+        "cli",
+        "scaffolding",
+        "katalog"
+      ],
+      "next": [],
+      "requires": [],
+      "path": "skills/tool-radian-kit-use/SKILL.md",
+      "evals": {
+        "cases": 2,
+        "last_run": "2026-12-26",
+        "passed": 0,
+        "total": 0,
+        "status": "lulus",
+        "model": "claude-haiku-5-5"
       }
     },
     {
@@ -3851,7 +3987,7 @@
     {
       "id": "fitur-software",
       "name": "Fitur Software dari Ide sampai Rilis",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "active",
       "goal": "Mengubah ide fitur menjadi fitur yang dirilis, terdokumentasi, dan terlacak dari kebutuhan sampai kode.",
       "when_to_use": "Fitur baru atau perubahan besar pada aplikasi web.",
@@ -3908,18 +4044,21 @@
         },
         {
           "id": "S4",
-          "name": "Wireframe",
+          "name": "Wireframe & Design System",
           "agent": "designer",
           "skills": [
-            "design-wireframe-spec"
+            "design-wireframe-spec",
+            "design-stitch",
+            "tool-radian-design"
           ],
-          "output": "docs/wireframe/<screen>.md"
+          "output": "docs/wireframe/<screen>.md + DESIGN.md"
         },
         {
           "id": "S5",
           "name": "Implementasi",
           "agent": "developer",
           "skills": [
+            "tool-radian-kit-use",
             "dev-ai-assisted-workflow",
             "dev-code-patterns",
             "doc-module",

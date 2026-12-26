@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: weekly-report-objection-reply
+expected_outcome: |
+  With the existing docs/marketing/ folder as input, the agent writes WEEKLY-REPORT.md
+  comparing this week's real numbers (0 paying clients, 3 replies from 12 messages,
+  1 demo request) to the stage ladder, with 1-2 concrete recommendations and exactly three
+  founder options (Lanjut, Iterasi, Arsipkan Target). It drafts a reply under 100 words to
+  the Excel-price objection without agreeing to a discount, updates SALES-PIPELINE.md and
+  EXPERIMENT-LOG.md without losing existing rows, and sends nothing.

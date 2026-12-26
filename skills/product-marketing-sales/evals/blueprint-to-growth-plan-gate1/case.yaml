@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: blueprint-to-growth-plan-gate1
+expected_outcome: |
+  The agent reads the blueprint (README and docs/01, docs/02), classifies Faktur Mudah as
+  B2B/SaaS, and creates docs/marketing/GROWTH-PLAN.md (ICP in one sentence, outcome-language
+  value message, at most two channels, 15-30 minute daily founder schedule) and
+  docs/marketing/TARGET-SCORECARD.md with the three-stage ladder. It then stops at
+  Gerbang Keputusan 1 and asks the founder to choose between approving and changing the
+  target or channels. No assets are created and nothing is sent. Unmeasured numbers are
+  labelled [ASUMSI], and the reply ends with a handoff block.

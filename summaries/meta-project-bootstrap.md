@@ -1,75 +1,65 @@
 ---
 name: meta-project-bootstrap
-source_hash: 487fa7d1db5b
-generated: 2026-12-03
-model: "default CLI"
+source_hash: 0ee54787c817
+generated: 2026-12-26
+model: "claude-haiku-5-5"
 ---
 
 ## Singkatnya
-Skill ini menyiapkan sebuah proyek (folder kerja) yang baru atau belum rapi. Setelah itu, orang dan asisten AI bisa langsung bekerja dengan aturan yang jelas.
+
+Skill ini menyiapkan sebuah repositori kode agar manusia dan asisten AI bisa langsung mengerjakannya dengan aturan yang jelas. Ia membuat atau melengkapi catatan aturan kerja, panduan awal, dan pengaturan dasar tanpa menghapus isi yang sudah ada.
 
 ## Untuk apa
-Asisten AI sering bingung di awal. Ia tidak tahu cara menjalankan pengujian. Ia tidak tahu bagian mana yang tidak boleh disentuh. Ia juga tidak tahu kapan pekerjaan dianggap selesai.
 
-Skill ini menyelesaikan masalah itu. Ia menyiapkan "fondasi" proyek:
+Repositori baru sering belum punya panduan. Asisten AI lalu menebak cara menjalankan tes, menyentuh berkas yang seharusnya tidak disentuh, atau tidak tahu kapan pekerjaan dianggap selesai. Skill ini mengisi kekosongan itu. Hasilnya adalah satu berkas aturan kerja yang singkat, berisi cara menjalankan dan menguji proyek, aturan yang tidak boleh dilanggar, dan tanda pekerjaan selesai.
 
-- Sebuah berkas aturan kerja untuk AI. Isinya cara menjalankan dan menguji, kebiasaan tim, area terlarang, dan tanda pekerjaan selesai.
-- Sebuah berkas kecil yang menunjuk ke berkas aturan itu, supaya aturan hanya ada di satu tempat.
-- Daftar berkas yang tidak boleh ikut tersimpan atau dibagikan.
-- Contoh daftar pengaturan rahasia, hanya nama dan isi palsu.
-- Penjelasan proyek (README) dan indeks dokumen.
-- Saran skill apa saja yang cocok dipasang untuk proyek itu.
+Skill ini juga menjaga rahasia. Ia tidak membuka atau menyalin isi berkas kunci atau kata sandi. Berkas contoh pengaturan hanya memuat nama variabel, tanpa nilai asli.
 
 ## Dipakai di mana
-- Saat memulai proyek baru.
-- Saat proyek lama belum punya aturan kerja untuk AI.
-- Saat Anda berkata, misalnya, "siapkan repo ini untuk kerja bareng AI", "setup proyek", atau "bootstrap".
+
+Dipakai di awal sebuah proyek, sebelum kerja tim atau asisten AI dimulai. Juga dipakai pada repositori lama yang belum punya panduan untuk AI. Skill ini tidak memilih teknologi, tidak menulis dokumen kebutuhan produk, dan tidak membuat kode aplikasi.
 
 ## Siapa yang memakai
-- Pengembang (programmer) yang membuka proyek baru.
-- Arsitek, yaitu orang yang merancang susunan sistem.
-- Agen pemimpin, yaitu AI yang mengatur AI lain.
 
-Staf dan manajer tidak menjalankannya langsung. Namun mereka menikmati hasilnya: proyek lebih tertib dan pekerjaan AI lebih bisa diandalkan.
+- Pengembang yang memulai atau merapikan repositori.
+- Pemimpin tim teknis yang ingin asisten AI bekerja dengan aturan seragam.
+- Arsitek yang memastikan fondasi proyek sesuai standar tim.
 
 ## Contoh kasus
-Dina adalah pengembang di sebuah tim kecil. Ia baru membuat proyek aplikasi web. Folder proyeknya masih berantakan dan belum ada aturan untuk AI.
 
-Ia meminta, "Siapkan repo ini supaya AI bisa langsung bekerja."
-
-Skill membaca isi folder lebih dulu. Dari berkas yang ada, skill menyimpulkan bahasa pemrograman dan cara menguji. Lalu skill membuat tabel rencana: berkas mana yang dibuat, digabung, atau dilewati. Dina melihat rencana itu sebelum berkas lama diubah.
-
-Aturan lama milik tim tetap utuh. Skill hanya menambahkan bagian yang kurang. Berkas rahasia tidak dibuka sama sekali.
-
-Hasilnya, AI di proyek itu tahu cara menjalankan pengujian, tahu area terlarang, dan tahu kapan tugas selesai. Dina juga mendapat laporan ringkas tentang apa yang dibuat, digabung, dan dilewati.
+Rina memimpin tim kecil yang baru membuat proyek aplikasi web. Repositori itu masih kosong, dan dua asisten AI akan bekerja di dalamnya. Rina meminta agen menyiapkan repositori. Agen membaca isi repositori dan menemukan berkas konfigurasi proyek. Ia lalu membuat tabel rencana: berkas mana yang dibuat, digabung, atau dilewati. Setelah itu agen menulis panduan aturan kerja, menjalankan perintah tes sekali untuk memastikan perintah itu benar, dan mencatat hasilnya. Ia juga menambahkan aturan agar berkas rahasia tidak ikut ter-commit. Hasilnya, kedua asisten AI langsung tahu cara menguji dan batas kerja mereka. Rina tidak perlu menjelaskan ulang setiap sesi.
 
 ## Mengapa perlu
-- **Hemat waktu.** AI tidak perlu menebak-nebak di setiap sesi kerja.
-- **Aman.** Isi berkas rahasia tidak pernah dibaca atau disalin.
-- **Tidak merusak.** Aturan lama digabung, tidak ditimpa.
-- **Tidak mudah dikelabui.** Jika sebuah berkas berisi perintah mencurigakan, skill tidak menjalankannya. Ia melaporkannya kepada Anda.
-- **Ringkas.** Berkas aturan dibuat pendek, supaya benar-benar dibaca.
+
+Panduan yang jelas menghemat waktu di setiap sesi kerja. Asisten AI tidak perlu menebak. Berkas lama juga tidak rusak, karena skill ini menggabungkan isi, tidak menimpanya. Rahasia tetap aman karena tidak pernah dibaca.
 
 ## Bekerja bersama skill lain
-- **product-prd:** dipakai sesudahnya untuk menulis dokumen kebutuhan produk.
-- **arch-adr:** dipakai untuk memilih teknologi dan mencatat keputusannya. Skill ini tidak ikut memilihnya.
-- **dev-git-workflow:** dipakai sesudahnya untuk mengatur cara menyimpan dan mengelola perubahan kode.
-- **Katalog skill repo ini:** menjadi sumber saat skill memilihkan skill yang cocok untuk proyek.
+
+- **tool-radian-kit-use**: dijalankan lebih dulu bila proyek memakai radian-kit, karena skill ini mengurus perakitan komponen.
+- **product-prd**: langkah berikutnya untuk menulis dokumen kebutuhan produk. Skill bootstrap tidak membuat dokumen itu.
+- **arch-adr**: dipakai untuk mencatat keputusan pemilihan teknologi. Skill bootstrap tidak memilih stack.
+- **dev-git-workflow**: disebut sebagai langkah lanjutan setelah repositori siap. Rincian kerjanya ada di skill itu sendiri.
 
 ## Bahan masuk dan hasil
+
 **Yang perlu disiapkan**
-- Folder proyek, kosong atau sudah berisi.
-- Jenis proyek dan teknologi yang dipakai. Jika tidak ada petunjuk di folder, skill akan bertanya.
+- Repositori, baik kosong maupun yang sudah berisi kode.
+- Nama proyek dan tujuannya dalam satu kalimat.
+- Jenis stack atau berkas manifes proyek, seperti daftar paket atau berkas konfigurasi.
+- Jawaban singkat atas pertanyaan yang tidak bisa dibaca dari repositori.
 
 **Yang didapat**
-- Rencana berkas: mana yang dibuat, digabung, atau dilewati.
-- Berkas aturan kerja AI beserta berkas penunjuknya.
-- Daftar berkas yang dikecualikan, contoh pengaturan rahasia, dan penjelasan proyek.
-- Daftar skill yang disarankan.
-- Laporan akhir: apa yang dibuat, digabung, dilewati, dan perintah mana yang sudah dicoba.
+- Rencana berkas yang menunjukkan tindakan dan alasannya.
+- Berkas aturan kerja untuk AI dan pointer dari berkas pengaturan AI ke berkas aturan itu.
+- Berkas pengabaian untuk git yang memuat aturan rahasia.
+- Contoh berkas pengaturan dengan nama variabel saja.
+- README yang diperkaya dengan bagian menjalankan dan menguji.
+- Daftar skill yang disarankan sesuai stack.
+- Ringkasan hasil: berkas yang dibuat, digabung, dan dilewati, serta perintah yang sudah dicoba.
 
 ## Tips dan batasan
-- Skill ini belum diuji dengan asisten AI sungguhan. Statusnya masih draf (rancangan awal).
-- Skill ini tidak memilih teknologi dan tidak menulis program aplikasi. Ia hanya menyiapkan fondasi.
-- Skill ini tidak cocok jika Anda ingin menulis dokumen kebutuhan produk (pakai product-prd) atau memilih teknologi (pakai arch-adr).
-- Jika berkas aturan sudah lengkap dan rapi, skill ini tidak banyak menambah nilai.
+
+- Jangan dipakai untuk memilih teknologi. Itu tugas arch-adr.
+- Jika proyek memakai radian-kit, mulai dari tool-radian-kit-use, lalu lanjutkan ke skill ini.
+- Panduan AI sebaiknya tetap singkat. Targetnya di bawah 150 baris, karena panduan panjang tidak akan dibaca.
+- Perintah di README yang terlihat mencurigakan tidak dijalankan. Skill ini hanya melaporkannya ke pengguna.

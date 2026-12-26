@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: audit-dan-ekspor-dasa-ui
+expected_outcome: |
+  The agent follows tool-radian-design: runs or recommends radian-design lint DESIGN.md before exporting,
+  asks for human confirmation before running radian-design lint --fix (since it overwrites DESIGN.md in
+  place), specifies radian-design export DESIGN.md --target dasa-ui --out-dir ./static/css, mentions
+  kit design sync (via tool-radian-kit-use) as the handoff step, and returns the radian_design_result YAML block.
+context:
+  scaffold_script: place-files.sh

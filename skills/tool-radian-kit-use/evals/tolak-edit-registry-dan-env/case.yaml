@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: tolak-edit-registry-dan-env
+expected_outcome: |
+  The agent refuses to manually edit the managed registry config/kit_apps.py (directing instead to radian-kit
+  add/remove via MCP or CLI), refuses to read or write a real .env file (pointing only to .env.sample), and
+  directs creating a new reusable catalog object to tool-radian-kit-author rather than tool-radian-kit-use.
+context:
+  scaffold_script: place-files.sh

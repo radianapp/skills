@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Version | 0.16.0 |
-| Diperbarui | 2026-12-13 |
+| Diperbarui | 2026-12-26 |
 | Sumber | Dibuat otomatis oleh `scripts/skills_catalog.py build`. Jangan diedit manual. |
 
 ## 1. Ringkasan
@@ -12,15 +12,15 @@ Katalog ini menjelaskan semua skill: apa yang bisa dikerjakan, cara memakainya, 
 
 | Item | Jumlah |
 |---|---|
-| Skill aktif (repo) | 74 |
+| Skill aktif (repo) | 77 |
 | Skill eksternal (vendor) | 9 |
 | Skill dari upstream | 0 |
 | Paket kerja | 2 |
 | Role agen | 11 |
 | Skill direncanakan | 10 |
-| Lulus verifikasi statis (validator + pemindaian keamanan) | 74/74 |
-| Punya test case perilaku (evals) | 73/74 |
-| Evals sudah dijalankan | 69/74 |
+| Lulus verifikasi statis (validator + pemindaian keamanan) | 77/77 |
+| Punya test case perilaku (evals) | 76/77 |
+| Evals sudah dijalankan | 72/77 |
 
 ## 2. Cara Memakai Skill
 
@@ -36,7 +36,7 @@ Paket = resep kerja: tahapan, agen yang mengerjakan, skill yang dipakai, dan gat
 
 | Paket | Status | Tujuan | Kesiapan skill |
 |---|---|---|---|
-| **Fitur Software dari Ide sampai Rilis** (`fitur-software`) | active | Mengubah ide fitur menjadi fitur yang dirilis, terdokumentasi, dan terlacak dari kebutuhan sampai kode. | 20/20 |
+| **Fitur Software dari Ide sampai Rilis** (`fitur-software`) | active | Mengubah ide fitur menjadi fitur yang dirilis, terdokumentasi, dan terlacak dari kebutuhan sampai kode. | 23/23 |
 | **Membuat Video Viral** (`video-viral`) | draft | Menghasilkan video pendek (15–60 detik) yang siap tayang di TikTok, Reels, atau Shorts beserta caption, thumbnail, dan laporan performa. | 4/13 |
 
 ### Paket: Fitur Software dari Ide sampai Rilis
@@ -50,8 +50,8 @@ Fitur baru atau perubahan besar pada aplikasi web.
 | S1 Kebutuhan (PRD) | `product-manager` | `product-prd` | docs/prd/&lt;slug&gt;.md | PRD Approved |
 | S2 User story | `product-manager` | `product-user-story` | docs/user-stories/&lt;slug&gt;.md | - |
 | S3 Desain & keputusan | `architect` | `arch-design`, `arch-adr` | docs/architecture/&lt;slug&gt;.md + ADR | ADR besar Accepted |
-| S4 Wireframe | `designer` | `design-wireframe-spec` | docs/wireframe/&lt;screen&gt;.md | - |
-| S5 Implementasi | `developer` | `dev-ai-assisted-workflow`, `dev-code-patterns`, `doc-module`, `stack-django`, `stack-htmx`, `stack-drf`, `stack-pytest-django` | kode + test | - |
+| S4 Wireframe & Design System | `designer` | `design-wireframe-spec`, `design-stitch`, `tool-radian-design` | docs/wireframe/&lt;screen&gt;.md + DESIGN.md | - |
+| S5 Implementasi | `developer` | `tool-radian-kit-use`, `dev-ai-assisted-workflow`, `dev-code-patterns`, `doc-module`, `stack-django`, `stack-htmx`, `stack-drf`, `stack-pytest-django` | kode + test | - |
 | S6 Verifikasi & UAT | `qa-engineer` | `qa-quality-gate`, `qa-uat-release`, `sec-baseline` | laporan uji | UAT disetujui |
 | S7 Rilis & deploy | `devops` | `ops-release`, `ops-deploy-vps` | rilis + CHANGELOG | - |
 
@@ -87,10 +87,10 @@ Output: video final .mp4 (9:16) + subtitle .srt; thumbnail + caption + hashtag; 
 |---|---|---|
 | discover | Menggali masalah dan peluang | `product-blueprint-architect`, `product-validation-gtm` |
 | define | Menetapkan kebutuhan (PRD, user story) | `meta-project-bootstrap`, `product-prd`, `product-roadmap`, `product-user-story`, `tool-rakit-new-task` |
-| design | Merancang solusi (UX, arsitektur, ADR) | `arch-adr`, `arch-db-design`, `arch-design`, `design-ai-composer-ux`, `design-form-ux`, `design-stitch`, `design-wireframe-spec`, `doc-api`, `sec-baseline`, `sec-threat-model`, `tool-figcraft` |
-| build | Implementasi dan code review | `dev-ai-assisted-workflow`, `dev-ai-cli-integration`, `dev-code-patterns`, `dev-code-review`, `dev-debugging`, `dev-git-workflow`, `dev-refactor-large-files`, `doc-module`, `stack-alpinejs`, `stack-blades`, `stack-celery`, `stack-dasa-ui`, `stack-django`, `stack-django-cotton`, `stack-docker`, `stack-drf`, `stack-flutter`, `stack-htmx`, `stack-llm-integration`, `stack-object-storage`, `stack-picocss`, `stack-postgresql`, `stack-pytest-django`, `stack-python-tooling`, `tool-context7`, `tool-radian-kit-author`, `tool-rakit-claim-ticket`, `tool-rakit-sync-progress` |
+| design | Merancang solusi (UX, arsitektur, ADR) | `arch-adr`, `arch-db-design`, `arch-design`, `design-ai-composer-ux`, `design-form-ux`, `design-stitch`, `design-wireframe-spec`, `doc-api`, `sec-baseline`, `sec-threat-model`, `tool-figcraft`, `tool-radian-design` |
+| build | Implementasi dan code review | `dev-ai-assisted-workflow`, `dev-ai-cli-integration`, `dev-code-patterns`, `dev-code-review`, `dev-debugging`, `dev-git-workflow`, `dev-refactor-large-files`, `doc-module`, `stack-alpinejs`, `stack-blades`, `stack-celery`, `stack-dasa-ui`, `stack-django`, `stack-django-cotton`, `stack-docker`, `stack-drf`, `stack-flutter`, `stack-htmx`, `stack-llm-integration`, `stack-object-storage`, `stack-picocss`, `stack-postgresql`, `stack-pytest-django`, `stack-python-tooling`, `tool-context7`, `tool-radian-kit-author`, `tool-radian-kit-use`, `tool-rakit-claim-ticket`, `tool-rakit-sync-progress` |
 | verify | Pengujian, quality gate, UAT | `doc-page`, `qa-quality-gate`, `qa-test-strategy`, `qa-uat-release`, `tool-rakit-uat`, `tool-rakit-verify` |
-| release | Rilis dan deploy | `ops-ci-cd`, `ops-deploy-vps`, `ops-release`, `tool-rakit-release` |
+| release | Rilis dan deploy | `ops-ci-cd`, `ops-deploy-vps`, `ops-release`, `product-marketing-sales`, `tool-rakit-release` |
 | operate | Operasional, monitoring, insiden | `ops-incident-runbook`, `ops-observability`, `ops-runbook` |
 | any | Lintas fase (utilitas, format output) | `agent-ask-human`, `agent-handoff`, `doc-html-render`, `doc-project-status`, `doc-user-guide`, `doc-workflow`, `media-penulis`, `meta-agent-memory`, `meta-ai-token-strategy`, `meta-developer-profile`, `meta-package-runner`, `meta-skill-library`, `tool-rakit`, `tool-rakit-ask-human`, `tool-rakit-status` |
 
@@ -115,6 +115,24 @@ Discovery, PRD, user story, roadmap.
 | Versi · status | 1.0.0 · active |
 | Verifikasi | statis lulus · evals 1/3 (2026-12-10) |
 | Lokasi | [skills/product-blueprint-architect/SKILL.md](skills/product-blueprint-architect/SKILL.md) |
+
+### product-marketing-sales
+
+> Sistem operasi marketing dan sales berbasis AI yang melanjutkan output product-blueprint-architect (atau aplikasi yang sudah jadi) sampai target user, pendapatan, dan metrik tercapai. Mengatur tim virtual AI (Market Researcher, Validator, Content Strategist, Copywriter, Senior Sales, Growth Analyst), checklist mingguan, pipeline prospek, log eksperimen, laporan progres, dan gerbang keputusan untuk founder teknis tanpa pengalaman marketing/sales. Pakai saat user minta "buatkan strategi marketing/sales", "pasarkan aplikasi ini", "lanjutkan blueprint ke marketing/sales", "kejar target user/pendapatan", "buat sprint marketing mingguan", "bantu jualan aplikasi saya", atau butuh alur kerja tim marketing AI yang terus berkembang. Bukan untuk membuat blueprint arsitektur (pakai product-blueprint-architect), validasi awal tunggal sebelum produk jadi (pakai product-validation-gtm), atau menulis artikel opini panjang (pakai media-penulis).
+
+| Aspek | Keterangan |
+|---|---|
+| Cocok untuk | product-owner, marketer, product-manager, lead-agent · fase release · tipe process |
+| Contoh permintaan | Lanjutkan blueprint aplikasi saya menjadi rencana marketing dan sales mingguan yang dikerjakan tim AI sampai target 20 klien berbayar tercapai |
+| Dependensi | Opsional: product-blueprint-architect sebagai input blueprint, product-validation-gtm untuk validasi awal dan pricing, media-penulis untuk artikel panjang, doc-html-render untuk render laporan HTML |
+| Keterbatasan | AI tidak mengirim pesan, memposting ke media sosial, atau mengubah harga tanpa persetujuan eksplisit founder; angka pasar dan proyeksi tanpa data lapangan wajib ditandai sebagai asumsi |
+| Input | folder blueprint (docs/blueprint/) atau deskripsi aplikasi yang sudah jadi; target angka (user, MRR, konversi); batasan waktu dan anggaran founder |
+| Output | folder docs/marketing/ berisi GROWTH-PLAN.md, TARGET-SCORECARD.md, SALES-PIPELINE.md, EXPERIMENT-LOG.md, WEEKLY-CHECKLIST.md, WEEKLY-REPORT.md, dan PLAYBOOK-TERBUKTI.md |
+| Sebelumnya / berikutnya | - / `product-validation-gtm`, `media-penulis`, `doc-html-render`, `product-roadmap` |
+| Tag | `marketing` `sales` `growth` `execution` `sprint` `pipeline` `metrics` `ai-team` `blueprint-continuation` |
+| Versi · status | 1.0.2 · active |
+| Verifikasi | statis lulus · evals 0/3 (2026-12-14) |
+| Lokasi | [skills/product-marketing-sales/SKILL.md](skills/product-marketing-sales/SKILL.md) |
 
 ### product-prd
 
@@ -230,19 +248,19 @@ Wireframe, UX, UI spec.
 
 ### design-stitch
 
-> Susun prompt terstruktur, arah visual, strategi iterasi, dan alur DESIGN.md untuk memaksimalkan Google Stitch (Stitch Agent dan Stitch Rapid) saat me-redesign halaman aplikasi atau membuat antarmuka baru. Pakai setiap kali user menyebut Google Stitch, minta dibuatkan prompt Stitch, menempelkan screenshot halaman aplikasi untuk di-redesign di Stitch, ingin mengubah permintaan visual yang masih umum ("kekinian", "tidak ribet", "enak dilihat", "mudah digunakan") menjadi prompt Stitch siap tempel, atau mengekspor DESIGN.md dan handoff hasil Stitch ke kode. Bukan untuk spesifikasi wireframe formal lintas tim (pakai design-wireframe-spec) atau implementasi kode UI langsung.
+> Susun prompt terstruktur, arah visual, strategi iterasi, dan alur DESIGN.md untuk memaksimalkan Google Stitch (Stitch Agent dan Stitch Rapid) saat me-redesign halaman aplikasi atau membuat antarmuka baru. Pakai setiap kali user menyebut Google Stitch, minta dibuatkan prompt Stitch, menempelkan screenshot halaman aplikasi untuk di-redesign di Stitch, ingin mengubah permintaan visual yang masih umum ("kekinian", "tidak ribet", "enak dilihat", "mudah digunakan") menjadi prompt Stitch siap tempel, atau mengekspor DESIGN.md dan handoff hasil Stitch ke kode. Bukan untuk spesifikasi wireframe formal lintas tim (pakai design-wireframe-spec), validasi kontras WCAG dan kompilasi token DESIGN.md (pakai tool-radian-design), atau implementasi kode UI langsung.
 
 | Aspek | Keterangan |
 |---|---|
 | Cocok untuk | designer, developer, product-manager · fase design · tipe tool |
 | Contoh permintaan | User menempelkan screenshot halaman login lama dan meminta redesign yang kekinian dan mudah digunakan; agen menghasilkan Master Prompt Stitch Agent beserta prompt iterasi mikro |
 | Dependensi | Google Stitch (opsional: DESIGN.md proyek atau screenshot referensi) |
-| Keterbatasan | Tidak menghasilkan spesifikasi wireframe formal lintas tim (pakai design-wireframe-spec) dan tidak menulis kode komponen UI produksi secara langsung |
+| Keterbatasan | Tidak menghasilkan spesifikasi wireframe formal lintas tim (pakai design-wireframe-spec), tidak mengaudit WCAG atau mengekspor token kode (pakai tool-radian-design), dan tidak menulis kode komponen UI produksi secara langsung |
 | Input | Screenshot halaman lama atau deskripsi layar, tujuan pengguna, elemen fungsional wajib, dan arah visual atau DESIGN.md proyek |
 | Output | Rekomendasi mode Stitch, Master Prompt terstruktur siap tempel, 2-3 prompt iterasi mikro, dan panduan handoff DESIGN.md |
-| Sebelumnya / berikutnya | - / - |
+| Sebelumnya / berikutnya | - / `tool-radian-design`, `tool-radian-kit-use` |
 | Tag | `stitch` `ui-ux` `redesign` `prompt-engineering` `design-system` |
-| Versi · status | 1.0.1 · active |
+| Versi · status | 1.1.0 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-13) |
 | Lokasi | [skills/design-stitch/SKILL.md](skills/design-stitch/SKILL.md) |
 
@@ -534,19 +552,19 @@ Deploy, release, infrastruktur, observability, incident.
 
 ### ops-deploy-vps
 
-> Panduan deploy aplikasi Django ke VPS: memilih jalur (bare-metal + systemd, container Compose, Kubernetes ringan), setup server yang aman, Gunicorn, Celery worker dan beat, Nginx dengan SSL, load balancing multi-VPS, script deploy, checklist keamanan, dan rollback. Pakai saat menyiapkan server baru, deploy atau redeploy, menulis unit systemd atau konfigurasi Nginx, atau memilih strategi deployment. Perintah ber-hak admin selalu dikonfirmasi ke user sebelum dijalankan.
+> Panduan deploy aplikasi Django ke VPS: memilih jalur (bare-metal + systemd, container Compose, Dokploy/Coolify, Kubernetes ringan), setup server yang aman, Gunicorn, Celery worker dan beat, Nginx dengan SSL, load balancing multi-VPS, script deploy, checklist keamanan, dan rollback. Pakai saat menyiapkan server baru, deploy atau redeploy, menulis unit systemd atau konfigurasi Nginx, deploy via Dokploy/Coolify, atau memilih strategi deployment. Perintah ber-hak admin selalu dikonfirmasi ke user sebelum dijalankan.
 
 | Aspek | Keterangan |
 |---|---|
 | Cocok untuk | devops, developer · fase release · tipe process |
 | Contoh permintaan | Siapkan deploy aplikasi Django ke VPS Ubuntu baru dengan Nginx dan SSL |
 | Dependensi | Akses SSH ke server, domain, aplikasi Django siap rilis; konfirmasi user untuk perintah sudo |
-| Keterbatasan | Fokus VPS + systemd/Compose; Kubernetes hanya ringkas; tidak mengelola DNS/cloud provider |
+| Keterbatasan | Fokus VPS + systemd/Compose/Dokploy/Coolify; Kubernetes hanya ringkas; tidak mengelola DNS/cloud provider |
 | Input | aplikasi siap rilis, akses server, domain |
 | Output | server terkonfigurasi, service berjalan, langkah rollback |
 | Sebelumnya / berikutnya | - / - |
-| Tag | `deploy` `vps` `systemd` `nginx` `gunicorn` `ssl` `docker` `kubernetes` |
-| Versi · status | 2.1.0 · active |
+| Tag | `deploy` `vps` `systemd` `nginx` `gunicorn` `ssl` `docker` `dokploy` `coolify` `kubernetes` |
+| Versi · status | 2.3.0 · active |
 | Verifikasi | statis lulus · evals 2/2 (2026-12-02) |
 | Lokasi | [skills/ops-deploy-vps/SKILL.md](skills/ops-deploy-vps/SKILL.md) |
 
@@ -1124,6 +1142,24 @@ Cara memakai tool / MCP / aplikasi tertentu.
 | Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/tool-figcraft/SKILL.md](skills/tool-figcraft/SKILL.md) |
 
+### tool-radian-design
+
+> Pakai Radian Design (CLI radian-design dan Local Web Studio) untuk merancang, mengaudit kontras WCAG, menghasilkan OKLCH ramp, menguji Specimen Canvas, dan mengekspor DESIGN.md ke token kode (theme.css, dasa-ui, tailwind, tokens.json) secara lokal tanpa Node.js. Pakai saat user menyebut radian-design, minta validasi atau auto-fix kontras WCAG pada DESIGN.md, ingin mengekspor DESIGN.md ke Dasa UI/Tailwind/CSS/W3C tokens, ingin mengekstrak draf DESIGN.md dari screenshot lewat Studio lokal, atau menjembatani hasil Google Stitch ke radian-kit. Bukan untuk menyusun prompt redesign Google Stitch (pakai design-stitch), wireframe formal lintas tim (pakai design-wireframe-spec), atau menulis kode komponen UI produksi (pakai stack-dasa-ui atau stack-flutter).
+
+| Aspek | Keterangan |
+|---|---|
+| Cocok untuk | designer, developer, architect · fase design · tipe tool |
+| Contoh permintaan | Audit kontras WCAG pada DESIGN.md proyek ini dengan radian-design lint --fix lalu ekspor tokennya ke format Dasa UI |
+| Dependensi | radian-design CLI (uv tool install radian-design, Python 3.11+) |
+| Keterbatasan | Fokus pada validasi, studio visual lokal, dan kompilasi token DESIGN.md (v0.1); belum mencakup codebase drift audit atau MCP server (rencana v0.2), dan tidak menulis markup komponen UI produksi |
+| Input | Berkas DESIGN.md, theme.css, tokens.json, warna primer/netral, atau screenshot referensi UI beserta target stack ekspor |
+| Output | Laporan audit skema dan kontras WCAG, berkas DESIGN.md tervalidasi, serta berkas token hasil ekspor (dasa-ui, theme.css, tailwind.theme.json, atau tokens.json) |
+| Sebelumnya / berikutnya | - / - |
+| Tag | `radian-design` `design-md` `oklch` `wcag` `design-system` `dasa-ui` `tailwind` `tokens` |
+| Versi · status | 0.1.0 · active |
+| Verifikasi | statis lulus · evals 0/0 (2026-12-26) |
+| Lokasi | [skills/tool-radian-design/SKILL.md](skills/tool-radian-design/SKILL.md) |
+
 ### tool-radian-kit-author
 
 > Rancang, buat, dan validasi Base Template (Copier) serta Komponen multi-stack (Django, FastAPI, Flutter, Next.js/React, Laravel) untuk radian-kit sesuai kontrak manifest deklaratif kit-object.yaml v1.1 dan StackAdapter. Pakai setiap kali user minta "buat komponen radian-kit", "buat base template baru", "tulis kit-object.yaml", "jadikan halaman/fitur ini objek kit", atau menyiapkan objek untuk workspace @local/@official/@community. Bukan untuk membangun fitur biasa di dalam satu proyek tanpa format radian-kit.
@@ -1141,6 +1177,24 @@ Cara memakai tool / MCP / aplikasi tertentu.
 | Versi · status | 1.1.2 · active |
 | Verifikasi | statis lulus · 2 test case, belum dijalankan |
 | Lokasi | [skills/tool-radian-kit-author/SKILL.md](skills/tool-radian-kit-author/SKILL.md) |
+
+### tool-radian-kit-use
+
+> Pakai radian-kit untuk merakit proyek dan komponen (Django, FastAPI, Flutter) lewat MCP (jalur utama) atau CLI (cadangan): cari komponen di katalog, rencanakan, minta konfirmasi manusia, pasang, lalu verifikasi, tanpa menulis ulang boilerplate. Pakai saat proyek punya kit.yaml atau kit.lock.toml, saat user menyebut radian-kit, kit init, kit add, "pasang komponen", "buat proyek dari template", atau saat tool MCP radian-kit (search_objects, plan_project, apply_project) tersedia. Bukan untuk membuat objek katalog baru (pakai tool-radian-kit-author) dan bukan untuk tiket RAKIT (pakai tool-rakit).
+
+| Aspek | Keterangan |
+|---|---|
+| Cocok untuk | developer, architect, lead-agent · fase build · tipe tool |
+| Contoh permintaan | Pasang komponen @official/auth-rbac ke proyek Django ini lewat MCP radian-kit, tampilkan rencana dulu sebelum apply |
+| Dependensi | radian-kit CLI (kit) atau MCP Server lokal (kit mcp) |
+| Keterbatasan | Hanya merakit fondasi dan komponen kode; tidak mengelola tiket, lease, atau gerbang mutu (itu tugas RAKIT), dan tidak membuat objek katalog baru (pakai tool-radian-kit-author) |
+| Input | Direktori proyek (kosong, berisi blueprint, atau proyek berjalan dengan kit.yaml), kebutuhan template atau komponen, dan pilihan parameter/preset |
+| Output | Rencana pemasangan yang disetujui manusia, komponen terpasang pada Isolated Registry, kit.lock.toml terbarui, serta laporan hasil verify_project |
+| Sebelumnya / berikutnya | - / - |
+| Tag | `radian-kit` `mcp` `cli` `scaffolding` `katalog` |
+| Versi · status | 1.0.0 · active |
+| Verifikasi | statis lulus · evals 0/0 (2026-12-26) |
+| Lokasi | [skills/tool-radian-kit-use/SKILL.md](skills/tool-radian-kit-use/SKILL.md) |
 
 ### tool-rakit
 
@@ -1382,19 +1436,19 @@ Skill tentang skill, agen, prompt, dan biaya AI.
 
 ### meta-project-bootstrap
 
-> Siapkan repositori baru atau yang belum siap agar langsung bisa dikerjakan manusia dan agen AI: struktur direktori, README, AGENTS.md (aturan kerja: perintah build dan test, konvensi, batas yang tidak boleh disentuh, definisi selesai), CLAUDE.md yang menunjuk ke AGENTS.md, .gitignore, .env.example berisi nama variabel saja, dan pilihan skill yang dipasang sesuai stack. Berkas yang sudah ada digabung, tidak ditimpa, dan rahasia tidak pernah dibaca atau disalin. Pakai saat memulai proyek baru, saat repo lama belum punya AGENTS.md, saat user bilang "siapkan repo ini untuk kerja bareng AI", "setup proyek", atau "bootstrap". Bukan untuk memilih stack (arch-adr) atau menulis PRD (product-prd).
+> Siapkan repositori baru atau yang belum siap agar langsung bisa dikerjakan manusia dan agen AI: struktur direktori, README, AGENTS.md (aturan kerja: perintah build dan test, konvensi, batas yang tidak boleh disentuh, definisi selesai), CLAUDE.md yang menunjuk ke AGENTS.md, .gitignore, contoh berkas env (.env.sample atau .env.example) berisi nama variabel saja, dan pilihan skill yang dipasang sesuai stack. Berkas yang sudah ada digabung, tidak ditimpa, dan rahasia tidak pernah dibaca atau disalin. Pakai saat memulai proyek baru, saat repo lama belum punya AGENTS.md, saat user bilang "siapkan repo ini untuk kerja bareng AI", "setup proyek", atau "bootstrap". Bukan untuk memilih stack (arch-adr), menulis PRD (product-prd), atau merakit template dan komponen aplikasi dengan radian-kit (pakai tool-radian-kit-use lebih dulu).
 
 | Aspek | Keterangan |
 |---|---|
 | Cocok untuk | developer, lead-agent, architect · fase define · tipe process |
 | Contoh permintaan | Siapkan repo Django baru ini supaya agen bisa langsung bekerja dengan aturan yang jelas |
 | Dependensi | git (opsional); katalog skill repo ini bila ada |
-| Keterbatasan | Tidak memilih stack dan tidak membuat kode aplikasi; hanya fondasi repo. Belum diuji bersama agen sungguhan; tetap draft sampai evals lulus. |
+| Keterbatasan | Tidak memilih stack dan tidak membuat kode aplikasi; hanya fondasi tata kelola repo. Bila proyek memakai radian-kit, jalankan tool-radian-kit-use terlebih dahulu. |
 | Input | repo (kosong atau sudah ada); stack dan jenis proyek dari user atau dari berkas yang ada |
-| Output | rencana berkas (buat, gabung, lewati), AGENTS.md, CLAUDE.md, .gitignore, .env.example, README, daftar skill yang disarankan |
-| Sebelumnya / berikutnya | - / `product-prd`, `arch-adr`, `dev-git-workflow` |
+| Output | rencana berkas (buat, gabung, lewati), AGENTS.md, CLAUDE.md, .gitignore, .env.sample/.env.example, README, daftar skill yang disarankan |
+| Sebelumnya / berikutnya | - / `tool-radian-kit-use`, `product-prd`, `arch-adr`, `dev-git-workflow` |
 | Tag | `bootstrap` `agents-md` `repo-structure` `onboarding` `skills` |
-| Versi · status | 1.0.0 · active |
+| Versi · status | 1.1.0 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/meta-project-bootstrap/SKILL.md](skills/meta-project-bootstrap/SKILL.md) |
 
@@ -1536,6 +1590,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `agents-md` | `doc-project-status`, `meta-project-bootstrap` |
 | `ai-cli` | `dev-ai-cli-integration` |
 | `ai-integration` | `stack-llm-integration` |
+| `ai-team` | `product-marketing-sales` |
 | `alerting` | `ops-observability` |
 | `alpinejs` | `stack-alpinejs` |
 | `anti-klise` | `media-penulis` |
@@ -1560,6 +1615,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `blades` | `stack-blades` |
 | `blocker` | `tool-rakit-ask-human` |
 | `blueprint` | `product-blueprint-architect` |
+| `blueprint-continuation` | `product-marketing-sales` |
 | `bootstrap` | `meta-project-bootstrap` |
 | `brainstorming` | `product-blueprint-architect` |
 | `branch` | `dev-git-workflow` |
@@ -1574,7 +1630,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `ci-cd` | `ops-ci-cd` |
 | `clarification` | `agent-ask-human` |
 | `clean-code` | `dev-code-patterns` |
-| `cli` | `meta-skill-library` |
+| `cli` | `meta-skill-library`, `tool-radian-kit-use` |
 | `code-map` | `dev-refactor-large-files` |
 | `code-review` | `dev-code-patterns`, `dev-code-review` |
 | `coding` | `dev-ai-assisted-workflow` |
@@ -1591,6 +1647,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `continuity` | `agent-handoff` |
 | `contract` | `doc-api` |
 | `contract-test` | `doc-api` |
+| `coolify` | `ops-deploy-vps` |
 | `copier` | `tool-radian-kit-author` |
 | `cost` | `meta-ai-token-strategy` |
 | `coverage` | `qa-test-strategy`, `stack-pytest-django` |
@@ -1600,7 +1657,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `customer-discovery` | `product-validation-gtm` |
 | `dark-mode` | `doc-html-render`, `stack-blades`, `stack-picocss` |
 | `dart` | `stack-flutter` |
-| `dasa-ui` | `stack-dasa-ui` |
+| `dasa-ui` | `stack-dasa-ui`, `tool-radian-design` |
 | `data-model` | `arch-design` |
 | `database` | `arch-db-design` |
 | `debug` | `dev-ai-assisted-workflow` |
@@ -1613,7 +1670,8 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `deploy` | `ops-deploy-vps` |
 | `deployment` | `ops-ci-cd` |
 | `design` | `design-ai-composer-ux` |
-| `design-system` | `design-stitch`, `stack-dasa-ui`, `stack-django-cotton` |
+| `design-md` | `tool-radian-design` |
+| `design-system` | `design-stitch`, `stack-dasa-ui`, `stack-django-cotton`, `tool-radian-design` |
 | `design-tool` | `tool-figcraft` |
 | `diataxis` | `doc-user-guide` |
 | `diff` | `dev-code-review` |
@@ -1629,6 +1687,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `documentation` | `doc-api`, `doc-module`, `doc-page`, `doc-workflow`, `tool-context7` |
 | `documentation-bundle` | `product-blueprint-architect` |
 | `documentation-recovery` | `doc-user-guide` |
+| `dokploy` | `ops-deploy-vps` |
 | `drf` | `stack-drf` |
 | `drf-spectacular` | `doc-api` |
 | `drift` | `meta-skill-library` |
@@ -1640,6 +1699,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `escalation` | `agent-ask-human`, `tool-rakit-ask-human` |
 | `evidence` | `tool-rakit-uat`, `tool-rakit-verify` |
 | `exception-handler` | `stack-drf` |
+| `execution` | `product-marketing-sales` |
 | `factory-boy` | `stack-pytest-django` |
 | `faq` | `doc-user-guide` |
 | `fastapi` | `doc-api`, `tool-radian-kit-author` |
@@ -1659,6 +1719,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `github-actions` | `ops-ci-cd` |
 | `gorouter` | `stack-flutter` |
 | `governance` | `meta-skill-library` |
+| `growth` | `product-marketing-sales` |
 | `gtm` | `product-validation-gtm` |
 | `gunicorn` | `ops-deploy-vps` |
 | `handoff` | `agent-ask-human`, `agent-handoff`, `doc-project-status`, `meta-agent-memory` |
@@ -1683,6 +1744,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `invest` | `product-user-story` |
 | `invoker-commands` | `stack-blades` |
 | `issue-analysis` | `doc-workflow` |
+| `katalog` | `tool-radian-kit-use` |
 | `kubernetes` | `ops-deploy-vps` |
 | `landing-page` | `product-validation-gtm` |
 | `laravel` | `tool-radian-kit-author` |
@@ -1700,12 +1762,13 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `madr` | `arch-adr` |
 | `maintainability` | `dev-code-patterns` |
 | `manifest` | `tool-radian-kit-author` |
-| `mcp` | `tool-context7`, `tool-figcraft`, `tool-rakit` |
+| `marketing` | `product-marketing-sales` |
+| `mcp` | `tool-context7`, `tool-figcraft`, `tool-radian-kit-use`, `tool-rakit` |
 | `memory` | `meta-agent-memory` |
 | `menulis` | `media-penulis` |
 | `merge` | `dev-git-workflow` |
 | `mermaid` | `doc-html-render` |
-| `metrics` | `ops-observability` |
+| `metrics` | `ops-observability`, `product-marketing-sales` |
 | `migrasi` | `stack-object-storage` |
 | `migration` | `arch-db-design` |
 | `migrations` | `dev-code-review` |
@@ -1730,7 +1793,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `now-next-later` | `product-roadmap` |
 | `object-storage` | `stack-object-storage` |
 | `observability` | `ops-observability` |
-| `oklch` | `stack-dasa-ui` |
+| `oklch` | `stack-dasa-ui`, `tool-radian-design` |
 | `ollama` | `stack-llm-integration` |
 | `on-call` | `ops-runbook` |
 | `onboarding` | `dev-ai-assisted-workflow`, `doc-user-guide`, `meta-developer-profile`, `meta-project-bootstrap` |
@@ -1752,7 +1815,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `pgvector` | `meta-agent-memory`, `stack-postgresql` |
 | `picocss` | `stack-blades`, `stack-picocss` |
 | `pip-audit` | `stack-python-tooling` |
-| `pipeline` | `ops-ci-cd` |
+| `pipeline` | `ops-ci-cd`, `product-marketing-sales` |
 | `planning` | `product-roadmap` |
 | `playwright` | `tool-rakit-uat` |
 | `popover` | `stack-blades` |
@@ -1783,7 +1846,8 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `quality-gate` | `qa-quality-gate`, `tool-rakit`, `tool-rakit-verify` |
 | `query-optimization` | `stack-postgresql` |
 | `queue` | `stack-celery` |
-| `radian-kit` | `tool-radian-kit-author` |
+| `radian-design` | `tool-radian-design` |
+| `radian-kit` | `tool-radian-kit-author`, `tool-radian-kit-use` |
 | `rakit` | `tool-rakit`, `tool-rakit-ask-human`, `tool-rakit-claim-ticket`, `tool-rakit-new-task`, `tool-rakit-release`, `tool-rakit-status`, `tool-rakit-sync-progress`, `tool-rakit-uat`, `tool-rakit-verify` |
 | `re-export` | `dev-refactor-large-files` |
 | `rebase` | `dev-git-workflow` |
@@ -1816,6 +1880,8 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `runbook` | `ops-incident-runbook`, `ops-runbook` |
 | `s3` | `stack-object-storage` |
 | `safety` | `agent-ask-human` |
+| `sales` | `product-marketing-sales` |
+| `scaffolding` | `tool-radian-kit-use` |
 | `schema` | `arch-db-design` |
 | `scope` | `meta-agent-memory`, `product-prd` |
 | `screen-states` | `design-wireframe-spec` |
@@ -1832,6 +1898,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `skills` | `meta-project-bootstrap`, `meta-skill-library` |
 | `skills-home` | `meta-skill-library` |
 | `slo` | `ops-observability` |
+| `sprint` | `product-marketing-sales` |
 | `ssl` | `ops-deploy-vps` |
 | `ssrf` | `sec-baseline` |
 | `stack-minio` | `stack-object-storage` |
@@ -1850,6 +1917,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `sync` | `meta-skill-library`, `tool-rakit-sync-progress` |
 | `systemd` | `ops-deploy-vps` |
 | `tag` | `ops-release` |
+| `tailwind` | `tool-radian-design` |
 | `tdd` | `tool-rakit-claim-ticket` |
 | `template-partials` | `stack-django` |
 | `templates` | `stack-django-cotton` |
@@ -1864,7 +1932,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `ticket` | `tool-rakit`, `tool-rakit-claim-ticket`, `tool-rakit-new-task`, `tool-rakit-status` |
 | `toc` | `doc-html-render` |
 | `token-auth` | `stack-drf` |
-| `tokens` | `meta-ai-token-strategy` |
+| `tokens` | `meta-ai-token-strategy`, `tool-radian-design` |
 | `traceability` | `product-user-story` |
 | `tracing` | `ops-observability` |
 | `trade-off` | `arch-adr` |
@@ -1886,6 +1954,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `versioning` | `ops-release` |
 | `vps` | `ops-deploy-vps`, `ops-incident-runbook` |
 | `walkthrough` | `doc-module` |
+| `wcag` | `tool-radian-design` |
 | `wireframe` | `design-wireframe-spec`, `tool-figcraft` |
 | `workflow` | `dev-ai-assisted-workflow`, `doc-page`, `doc-workflow`, `tool-rakit` |
 | `xdist` | `stack-pytest-django` |

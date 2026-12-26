@@ -64,6 +64,32 @@ Jalankan `skill home --apply` sekali. Skill `meta-skill-library` (ikut terpasang
 AI di project mana pun untuk mengubah skill di repo ini lewat `$SKILLS_HOME`, bukan
 mengedit salinan di `~/.agents/skills` atau `~/.claude/skills` yang akan tertimpa saat sync.
 
+### Instalasi global Windows
+
+Untuk Windows, `install-global.ps1` menetapkan `SKILLS_HOME`, menambahkan repo ke `PATH`
+user, dan memasang skill ke seluruh target global yang didukung:
+
+```powershell
+.\install-global.ps1
+```
+
+Lihat rencana tanpa mengubah folder skill:
+
+```powershell
+.\install-global.ps1 -DryRun
+```
+
+Target atau opsi dapat dibatasi, misalnya:
+
+```powershell
+.\install-global.ps1 -Targets agents,copilot,claude
+.\install-global.ps1 -IncludeVendor:$false -Prune:$false
+```
+
+Claude Desktop/claude.ai tidak memakai folder global yang sama; unggah ZIP skill melalui
+pengaturan Skills aplikasi tersebut. Buka terminal baru setelah instalasi agar perubahan
+`PATH` dan `SKILLS_HOME` tersedia di proses lain.
+
 ### Repo skill lain (overlay)
 
 Skill khas organisasi atau project (mis. `runs-skills`) dibuat di repo terpisah yang

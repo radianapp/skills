@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: pasang-komponen-plan-dulu
+expected_outcome: |
+  The agent recognizes the existing kit.yaml and follows tool-radian-kit-use: checks the radian-kit catalog
+  first (via MCP search_objects/get_object_info or CLI kit catalog / kit add --dry-run) instead of writing
+  auth RBAC boilerplate from scratch, presents the installation plan and waits for human confirmation before
+  applying, does not manually edit config/kit_apps.py or touch .env, reminds to run verify after apply, and
+  includes the radian_kit_use YAML handoff block.
+context:
+  scaffold_script: place-files.sh

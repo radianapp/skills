@@ -1,8 +1,19 @@
 ---
 name: design-stitch
-description: Susun prompt terstruktur, arah visual, strategi iterasi, dan alur DESIGN.md untuk memaksimalkan Google Stitch (Stitch Agent dan Stitch Rapid) saat me-redesign halaman aplikasi atau membuat antarmuka baru. Pakai setiap kali user menyebut Google Stitch, minta dibuatkan prompt Stitch, menempelkan screenshot halaman aplikasi untuk di-redesign di Stitch, ingin mengubah permintaan visual yang masih umum ("kekinian", "tidak ribet", "enak dilihat", "mudah digunakan") menjadi prompt Stitch siap tempel, atau mengekspor DESIGN.md dan handoff hasil Stitch ke kode. Bukan untuk spesifikasi wireframe formal lintas tim (pakai design-wireframe-spec) atau implementasi kode UI langsung.
+description: >-
+  Susun prompt terstruktur, arah visual, strategi iterasi, dan alur DESIGN.md
+  untuk memaksimalkan Google Stitch (Stitch Agent dan Stitch Rapid) saat
+  me-redesign halaman aplikasi atau membuat antarmuka baru. Pakai setiap kali
+  user menyebut Google Stitch, minta dibuatkan prompt Stitch, menempelkan
+  screenshot halaman aplikasi untuk di-redesign di Stitch, ingin mengubah
+  permintaan visual yang masih umum ("kekinian", "tidak ribet", "enak dilihat",
+  "mudah digunakan") menjadi prompt Stitch siap tempel, atau mengekspor
+  DESIGN.md dan handoff hasil Stitch ke kode. Bukan untuk spesifikasi wireframe
+  formal lintas tim (pakai design-wireframe-spec), validasi kontras WCAG dan
+  kompilasi token DESIGN.md (pakai tool-radian-design), atau implementasi kode
+  UI langsung.
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   status: "active"
   domain: "design"
   type: "tool"
@@ -11,10 +22,11 @@ metadata:
   tags: "stitch, ui-ux, redesign, prompt-engineering, design-system"
   inputs: "Screenshot halaman lama atau deskripsi layar, tujuan pengguna, elemen fungsional wajib, dan arah visual atau DESIGN.md proyek"
   outputs: "Rekomendasi mode Stitch, Master Prompt terstruktur siap tempel, 2-3 prompt iterasi mikro, dan panduan handoff DESIGN.md"
+  next: "tool-radian-design, tool-radian-kit-use"
   dependencies: "Google Stitch (opsional: DESIGN.md proyek atau screenshot referensi)"
-  limitations: "Tidak menghasilkan spesifikasi wireframe formal lintas tim (pakai design-wireframe-spec) dan tidak menulis kode komponen UI produksi secara langsung"
+  limitations: "Tidak menghasilkan spesifikasi wireframe formal lintas tim (pakai design-wireframe-spec), tidak mengaudit WCAG atau mengekspor token kode (pakai tool-radian-design), dan tidak menulis kode komponen UI produksi secara langsung"
   example: "User menempelkan screenshot halaman login lama dan meminta redesign yang kekinian dan mudah digunakan; agen menghasilkan Master Prompt Stitch Agent beserta prompt iterasi mikro"
-  last-reviewed: "2026-12-13"
+  last-reviewed: "2026-12-25"
 ---
 # design-stitch
 
@@ -27,7 +39,7 @@ Panduan menyusun prompt Google Stitch yang presisi agar hasil redesign atau pemb
 - User ingin memilih mode yang tepat di Stitch (Stitch Agent vs Stitch Rapid) dan merancang urutan iterasi layar demi layar.
 - User ingin mengekstrak atau menyuntikkan `DESIGN.md` agar semua layar di Stitch tetap seragam dan siap dibawa ke implementasi kode.
 
-Bukan untuk menyusun dokumen spesifikasi wireframe lengkap (pakai `design-wireframe-spec`), audit satu halaman dari codebase (pakai `doc-page`), atau menulis kode komponen UI secara langsung.
+Bukan untuk menyusun dokumen spesifikasi wireframe lengkap (pakai `design-wireframe-spec`), audit WCAG atau kompilasi token `DESIGN.md` (pakai `tool-radian-design`), audit satu halaman dari codebase (pakai `doc-page`), atau menulis kode komponen UI secara langsung.
 
 ## Memilih Mode Google Stitch
 
@@ -112,7 +124,8 @@ Setelah desain layar pertama disetujui di Stitch, ingatkan langkah lanjutan sing
 
 1. **Ekspor `DESIGN.md`**: Minta Stitch mengekstrak atau mengekspor `DESIGN.md` dari layar terbaik agar menjadi sumber kebenaran warna, tipografi, dan komponen untuk layar berikutnya maupun AI coding assistant.
 2. **Replikasi ke layar lain**: Gunakan `DESIGN.md` tersebut di awal prompt layar berikutnya (mis. Register, Lupa Password, Dashboard) agar gaya tetap satu keluarga.
-3. **Ekspor kode atau Figma**: Unduh HTML/CSS dari Stitch sebagai referensi struktur visual, lalu petakan ke komponen stack proyek yang sebenarnya (mis. Dasa UI / Django-Cotton / Tailwind / Flutter) daripada menyalin mentah tanpa penyesuaian.
+3. **Validasi WCAG & kompilasi token (`tool-radian-design`)**: Jalankan `radian-design lint DESIGN.md --fix` untuk memastikan kontras WCAG AA/AAA dan kalibrasi OKLCH, lalu `radian-design export DESIGN.md --target dasa-ui|tailwind|theme.css` agar token siap dipakai kode.
+4. **Sinkronisasi ke proyek (`tool-radian-kit-use`) & pemetaan kode**: Bila proyek memakai `radian-kit`, jalankan `kit design sync` agar `DESIGN.md` dan `AGENTS.md` proyek terbarui. Unduh HTML/CSS dari Stitch hanya sebagai referensi struktur visual, lalu petakan ke komponen stack proyek (mis. Dasa UI / Django-Cotton / Tailwind / Flutter) tanpa menyalin mentah.
 
 ## Contoh Transformasi Prompt
 

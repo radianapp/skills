@@ -1,0 +1,6 @@
+schema_version: "1.1"
+project_name: demo-django
+stack: django
+base_template: "@official/django-web@1.0.0"
+objects:
+  - "@official/dasa-ui-base@1.0.0"

@@ -2,17 +2,17 @@
 
 | Field | Value |
 |---|---|
-| Version | 2026-11-28 |
-| Tanggal | 2026-11-28 04:40 |
+| Version | 2026-12-26 |
+| Tanggal | 2026-12-26 10:43 |
 | Mode | all |
-| Hasil | **GAGAL** |
-| Folder dipindai | /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills |
+| Hasil | **PERLU PERHATIAN** |
+| Folder dipindai | C:\Users\rahad\Work\org\runs\products\open-source\radian-skills\skills; C:\Users\rahad\Work\org\runs\products\open-source\radian-skills\vendor |
 
 ## 1. Ringkasan
 
 | HIGH | MEDIUM | LOW | INFO |
 |---|---|---|---|
-| 1 | 91 | 86 | 0 |
+| 0 | 17 | 206 | 24 |
 
 - **HIGH**: berbahaya atau membuat skill tidak berfungsi; perbaiki sebelum dipasang.
 - **MEDIUM**: perlu ditinjau manusia; bisa sah jika konteksnya jelas.
@@ -22,338 +22,1360 @@
 
 | AI agent | Terdeteksi | OK | Kedaluwarsa | Belum dipasang | Versi lama | Duplikat | Skill lain |
 |---|---|---|---|---|---|---|---|
-| Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills | ya | 0 | 0 | 27 | 57 | 0 | 0 |
+| Claude Code | ya | 84 | 1 | 0 | 0 | 0 | 2 |
+| OpenAI Codex | ya | 85 | 0 | 0 | 0 | 0 | 1 |
+| Gemini CLI | ya | 85 | 0 | 0 | 0 | 8 | 2 |
+| Antigravity | ya | 85 | 0 | 0 | 0 | 19 | 20 |
+| Antigravity CLI | ya | 85 | 0 | 0 | 0 | 8 | 1 |
+| OpenCode | ya | 85 | 1 | 0 | 0 | 86 | 3 |
+| GitHub Copilot | ya | 85 | 1 | 0 | 0 | 85 | 3 |
+| Cursor | ya | 85 | 0 | 0 | 0 | 0 | 1 |
 
-### Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills
+### Claude Code
 
-Folder: /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills
+Folder: C:\Users\rahad\.claude\skills
 
 | Skill | Asal | Versi | Status |
 |---|---|---|---|
-| `01-prd` | lain | 1.0.1 | VERSI LAMA → product-prd |
-| `02-user-story` | lain | 1.0.1 | VERSI LAMA → product-user-story |
-| `03-roadmap` | lain | 1.0.1 | VERSI LAMA → product-roadmap |
-| `04-wireframe` | lain | 1.0.1 | VERSI LAMA → design-wireframe-spec |
-| `05-architecture-dan-adr` | lain | 1.0.1 | VERSI LAMA → arch-design, arch-adr |
-| `06-development-ai-assisted` | lain | 1.0.1 | VERSI LAMA → dev-ai-assisted-workflow |
-| `07-dokumentasi-modul` | lain | 1.0.1 | VERSI LAMA → doc-module |
-| `08-test-uat-release` | lain | 1.0.1 | VERSI LAMA → qa-uat-release |
-| `09-quality-gate-checklist` | lain | 1.0.1 | VERSI LAMA → qa-quality-gate |
-| `10-strategi-tooling-ai-token` | lain | 1.0.1 | VERSI LAMA → meta-ai-token-strategy |
-| `Celery` | lain | 1.0.1 | VERSI LAMA → stack-celery |
-| `DRF` | lain | 1.1.0 | VERSI LAMA → stack-drf |
-| `Django` | lain | 1.1.1 | VERSI LAMA → stack-django |
-| `Django-Cotton` | lain | 1.0.1 | VERSI LAMA → stack-django-cotton |
-| `HTMX` | lain | 1.0.1 | VERSI LAMA → stack-htmx |
-| `MinIO` | lain | 1.0.1 | VERSI LAMA → stack-minio |
-| `PicoCSS` | lain | 1.0.1 | VERSI LAMA → stack-picocss |
-| `PostgreSQL` | lain | 1.0.1 | VERSI LAMA → stack-postgresql |
-| `RDP-UI` | lain | 1.0.1 | VERSI LAMA → stack-rdp-ui |
-| `STATUS` | lain | - | VERSI LAMA → (lihat audit) |
-| `VPS-Deploy` | lain | 1.0.1 | VERSI LAMA → ops-deploy-vps |
-| `aboutme` | lain | 1.0.0 | VERSI LAMA → meta-developer-profile |
-| `adr-baru` | lain | 1.0.1 | VERSI LAMA → arch-adr |
-| `alpine-js` | lain | - | VERSI LAMA → stack-alpinejs |
-| `api-documentation` | lain | - | VERSI LAMA → doc-api |
-| `baseline-ui` | lain | - | VERSI LAMA → vendor/baseline-ui |
-| `context7-mcp` | lain | - | VERSI LAMA → tool-context7 |
-| `dasa-ui` | lain | 1.0.0 | VERSI LAMA → stack-dasa-ui |
-| `django-pecah-file-gemuk` | lain | 1.2.0 | VERSI LAMA → dev-refactor-large-files |
-| `find-skills` | lain | - | VERSI LAMA → vendor/find-skills |
-| `flutter` | lain | 1.0.0 | VERSI LAMA → stack-flutter |
-| `graphify` | lain | - | VERSI LAMA → tool-graphify |
-| `pola-kode-senior` | lain | 1.0.0 | VERSI LAMA → dev-code-patterns |
-| `prd-baru` | lain | 1.0.1 | VERSI LAMA → product-prd |
-| `pytest-django` | lain | - | VERSI LAMA → stack-pytest-django |
-| `rakit` | lain | - | VERSI LAMA → tool-rakit |
-| `rakit-adr` | lain | - | VERSI LAMA → arch-adr |
-| `rakit-ask-human` | lain | - | VERSI LAMA → tool-rakit-ask-human |
-| `rakit-claim-ticket` | lain | - | VERSI LAMA → tool-rakit-claim-ticket |
-| `rakit-db-design` | lain | - | VERSI LAMA → arch-design |
-| `rakit-new-task` | lain | - | VERSI LAMA → tool-rakit-new-task |
-| `rakit-prd` | lain | - | VERSI LAMA → product-prd, tool-rakit |
-| `rakit-proto` | lain | - | VERSI LAMA → design-wireframe-spec |
-| `rakit-release` | lain | - | VERSI LAMA → tool-rakit-release |
-| `rakit-status` | lain | - | VERSI LAMA → tool-rakit-status |
-| `rakit-sync-progress` | lain | - | VERSI LAMA → tool-rakit-sync-progress |
-| `rakit-uat` | lain | - | VERSI LAMA → tool-rakit-uat |
-| `rakit-user-story` | lain | - | VERSI LAMA → product-user-story |
-| `rakit-verify` | lain | - | VERSI LAMA → tool-rakit-verify |
-| `rdp-security` | lain | - | VERSI LAMA → sec-baseline |
-| `rdp-tooling` | lain | - | VERSI LAMA → (lihat audit) |
-| `roadmap-update` | lain | 1.0.1 | VERSI LAMA → product-roadmap |
-| `stitch` | lain | - | VERSI LAMA → tool-stitch |
-| `user-story` | lain | 1.0.1 | VERSI LAMA → product-user-story |
-| `versioning` | lain | - | VERSI LAMA → ops-release |
-| `web-design-guidelines` | lain | 1.1.0 | VERSI LAMA → vendor/web-design-guidelines |
-| `wireframe-spec` | lain | 1.0.1 | VERSI LAMA → design-wireframe-spec |
+| `agent-ask-human` | repo-copy | 1.0.0 | OK |
+| `agent-handoff` | repo-copy | 1.0.0 | OK |
+| `arch-adr` | repo-copy | 2.1.0 | OK |
+| `arch-db-design` | repo-copy | 1.0.0 | OK |
+| `arch-design` | repo-copy | 1.2.0 | OK |
+| `baseline-ui` | repo-copy | - | OK |
+| `design-ai-composer-ux` | repo-copy | 0.1.0 | OK |
+| `design-form-ux` | repo-copy | 0.1.0 | OK |
+| `design-stitch` | repo-copy | 1.1.0 | OK |
+| `design-wireframe-spec` | repo-copy | 2.3.1 | OK |
+| `dev-ai-assisted-workflow` | repo-copy | 1.1.0 | OK |
+| `dev-ai-cli-integration` | repo-copy | 1.1.0 | OK |
+| `dev-code-patterns` | repo-copy | 1.1.0 | OK |
+| `dev-code-review` | repo-copy | 1.1.0 | OK |
+| `dev-debugging` | repo-copy | 1.0.0 | OK |
+| `dev-git-workflow` | repo-copy | 1.0.1 | OK |
+| `dev-refactor-large-files` | repo-copy | 2.0.0 | OK |
+| `django-i18n` | link-lain | - | skill lain |
+| `doc-api` | repo-copy | 2.0.0 | OK |
+| `doc-html-render` | repo-copy | 1.4.0 | OK |
+| `doc-module` | repo-copy | 2.0.0 | OK |
+| `doc-page` | repo-copy | 0.1.0 | OK |
+| `doc-project-status` | repo-copy | 2.0.0 | OK |
+| `doc-user-guide` | repo-copy | 1.0.1 | OK |
+| `doc-workflow` | repo-copy | 0.1.0 | OK |
+| `find-skills` | repo-copy | - | OK |
+| `manage-skills` | link-lain | - | skill lain |
+| `media-penulis` | repo-copy | 0.2.0 | OK |
+| `meta-agent-memory` | repo-copy | 2.0.0 | OK |
+| `meta-ai-token-strategy` | repo-copy | 2.0.0 | OK |
+| `meta-developer-profile` | repo-copy | 2.0.0 | OK |
+| `meta-package-runner` | repo-copy | 1.0.0 | OK |
+| `meta-project-bootstrap` | repo-copy | 1.1.0 | OK |
+| `meta-skill-library` | repo-copy | 2.1.0 | OK |
+| `ops-ci-cd` | repo-copy | 1.0.0 | OK |
+| `ops-deploy-vps` | repo-copy | 2.3.0 | OK |
+| `ops-incident-runbook` | repo-copy | 1.0.0 | OK |
+| `ops-observability` | repo-copy | 1.0.0 | OK |
+| `ops-release` | repo-copy | 1.1.0 | OK |
+| `ops-runbook` | repo-copy | 1.0.0 | OK |
+| `product-blueprint-architect` | repo-copy | 1.0.0 | OK |
+| `product-marketing-sales` | repo-copy | 1.0.2 | OK |
+| `product-prd` | repo-copy | 2.2.0 | OK |
+| `product-roadmap` | repo-copy | 2.2.0 | OK |
+| `product-user-story` | repo-copy | 2.1.0 | OK |
+| `product-validation-gtm` | repo-copy | 1.0.0 | OK |
+| `qa-quality-gate` | repo-copy | 1.1.0 | OK |
+| `qa-test-strategy` | repo-copy | 1.0.0 | OK |
+| `qa-uat-release` | repo-copy | 1.1.0 | OK |
+| `sec-baseline` | repo-copy | 1.1.0 | OK |
+| `sec-threat-model` | repo-copy | 1.0.0 | OK |
+| `stack-alpinejs` | repo-copy | 2.0.0 | OK |
+| `stack-blades` | repo-copy | 1.0.0 | OK |
+| `stack-celery` | repo-copy | 3.0.0 | OK |
+| `stack-dasa-ui` | repo-copy | 3.0.0 | OK |
+| `stack-django` | repo-copy | 3.2.0 | OK |
+| `stack-django-cotton` | repo-copy | 3.0.2 | OK |
+| `stack-docker` | repo-copy | 1.0.0 | OK |
+| `stack-drf` | repo-copy | 3.0.0 | OK |
+| `stack-flutter` | repo-copy | 2.0.0 | OK |
+| `stack-htmx` | repo-copy | 3.0.0 | OK |
+| `stack-llm-integration` | repo-copy | 1.0.0 | OK |
+| `stack-object-storage` | repo-copy | 3.0.0 | OK |
+| `stack-picocss` | repo-copy | 3.0.2 | OK |
+| `stack-postgresql` | repo-copy | 2.1.0 | OK |
+| `stack-pytest-django` | repo-copy | 2.0.0 | OK |
+| `stack-python-tooling` | repo-copy | 1.0.0 | OK |
+| `stitch-code-to-design` | repo-copy | - | OK |
+| `stitch-extract-design-md` | repo-copy | - | OK |
+| `stitch-extract-static-html` | repo-copy | - | OK |
+| `stitch-generate-design` | repo-copy | - | OK |
+| `stitch-manage-design-system` | repo-copy | - | OK |
+| `stitch-upload-to-stitch` | repo-copy | - | OK |
+| `tool-context7` | repo-copy | 1.1.0 | OK |
+| `tool-figcraft` | repo-copy | 1.2.1 | OK |
+| `tool-radian-kit-author` | repo-copy | 1.1.2 | OK |
+| `tool-radian-kit-use` | lain | - | KEDALUWARSA (repo 1.0.0) |
+| `tool-rakit` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-ask-human` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-claim-ticket` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-new-task` | repo-copy | 2.2.0 | OK |
+| `tool-rakit-release` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-status` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-sync-progress` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-uat` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-verify` | repo-copy | 2.1.0 | OK |
+| `web-design-guidelines` | repo-copy | 1.1.0 | OK |
 
-Belum dipasang: `arch-adr`, `arch-design`, `design-wireframe-spec`, `doc-html-render`, `meta-developer-profile`, `ops-deploy-vps`, `product-prd`, `product-roadmap`, `product-user-story`, `stack-celery`, `stack-django`, `stack-django-cotton`, `stack-drf`, `stack-htmx`, `stack-minio`, `stack-picocss`, `stack-postgresql`, `stack-rdp-ui`, `tool-rakit`, `tool-rakit-ask-human`, `tool-rakit-claim-ticket`, `tool-rakit-new-task`, `tool-rakit-release`, `tool-rakit-status`, `tool-rakit-sync-progress`, `tool-rakit-uat`, `tool-rakit-verify`
+### OpenAI Codex
+
+Folder: C:\Users\rahad\.agents\skills
+
+| Skill | Asal | Versi | Status |
+|---|---|---|---|
+| `agent-ask-human` | repo-copy | 1.0.0 | OK |
+| `agent-handoff` | repo-copy | 1.0.0 | OK |
+| `arch-adr` | repo-copy | 2.1.0 | OK |
+| `arch-db-design` | repo-copy | 1.0.0 | OK |
+| `arch-design` | repo-copy | 1.2.0 | OK |
+| `baseline-ui` | repo-copy | - | OK |
+| `design-ai-composer-ux` | repo-copy | 0.1.0 | OK |
+| `design-form-ux` | repo-copy | 0.1.0 | OK |
+| `design-stitch` | repo-copy | 1.1.0 | OK |
+| `design-wireframe-spec` | repo-copy | 2.3.1 | OK |
+| `dev-ai-assisted-workflow` | repo-copy | 1.1.0 | OK |
+| `dev-ai-cli-integration` | repo-copy | 1.1.0 | OK |
+| `dev-code-patterns` | repo-copy | 1.1.0 | OK |
+| `dev-code-review` | repo-copy | 1.1.0 | OK |
+| `dev-debugging` | repo-copy | 1.0.0 | OK |
+| `dev-git-workflow` | repo-copy | 1.0.1 | OK |
+| `dev-refactor-large-files` | repo-copy | 2.0.0 | OK |
+| `doc-api` | repo-copy | 2.0.0 | OK |
+| `doc-html-render` | repo-copy | 1.4.0 | OK |
+| `doc-module` | repo-copy | 2.0.0 | OK |
+| `doc-page` | repo-copy | 0.1.0 | OK |
+| `doc-project-status` | repo-copy | 2.0.0 | OK |
+| `doc-user-guide` | repo-copy | 1.0.1 | OK |
+| `doc-workflow` | repo-copy | 0.1.0 | OK |
+| `find-skills` | repo-copy | - | OK |
+| `media-penulis` | repo-copy | 0.2.0 | OK |
+| `meta-agent-memory` | repo-copy | 2.0.0 | OK |
+| `meta-ai-token-strategy` | repo-copy | 2.0.0 | OK |
+| `meta-developer-profile` | repo-copy | 2.0.0 | OK |
+| `meta-package-runner` | repo-copy | 1.0.0 | OK |
+| `meta-project-bootstrap` | repo-copy | 1.1.0 | OK |
+| `meta-skill-library` | repo-copy | 2.1.0 | OK |
+| `ops-ci-cd` | repo-copy | 1.0.0 | OK |
+| `ops-deploy-vps` | repo-copy | 2.3.0 | OK |
+| `ops-incident-runbook` | repo-copy | 1.0.0 | OK |
+| `ops-observability` | repo-copy | 1.0.0 | OK |
+| `ops-release` | repo-copy | 1.1.0 | OK |
+| `ops-runbook` | repo-copy | 1.0.0 | OK |
+| `product-blueprint-architect` | repo-copy | 1.0.0 | OK |
+| `product-marketing-sales` | repo-copy | 1.0.2 | OK |
+| `product-prd` | repo-copy | 2.2.0 | OK |
+| `product-roadmap` | repo-copy | 2.2.0 | OK |
+| `product-user-story` | repo-copy | 2.1.0 | OK |
+| `product-validation-gtm` | repo-copy | 1.0.0 | OK |
+| `qa-quality-gate` | repo-copy | 1.1.0 | OK |
+| `qa-test-strategy` | repo-copy | 1.0.0 | OK |
+| `qa-uat-release` | repo-copy | 1.1.0 | OK |
+| `sec-baseline` | repo-copy | 1.1.0 | OK |
+| `sec-threat-model` | repo-copy | 1.0.0 | OK |
+| `skill-creator` | lain | - | skill lain |
+| `stack-alpinejs` | repo-copy | 2.0.0 | OK |
+| `stack-blades` | repo-copy | 1.0.0 | OK |
+| `stack-celery` | repo-copy | 3.0.0 | OK |
+| `stack-dasa-ui` | repo-copy | 3.0.0 | OK |
+| `stack-django` | repo-copy | 3.2.0 | OK |
+| `stack-django-cotton` | repo-copy | 3.0.2 | OK |
+| `stack-docker` | repo-copy | 1.0.0 | OK |
+| `stack-drf` | repo-copy | 3.0.0 | OK |
+| `stack-flutter` | repo-copy | 2.0.0 | OK |
+| `stack-htmx` | repo-copy | 3.0.0 | OK |
+| `stack-llm-integration` | repo-copy | 1.0.0 | OK |
+| `stack-object-storage` | repo-copy | 3.0.0 | OK |
+| `stack-picocss` | repo-copy | 3.0.2 | OK |
+| `stack-postgresql` | repo-copy | 2.1.0 | OK |
+| `stack-pytest-django` | repo-copy | 2.0.0 | OK |
+| `stack-python-tooling` | repo-copy | 1.0.0 | OK |
+| `stitch-code-to-design` | repo-copy | - | OK |
+| `stitch-extract-design-md` | repo-copy | - | OK |
+| `stitch-extract-static-html` | repo-copy | - | OK |
+| `stitch-generate-design` | repo-copy | - | OK |
+| `stitch-manage-design-system` | repo-copy | - | OK |
+| `stitch-upload-to-stitch` | repo-copy | - | OK |
+| `tool-context7` | repo-copy | 1.1.0 | OK |
+| `tool-figcraft` | repo-copy | 1.2.1 | OK |
+| `tool-radian-kit-author` | repo-copy | 1.1.2 | OK |
+| `tool-radian-kit-use` | repo-copy | 1.0.0 | OK |
+| `tool-rakit` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-ask-human` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-claim-ticket` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-new-task` | repo-copy | 2.2.0 | OK |
+| `tool-rakit-release` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-status` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-sync-progress` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-uat` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-verify` | repo-copy | 2.1.0 | OK |
+| `web-design-guidelines` | repo-copy | 1.1.0 | OK |
+
+### Gemini CLI
+
+Folder: C:\Users\rahad\.gemini\skills, C:\Users\rahad\.agents\skills
+
+| Skill | Asal | Versi | Status |
+|---|---|---|---|
+| `arch-adr` | repo-copy | 2.1.0 | OK |
+| `arch-design` | repo-copy | 1.2.0 | OK |
+| `design-form-ux` | repo-copy | 0.1.0 | OK |
+| `design-wireframe-spec` | repo-copy | 2.3.1 | OK |
+| `dev-refactor-large-files` | repo-copy | 2.0.0 | OK |
+| `manage-skills` | link-lain | - | skill lain |
+| `product-prd` | repo-copy | 2.2.0 | OK |
+| `product-roadmap` | repo-copy | 2.2.0 | OK |
+| `product-user-story` | repo-copy | 2.1.0 | OK |
+| `agent-ask-human` | repo-copy | 1.0.0 | OK |
+| `agent-handoff` | repo-copy | 1.0.0 | OK |
+| `arch-adr` | repo-copy | 2.1.0 | OK |
+| `arch-db-design` | repo-copy | 1.0.0 | OK |
+| `arch-design` | repo-copy | 1.2.0 | OK |
+| `baseline-ui` | repo-copy | - | OK |
+| `design-ai-composer-ux` | repo-copy | 0.1.0 | OK |
+| `design-form-ux` | repo-copy | 0.1.0 | OK |
+| `design-stitch` | repo-copy | 1.1.0 | OK |
+| `design-wireframe-spec` | repo-copy | 2.3.1 | OK |
+| `dev-ai-assisted-workflow` | repo-copy | 1.1.0 | OK |
+| `dev-ai-cli-integration` | repo-copy | 1.1.0 | OK |
+| `dev-code-patterns` | repo-copy | 1.1.0 | OK |
+| `dev-code-review` | repo-copy | 1.1.0 | OK |
+| `dev-debugging` | repo-copy | 1.0.0 | OK |
+| `dev-git-workflow` | repo-copy | 1.0.1 | OK |
+| `dev-refactor-large-files` | repo-copy | 2.0.0 | OK |
+| `doc-api` | repo-copy | 2.0.0 | OK |
+| `doc-html-render` | repo-copy | 1.4.0 | OK |
+| `doc-module` | repo-copy | 2.0.0 | OK |
+| `doc-page` | repo-copy | 0.1.0 | OK |
+| `doc-project-status` | repo-copy | 2.0.0 | OK |
+| `doc-user-guide` | repo-copy | 1.0.1 | OK |
+| `doc-workflow` | repo-copy | 0.1.0 | OK |
+| `find-skills` | repo-copy | - | OK |
+| `media-penulis` | repo-copy | 0.2.0 | OK |
+| `meta-agent-memory` | repo-copy | 2.0.0 | OK |
+| `meta-ai-token-strategy` | repo-copy | 2.0.0 | OK |
+| `meta-developer-profile` | repo-copy | 2.0.0 | OK |
+| `meta-package-runner` | repo-copy | 1.0.0 | OK |
+| `meta-project-bootstrap` | repo-copy | 1.1.0 | OK |
+| `meta-skill-library` | repo-copy | 2.1.0 | OK |
+| `ops-ci-cd` | repo-copy | 1.0.0 | OK |
+| `ops-deploy-vps` | repo-copy | 2.3.0 | OK |
+| `ops-incident-runbook` | repo-copy | 1.0.0 | OK |
+| `ops-observability` | repo-copy | 1.0.0 | OK |
+| `ops-release` | repo-copy | 1.1.0 | OK |
+| `ops-runbook` | repo-copy | 1.0.0 | OK |
+| `product-blueprint-architect` | repo-copy | 1.0.0 | OK |
+| `product-marketing-sales` | repo-copy | 1.0.2 | OK |
+| `product-prd` | repo-copy | 2.2.0 | OK |
+| `product-roadmap` | repo-copy | 2.2.0 | OK |
+| `product-user-story` | repo-copy | 2.1.0 | OK |
+| `product-validation-gtm` | repo-copy | 1.0.0 | OK |
+| `qa-quality-gate` | repo-copy | 1.1.0 | OK |
+| `qa-test-strategy` | repo-copy | 1.0.0 | OK |
+| `qa-uat-release` | repo-copy | 1.1.0 | OK |
+| `sec-baseline` | repo-copy | 1.1.0 | OK |
+| `sec-threat-model` | repo-copy | 1.0.0 | OK |
+| `skill-creator` | lain | - | skill lain |
+| `stack-alpinejs` | repo-copy | 2.0.0 | OK |
+| `stack-blades` | repo-copy | 1.0.0 | OK |
+| `stack-celery` | repo-copy | 3.0.0 | OK |
+| `stack-dasa-ui` | repo-copy | 3.0.0 | OK |
+| `stack-django` | repo-copy | 3.2.0 | OK |
+| `stack-django-cotton` | repo-copy | 3.0.2 | OK |
+| `stack-docker` | repo-copy | 1.0.0 | OK |
+| `stack-drf` | repo-copy | 3.0.0 | OK |
+| `stack-flutter` | repo-copy | 2.0.0 | OK |
+| `stack-htmx` | repo-copy | 3.0.0 | OK |
+| `stack-llm-integration` | repo-copy | 1.0.0 | OK |
+| `stack-object-storage` | repo-copy | 3.0.0 | OK |
+| `stack-picocss` | repo-copy | 3.0.2 | OK |
+| `stack-postgresql` | repo-copy | 2.1.0 | OK |
+| `stack-pytest-django` | repo-copy | 2.0.0 | OK |
+| `stack-python-tooling` | repo-copy | 1.0.0 | OK |
+| `stitch-code-to-design` | repo-copy | - | OK |
+| `stitch-extract-design-md` | repo-copy | - | OK |
+| `stitch-extract-static-html` | repo-copy | - | OK |
+| `stitch-generate-design` | repo-copy | - | OK |
+| `stitch-manage-design-system` | repo-copy | - | OK |
+| `stitch-upload-to-stitch` | repo-copy | - | OK |
+| `tool-context7` | repo-copy | 1.1.0 | OK |
+| `tool-figcraft` | repo-copy | 1.2.1 | OK |
+| `tool-radian-kit-author` | repo-copy | 1.1.2 | OK |
+| `tool-radian-kit-use` | repo-copy | 1.0.0 | OK |
+| `tool-rakit` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-ask-human` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-claim-ticket` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-new-task` | repo-copy | 2.2.0 | OK |
+| `tool-rakit-release` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-status` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-sync-progress` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-uat` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-verify` | repo-copy | 2.1.0 | OK |
+| `web-design-guidelines` | repo-copy | 1.1.0 | OK |
+
+### Antigravity
+
+Folder: C:\Users\rahad\.gemini\config\skills, C:\Users\rahad\.gemini\antigravity\skills
+
+| Skill | Asal | Versi | Status |
+|---|---|---|---|
+| `accidental-data-loss-prevention` | link-lain | v1 | skill lain |
+| `agent-ask-human` | repo-copy | 1.0.0 | OK |
+| `agent-handoff` | repo-copy | 1.0.0 | OK |
+| `arch-adr` | repo-copy | 2.1.0 | OK |
+| `arch-db-design` | repo-copy | 1.0.0 | OK |
+| `arch-design` | repo-copy | 1.2.0 | OK |
+| `baseline-ui` | repo-copy | - | OK |
+| `bigquery-data-transfer-service` | link-lain | v1 | skill lain |
+| `building-data-apps` | link-lain | v1 | skill lain |
+| `data-autocleaning` | link-lain | v1 | skill lain |
+| `dataform-bigquery` | link-lain | v2 | skill lain |
+| `dbt-bigquery` | link-lain | v2 | skill lain |
+| `design-ai-composer-ux` | repo-copy | 0.1.0 | OK |
+| `design-form-ux` | repo-copy | 0.1.0 | OK |
+| `design-stitch` | repo-copy | 1.1.0 | OK |
+| `design-wireframe-spec` | repo-copy | 2.3.1 | OK |
+| `dev-ai-assisted-workflow` | repo-copy | 1.1.0 | OK |
+| `dev-ai-cli-integration` | repo-copy | 1.1.0 | OK |
+| `dev-code-patterns` | repo-copy | 1.1.0 | OK |
+| `dev-code-review` | repo-copy | 1.1.0 | OK |
+| `dev-debugging` | repo-copy | 1.0.0 | OK |
+| `dev-git-workflow` | repo-copy | 1.0.1 | OK |
+| `dev-refactor-large-files` | repo-copy | 2.0.0 | OK |
+| `developing-with-bigquery` | link-lain | v1 | skill lain |
+| `discovering-gcp-data-assets` | link-lain | v4 | skill lain |
+| `doc-api` | repo-copy | 2.0.0 | OK |
+| `doc-html-render` | repo-copy | 1.4.0 | OK |
+| `doc-module` | repo-copy | 2.0.0 | OK |
+| `doc-page` | repo-copy | 0.1.0 | OK |
+| `doc-project-status` | repo-copy | 2.0.0 | OK |
+| `doc-user-guide` | repo-copy | 1.0.1 | OK |
+| `doc-workflow` | repo-copy | 0.1.0 | OK |
+| `find-skills` | repo-copy | - | OK |
+| `gcloud-auth-verification` | link-lain | v1 | skill lain |
+| `gcp-composer-troubleshooting` | link-lain | v1 | skill lain |
+| `gcp-data-pipelines` | link-lain | v1 | skill lain |
+| `gcp-dataflow` | link-lain | v3 | skill lain |
+| `gcp-pipeline-orchestration` | link-lain | v1 | skill lain |
+| `gcp-pipeline-resource-provisioning` | link-lain | v1 | skill lain |
+| `gcp-spark` | link-lain | v2 | skill lain |
+| `manage-skills` | link-lain | - | skill lain |
+| `managing-python-dependencies` | link-lain | v1 | skill lain |
+| `media-penulis` | repo-copy | 0.2.0 | OK |
+| `meta-agent-memory` | repo-copy | 2.0.0 | OK |
+| `meta-ai-token-strategy` | repo-copy | 2.0.0 | OK |
+| `meta-developer-profile` | repo-copy | 2.0.0 | OK |
+| `meta-package-runner` | repo-copy | 1.0.0 | OK |
+| `meta-project-bootstrap` | repo-copy | 1.1.0 | OK |
+| `meta-skill-library` | repo-copy | 2.1.0 | OK |
+| `ml-best-practices` | link-lain | v1 | skill lain |
+| `notebook-guidance` | link-lain | v5 | skill lain |
+| `ops-ci-cd` | repo-copy | 1.0.0 | OK |
+| `ops-deploy-vps` | repo-copy | 2.3.0 | OK |
+| `ops-incident-runbook` | repo-copy | 1.0.0 | OK |
+| `ops-observability` | repo-copy | 1.0.0 | OK |
+| `ops-release` | repo-copy | 1.1.0 | OK |
+| `ops-runbook` | repo-copy | 1.0.0 | OK |
+| `product-blueprint-architect` | repo-copy | 1.0.0 | OK |
+| `product-marketing-sales` | repo-copy | 1.0.2 | OK |
+| `product-prd` | repo-copy | 2.2.0 | OK |
+| `product-roadmap` | repo-copy | 2.2.0 | OK |
+| `product-user-story` | repo-copy | 2.1.0 | OK |
+| `product-validation-gtm` | repo-copy | 1.0.0 | OK |
+| `qa-quality-gate` | repo-copy | 1.1.0 | OK |
+| `qa-test-strategy` | repo-copy | 1.0.0 | OK |
+| `qa-uat-release` | repo-copy | 1.1.0 | OK |
+| `sec-baseline` | repo-copy | 1.1.0 | OK |
+| `sec-threat-model` | repo-copy | 1.0.0 | OK |
+| `skill-repair` | link-lain | v1 | skill lain |
+| `stack-alpinejs` | repo-copy | 2.0.0 | OK |
+| `stack-blades` | repo-copy | 1.0.0 | OK |
+| `stack-celery` | repo-copy | 3.0.0 | OK |
+| `stack-dasa-ui` | repo-copy | 3.0.0 | OK |
+| `stack-django` | repo-copy | 3.2.0 | OK |
+| `stack-django-cotton` | repo-copy | 3.0.2 | OK |
+| `stack-docker` | repo-copy | 1.0.0 | OK |
+| `stack-drf` | repo-copy | 3.0.0 | OK |
+| `stack-flutter` | repo-copy | 2.0.0 | OK |
+| `stack-htmx` | repo-copy | 3.0.0 | OK |
+| `stack-llm-integration` | repo-copy | 1.0.0 | OK |
+| `stack-object-storage` | repo-copy | 3.0.0 | OK |
+| `stack-picocss` | repo-copy | 3.0.2 | OK |
+| `stack-postgresql` | repo-copy | 2.1.0 | OK |
+| `stack-pytest-django` | repo-copy | 2.0.0 | OK |
+| `stack-python-tooling` | repo-copy | 1.0.0 | OK |
+| `stitch-code-to-design` | repo-copy | - | OK |
+| `stitch-extract-design-md` | repo-copy | - | OK |
+| `stitch-extract-static-html` | repo-copy | - | OK |
+| `stitch-generate-design` | repo-copy | - | OK |
+| `stitch-manage-design-system` | repo-copy | - | OK |
+| `stitch-upload-to-stitch` | repo-copy | - | OK |
+| `tool-context7` | repo-copy | 1.1.0 | OK |
+| `tool-figcraft` | repo-copy | 1.2.1 | OK |
+| `tool-radian-kit-author` | repo-copy | 1.1.2 | OK |
+| `tool-radian-kit-use` | repo-copy | 1.0.0 | OK |
+| `tool-rakit` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-ask-human` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-claim-ticket` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-new-task` | repo-copy | 2.2.0 | OK |
+| `tool-rakit-release` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-status` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-sync-progress` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-uat` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-verify` | repo-copy | 2.1.0 | OK |
+| `web-design-guidelines` | repo-copy | 1.1.0 | OK |
+| `accidental-data-loss-prevention` | lain | v1 | skill lain |
+| `bigquery-data-transfer-service` | lain | v1 | skill lain |
+| `building-data-apps` | lain | v1 | skill lain |
+| `data-autocleaning` | lain | v1 | skill lain |
+| `dataform-bigquery` | lain | v2 | skill lain |
+| `dbt-bigquery` | lain | v2 | skill lain |
+| `developing-with-bigquery` | lain | v1 | skill lain |
+| `discovering-gcp-data-assets` | lain | v4 | skill lain |
+| `gcloud-auth-verification` | lain | v1 | skill lain |
+| `gcp-composer-troubleshooting` | lain | v1 | skill lain |
+| `gcp-data-pipelines` | lain | v1 | skill lain |
+| `gcp-dataflow` | lain | v2 | skill lain |
+| `gcp-pipeline-orchestration` | lain | v1 | skill lain |
+| `gcp-pipeline-resource-provisioning` | lain | v1 | skill lain |
+| `gcp-spark` | lain | v2 | skill lain |
+| `managing-python-dependencies` | lain | v1 | skill lain |
+| `ml-best-practices` | lain | v1 | skill lain |
+| `notebook-guidance` | lain | v5 | skill lain |
+| `skill-repair` | lain | v1 | skill lain |
+
+### Antigravity CLI
+
+Folder: C:\Users\rahad\.gemini\antigravity-cli\skills, C:\Users\rahad\.gemini\skills
+
+| Skill | Asal | Versi | Status |
+|---|---|---|---|
+| `agent-ask-human` | repo-copy | 1.0.0 | OK |
+| `agent-handoff` | repo-copy | 1.0.0 | OK |
+| `arch-adr` | repo-copy | 2.1.0 | OK |
+| `arch-db-design` | repo-copy | 1.0.0 | OK |
+| `arch-design` | repo-copy | 1.2.0 | OK |
+| `baseline-ui` | repo-copy | - | OK |
+| `design-ai-composer-ux` | repo-copy | 0.1.0 | OK |
+| `design-form-ux` | repo-copy | 0.1.0 | OK |
+| `design-stitch` | repo-copy | 1.1.0 | OK |
+| `design-wireframe-spec` | repo-copy | 2.3.1 | OK |
+| `dev-ai-assisted-workflow` | repo-copy | 1.1.0 | OK |
+| `dev-ai-cli-integration` | repo-copy | 1.1.0 | OK |
+| `dev-code-patterns` | repo-copy | 1.1.0 | OK |
+| `dev-code-review` | repo-copy | 1.1.0 | OK |
+| `dev-debugging` | repo-copy | 1.0.0 | OK |
+| `dev-git-workflow` | repo-copy | 1.0.1 | OK |
+| `dev-refactor-large-files` | repo-copy | 2.0.0 | OK |
+| `doc-api` | repo-copy | 2.0.0 | OK |
+| `doc-html-render` | repo-copy | 1.4.0 | OK |
+| `doc-module` | repo-copy | 2.0.0 | OK |
+| `doc-page` | repo-copy | 0.1.0 | OK |
+| `doc-project-status` | repo-copy | 2.0.0 | OK |
+| `doc-user-guide` | repo-copy | 1.0.1 | OK |
+| `doc-workflow` | repo-copy | 0.1.0 | OK |
+| `find-skills` | repo-copy | - | OK |
+| `media-penulis` | repo-copy | 0.2.0 | OK |
+| `meta-agent-memory` | repo-copy | 2.0.0 | OK |
+| `meta-ai-token-strategy` | repo-copy | 2.0.0 | OK |
+| `meta-developer-profile` | repo-copy | 2.0.0 | OK |
+| `meta-package-runner` | repo-copy | 1.0.0 | OK |
+| `meta-project-bootstrap` | repo-copy | 1.1.0 | OK |
+| `meta-skill-library` | repo-copy | 2.1.0 | OK |
+| `ops-ci-cd` | repo-copy | 1.0.0 | OK |
+| `ops-deploy-vps` | repo-copy | 2.3.0 | OK |
+| `ops-incident-runbook` | repo-copy | 1.0.0 | OK |
+| `ops-observability` | repo-copy | 1.0.0 | OK |
+| `ops-release` | repo-copy | 1.1.0 | OK |
+| `ops-runbook` | repo-copy | 1.0.0 | OK |
+| `product-blueprint-architect` | repo-copy | 1.0.0 | OK |
+| `product-marketing-sales` | repo-copy | 1.0.2 | OK |
+| `product-prd` | repo-copy | 2.2.0 | OK |
+| `product-roadmap` | repo-copy | 2.2.0 | OK |
+| `product-user-story` | repo-copy | 2.1.0 | OK |
+| `product-validation-gtm` | repo-copy | 1.0.0 | OK |
+| `qa-quality-gate` | repo-copy | 1.1.0 | OK |
+| `qa-test-strategy` | repo-copy | 1.0.0 | OK |
+| `qa-uat-release` | repo-copy | 1.1.0 | OK |
+| `sec-baseline` | repo-copy | 1.1.0 | OK |
+| `sec-threat-model` | repo-copy | 1.0.0 | OK |
+| `stack-alpinejs` | repo-copy | 2.0.0 | OK |
+| `stack-blades` | repo-copy | 1.0.0 | OK |
+| `stack-celery` | repo-copy | 3.0.0 | OK |
+| `stack-dasa-ui` | repo-copy | 3.0.0 | OK |
+| `stack-django` | repo-copy | 3.2.0 | OK |
+| `stack-django-cotton` | repo-copy | 3.0.2 | OK |
+| `stack-docker` | repo-copy | 1.0.0 | OK |
+| `stack-drf` | repo-copy | 3.0.0 | OK |
+| `stack-flutter` | repo-copy | 2.0.0 | OK |
+| `stack-htmx` | repo-copy | 3.0.0 | OK |
+| `stack-llm-integration` | repo-copy | 1.0.0 | OK |
+| `stack-object-storage` | repo-copy | 3.0.0 | OK |
+| `stack-picocss` | repo-copy | 3.0.2 | OK |
+| `stack-postgresql` | repo-copy | 2.1.0 | OK |
+| `stack-pytest-django` | repo-copy | 2.0.0 | OK |
+| `stack-python-tooling` | repo-copy | 1.0.0 | OK |
+| `stitch-code-to-design` | repo-copy | - | OK |
+| `stitch-extract-design-md` | repo-copy | - | OK |
+| `stitch-extract-static-html` | repo-copy | - | OK |
+| `stitch-generate-design` | repo-copy | - | OK |
+| `stitch-manage-design-system` | repo-copy | - | OK |
+| `stitch-upload-to-stitch` | repo-copy | - | OK |
+| `tool-context7` | repo-copy | 1.1.0 | OK |
+| `tool-figcraft` | repo-copy | 1.2.1 | OK |
+| `tool-radian-kit-author` | repo-copy | 1.1.2 | OK |
+| `tool-radian-kit-use` | repo-copy | 1.0.0 | OK |
+| `tool-rakit` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-ask-human` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-claim-ticket` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-new-task` | repo-copy | 2.2.0 | OK |
+| `tool-rakit-release` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-status` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-sync-progress` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-uat` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-verify` | repo-copy | 2.1.0 | OK |
+| `web-design-guidelines` | repo-copy | 1.1.0 | OK |
+| `arch-adr` | repo-copy | 2.1.0 | OK |
+| `arch-design` | repo-copy | 1.2.0 | OK |
+| `design-form-ux` | repo-copy | 0.1.0 | OK |
+| `design-wireframe-spec` | repo-copy | 2.3.1 | OK |
+| `dev-refactor-large-files` | repo-copy | 2.0.0 | OK |
+| `manage-skills` | link-lain | - | skill lain |
+| `product-prd` | repo-copy | 2.2.0 | OK |
+| `product-roadmap` | repo-copy | 2.2.0 | OK |
+| `product-user-story` | repo-copy | 2.1.0 | OK |
+
+### OpenCode
+
+Folder: C:\Users\rahad\.config\opencode\skills, C:\Users\rahad\.claude\skills, C:\Users\rahad\.agents\skills
+
+| Skill | Asal | Versi | Status |
+|---|---|---|---|
+| `arch-adr` | repo-copy | 2.1.0 | OK |
+| `arch-design` | repo-copy | 1.2.0 | OK |
+| `design-wireframe-spec` | repo-copy | 2.3.1 | OK |
+| `dev-refactor-large-files` | repo-copy | 2.0.0 | OK |
+| `manage-skills` | link-lain | - | skill lain |
+| `product-prd` | repo-copy | 2.2.0 | OK |
+| `product-roadmap` | repo-copy | 2.2.0 | OK |
+| `product-user-story` | repo-copy | 2.1.0 | OK |
+| `agent-ask-human` | repo-copy | 1.0.0 | OK |
+| `agent-handoff` | repo-copy | 1.0.0 | OK |
+| `arch-adr` | repo-copy | 2.1.0 | OK |
+| `arch-db-design` | repo-copy | 1.0.0 | OK |
+| `arch-design` | repo-copy | 1.2.0 | OK |
+| `baseline-ui` | repo-copy | - | OK |
+| `design-ai-composer-ux` | repo-copy | 0.1.0 | OK |
+| `design-form-ux` | repo-copy | 0.1.0 | OK |
+| `design-stitch` | repo-copy | 1.1.0 | OK |
+| `design-wireframe-spec` | repo-copy | 2.3.1 | OK |
+| `dev-ai-assisted-workflow` | repo-copy | 1.1.0 | OK |
+| `dev-ai-cli-integration` | repo-copy | 1.1.0 | OK |
+| `dev-code-patterns` | repo-copy | 1.1.0 | OK |
+| `dev-code-review` | repo-copy | 1.1.0 | OK |
+| `dev-debugging` | repo-copy | 1.0.0 | OK |
+| `dev-git-workflow` | repo-copy | 1.0.1 | OK |
+| `dev-refactor-large-files` | repo-copy | 2.0.0 | OK |
+| `django-i18n` | link-lain | - | skill lain |
+| `doc-api` | repo-copy | 2.0.0 | OK |
+| `doc-html-render` | repo-copy | 1.4.0 | OK |
+| `doc-module` | repo-copy | 2.0.0 | OK |
+| `doc-page` | repo-copy | 0.1.0 | OK |
+| `doc-project-status` | repo-copy | 2.0.0 | OK |
+| `doc-user-guide` | repo-copy | 1.0.1 | OK |
+| `doc-workflow` | repo-copy | 0.1.0 | OK |
+| `find-skills` | repo-copy | - | OK |
+| `manage-skills` | link-lain | - | skill lain |
+| `media-penulis` | repo-copy | 0.2.0 | OK |
+| `meta-agent-memory` | repo-copy | 2.0.0 | OK |
+| `meta-ai-token-strategy` | repo-copy | 2.0.0 | OK |
+| `meta-developer-profile` | repo-copy | 2.0.0 | OK |
+| `meta-package-runner` | repo-copy | 1.0.0 | OK |
+| `meta-project-bootstrap` | repo-copy | 1.1.0 | OK |
+| `meta-skill-library` | repo-copy | 2.1.0 | OK |
+| `ops-ci-cd` | repo-copy | 1.0.0 | OK |
+| `ops-deploy-vps` | repo-copy | 2.3.0 | OK |
+| `ops-incident-runbook` | repo-copy | 1.0.0 | OK |
+| `ops-observability` | repo-copy | 1.0.0 | OK |
+| `ops-release` | repo-copy | 1.1.0 | OK |
+| `ops-runbook` | repo-copy | 1.0.0 | OK |
+| `product-blueprint-architect` | repo-copy | 1.0.0 | OK |
+| `product-marketing-sales` | repo-copy | 1.0.2 | OK |
+| `product-prd` | repo-copy | 2.2.0 | OK |
+| `product-roadmap` | repo-copy | 2.2.0 | OK |
+| `product-user-story` | repo-copy | 2.1.0 | OK |
+| `product-validation-gtm` | repo-copy | 1.0.0 | OK |
+| `qa-quality-gate` | repo-copy | 1.1.0 | OK |
+| `qa-test-strategy` | repo-copy | 1.0.0 | OK |
+| `qa-uat-release` | repo-copy | 1.1.0 | OK |
+| `sec-baseline` | repo-copy | 1.1.0 | OK |
+| `sec-threat-model` | repo-copy | 1.0.0 | OK |
+| `stack-alpinejs` | repo-copy | 2.0.0 | OK |
+| `stack-blades` | repo-copy | 1.0.0 | OK |
+| `stack-celery` | repo-copy | 3.0.0 | OK |
+| `stack-dasa-ui` | repo-copy | 3.0.0 | OK |
+| `stack-django` | repo-copy | 3.2.0 | OK |
+| `stack-django-cotton` | repo-copy | 3.0.2 | OK |
+| `stack-docker` | repo-copy | 1.0.0 | OK |
+| `stack-drf` | repo-copy | 3.0.0 | OK |
+| `stack-flutter` | repo-copy | 2.0.0 | OK |
+| `stack-htmx` | repo-copy | 3.0.0 | OK |
+| `stack-llm-integration` | repo-copy | 1.0.0 | OK |
+| `stack-object-storage` | repo-copy | 3.0.0 | OK |
+| `stack-picocss` | repo-copy | 3.0.2 | OK |
+| `stack-postgresql` | repo-copy | 2.1.0 | OK |
+| `stack-pytest-django` | repo-copy | 2.0.0 | OK |
+| `stack-python-tooling` | repo-copy | 1.0.0 | OK |
+| `stitch-code-to-design` | repo-copy | - | OK |
+| `stitch-extract-design-md` | repo-copy | - | OK |
+| `stitch-extract-static-html` | repo-copy | - | OK |
+| `stitch-generate-design` | repo-copy | - | OK |
+| `stitch-manage-design-system` | repo-copy | - | OK |
+| `stitch-upload-to-stitch` | repo-copy | - | OK |
+| `tool-context7` | repo-copy | 1.1.0 | OK |
+| `tool-figcraft` | repo-copy | 1.2.1 | OK |
+| `tool-radian-kit-author` | repo-copy | 1.1.2 | OK |
+| `tool-radian-kit-use` | lain | - | KEDALUWARSA (repo 1.0.0) |
+| `tool-rakit` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-ask-human` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-claim-ticket` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-new-task` | repo-copy | 2.2.0 | OK |
+| `tool-rakit-release` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-status` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-sync-progress` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-uat` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-verify` | repo-copy | 2.1.0 | OK |
+| `web-design-guidelines` | repo-copy | 1.1.0 | OK |
+| `agent-ask-human` | repo-copy | 1.0.0 | OK |
+| `agent-handoff` | repo-copy | 1.0.0 | OK |
+| `arch-adr` | repo-copy | 2.1.0 | OK |
+| `arch-db-design` | repo-copy | 1.0.0 | OK |
+| `arch-design` | repo-copy | 1.2.0 | OK |
+| `baseline-ui` | repo-copy | - | OK |
+| `design-ai-composer-ux` | repo-copy | 0.1.0 | OK |
+| `design-form-ux` | repo-copy | 0.1.0 | OK |
+| `design-stitch` | repo-copy | 1.1.0 | OK |
+| `design-wireframe-spec` | repo-copy | 2.3.1 | OK |
+| `dev-ai-assisted-workflow` | repo-copy | 1.1.0 | OK |
+| `dev-ai-cli-integration` | repo-copy | 1.1.0 | OK |
+| `dev-code-patterns` | repo-copy | 1.1.0 | OK |
+| `dev-code-review` | repo-copy | 1.1.0 | OK |
+| `dev-debugging` | repo-copy | 1.0.0 | OK |
+| `dev-git-workflow` | repo-copy | 1.0.1 | OK |
+| `dev-refactor-large-files` | repo-copy | 2.0.0 | OK |
+| `doc-api` | repo-copy | 2.0.0 | OK |
+| `doc-html-render` | repo-copy | 1.4.0 | OK |
+| `doc-module` | repo-copy | 2.0.0 | OK |
+| `doc-page` | repo-copy | 0.1.0 | OK |
+| `doc-project-status` | repo-copy | 2.0.0 | OK |
+| `doc-user-guide` | repo-copy | 1.0.1 | OK |
+| `doc-workflow` | repo-copy | 0.1.0 | OK |
+| `find-skills` | repo-copy | - | OK |
+| `media-penulis` | repo-copy | 0.2.0 | OK |
+| `meta-agent-memory` | repo-copy | 2.0.0 | OK |
+| `meta-ai-token-strategy` | repo-copy | 2.0.0 | OK |
+| `meta-developer-profile` | repo-copy | 2.0.0 | OK |
+| `meta-package-runner` | repo-copy | 1.0.0 | OK |
+| `meta-project-bootstrap` | repo-copy | 1.1.0 | OK |
+| `meta-skill-library` | repo-copy | 2.1.0 | OK |
+| `ops-ci-cd` | repo-copy | 1.0.0 | OK |
+| `ops-deploy-vps` | repo-copy | 2.3.0 | OK |
+| `ops-incident-runbook` | repo-copy | 1.0.0 | OK |
+| `ops-observability` | repo-copy | 1.0.0 | OK |
+| `ops-release` | repo-copy | 1.1.0 | OK |
+| `ops-runbook` | repo-copy | 1.0.0 | OK |
+| `product-blueprint-architect` | repo-copy | 1.0.0 | OK |
+| `product-marketing-sales` | repo-copy | 1.0.2 | OK |
+| `product-prd` | repo-copy | 2.2.0 | OK |
+| `product-roadmap` | repo-copy | 2.2.0 | OK |
+| `product-user-story` | repo-copy | 2.1.0 | OK |
+| `product-validation-gtm` | repo-copy | 1.0.0 | OK |
+| `qa-quality-gate` | repo-copy | 1.1.0 | OK |
+| `qa-test-strategy` | repo-copy | 1.0.0 | OK |
+| `qa-uat-release` | repo-copy | 1.1.0 | OK |
+| `sec-baseline` | repo-copy | 1.1.0 | OK |
+| `sec-threat-model` | repo-copy | 1.0.0 | OK |
+| `skill-creator` | lain | - | skill lain |
+| `stack-alpinejs` | repo-copy | 2.0.0 | OK |
+| `stack-blades` | repo-copy | 1.0.0 | OK |
+| `stack-celery` | repo-copy | 3.0.0 | OK |
+| `stack-dasa-ui` | repo-copy | 3.0.0 | OK |
+| `stack-django` | repo-copy | 3.2.0 | OK |
+| `stack-django-cotton` | repo-copy | 3.0.2 | OK |
+| `stack-docker` | repo-copy | 1.0.0 | OK |
+| `stack-drf` | repo-copy | 3.0.0 | OK |
+| `stack-flutter` | repo-copy | 2.0.0 | OK |
+| `stack-htmx` | repo-copy | 3.0.0 | OK |
+| `stack-llm-integration` | repo-copy | 1.0.0 | OK |
+| `stack-object-storage` | repo-copy | 3.0.0 | OK |
+| `stack-picocss` | repo-copy | 3.0.2 | OK |
+| `stack-postgresql` | repo-copy | 2.1.0 | OK |
+| `stack-pytest-django` | repo-copy | 2.0.0 | OK |
+| `stack-python-tooling` | repo-copy | 1.0.0 | OK |
+| `stitch-code-to-design` | repo-copy | - | OK |
+| `stitch-extract-design-md` | repo-copy | - | OK |
+| `stitch-extract-static-html` | repo-copy | - | OK |
+| `stitch-generate-design` | repo-copy | - | OK |
+| `stitch-manage-design-system` | repo-copy | - | OK |
+| `stitch-upload-to-stitch` | repo-copy | - | OK |
+| `tool-context7` | repo-copy | 1.1.0 | OK |
+| `tool-figcraft` | repo-copy | 1.2.1 | OK |
+| `tool-radian-kit-author` | repo-copy | 1.1.2 | OK |
+| `tool-radian-kit-use` | repo-copy | 1.0.0 | OK |
+| `tool-rakit` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-ask-human` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-claim-ticket` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-new-task` | repo-copy | 2.2.0 | OK |
+| `tool-rakit-release` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-status` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-sync-progress` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-uat` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-verify` | repo-copy | 2.1.0 | OK |
+| `web-design-guidelines` | repo-copy | 1.1.0 | OK |
+
+### GitHub Copilot
+
+Folder: C:\Users\rahad\.copilot\skills, C:\Users\rahad\.claude\skills, C:\Users\rahad\.agents\skills
+
+| Skill | Asal | Versi | Status |
+|---|---|---|---|
+| `agent-ask-human` | repo-copy | 1.0.0 | OK |
+| `agent-handoff` | repo-copy | 1.0.0 | OK |
+| `arch-adr` | repo-copy | 2.1.0 | OK |
+| `arch-db-design` | repo-copy | 1.0.0 | OK |
+| `arch-design` | repo-copy | 1.2.0 | OK |
+| `baseline-ui` | repo-copy | - | OK |
+| `design-ai-composer-ux` | repo-copy | 0.1.0 | OK |
+| `design-form-ux` | repo-copy | 0.1.0 | OK |
+| `design-stitch` | repo-copy | 1.1.0 | OK |
+| `design-wireframe-spec` | repo-copy | 2.3.1 | OK |
+| `dev-ai-assisted-workflow` | repo-copy | 1.1.0 | OK |
+| `dev-ai-cli-integration` | repo-copy | 1.1.0 | OK |
+| `dev-code-patterns` | repo-copy | 1.1.0 | OK |
+| `dev-code-review` | repo-copy | 1.1.0 | OK |
+| `dev-debugging` | repo-copy | 1.0.0 | OK |
+| `dev-git-workflow` | repo-copy | 1.0.1 | OK |
+| `dev-refactor-large-files` | repo-copy | 2.0.0 | OK |
+| `django-i18n` | link-lain | - | skill lain |
+| `doc-api` | repo-copy | 2.0.0 | OK |
+| `doc-html-render` | repo-copy | 1.4.0 | OK |
+| `doc-module` | repo-copy | 2.0.0 | OK |
+| `doc-page` | repo-copy | 0.1.0 | OK |
+| `doc-project-status` | repo-copy | 2.0.0 | OK |
+| `doc-user-guide` | repo-copy | 1.0.1 | OK |
+| `doc-workflow` | repo-copy | 0.1.0 | OK |
+| `find-skills` | repo-copy | - | OK |
+| `manage-skills` | link-lain | - | skill lain |
+| `media-penulis` | repo-copy | 0.2.0 | OK |
+| `meta-agent-memory` | repo-copy | 2.0.0 | OK |
+| `meta-ai-token-strategy` | repo-copy | 2.0.0 | OK |
+| `meta-developer-profile` | repo-copy | 2.0.0 | OK |
+| `meta-package-runner` | repo-copy | 1.0.0 | OK |
+| `meta-project-bootstrap` | repo-copy | 1.1.0 | OK |
+| `meta-skill-library` | repo-copy | 2.1.0 | OK |
+| `ops-ci-cd` | repo-copy | 1.0.0 | OK |
+| `ops-deploy-vps` | repo-copy | 2.3.0 | OK |
+| `ops-incident-runbook` | repo-copy | 1.0.0 | OK |
+| `ops-observability` | repo-copy | 1.0.0 | OK |
+| `ops-release` | repo-copy | 1.1.0 | OK |
+| `ops-runbook` | repo-copy | 1.0.0 | OK |
+| `product-blueprint-architect` | repo-copy | 1.0.0 | OK |
+| `product-marketing-sales` | repo-copy | 1.0.2 | OK |
+| `product-prd` | repo-copy | 2.2.0 | OK |
+| `product-roadmap` | repo-copy | 2.2.0 | OK |
+| `product-user-story` | repo-copy | 2.1.0 | OK |
+| `product-validation-gtm` | repo-copy | 1.0.0 | OK |
+| `qa-quality-gate` | repo-copy | 1.1.0 | OK |
+| `qa-test-strategy` | repo-copy | 1.0.0 | OK |
+| `qa-uat-release` | repo-copy | 1.1.0 | OK |
+| `sec-baseline` | repo-copy | 1.1.0 | OK |
+| `sec-threat-model` | repo-copy | 1.0.0 | OK |
+| `stack-alpinejs` | repo-copy | 2.0.0 | OK |
+| `stack-blades` | repo-copy | 1.0.0 | OK |
+| `stack-celery` | repo-copy | 3.0.0 | OK |
+| `stack-dasa-ui` | repo-copy | 3.0.0 | OK |
+| `stack-django` | repo-copy | 3.2.0 | OK |
+| `stack-django-cotton` | repo-copy | 3.0.2 | OK |
+| `stack-docker` | repo-copy | 1.0.0 | OK |
+| `stack-drf` | repo-copy | 3.0.0 | OK |
+| `stack-flutter` | repo-copy | 2.0.0 | OK |
+| `stack-htmx` | repo-copy | 3.0.0 | OK |
+| `stack-llm-integration` | repo-copy | 1.0.0 | OK |
+| `stack-object-storage` | repo-copy | 3.0.0 | OK |
+| `stack-picocss` | repo-copy | 3.0.2 | OK |
+| `stack-postgresql` | repo-copy | 2.1.0 | OK |
+| `stack-pytest-django` | repo-copy | 2.0.0 | OK |
+| `stack-python-tooling` | repo-copy | 1.0.0 | OK |
+| `stitch-code-to-design` | repo-copy | - | OK |
+| `stitch-extract-design-md` | repo-copy | - | OK |
+| `stitch-extract-static-html` | repo-copy | - | OK |
+| `stitch-generate-design` | repo-copy | - | OK |
+| `stitch-manage-design-system` | repo-copy | - | OK |
+| `stitch-upload-to-stitch` | repo-copy | - | OK |
+| `tool-context7` | repo-copy | 1.1.0 | OK |
+| `tool-figcraft` | repo-copy | 1.2.1 | OK |
+| `tool-radian-kit-author` | repo-copy | 1.1.2 | OK |
+| `tool-radian-kit-use` | lain | - | KEDALUWARSA (repo 1.0.0) |
+| `tool-rakit` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-ask-human` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-claim-ticket` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-new-task` | repo-copy | 2.2.0 | OK |
+| `tool-rakit-release` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-status` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-sync-progress` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-uat` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-verify` | repo-copy | 2.1.0 | OK |
+| `web-design-guidelines` | repo-copy | 1.1.0 | OK |
+| `agent-ask-human` | repo-copy | 1.0.0 | OK |
+| `agent-handoff` | repo-copy | 1.0.0 | OK |
+| `arch-adr` | repo-copy | 2.1.0 | OK |
+| `arch-db-design` | repo-copy | 1.0.0 | OK |
+| `arch-design` | repo-copy | 1.2.0 | OK |
+| `baseline-ui` | repo-copy | - | OK |
+| `design-ai-composer-ux` | repo-copy | 0.1.0 | OK |
+| `design-form-ux` | repo-copy | 0.1.0 | OK |
+| `design-stitch` | repo-copy | 1.1.0 | OK |
+| `design-wireframe-spec` | repo-copy | 2.3.1 | OK |
+| `dev-ai-assisted-workflow` | repo-copy | 1.1.0 | OK |
+| `dev-ai-cli-integration` | repo-copy | 1.1.0 | OK |
+| `dev-code-patterns` | repo-copy | 1.1.0 | OK |
+| `dev-code-review` | repo-copy | 1.1.0 | OK |
+| `dev-debugging` | repo-copy | 1.0.0 | OK |
+| `dev-git-workflow` | repo-copy | 1.0.1 | OK |
+| `dev-refactor-large-files` | repo-copy | 2.0.0 | OK |
+| `doc-api` | repo-copy | 2.0.0 | OK |
+| `doc-html-render` | repo-copy | 1.4.0 | OK |
+| `doc-module` | repo-copy | 2.0.0 | OK |
+| `doc-page` | repo-copy | 0.1.0 | OK |
+| `doc-project-status` | repo-copy | 2.0.0 | OK |
+| `doc-user-guide` | repo-copy | 1.0.1 | OK |
+| `doc-workflow` | repo-copy | 0.1.0 | OK |
+| `find-skills` | repo-copy | - | OK |
+| `media-penulis` | repo-copy | 0.2.0 | OK |
+| `meta-agent-memory` | repo-copy | 2.0.0 | OK |
+| `meta-ai-token-strategy` | repo-copy | 2.0.0 | OK |
+| `meta-developer-profile` | repo-copy | 2.0.0 | OK |
+| `meta-package-runner` | repo-copy | 1.0.0 | OK |
+| `meta-project-bootstrap` | repo-copy | 1.1.0 | OK |
+| `meta-skill-library` | repo-copy | 2.1.0 | OK |
+| `ops-ci-cd` | repo-copy | 1.0.0 | OK |
+| `ops-deploy-vps` | repo-copy | 2.3.0 | OK |
+| `ops-incident-runbook` | repo-copy | 1.0.0 | OK |
+| `ops-observability` | repo-copy | 1.0.0 | OK |
+| `ops-release` | repo-copy | 1.1.0 | OK |
+| `ops-runbook` | repo-copy | 1.0.0 | OK |
+| `product-blueprint-architect` | repo-copy | 1.0.0 | OK |
+| `product-marketing-sales` | repo-copy | 1.0.2 | OK |
+| `product-prd` | repo-copy | 2.2.0 | OK |
+| `product-roadmap` | repo-copy | 2.2.0 | OK |
+| `product-user-story` | repo-copy | 2.1.0 | OK |
+| `product-validation-gtm` | repo-copy | 1.0.0 | OK |
+| `qa-quality-gate` | repo-copy | 1.1.0 | OK |
+| `qa-test-strategy` | repo-copy | 1.0.0 | OK |
+| `qa-uat-release` | repo-copy | 1.1.0 | OK |
+| `sec-baseline` | repo-copy | 1.1.0 | OK |
+| `sec-threat-model` | repo-copy | 1.0.0 | OK |
+| `skill-creator` | lain | - | skill lain |
+| `stack-alpinejs` | repo-copy | 2.0.0 | OK |
+| `stack-blades` | repo-copy | 1.0.0 | OK |
+| `stack-celery` | repo-copy | 3.0.0 | OK |
+| `stack-dasa-ui` | repo-copy | 3.0.0 | OK |
+| `stack-django` | repo-copy | 3.2.0 | OK |
+| `stack-django-cotton` | repo-copy | 3.0.2 | OK |
+| `stack-docker` | repo-copy | 1.0.0 | OK |
+| `stack-drf` | repo-copy | 3.0.0 | OK |
+| `stack-flutter` | repo-copy | 2.0.0 | OK |
+| `stack-htmx` | repo-copy | 3.0.0 | OK |
+| `stack-llm-integration` | repo-copy | 1.0.0 | OK |
+| `stack-object-storage` | repo-copy | 3.0.0 | OK |
+| `stack-picocss` | repo-copy | 3.0.2 | OK |
+| `stack-postgresql` | repo-copy | 2.1.0 | OK |
+| `stack-pytest-django` | repo-copy | 2.0.0 | OK |
+| `stack-python-tooling` | repo-copy | 1.0.0 | OK |
+| `stitch-code-to-design` | repo-copy | - | OK |
+| `stitch-extract-design-md` | repo-copy | - | OK |
+| `stitch-extract-static-html` | repo-copy | - | OK |
+| `stitch-generate-design` | repo-copy | - | OK |
+| `stitch-manage-design-system` | repo-copy | - | OK |
+| `stitch-upload-to-stitch` | repo-copy | - | OK |
+| `tool-context7` | repo-copy | 1.1.0 | OK |
+| `tool-figcraft` | repo-copy | 1.2.1 | OK |
+| `tool-radian-kit-author` | repo-copy | 1.1.2 | OK |
+| `tool-radian-kit-use` | repo-copy | 1.0.0 | OK |
+| `tool-rakit` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-ask-human` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-claim-ticket` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-new-task` | repo-copy | 2.2.0 | OK |
+| `tool-rakit-release` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-status` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-sync-progress` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-uat` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-verify` | repo-copy | 2.1.0 | OK |
+| `web-design-guidelines` | repo-copy | 1.1.0 | OK |
+
+### Cursor
+
+Folder: C:\Users\rahad\.cursor\skills, C:\Users\rahad\.agents\skills
+
+| Skill | Asal | Versi | Status |
+|---|---|---|---|
+| `agent-ask-human` | repo-copy | 1.0.0 | OK |
+| `agent-handoff` | repo-copy | 1.0.0 | OK |
+| `arch-adr` | repo-copy | 2.1.0 | OK |
+| `arch-db-design` | repo-copy | 1.0.0 | OK |
+| `arch-design` | repo-copy | 1.2.0 | OK |
+| `baseline-ui` | repo-copy | - | OK |
+| `design-ai-composer-ux` | repo-copy | 0.1.0 | OK |
+| `design-form-ux` | repo-copy | 0.1.0 | OK |
+| `design-stitch` | repo-copy | 1.1.0 | OK |
+| `design-wireframe-spec` | repo-copy | 2.3.1 | OK |
+| `dev-ai-assisted-workflow` | repo-copy | 1.1.0 | OK |
+| `dev-ai-cli-integration` | repo-copy | 1.1.0 | OK |
+| `dev-code-patterns` | repo-copy | 1.1.0 | OK |
+| `dev-code-review` | repo-copy | 1.1.0 | OK |
+| `dev-debugging` | repo-copy | 1.0.0 | OK |
+| `dev-git-workflow` | repo-copy | 1.0.1 | OK |
+| `dev-refactor-large-files` | repo-copy | 2.0.0 | OK |
+| `doc-api` | repo-copy | 2.0.0 | OK |
+| `doc-html-render` | repo-copy | 1.4.0 | OK |
+| `doc-module` | repo-copy | 2.0.0 | OK |
+| `doc-page` | repo-copy | 0.1.0 | OK |
+| `doc-project-status` | repo-copy | 2.0.0 | OK |
+| `doc-user-guide` | repo-copy | 1.0.1 | OK |
+| `doc-workflow` | repo-copy | 0.1.0 | OK |
+| `find-skills` | repo-copy | - | OK |
+| `media-penulis` | repo-copy | 0.2.0 | OK |
+| `meta-agent-memory` | repo-copy | 2.0.0 | OK |
+| `meta-ai-token-strategy` | repo-copy | 2.0.0 | OK |
+| `meta-developer-profile` | repo-copy | 2.0.0 | OK |
+| `meta-package-runner` | repo-copy | 1.0.0 | OK |
+| `meta-project-bootstrap` | repo-copy | 1.1.0 | OK |
+| `meta-skill-library` | repo-copy | 2.1.0 | OK |
+| `ops-ci-cd` | repo-copy | 1.0.0 | OK |
+| `ops-deploy-vps` | repo-copy | 2.3.0 | OK |
+| `ops-incident-runbook` | repo-copy | 1.0.0 | OK |
+| `ops-observability` | repo-copy | 1.0.0 | OK |
+| `ops-release` | repo-copy | 1.1.0 | OK |
+| `ops-runbook` | repo-copy | 1.0.0 | OK |
+| `product-blueprint-architect` | repo-copy | 1.0.0 | OK |
+| `product-marketing-sales` | repo-copy | 1.0.2 | OK |
+| `product-prd` | repo-copy | 2.2.0 | OK |
+| `product-roadmap` | repo-copy | 2.2.0 | OK |
+| `product-user-story` | repo-copy | 2.1.0 | OK |
+| `product-validation-gtm` | repo-copy | 1.0.0 | OK |
+| `qa-quality-gate` | repo-copy | 1.1.0 | OK |
+| `qa-test-strategy` | repo-copy | 1.0.0 | OK |
+| `qa-uat-release` | repo-copy | 1.1.0 | OK |
+| `sec-baseline` | repo-copy | 1.1.0 | OK |
+| `sec-threat-model` | repo-copy | 1.0.0 | OK |
+| `skill-creator` | lain | - | skill lain |
+| `stack-alpinejs` | repo-copy | 2.0.0 | OK |
+| `stack-blades` | repo-copy | 1.0.0 | OK |
+| `stack-celery` | repo-copy | 3.0.0 | OK |
+| `stack-dasa-ui` | repo-copy | 3.0.0 | OK |
+| `stack-django` | repo-copy | 3.2.0 | OK |
+| `stack-django-cotton` | repo-copy | 3.0.2 | OK |
+| `stack-docker` | repo-copy | 1.0.0 | OK |
+| `stack-drf` | repo-copy | 3.0.0 | OK |
+| `stack-flutter` | repo-copy | 2.0.0 | OK |
+| `stack-htmx` | repo-copy | 3.0.0 | OK |
+| `stack-llm-integration` | repo-copy | 1.0.0 | OK |
+| `stack-object-storage` | repo-copy | 3.0.0 | OK |
+| `stack-picocss` | repo-copy | 3.0.2 | OK |
+| `stack-postgresql` | repo-copy | 2.1.0 | OK |
+| `stack-pytest-django` | repo-copy | 2.0.0 | OK |
+| `stack-python-tooling` | repo-copy | 1.0.0 | OK |
+| `stitch-code-to-design` | repo-copy | - | OK |
+| `stitch-extract-design-md` | repo-copy | - | OK |
+| `stitch-extract-static-html` | repo-copy | - | OK |
+| `stitch-generate-design` | repo-copy | - | OK |
+| `stitch-manage-design-system` | repo-copy | - | OK |
+| `stitch-upload-to-stitch` | repo-copy | - | OK |
+| `tool-context7` | repo-copy | 1.1.0 | OK |
+| `tool-figcraft` | repo-copy | 1.2.1 | OK |
+| `tool-radian-kit-author` | repo-copy | 1.1.2 | OK |
+| `tool-radian-kit-use` | repo-copy | 1.0.0 | OK |
+| `tool-rakit` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-ask-human` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-claim-ticket` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-new-task` | repo-copy | 2.2.0 | OK |
+| `tool-rakit-release` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-status` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-sync-progress` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-uat` | repo-copy | 2.1.0 | OK |
+| `tool-rakit-verify` | repo-copy | 2.1.0 | OK |
+| `web-design-guidelines` | repo-copy | 1.1.0 | OK |
 
 ## 3. Ringkasan per Skill
 
 | Skill | Versi | File | HIGH | MEDIUM | LOW | Domain eksternal |
 |---|---|---|---|---|---|---|
-| `01-prd` | 1.0.1 | 1 | - | 2 | 2 | - |
-| `02-user-story` | 1.0.1 | 1 | - | 2 | 2 | - |
-| `03-roadmap` | 1.0.1 | 1 | - | 2 | 2 | - |
-| `04-wireframe` | 1.0.1 | 1 | - | 2 | 2 | - |
-| `05-architecture-dan-adr` | 1.0.1 | 1 | - | 2 | 2 | - |
-| `06-development-ai-assisted` | 1.0.1 | 1 | - | 2 | 3 | - |
-| `07-dokumentasi-modul` | 1.0.1 | 1 | - | 2 | 2 | - |
-| `08-test-uat-release` | 1.0.1 | 1 | - | 2 | 3 | - |
-| `09-quality-gate-checklist` | 1.0.1 | 1 | - | 2 | 3 | - |
-| `10-strategi-tooling-ai-token` | 1.0.1 | 1 | - | 2 | 3 | - |
-| `Celery` | 1.0.1 | 1 | - | 3 | 2 | 127.0.0.1 |
-| `DRF` | 1.1.0 | 1 | - | 2 | 2 | - |
-| `Django` | 1.1.1 | 1 | - | 3 | 2 | cdn.jsdelivr.net, unpkg.com |
-| `Django-Cotton` | 1.0.1 | 1 | - | 3 | 2 | cdn.jsdelivr.net, cdn.radian.web.id, unpkg.com |
-| `HTMX` | 1.0.1 | 1 | - | 3 | 2 | unpkg.com |
-| `MinIO` | 1.0.1 | 1 | - | 3 | 2 | dl.min.io, localhost, minio, minio.internal |
-| `PicoCSS` | 1.0.1 | 1 | - | 3 | 2 | cdn.jsdelivr.net, cdn.radian.web.id |
-| `PostgreSQL` | 1.0.1 | 1 | - | 3 | 2 | - |
-| `RDP-UI` | 1.0.1 | 1 | - | 3 | 2 | cdn.jsdelivr.net, cdn.radian.web.id, unpkg.com |
-| `STATUS` | - | 2 | - | 2 | - | - |
-| `VPS-Deploy` | 1.0.1 | 1 | 1 | 4 | 2 | astral.sh, django, github.com, kenalapp ... |
-| `aboutme` | 1.0.0 | 1 | - | 2 | 1 | - |
-| `adr-baru` | 1.0.1 | 1 | - | 1 | 1 | - |
-| `alpine-js` | - | 1 | - | 1 | - | - |
-| `api-documentation` | - | 1 | - | 1 | - | - |
-| `baseline-ui` | - | 1 | - | 1 | - | base-ui.com |
-| `context7-mcp` | - | 1 | - | 1 | - | - |
-| `dasa-ui` | 1.0.0 | 1 | - | 1 | 1 | ui.dasa.my.id |
-| `django-pecah-file-gemuk` | 1.2.0 | 1 | - | 1 | 2 | - |
-| `find-skills` | - | 1 | - | 1 | - | skills.sh |
-| `flutter` | 1.0.0 | 1 | - | 1 | 2 | - |
-| `graphify` | - | 10 | - | 2 | 1 | github.com |
-| `pola-kode-senior` | 1.0.0 | 1 | - | 1 | 1 | - |
-| `prd-baru` | 1.0.1 | 1 | - | 1 | 1 | - |
-| `pytest-django` | - | 1 | - | 1 | - | - |
-| `rakit` | - | 1 | - | 1 | - | - |
-| `rakit-adr` | - | 1 | - | 1 | 1 | - |
-| `rakit-ask-human` | - | 1 | - | 1 | - | - |
-| `rakit-claim-ticket` | - | 1 | - | 1 | - | - |
-| `rakit-db-design` | - | 1 | - | 1 | - | - |
-| `rakit-new-task` | - | 1 | - | 1 | - | - |
-| `rakit-prd` | - | 1 | - | 1 | 1 | - |
-| `rakit-proto` | - | 1 | - | 1 | - | - |
-| `rakit-release` | - | 1 | - | 1 | - | - |
-| `rakit-status` | - | 1 | - | 1 | - | - |
-| `rakit-sync-progress` | - | 1 | - | 1 | - | - |
-| `rakit-uat` | - | 1 | - | 1 | - | - |
-| `rakit-user-story` | - | 1 | - | 1 | - | - |
-| `rakit-verify` | - | 1 | - | 1 | - | - |
-| `rdp-security` | - | 1 | - | 1 | - | - |
-| `rdp-tooling` | - | 1 | - | 1 | - | - |
-| `roadmap-update` | 1.0.1 | 1 | - | 1 | 1 | - |
-| `stitch` | - | 18 | - | 1 | - | localhost |
-| `user-story` | 1.0.1 | 1 | - | 1 | 1 | - |
-| `versioning` | - | 1 | - | 2 | - | - |
-| `web-design-guidelines` | 1.1.0 | 2 | - | 1 | - | github.com, raw.githubusercontent.com |
-| `wireframe-spec` | 1.0.1 | 1 | - | 1 | 1 | - |
+| `agent-ask-human` | 1.0.0 | 3 | - | - | 2 | - |
+| `agent-handoff` | 1.0.0 | 3 | - | - | 2 | - |
+| `arch-adr` | 2.1.0 | 1 | - | - | 4 | - |
+| `arch-db-design` | 1.0.0 | 1 | - | - | 2 | - |
+| `arch-design` | 1.2.0 | 1 | - | - | 4 | - |
+| `design-ai-composer-ux` | 0.1.0 | 1 | - | - | 2 | - |
+| `design-form-ux` | 0.1.0 | 1 | - | - | 4 | - |
+| `design-stitch` | 1.1.0 | 1 | - | - | 2 | - |
+| `design-wireframe-spec` | 2.3.1 | 1 | - | - | 4 | - |
+| `dev-ai-assisted-workflow` | 1.1.0 | 1 | - | - | 2 | - |
+| `dev-ai-cli-integration` | 1.1.0 | 5 | - | - | 2 | - |
+| `dev-code-patterns` | 1.1.0 | 2 | - | - | 2 | - |
+| `dev-code-review` | 1.1.0 | 1 | - | - | 2 | - |
+| `dev-debugging` | 1.0.0 | 1 | - | - | 2 | - |
+| `dev-git-workflow` | 1.0.1 | 1 | - | - | 2 | - |
+| `dev-refactor-large-files` | 2.0.0 | 5 | - | - | 4 | - |
+| `doc-api` | 2.0.0 | 3 | - | - | 2 | cdn.jsdelivr.net |
+| `doc-html-render` | 1.4.0 | 8 | - | - | 2 | fonts.googleapis.com, fonts.gstatic.com, www.w3.org |
+| `doc-module` | 2.0.0 | 3 | - | - | 2 | - |
+| `doc-page` | 0.1.0 | 2 | - | - | 2 | - |
+| `doc-project-status` | 2.0.0 | 4 | - | - | 2 | - |
+| `doc-user-guide` | 1.0.1 | 1 | - | - | 2 | - |
+| `doc-workflow` | 0.1.0 | 2 | - | - | 2 | - |
+| `media-penulis` | 0.2.0 | 1 | - | - | 2 | - |
+| `meta-agent-memory` | 2.0.0 | 6 | - | - | 2 | - |
+| `meta-ai-token-strategy` | 2.0.0 | 2 | - | - | 2 | - |
+| `meta-developer-profile` | 2.0.0 | 3 | - | - | 2 | x |
+| `meta-package-runner` | 1.0.0 | 2 | - | - | 2 | - |
+| `meta-project-bootstrap` | 1.1.0 | 1 | - | - | 2 | - |
+| `meta-skill-library` | 2.1.0 | 3 | - | - | 2 | - |
+| `ops-ci-cd` | 1.0.0 | 1 | - | - | 2 | - |
+| `ops-deploy-vps` | 2.3.0 | 4 | - | - | 2 | 127.0.0.1, app, astral.sh, django ... |
+| `ops-incident-runbook` | 1.0.0 | 1 | - | - | 2 | - |
+| `ops-observability` | 1.0.0 | 1 | - | - | 2 | - |
+| `ops-release` | 1.1.0 | 1 | - | - | 2 | keepachangelog.com |
+| `ops-runbook` | 1.0.0 | 2 | - | - | 2 | - |
+| `product-blueprint-architect` | 1.0.0 | 5 | - | - | 2 | - |
+| `product-marketing-sales` | 1.0.2 | 4 | - | - | 2 | - |
+| `product-prd` | 2.2.0 | 2 | - | - | 4 | - |
+| `product-roadmap` | 2.2.0 | 1 | - | - | 4 | - |
+| `product-user-story` | 2.1.0 | 1 | - | - | 4 | - |
+| `product-validation-gtm` | 1.0.0 | 1 | - | - | 2 | - |
+| `qa-quality-gate` | 1.1.0 | 1 | - | - | 2 | - |
+| `qa-test-strategy` | 1.0.0 | 1 | - | - | 3 | - |
+| `qa-uat-release` | 1.1.0 | 1 | - | - | 2 | - |
+| `sec-baseline` | 1.1.0 | 3 | - | - | 2 | github.com, owasp.org |
+| `sec-threat-model` | 1.0.0 | 1 | - | - | 2 | - |
+| `stack-alpinejs` | 2.0.0 | 4 | - | - | 2 | cdn.jsdelivr.net |
+| `stack-blades` | 1.0.0 | 4 | - | - | 2 | cdn.jsdelivr.net |
+| `stack-celery` | 3.0.0 | 4 | - | - | 2 | 127.0.0.1 |
+| `stack-dasa-ui` | 3.0.0 | 7 | - | - | 2 | ui.dasa.my.id |
+| `stack-django` | 3.2.0 | 6 | - | - | 2 | 127.0.0.1, django, docs.djangoproject.com, example.com ... |
+| `stack-django-cotton` | 3.0.2 | 5 | - | - | 2 | - |
+| `stack-docker` | 1.0.0 | 1 | - | - | 2 | 127.0.0.1 |
+| `stack-drf` | 3.0.0 | 4 | - | - | 2 | - |
+| `stack-flutter` | 2.0.0 | 4 | - | - | 2 | - |
+| `stack-htmx` | 3.0.0 | 5 | - | - | 2 | unpkg.com |
+| `stack-llm-integration` | 1.0.0 | 1 | - | - | 2 | - |
+| `stack-object-storage` | 3.0.0 | 5 | - | - | 2 | files.example.com, garage |
+| `stack-picocss` | 3.0.2 | 6 | - | - | 2 | cdn.jsdelivr.net |
+| `stack-postgresql` | 2.1.0 | 9 | - | - | 2 | - |
+| `stack-pytest-django` | 2.0.0 | 3 | - | - | 2 | localhost |
+| `stack-python-tooling` | 1.0.0 | 1 | - | - | 2 | - |
+| `tool-context7` | 1.1.0 | 1 | - | - | 2 | mcp.context7.com |
+| `tool-figcraft` | 1.2.1 | 4 | - | - | 2 | - |
+| `tool-radian-design` | 0.1.0 | 1 | - | - | - | 127.0.0.1 |
+| `tool-radian-kit-author` | 1.1.2 | 1 | - | - | 2 | - |
+| `tool-radian-kit-use` | 1.0.0 | 3 | - | 5 | - | - |
+| `tool-rakit` | 2.1.0 | 3 | - | - | 3 | rakit.example.test |
+| `tool-rakit-ask-human` | 2.1.0 | 1 | - | - | 2 | - |
+| `tool-rakit-claim-ticket` | 2.1.0 | 1 | - | - | 2 | - |
+| `tool-rakit-new-task` | 2.2.0 | 1 | - | - | 2 | - |
+| `tool-rakit-release` | 2.1.0 | 1 | - | - | 2 | - |
+| `tool-rakit-status` | 2.1.0 | 1 | - | - | 2 | - |
+| `tool-rakit-sync-progress` | 2.1.0 | 1 | - | - | 2 | - |
+| `tool-rakit-uat` | 2.1.0 | 1 | - | - | 2 | - |
+| `tool-rakit-verify` | 2.1.0 | 1 | - | - | 2 | - |
+| `baseline-ui` | - | 2 | - | - | 2 | base-ui.com, github.com |
+| `find-skills` | - | 2 | - | - | 2 | github.com, skills.sh |
+| `stitch-code-to-design` | - | 2 | - | 2 | 2 | github.com |
+| `stitch-extract-design-md` | - | 10 | - | 2 | 2 | example.com, github.com, localhost |
+| `stitch-extract-static-html` | - | 7 | - | 2 | 2 | ..., cdn.tailwindcss.com, example.com, github.com ... |
+| `stitch-generate-design` | - | 5 | - | 2 | 2 | github.com |
+| `stitch-manage-design-system` | - | 4 | - | 2 | 2 | github.com |
+| `stitch-upload-to-stitch` | - | 4 | - | 2 | 2 | 127.0.0.1, github.com, stitch.googleapis.com, stitch.googleapis.com. |
+| `web-design-guidelines` | 1.1.0 | 3 | - | - | 2 | github.com, raw.githubusercontent.com |
 
 ## 4. Temuan Keamanan
 
 | Tingkat | Skill | Lokasi | Aturan | Pesan | Cuplikan |
 |---|---|---|---|---|---|
-| HIGH | `VPS-Deploy` | SKILL.md:38 | SEC-PIPE-SHELL | Mengunduh lalu langsung menjalankan script dari internet | `curl -LsSf https://astral.sh/uv/install.sh ¦ sh` |
-| MEDIUM | `VPS-Deploy` | SKILL.md:30 | SEC-PRIVILEGE | Butuh hak akses tinggi atau izin file terlalu longgar (23 baris: 30, 33, 42, 43, 44, 47, 73, 129, 130, 131, 132, 135 ...) | `sudo apt update && sudo apt upgrade -y` |
+| MEDIUM | `stitch-code-to-design` | SKILL.md:1 | SEC-ALLOWED-TOOLS | allowed-tools memberi akses shell tanpa batas | - |
+| MEDIUM | `stitch-extract-design-md` | SKILL.md:1 | SEC-ALLOWED-TOOLS | allowed-tools memberi akses shell tanpa batas | - |
+| MEDIUM | `stitch-extract-static-html` | SKILL.md:1 | SEC-ALLOWED-TOOLS | allowed-tools memberi akses shell tanpa batas | - |
+| MEDIUM | `stitch-generate-design` | SKILL.md:1 | SEC-ALLOWED-TOOLS | allowed-tools memberi akses shell tanpa batas | - |
+| MEDIUM | `stitch-manage-design-system` | SKILL.md:1 | SEC-ALLOWED-TOOLS | allowed-tools memberi akses shell tanpa batas | - |
+| MEDIUM | `stitch-upload-to-stitch` | SKILL.md:1 | SEC-ALLOWED-TOOLS | allowed-tools memberi akses shell tanpa batas | - |
+| LOW | `tool-rakit` | references/cli-mcp.md:85 | SEC-SECRET-PATH | Menyebut lokasi kredensial; pastikan konteksnya larangan, bukan perintah membaca | ` *.pem ,  *.key ,  *.p12 ,  *.pfx ,  *.keystore ,  *.jks ,  *.sqlite3 ,  id_rsa* ,  id_ed25519* .` |
+| INFO | `ops-deploy-vps` | SKILL.md:40 | SEC-PRIVILEGE | Butuh hak akses tinggi atau izin file terlalu longgar [sudah ditinjau pemilik skill] | `¦ Nginx ¦  sudo nginx -t  sebelum  reload  ¦` |
+| INFO | `ops-deploy-vps` | SKILL.md:41 | SEC-PRIVILEGE | Butuh hak akses tinggi atau izin file terlalu longgar [sudah ditinjau pemilik skill] | `¦ SSH ¦  sudo sshd -t  sebelum  reload ssh ; uji login di sesi baru sebelum menutup sesi lama ¦` |
+| INFO | `ops-deploy-vps` | SKILL.md:42 | SEC-PRIVILEGE | Butuh hak akses tinggi atau izin file terlalu longgar [sudah ditinjau pemilik skill] | `¦ sudoers ¦  sudo visudo -cf /etc/sudoers.d/<file>  ¦` |
+| INFO | `ops-deploy-vps` | references/deployment-script-manual-semi-otomatis.md:40 | SEC-PRIVILEGE | Butuh hak akses tinggi atau izin file terlalu longgar [sudah ditinjau pemilik skill] (5 baris: 40, 61, 69, 72, 73) | `sudo /usr/bin/systemctl restart myapp-gunicorn myapp-celery-worker myapp-celery-beat` |
+| INFO | `ops-deploy-vps` | references/server-initial-setup.md:10 | SEC-PRIVILEGE | Butuh hak akses tinggi atau izin file terlalu longgar [sudah ditinjau pemilik skill] (30 baris: 10, 13, 21, 25, 26, 27, 31, 34, 35, 48, 54, 55 ...) | `sudo apt update && sudo apt upgrade -y` |
 
 ## 5. Kesesuaian Format
 
 | Tingkat | Skill | Lokasi | Aturan | Pesan | Cuplikan |
 |---|---|---|---|---|---|
-| MEDIUM | `01-prd` | SKILL.md:1 | FMT-NAME | name 'prd-baru' berbeda dengan nama folder '01-prd' | - |
-| MEDIUM | `02-user-story` | SKILL.md:1 | FMT-NAME | name 'user-story' berbeda dengan nama folder '02-user-story' | - |
-| MEDIUM | `03-roadmap` | SKILL.md:1 | FMT-NAME | name 'roadmap-update' berbeda dengan nama folder '03-roadmap' | - |
-| MEDIUM | `04-wireframe` | SKILL.md:1 | FMT-NAME | name 'wireframe-spec' berbeda dengan nama folder '04-wireframe' | - |
-| MEDIUM | `05-architecture-dan-adr` | SKILL.md:1 | FMT-NAME | name 'architecture-dan-adr' berbeda dengan nama folder '05-architecture-dan-adr' | - |
-| MEDIUM | `06-development-ai-assisted` | SKILL.md:1 | FMT-NAME | name 'development-ai-assisted' berbeda dengan nama folder '06-development-ai-assisted' | - |
-| MEDIUM | `07-dokumentasi-modul` | SKILL.md:1 | FMT-NAME | name 'dokumentasi-modul' berbeda dengan nama folder '07-dokumentasi-modul' | - |
-| MEDIUM | `08-test-uat-release` | SKILL.md:1 | FMT-NAME | name 'test-uat-release' berbeda dengan nama folder '08-test-uat-release' | - |
-| MEDIUM | `09-quality-gate-checklist` | SKILL.md:1 | FMT-NAME | name 'quality-gate-checklist' berbeda dengan nama folder '09-quality-gate-checklist' | - |
-| MEDIUM | `10-strategi-tooling-ai-token` | SKILL.md:1 | FMT-NAME | name 'strategi-tooling-ai-token' berbeda dengan nama folder '10-strategi-tooling-ai-token' | - |
-| MEDIUM | `Celery` | SKILL.md:1 | FMT-NAME | name 'celery' berbeda dengan nama folder 'Celery' | - |
-| MEDIUM | `Celery` | SKILL.md:1 | FMT-DESC | description kosong: agen tidak tahu kapan memakai skill | - |
-| MEDIUM | `DRF` | SKILL.md:1 | FMT-NAME | name 'drf' berbeda dengan nama folder 'DRF' | - |
-| MEDIUM | `Django` | SKILL.md:1 | FMT-NAME | name 'django' berbeda dengan nama folder 'Django' | - |
-| MEDIUM | `Django` | SKILL.md:1 | FMT-DESC | description kosong: agen tidak tahu kapan memakai skill | - |
-| MEDIUM | `Django-Cotton` | SKILL.md:1 | FMT-NAME | name 'django-cotton' berbeda dengan nama folder 'Django-Cotton' | - |
-| MEDIUM | `Django-Cotton` | SKILL.md:1 | FMT-DESC | description kosong: agen tidak tahu kapan memakai skill | - |
-| MEDIUM | `HTMX` | SKILL.md:1 | FMT-NAME | name 'htmx' berbeda dengan nama folder 'HTMX' | - |
-| MEDIUM | `HTMX` | SKILL.md:1 | FMT-DESC | description kosong: agen tidak tahu kapan memakai skill | - |
-| MEDIUM | `MinIO` | SKILL.md:1 | FMT-NAME | name 'minio' berbeda dengan nama folder 'MinIO' | - |
-| MEDIUM | `MinIO` | SKILL.md:1 | FMT-DESC | description kosong: agen tidak tahu kapan memakai skill | - |
-| MEDIUM | `PicoCSS` | SKILL.md:1 | FMT-NAME | name 'picocss' berbeda dengan nama folder 'PicoCSS' | - |
-| MEDIUM | `PicoCSS` | SKILL.md:1 | FMT-DESC | description kosong: agen tidak tahu kapan memakai skill | - |
-| MEDIUM | `PostgreSQL` | SKILL.md:1 | FMT-NAME | name 'postgresql' berbeda dengan nama folder 'PostgreSQL' | - |
-| MEDIUM | `PostgreSQL` | SKILL.md:1 | FMT-DESC | description kosong: agen tidak tahu kapan memakai skill | - |
-| MEDIUM | `RDP-UI` | SKILL.md:1 | FMT-NAME | name 'rdp-ui' berbeda dengan nama folder 'RDP-UI' | - |
-| MEDIUM | `RDP-UI` | SKILL.md:1 | FMT-DESC | description kosong: agen tidak tahu kapan memakai skill | - |
-| MEDIUM | `STATUS` | SKILL.md:1 | FMT-NAME | name 'status-tracker' berbeda dengan nama folder 'STATUS' | - |
-| MEDIUM | `VPS-Deploy` | SKILL.md:1 | FMT-NAME | name 'vps-deploy' berbeda dengan nama folder 'VPS-Deploy' | - |
-| MEDIUM | `VPS-Deploy` | SKILL.md:1 | FMT-DESC | description kosong: agen tidak tahu kapan memakai skill | - |
-| MEDIUM | `aboutme` | SKILL.md:1 | FMT-NAME | name 'developer-profile' berbeda dengan nama folder 'aboutme' | - |
-| MEDIUM | `graphify` | SKILL.md:1 | FMT-NAME | name 'graphify-windows' berbeda dengan nama folder 'graphify' | - |
-| MEDIUM | `versioning` | SKILL.md:1 | FMT-NAME | name 'Feature Completion & Auto-Docs' berbeda dengan nama folder 'versioning' | - |
-| LOW | `01-prd` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: fase, input, output, trigger, updated, version | - |
-| LOW | `01-prd` | SKILL.md:1 | FMT-NUMREF | Merujuk skill dengan nomor; rujuk dengan nama | `# Skill 01 — PRD (Product Requirement Document) Generator` |
-| LOW | `02-user-story` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: fase, input, output, trigger, updated, version | - |
-| LOW | `02-user-story` | SKILL.md:1 | FMT-NUMREF | Merujuk skill dengan nomor; rujuk dengan nama | `# Skill 02 — User Story Generator` |
-| LOW | `03-roadmap` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: catatan_eksekusi, fase, output, trigger, updated, version | - |
-| LOW | `03-roadmap` | SKILL.md:1 | FMT-NUMREF | Merujuk skill dengan nomor; rujuk dengan nama | `# Skill 03 — Roadmap Updater` |
-| LOW | `04-wireframe` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: fase, input, output, trigger, updated, version | - |
-| LOW | `04-wireframe` | SKILL.md:1 | FMT-NUMREF | Merujuk skill dengan nomor; rujuk dengan nama | `# Skill 04 — Wireframe Spec Generator` |
-| LOW | `05-architecture-dan-adr` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: fase, input_adr, output_adr, trigger, updated, version | - |
-| LOW | `05-architecture-dan-adr` | SKILL.md:1 | FMT-NUMREF | Merujuk skill dengan nomor; rujuk dengan nama | `# Skill 05 — Architecture Design & ADR (Architecture Decision Record)` |
-| LOW | `06-development-ai-assisted` | SKILL.md:1 | FMT-DESC | description mengandung &lt; atau &gt; | - |
-| LOW | `06-development-ai-assisted` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: fase, trigger, updated, version | - |
-| LOW | `06-development-ai-assisted` | SKILL.md:1 | FMT-NUMREF | Merujuk skill dengan nomor; rujuk dengan nama | `# Skill 06 — Development AI-Assisted (Coding & Debug Harian)` |
-| LOW | `07-dokumentasi-modul` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: fase, output, trigger, updated, version | - |
-| LOW | `07-dokumentasi-modul` | SKILL.md:1 | FMT-NUMREF | Merujuk skill dengan nomor; rujuk dengan nama | `# Skill 07 — Dokumentasi Modul ( docs/modules/ )` |
-| LOW | `08-test-uat-release` | SKILL.md:1 | FMT-DESC | description terlalu pendek untuk memicu skill dengan tepat | - |
-| LOW | `08-test-uat-release` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: fase, trigger, updated, version | - |
-| LOW | `08-test-uat-release` | SKILL.md:2 | FMT-NUMREF | Merujuk skill dengan nomor; rujuk dengan nama | `# Skill 08 — Test Plan, UAT, & Release Notes` |
-| LOW | `09-quality-gate-checklist` | SKILL.md:1 | FMT-DESC | description terlalu pendek untuk memicu skill dengan tepat | - |
-| LOW | `09-quality-gate-checklist` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: fase, trigger, updated, version | - |
-| LOW | `09-quality-gate-checklist` | SKILL.md:1 | FMT-NUMREF | Merujuk skill dengan nomor; rujuk dengan nama | `# Skill 09 — Quality Gate & Checklist Kualitas` |
-| LOW | `10-strategi-tooling-ai-token` | SKILL.md:1 | FMT-DESC | description terlalu pendek untuk memicu skill dengan tepat | - |
-| LOW | `10-strategi-tooling-ai-token` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: fase, trigger, updated, version | - |
-| LOW | `10-strategi-tooling-ai-token` | SKILL.md:1 | FMT-NUMREF | Merujuk skill dengan nomor; rujuk dengan nama | `# Skill 10 — Strategi Tooling AI Berlapis & Efisiensi Token` |
-| LOW | `Celery` | SKILL.md | FMT-LONG | Isi 555 baris; pindahkan detail ke references/ | - |
-| LOW | `Celery` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: stack, updated, version | - |
-| LOW | `DRF` | SKILL.md | FMT-LONG | Isi 640 baris; pindahkan detail ke references/ | - |
-| LOW | `DRF` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: stack, updated, version | - |
-| LOW | `Django` | SKILL.md | FMT-LONG | Isi 781 baris; pindahkan detail ke references/ | - |
-| LOW | `Django` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: stack, updated, version | - |
-| LOW | `Django-Cotton` | SKILL.md | FMT-LONG | Isi 751 baris; pindahkan detail ke references/ | - |
-| LOW | `Django-Cotton` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: stack, updated, version | - |
-| LOW | `HTMX` | SKILL.md | FMT-LONG | Isi 629 baris; pindahkan detail ke references/ | - |
-| LOW | `HTMX` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: stack, updated, version | - |
-| LOW | `MinIO` | SKILL.md | FMT-LONG | Isi 534 baris; pindahkan detail ke references/ | - |
-| LOW | `MinIO` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: stack, updated, version | - |
-| LOW | `PicoCSS` | SKILL.md | FMT-LONG | Isi 870 baris; pindahkan detail ke references/ | - |
-| LOW | `PicoCSS` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: stack, updated, version | - |
-| LOW | `PostgreSQL` | SKILL.md | FMT-LONG | Isi 714 baris; pindahkan detail ke references/ | - |
-| LOW | `PostgreSQL` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: stack, updated, version | - |
-| LOW | `RDP-UI` | SKILL.md | FMT-LONG | Isi 776 baris; pindahkan detail ke references/ | - |
-| LOW | `RDP-UI` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: stack, updated, version | - |
-| LOW | `VPS-Deploy` | SKILL.md | FMT-LONG | Isi 798 baris; pindahkan detail ke references/ | - |
-| LOW | `VPS-Deploy` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: stack, updated, version | - |
-| LOW | `aboutme` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: always_loaded, architecture, author, category, documentation, language, last_updated, primary_stack, priority, role, tags, title, version | - |
-| LOW | `adr-baru` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: argument-hint, disable-model-invocation, updated, version | - |
-| LOW | `dasa-ui` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: version | - |
-| LOW | `django-pecah-file-gemuk` | SKILL.md:1 | FMT-DESC | description mengandung &lt; atau &gt; | - |
-| LOW | `django-pecah-file-gemuk` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: stack, trigger, updated, version | - |
-| LOW | `flutter` | SKILL.md | FMT-LONG | Isi 806 baris; pindahkan detail ke references/ | - |
-| LOW | `flutter` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: stack, trigger, updated, version | - |
-| LOW | `graphify` | SKILL.md | FMT-LONG | Isi 708 baris; pindahkan detail ke references/ | - |
-| LOW | `pola-kode-senior` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: fase, trigger, version | - |
-| LOW | `prd-baru` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: argument-hint, disable-model-invocation, updated, version | - |
-| LOW | `rakit-adr` | SKILL.md:1 | FMT-DESC | description mengandung &lt; atau &gt; | - |
-| LOW | `rakit-prd` | SKILL.md:1 | FMT-DESC | description mengandung &lt; atau &gt; | - |
-| LOW | `roadmap-update` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: context, disable-model-invocation, updated, version | - |
-| LOW | `user-story` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: argument-hint, disable-model-invocation, updated, version | - |
-| LOW | `wireframe-spec` | SKILL.md:1 | FMT-NONPORTABLE | Key frontmatter tidak portabel: argument-hint, disable-model-invocation, updated, version | - |
+| MEDIUM | `stitch-code-to-design` | SKILL.md:1 | FMT-NAME | name 'stitch::code-to-design' berbeda dengan nama folder 'stitch-code-to-design' | - |
+| MEDIUM | `stitch-extract-design-md` | SKILL.md:1 | FMT-NAME | name 'stitch::extract-design-md' berbeda dengan nama folder 'stitch-extract-design-md' | - |
+| MEDIUM | `stitch-extract-static-html` | SKILL.md:1 | FMT-NAME | name 'stitch::extract-static-html' berbeda dengan nama folder 'stitch-extract-static-html' | - |
+| MEDIUM | `stitch-generate-design` | SKILL.md:1 | FMT-NAME | name 'stitch::generate-design' berbeda dengan nama folder 'stitch-generate-design' | - |
+| MEDIUM | `stitch-manage-design-system` | SKILL.md:1 | FMT-NAME | name 'stitch::manage-design-system' berbeda dengan nama folder 'stitch-manage-design-system' | - |
+| MEDIUM | `stitch-upload-to-stitch` | SKILL.md:1 | FMT-NAME | name 'stitch::upload-to-stitch' berbeda dengan nama folder 'stitch-upload-to-stitch' | - |
+| LOW | `qa-test-strategy` | - | FMT-STANDARD | metadata.next references 'test-uat-release' which does not exist yet | - |
 
 ## 6. Temuan Instalasi
 
 | Tingkat | Skill | Lokasi | Aturan | Pesan | Cuplikan |
 |---|---|---|---|---|---|
-| MEDIUM | `01-prd` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan product-prd | - |
-| MEDIUM | `02-user-story` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan product-user-story | - |
-| MEDIUM | `03-roadmap` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan product-roadmap | - |
-| MEDIUM | `04-wireframe` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan design-wireframe-spec | - |
-| MEDIUM | `05-architecture-dan-adr` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan arch-design, arch-adr | - |
-| MEDIUM | `06-development-ai-assisted` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan dev-ai-assisted-workflow | - |
-| MEDIUM | `07-dokumentasi-modul` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan doc-module | - |
-| MEDIUM | `08-test-uat-release` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan qa-uat-release | - |
-| MEDIUM | `09-quality-gate-checklist` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan qa-quality-gate | - |
-| MEDIUM | `10-strategi-tooling-ai-token` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan meta-ai-token-strategy | - |
-| MEDIUM | `Celery` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-celery | - |
-| MEDIUM | `DRF` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-drf | - |
-| MEDIUM | `Django` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-django | - |
-| MEDIUM | `Django-Cotton` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-django-cotton | - |
-| MEDIUM | `HTMX` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-htmx | - |
-| MEDIUM | `MinIO` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-minio | - |
-| MEDIUM | `PicoCSS` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-picocss | - |
-| MEDIUM | `PostgreSQL` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-postgresql | - |
-| MEDIUM | `RDP-UI` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-rdp-ui | - |
-| MEDIUM | `STATUS` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan (lihat audit) | - |
-| MEDIUM | `VPS-Deploy` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan ops-deploy-vps | - |
-| MEDIUM | `aboutme` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan meta-developer-profile | - |
-| MEDIUM | `adr-baru` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan arch-adr | - |
-| MEDIUM | `alpine-js` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-alpinejs | - |
-| MEDIUM | `api-documentation` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan doc-api | - |
-| MEDIUM | `baseline-ui` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan vendor/baseline-ui | - |
-| MEDIUM | `context7-mcp` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-context7 | - |
-| MEDIUM | `dasa-ui` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-dasa-ui | - |
-| MEDIUM | `django-pecah-file-gemuk` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan dev-refactor-large-files | - |
-| MEDIUM | `find-skills` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan vendor/find-skills | - |
-| MEDIUM | `flutter` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-flutter | - |
-| MEDIUM | `graphify` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-graphify | - |
-| MEDIUM | `pola-kode-senior` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan dev-code-patterns | - |
-| MEDIUM | `prd-baru` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan product-prd | - |
-| MEDIUM | `pytest-django` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan stack-pytest-django | - |
-| MEDIUM | `rakit` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-rakit | - |
-| MEDIUM | `rakit-adr` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan arch-adr | - |
-| MEDIUM | `rakit-ask-human` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-rakit-ask-human | - |
-| MEDIUM | `rakit-claim-ticket` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-rakit-claim-ticket | - |
-| MEDIUM | `rakit-db-design` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan arch-design | - |
-| MEDIUM | `rakit-new-task` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-rakit-new-task | - |
-| MEDIUM | `rakit-prd` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan product-prd, tool-rakit | - |
-| MEDIUM | `rakit-proto` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan design-wireframe-spec | - |
-| MEDIUM | `rakit-release` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-rakit-release | - |
-| MEDIUM | `rakit-status` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-rakit-status | - |
-| MEDIUM | `rakit-sync-progress` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-rakit-sync-progress | - |
-| MEDIUM | `rakit-uat` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-rakit-uat | - |
-| MEDIUM | `rakit-user-story` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan product-user-story | - |
-| MEDIUM | `rakit-verify` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-rakit-verify | - |
-| MEDIUM | `rdp-security` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan sec-baseline | - |
-| MEDIUM | `rdp-tooling` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan (lihat audit) | - |
-| MEDIUM | `roadmap-update` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan product-roadmap | - |
-| MEDIUM | `stitch` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan tool-stitch | - |
-| MEDIUM | `user-story` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan product-user-story | - |
-| MEDIUM | `versioning` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan ops-release | - |
-| MEDIUM | `web-design-guidelines` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan vendor/web-design-guidelines | - |
-| MEDIUM | `wireframe-spec` | - | INS-LEGACY | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: skill lama masih aktif, digantikan design-wireframe-spec | - |
-| LOW | `arch-adr` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `arch-design` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `design-wireframe-spec` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `doc-html-render` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `meta-developer-profile` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `ops-deploy-vps` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `product-prd` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `product-roadmap` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `product-user-story` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `stack-celery` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `stack-django` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `stack-django-cotton` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `stack-drf` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `stack-htmx` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `stack-minio` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `stack-picocss` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `stack-postgresql` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `stack-rdp-ui` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `tool-rakit` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `tool-rakit-ask-human` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `tool-rakit-claim-ticket` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `tool-rakit-new-task` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `tool-rakit-release` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `tool-rakit-status` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `tool-rakit-sync-progress` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `tool-rakit-uat` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
-| LOW | `tool-rakit-verify` | - | INS-MISSING | Folder /sessions/rcw-01vznkvckma9qgovhysgynym/mnt/skills: belum terpasang | - |
+| MEDIUM | `tool-radian-kit-use` | - | INS-OUTDATED | Claude Code: versi terpasang tidak sama dengan repo | - |
+| MEDIUM | `tool-radian-kit-use` | - | INS-OUTDATED | OpenCode: versi terpasang tidak sama dengan repo | - |
+| MEDIUM | `tool-radian-kit-use` | - | INS-DUPLICATE | OpenCode: nama sama dengan isi/versi berbeda di beberapa folder (rapikan: skill tidy --only duplicate) | - |
+| MEDIUM | `tool-radian-kit-use` | - | INS-OUTDATED | GitHub Copilot: versi terpasang tidak sama dengan repo | - |
+| MEDIUM | `tool-radian-kit-use` | - | INS-DUPLICATE | GitHub Copilot: nama sama dengan isi/versi berbeda di beberapa folder (rapikan: skill tidy --only duplicate) | - |
+| LOW | `accidental-data-loss-prevention` | - | INS-DUPLICATE | Antigravity: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `agent-ask-human` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `agent-ask-human` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `agent-handoff` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `agent-handoff` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `arch-adr` | - | INS-DUPLICATE | Gemini CLI: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `arch-adr` | - | INS-DUPLICATE | Antigravity CLI: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `arch-adr` | - | INS-DUPLICATE | OpenCode: salinan identik di 3 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `arch-adr` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `arch-db-design` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `arch-db-design` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `arch-design` | - | INS-DUPLICATE | Gemini CLI: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `arch-design` | - | INS-DUPLICATE | Antigravity CLI: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `arch-design` | - | INS-DUPLICATE | OpenCode: salinan identik di 3 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `arch-design` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `baseline-ui` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `baseline-ui` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `bigquery-data-transfer-service` | - | INS-DUPLICATE | Antigravity: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `building-data-apps` | - | INS-DUPLICATE | Antigravity: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `data-autocleaning` | - | INS-DUPLICATE | Antigravity: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `dataform-bigquery` | - | INS-DUPLICATE | Antigravity: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `dbt-bigquery` | - | INS-DUPLICATE | Antigravity: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `design-ai-composer-ux` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `design-ai-composer-ux` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `design-form-ux` | - | INS-DUPLICATE | Gemini CLI: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `design-form-ux` | - | INS-DUPLICATE | Antigravity CLI: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `design-form-ux` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `design-form-ux` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `design-stitch` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `design-stitch` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `design-wireframe-spec` | - | INS-DUPLICATE | Gemini CLI: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `design-wireframe-spec` | - | INS-DUPLICATE | Antigravity CLI: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `design-wireframe-spec` | - | INS-DUPLICATE | OpenCode: salinan identik di 3 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `design-wireframe-spec` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `dev-ai-assisted-workflow` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `dev-ai-assisted-workflow` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `dev-ai-cli-integration` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `dev-ai-cli-integration` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `dev-code-patterns` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `dev-code-patterns` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `dev-code-review` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `dev-code-review` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `dev-debugging` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `dev-debugging` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `dev-git-workflow` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `dev-git-workflow` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `dev-refactor-large-files` | - | INS-DUPLICATE | Gemini CLI: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `dev-refactor-large-files` | - | INS-DUPLICATE | Antigravity CLI: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `dev-refactor-large-files` | - | INS-DUPLICATE | OpenCode: salinan identik di 3 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `dev-refactor-large-files` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `developing-with-bigquery` | - | INS-DUPLICATE | Antigravity: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `discovering-gcp-data-assets` | - | INS-DUPLICATE | Antigravity: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `doc-api` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `doc-api` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `doc-html-render` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `doc-html-render` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `doc-module` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `doc-module` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `doc-page` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `doc-page` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `doc-project-status` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `doc-project-status` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `doc-user-guide` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `doc-user-guide` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `doc-workflow` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `doc-workflow` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `find-skills` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `find-skills` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `gcloud-auth-verification` | - | INS-DUPLICATE | Antigravity: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `gcp-composer-troubleshooting` | - | INS-DUPLICATE | Antigravity: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `gcp-data-pipelines` | - | INS-DUPLICATE | Antigravity: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `gcp-dataflow` | - | INS-DUPLICATE | Antigravity: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `gcp-pipeline-orchestration` | - | INS-DUPLICATE | Antigravity: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `gcp-pipeline-resource-provisioning` | - | INS-DUPLICATE | Antigravity: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `gcp-spark` | - | INS-DUPLICATE | Antigravity: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `manage-skills` | - | INS-DUPLICATE | OpenCode: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `managing-python-dependencies` | - | INS-DUPLICATE | Antigravity: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `media-penulis` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `media-penulis` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `meta-agent-memory` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `meta-agent-memory` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `meta-ai-token-strategy` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `meta-ai-token-strategy` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `meta-developer-profile` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `meta-developer-profile` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `meta-package-runner` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `meta-package-runner` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `meta-project-bootstrap` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `meta-project-bootstrap` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `meta-skill-library` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `meta-skill-library` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `ml-best-practices` | - | INS-DUPLICATE | Antigravity: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `notebook-guidance` | - | INS-DUPLICATE | Antigravity: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `ops-ci-cd` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `ops-ci-cd` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `ops-deploy-vps` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `ops-deploy-vps` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `ops-incident-runbook` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `ops-incident-runbook` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `ops-observability` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `ops-observability` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `ops-release` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `ops-release` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `ops-runbook` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `ops-runbook` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `product-blueprint-architect` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `product-blueprint-architect` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `product-marketing-sales` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `product-marketing-sales` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `product-prd` | - | INS-DUPLICATE | Gemini CLI: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `product-prd` | - | INS-DUPLICATE | Antigravity CLI: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `product-prd` | - | INS-DUPLICATE | OpenCode: salinan identik di 3 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `product-prd` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `product-roadmap` | - | INS-DUPLICATE | Gemini CLI: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `product-roadmap` | - | INS-DUPLICATE | Antigravity CLI: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `product-roadmap` | - | INS-DUPLICATE | OpenCode: salinan identik di 3 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `product-roadmap` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `product-user-story` | - | INS-DUPLICATE | Gemini CLI: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `product-user-story` | - | INS-DUPLICATE | Antigravity CLI: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `product-user-story` | - | INS-DUPLICATE | OpenCode: salinan identik di 3 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `product-user-story` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `product-validation-gtm` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `product-validation-gtm` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `qa-quality-gate` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `qa-quality-gate` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `qa-test-strategy` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `qa-test-strategy` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `qa-uat-release` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `qa-uat-release` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `sec-baseline` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `sec-baseline` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `sec-threat-model` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `sec-threat-model` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `skill-repair` | - | INS-DUPLICATE | Antigravity: duplikat milik aplikasi/pihak lain (bukan dari repo ini); biarkan kecuali Anda memasangnya sendiri | - |
+| LOW | `stack-alpinejs` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-alpinejs` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-blades` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-blades` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-celery` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-celery` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-dasa-ui` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-dasa-ui` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-django` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-django` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-django-cotton` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-django-cotton` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-docker` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-docker` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-drf` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-drf` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-flutter` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-flutter` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-htmx` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-htmx` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-llm-integration` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-llm-integration` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-object-storage` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-object-storage` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-picocss` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-picocss` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-postgresql` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-postgresql` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-pytest-django` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-pytest-django` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-python-tooling` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stack-python-tooling` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stitch-code-to-design` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stitch-code-to-design` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stitch-extract-design-md` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stitch-extract-design-md` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stitch-extract-static-html` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stitch-extract-static-html` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stitch-generate-design` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stitch-generate-design` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stitch-manage-design-system` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stitch-manage-design-system` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stitch-upload-to-stitch` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `stitch-upload-to-stitch` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-context7` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-context7` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-figcraft` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-figcraft` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-radian-kit-author` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-radian-kit-author` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-rakit` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-rakit` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-rakit-ask-human` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-rakit-ask-human` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-rakit-claim-ticket` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-rakit-claim-ticket` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-rakit-new-task` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-rakit-new-task` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-rakit-release` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-rakit-release` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-rakit-status` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-rakit-status` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-rakit-sync-progress` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-rakit-sync-progress` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-rakit-uat` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-rakit-uat` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-rakit-verify` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `tool-rakit-verify` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `web-design-guidelines` | - | INS-DUPLICATE | OpenCode: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
+| LOW | `web-design-guidelines` | - | INS-DUPLICATE | GitHub Copilot: salinan identik di 2 folder (aman, tapi sebaiknya satu lokasi) | - |
 
 ## 7. Informasi
 
-Tidak ada temuan.
+| Tingkat | Skill | Lokasi | Aturan | Pesan | Cuplikan |
+|---|---|---|---|---|---|
+| INFO | `agent-ask-human` | - | INFO-SCRIPTS | Berisi script: scripts/ask_lint.py | - |
+| INFO | `agent-handoff` | - | INFO-SCRIPTS | Berisi script: scripts/handoff_lint.py | - |
+| INFO | `dev-ai-cli-integration` | - | INFO-SCRIPTS | Berisi script: scripts/ai_cli.py | - |
+| INFO | `dev-refactor-large-files` | - | INFO-SCRIPTS | Berisi script: scripts/refactor_check.py | - |
+| INFO | `doc-html-render` | - | INFO-SCRIPTS | Berisi script: scripts/render_html.py | - |
+| INFO | `doc-module` | - | INFO-SCRIPTS | Berisi script: scripts/module_doc.py | - |
+| INFO | `doc-project-status` | - | INFO-SCRIPTS | Berisi script: scripts/status_check.py | - |
+| INFO | `meta-agent-memory` | - | INFO-SCRIPTS | Berisi script: scripts/memory_tool.py | - |
+| INFO | `meta-ai-token-strategy` | - | INFO-SCRIPTS | Berisi script: scripts/token_audit.py | - |
+| INFO | `meta-developer-profile` | - | INFO-SCRIPTS | Berisi script: scripts/profile_tool.py | - |
+| INFO | `meta-package-runner` | - | INFO-SCRIPTS | Berisi script: scripts/run_state.py | - |
+| INFO | `meta-skill-library` | - | INFO-SCRIPTS | Berisi script: scripts/library_probe.py | - |
+| INFO | `ops-runbook` | - | INFO-SCRIPTS | Berisi script: scripts/runbook_lint.py | - |
+| INFO | `product-blueprint-architect` | - | INFO-SCRIPTS | Berisi script: scripts/pack_blueprint.py | - |
+| INFO | `stack-flutter` | - | INFO-SCRIPTS | Berisi script: scripts/flutter_check.py | - |
+| INFO | `stitch-extract-design-md` | - | INFO-SCRIPTS | Berisi script: scripts/extract-live-url.mjs, tests/extract-live-url.test.mjs | - |
+| INFO | `stitch-extract-static-html` | - | INFO-SCRIPTS | Berisi script: scripts/extract_inline_html.ts, scripts/html_serialize.ts, scripts/post_process.ts, scripts/snapshot.ts, tests/html-serialize.test.mjs | - |
+| INFO | `stitch-upload-to-stitch` | - | INFO-SCRIPTS | Berisi script: scripts/upload_to_stitch.py, tests/upload-to-stitch.test.mjs | - |
+| INFO | `tool-rakit` | - | INFO-SCRIPTS | Berisi script: scripts/rakit_probe.py | - |
 
 ## 8. Rekomendasi
 
 - Perbaiki semua temuan **HIGH** sebelum skill dipasang atau dibagikan.
 - Tinjau temuan **MEDIUM**; jika memang sah, tandai baris dengan `skills-check: ignore[ATURAN]`, atau untuk seluruh skill isi `metadata.security-reviewed` (mis. `"SEC-PRIVILEGE"`) dan jelaskan alasannya di SKILL.md. Temuan HIGH tidak bisa diturunkan dengan cara ini.
-- Hapus skill **versi lama** dari folder agent agar agent tidak memilih skill yang salah.
+- Keluarkan skill **versi lama** dari folder agent dengan `skill tidy` (diarsipkan, bisa dipulihkan) agar agent tidak memilih skill yang salah.
 - Pasang ulang skill **kedaluwarsa**: `python scripts/install_skills.py --target agents claude --prune`.
 
 ## 9. Aturan yang Diperiksa

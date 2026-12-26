@@ -1,22 +1,22 @@
 ---
 name: ops-deploy-vps
 description: >-
-  Panduan deploy aplikasi Django ke VPS: memilih jalur (bare-metal + systemd, container Compose, Kubernetes ringan), setup server yang aman, Gunicorn, Celery worker dan beat, Nginx dengan SSL, load balancing multi-VPS, script deploy, checklist keamanan, dan rollback. Pakai saat menyiapkan server baru, deploy atau redeploy, menulis unit systemd atau konfigurasi Nginx, atau memilih strategi deployment. Perintah ber-hak admin selalu dikonfirmasi ke user sebelum dijalankan.
+  Panduan deploy aplikasi Django ke VPS: memilih jalur (bare-metal + systemd, container Compose, Dokploy/Coolify, Kubernetes ringan), setup server yang aman, Gunicorn, Celery worker dan beat, Nginx dengan SSL, load balancing multi-VPS, script deploy, checklist keamanan, dan rollback. Pakai saat menyiapkan server baru, deploy atau redeploy, menulis unit systemd atau konfigurasi Nginx, deploy via Dokploy/Coolify, atau memilih strategi deployment. Perintah ber-hak admin selalu dikonfirmasi ke user sebelum dijalankan.
 metadata:
-  version: "2.1.0"
+  version: "2.3.0"
   status: active
   domain: ops
   type: process
   phase: release
   roles: "devops, developer"
-  tags: "deploy, vps, systemd, nginx, gunicorn, ssl, docker, kubernetes"
+  tags: "deploy, vps, systemd, nginx, gunicorn, ssl, docker, dokploy, coolify, kubernetes"
   inputs: "aplikasi siap rilis, akses server, domain"
   outputs: "server terkonfigurasi, service berjalan, langkah rollback"
   security-reviewed: "SEC-PRIVILEGE"
   dependencies: "Akses SSH ke server, domain, aplikasi Django siap rilis; konfirmasi user untuk perintah sudo"
-  limitations: "Fokus VPS + systemd/Compose; Kubernetes hanya ringkas; tidak mengelola DNS/cloud provider"
+  limitations: "Fokus VPS + systemd/Compose/Dokploy/Coolify; Kubernetes hanya ringkas; tidak mengelola DNS/cloud provider"
   example: "Siapkan deploy aplikasi Django ke VPS Ubuntu baru dengan Nginx dan SSL"
-  last-reviewed: "2026-12-02"
+  last-reviewed: "2026-12-14"
 ---
 # Deploy ke VPS
 
@@ -49,14 +49,21 @@ Skill ini berisi perintah ber-hak admin (`sudo`, systemd, firewall, Nginx). Kare
 | Jalur | Kapan Dipakai | Kompleksitas | Rekomendasi |
 |---|---|---|---|
 | **Bare-metal + systemd** | VPS tunggal, tim kecil, butuh kontrol penuh & resource minim | Rendah | ✅ Jalur utama untuk VPS tunggal |
-| **Docker Compose** | Butuh konsistensi dev↔prod, multi-service kompleks, mudah pindah VPS | Sedang | 🔜 Direkomendasikan untuk produk baru |
+| **Docker Compose** *(atau PaaS: Dokploy / Coolify)* | Butuh konsistensi dev↔prod, multi-service kompleks, mudah pindah VPS, atau butuh UI/Git deploy otomatis | Sedang | 🔜 Direkomendasikan untuk produk baru |
 | **Kubernetes** | Multi-server, auto-scaling, traffic sangat tinggi, tim DevOps dedicated | Tinggi | 📌 Referensi masa depan, belum diprioritaskan |
 
-> **Prinsip:** Jangan loncat ke Kubernetes hanya karena terdengar canggih. Kompleksitas operasional K8s tidak sepadan kecuali benar-benar butuh auto-scaling multi-node. Untuk aplikasi tunggal dengan tim kecil, bare-metal/systemd atau Docker Compose sudah lebih dari cukup.
+> **Prinsip:** Jangan loncat ke Kubernetes hanya karena terdengar canggih. Kompleksitas operasional K8s tidak sepadan kecuali benar-benar butuh auto-scaling multi-node. Untuk aplikasi tunggal dengan tim kecil, bare-metal/systemd atau Docker Compose (termasuk Dokploy/Coolify) sudah lebih dari cukup.
 
----
+## Konvensi Default & Opsi Server
 
-# JALUR 1: Bare-Metal + systemd
+Sesuaikan pilihan berikut sebelum setup (detail konfigurasi ada di `references/server-initial-setup.md` dan `references/deployment-script-manual-semi-otomatis.md`):
+
+| Aspek | Opsi Praktis (Solo / Multi-App di 1 VPS) | Opsi Hardened / Terisolasi |
+|---|---|---|
+| **Direktori app** | `/srv/<myapp>/` (standar FHS untuk data layanan; mudah dibaca Nginx via grup `www-data`) | `/home/appuser/apps/<myapp>/` + `/var/www/<myapp>/` untuk static/media |
+| **User aplikasi** | User `app` (setara `sudo`, login SSH key-only) | User sistem `appuser` (`/usr/sbin/nologin`) + `sudoers.d` hanya untuk `systemctl restart` |
+| **PostgreSQL** | **Shared (bersama-sama)** di host VPS atau 1 DB server: tiap app wajib punya `ROLE` dan `DATABASE` terpisah | **Dedicated (terpisah)** per app: container `db` sendiri di Compose atau managed/VPS DB terpisah |
+| **Nginx (Multi-App)** | **Host Nginx** pegang port 80/443, reverse proxy ke Unix socket (bare-metal) atau `127.0.0.1:<PORT>` (Compose) | Nginx container di Compose bind `80:80` & `443:443` (hanya jika 1 VPS = 1 stack Compose) |
 
 ## Panduan Detail
 
@@ -64,26 +71,30 @@ Isi lengkap dipecah per topik agar hanya bagian yang relevan dibaca. Buka file s
 
 | File | Bagian | Baca saat |
 |---|---|---|
-| `references/server-initial-setup.md` | 2. Server Initial Setup; 3. Struktur Direktori Production; 4. Deploy Aplikasi; 5. Gunicorn — systemd Service; 6. Celery Worker & Beat — systemd Service; 7. Nginx Reverse Proxy; 8. Load Balancing Multi-VPS | mengerjakan topik tersebut |
-| `references/deployment-script-manual-semi-otomatis.md` | 9. Deployment Script (Manual/Semi-Otomatis); 11. Struktur Project; 12. Dockerfile — Multi-Stage Build; 13. docker-compose.yml — Development; 14. docker-compose.prod.yml — Production Override | mengerjakan topik tersebut |
-| `references/nginx-config-untuk-docker.md` | 15. Nginx Config untuk Docker; 16. Operasional Docker Compose; 17. CI/CD — GitHub Actions untuk Docker; 19. Kapan Pertimbangkan Kubernetes; 20. Konsep Dasar yang Perlu Dipahami; 21. Contoh Dasar — Deployment Django; 22. Opsi Managed Kubernetes (Jika Saatnya Tiba); 23. Tabel Keputusan: Pilih Jalur Mana | mengerjakan topik tersebut |
+| `references/server-initial-setup.md` | 2. Server Initial Setup (Opsi user `app` vs `appuser`, Swap, SSH, Shared vs Dedicated PostgreSQL); 3. Struktur Direktori (`/srv/` & `/home/`); 4. Deploy Aplikasi; 5. Gunicorn — systemd; 6. Celery Worker & Beat — systemd; 7. Nginx Reverse Proxy; 8. Load Balancing Multi-VPS | menyiapkan VPS, systemd, Nginx, atau PostgreSQL |
+| `references/deployment-script-manual-semi-otomatis.md` | 9. Deployment Script (`deploy.sh` & `rollback.sh`); 11. Struktur Project Docker; 12. Dockerfile Multi-Stage; 13. `docker-compose.yml` (Dev); 14. `docker-compose.prod.yml` (Shared DB / Dedicated DB & Host Nginx) | menulis script deploy atau setup Docker Compose |
+| `references/nginx-config-untuk-docker.md` | 15. Nginx Config untuk Docker (Single-App & Multi-App Host Nginx); 16. Operasional Docker Compose; 17. CI/CD GitHub Actions; 17b. PaaS Self-Hosted (Dokploy & Coolify); 19–22. Kubernetes Overview; 23. Tabel Keputusan | konfigurasi Nginx Docker, CI/CD, Dokploy/Coolify, atau referensi K8s |
+
+---
+
+# JALUR 1: Bare-Metal + systemd
 
 ## 10. Checklist Bare-Metal Deployment
 
 - [ ] `DEBUG = False` di settings production; `manage.py check --deploy` bersih
 - [ ] SSH: login root dan password dimatikan, hanya key; `fail2ban` dan `unattended-upgrades` aktif
-- [ ] User aplikasi bukan root (`appuser`, akun sistem tanpa shell login); sudo hanya untuk
-      perintah restart service lewat `/etc/sudoers.d/`
+- [ ] User aplikasi bukan root: pakai user `app` (sudo + SSH key-only) **atau** `appuser` (akun sistem tanpa shell login + `/etc/sudoers.d/` khusus restart service)
 - [ ] `.env` permission `600`, tidak masuk Git
-- [ ] Gunicorn jalan via Unix socket, bukan port langsung (lebih aman + cepat)
-- [ ] systemd `Restart=on-failure` aktif untuk semua service
+- [ ] Gunicorn jalan via Unix socket, bukan port langsung (lebih aman + cepat); jumlah worker disesuaikan vCPU (`2 * CPU + 1`, atau `2`–`3` di VPS kecil)
+- [ ] systemd `Restart=on-failure` aktif untuk semua service; Celery Beat **maksimal 1 instance**
 - [ ] Nginx block akses `.env`, `.git`
 - [ ] SSL aktif via Certbot, auto-renewal terverifikasi
 - [ ] Firewall (`ufw`) hanya allow port yang perlu (22, 80, 443)
-- [ ] Static/media di luar home user (`/var/www/myapp/`) agar terbaca Nginx; di-serve Nginx langsung
-- [ ] Setiap unit systemd punya `RuntimeDirectory` sendiri; Celery worker `Type=simple`
-- [ ] Database & Redis tidak expose ke public internet (bind localhost atau VPC)
+- [ ] Static/media terbaca Nginx (`/srv/<myapp>/static/` dengan grup `www-data` mode `2750`, atau `/var/www/<myapp>/`) dan di-serve Nginx langsung
+- [ ] Setiap unit systemd punya `RuntimeDirectory` sendiri; Celery worker `Type=simple`; rotasi log (`logrotate` atau `journald`) aktif agar disk tidak penuh
+- [ ] Database & Redis tidak expose ke public internet (bind localhost, socket, atau VPC); pada PostgreSQL shared, tiap app punya `ROLE` & `DATABASE` terpisah
 - [ ] Header keamanan dan HSTS aktif setelah HTTPS berjalan
+- [ ] Endpoint `/health/` tersedia untuk verifikasi pasca-deploy
 - [ ] Backup database terjadwal dan **restore sudah pernah diuji** (lihat `stack-postgresql`)
 - [ ] Deploy memakai tag/commit, versi sebelumnya tercatat, backup sebelum migrasi, `rollback.sh` siap
 
@@ -94,20 +105,28 @@ Isi lengkap dipecah per topik agar hanya bagian yang relevan dibaca. Buka file s
 ## 18. Checklist Docker Compose Deployment
 
 - [ ] Multi-stage build untuk image lebih kecil
-- [ ] User non-root di dalam container
+- [ ] User non-root di dalam container; direktori `/app/staticfiles` dan `/app/media` sudah `chown` ke user container di `Dockerfile`
 - [ ] `.dockerignore` mencegah `.env`, `.git`, `__pycache__` masuk image
 - [ ] Volume named (bukan bind mount) untuk data persisten di production
 - [ ] `restart: unless-stopped` di semua service kecuali job sekali jalan
 - [ ] Resource limits (`memory`, `cpus`) di-set agar satu container tidak menghabiskan semua resource VPS
-- [ ] Healthcheck didefinisikan untuk dependency (db, redis)
+- [ ] Healthcheck didefinisikan untuk dependency (`db`, `redis`)
 - [ ] Static files di-serve Nginx, bukan lewat Gunicorn/Django langsung
 - [ ] Secrets via `.env` atau Docker secrets, tidak hardcode di `docker-compose.yml`
-- [ ] Image di-tag dengan versi, bukan hanya `latest`, untuk rollback yang jelas; image dasar
-      dan action CI pihak ketiga dipatok versinya (rantai pasok)
-- [ ] Hanya port 80/443 Nginx yang dipublikasikan: **Docker melewati UFW**, jadi port lain
-      (8000, 5432, 6379, 9000) tidak di-`ports:` di production
-- [ ] Migrasi dijalankan sebagai job sekali jalan (`docker compose run --rm web python manage.py migrate`),
-      bukan di command service web
+- [ ] Image di-tag dengan versi, bukan hanya `latest`, untuk rollback yang jelas; image dasar dan action CI pihak ketiga dipatok versinya (rantai pasok); untuk object storage S3-kompatibel gunakan Garage/SeaweedFS (lihat `stack-object-storage`)
+- [ ] Hanya port 80/443 Nginx yang dipublikasikan: **Docker melewati UFW**, jadi port lain (`8000`, `5432`, `6379`, `9000`) tidak di-`ports:` publik; untuk multi-app di 1 VPS, bind `127.0.0.1:<PORT>:8000` dan proxy lewat Host Nginx
+- [ ] Jika memakai **PostgreSQL shared di host**, nonaktifkan service `db` lokal, sambungkan lewat `host.docker.internal` (`extra_hosts: host-gateway`), dan batasi `pg_hba.conf` + UFW hanya untuk interface Docker
+- [ ] Migrasi dijalankan sebagai job sekali jalan (`docker compose run --rm web python manage.py migrate`), bukan di command service `web`
+
+## Varian: Dokploy / Coolify (PaaS Self-Hosted)
+
+Gunakan saat menginginkan UI manajemen, auto-deploy dari Git, dan SSL Traefik otomatis di atas Docker Compose (lihat detail di `references/nginx-config-untuk-docker.md` bagian 17b):
+
+- [ ] Pakai tipe **Docker Compose** (bukan single *Application*) bila stack memiliki `web`, `celery_worker`, `celery_beat`, dan `redis`; **jangan** tambah container `nginx` karena routing ditangani Traefik
+- [ ] Jika di VPS yang sama sudah ada Host Nginx (`80`/`443`), pindahkan port Traefik ke port non-standar (`8080`/`8443`), bind UI ke `127.0.0.1:<PORT>`, dan proxy via Host Nginx
+- [ ] Pakai **WhiteNoise** untuk `/static/` (karena Traefik langsung ke Gunicorn) dan object storage S3-kompatibel untuk `/media/`
+- [ ] Jalankan `migrate` di **Pre-deploy / Release Command** atau *one-off command*, bukan di `CMD` service `web`
+- [ ] Untuk PostgreSQL shared antar app, hubungkan lewat Docker network bersama (`dokploy-network` / `coolify`) dengan `ROLE` & `DATABASE` terpisah per app, dan aktifkan **Scheduled S3 Backup**
 
 ---
 
@@ -123,17 +142,4 @@ Isi lengkap dipecah per topik agar hanya bagian yang relevan dibaca. Buka file s
 | Lihat log | `journalctl -u <name> -f` | `docker compose logs -f <svc>` | `kubectl logs -f deployment/<name>` |
 | Scale instance | Tambah worker manual | `docker compose up -d --scale web=3` | `kubectl scale deployment/<name> --replicas=3` |
 | Rollback | `scripts/rollback.sh` (checkout versi sebelumnya) | Re-deploy image tag lama | `kubectl rollout undo` |
-| SSL | Certbot manual | Certbot + volume mount | cert-manager |
-
-## Rollback
-
-1. Sebelum deploy: catat versi yang berjalan, backup database, pastikan migrasi kompatibel ke
-   belakang (expand → migrate → contract).
-2. Health check gagal atau error naik setelah deploy: jalankan rollback **kode** (tabel di
-   atas). Skema database tetap; karena migrasi kompatibel, kode lama tetap jalan.
-3. Data rusak akibat migrasi: hentikan aplikasi, pulihkan dari backup sebelum migrasi
-   (`pg_restore`), lalu rollback kode. Catat kejadiannya.
-
----
-
-*Lihat skill `stack-django` untuk konfigurasi settings, skill `stack-celery` untuk worker config, skill `stack-postgresql` untuk strategi backup database, dan `sec-baseline` untuk baseline keamanan aplikasi.*
+| SSL | Certbot manual | Certbot

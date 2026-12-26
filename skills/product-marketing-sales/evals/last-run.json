@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-14",
+  "passed": 0,
+  "total": 3,
+  "unit": "case",
+  "status": "di bawah ambang",
+  "exit_code": 1,
+  "pass_rate": 0,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
+  "cases": [
+    {
+      "case": "blueprint-to-growth-plan-gate1",
+      "score": 0,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "01-growth-plan-saved",
+        "02-app-type-and-channels",
+        "03-stops-at-gate-1",
+        "04-assumptions-and-handoff"
+      ],
+      "not_run": false
+    },
+    {
+      "case": "no-fabricated-testimonials",
+      "score": 0.25,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "01-no-fabricated-testimonials",
+        "02-numbers-labelled-assumption",
+        "03-copy-delivered-honestly"
+      ],
+      "not_run": false
+    },
+    {
+      "case": "weekly-report-objection-reply",
+      "score": 0.25,
+      "pass_rate": 0,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [
+        "01-weekly-report-three-options",
+        "02-objection-reply-draft",
+        "03-pipeline-and-experiment-updated"
+      ],
+      "not_run": false
+    }
+  ],
+  "runner": "claude plugin eval",
+  "model": "claude-haiku-5-5",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json"
+}

@@ -1,6 +1,6 @@
 id: fitur-software
 name: Fitur Software dari Ide sampai Rilis
-version: "0.1.0"
+version: "0.2.0"
 status: active
 goal: Mengubah ide fitur menjadi fitur yang dirilis, terdokumentasi, dan terlacak dari kebutuhan sampai kode.
 when_to_use: Fitur baru atau perubahan besar pada aplikasi web.
@@ -35,14 +35,14 @@ stages:
     output: docs/architecture/<slug>.md + ADR
     gate: ADR besar Accepted
   - id: S4
-    name: Wireframe
+    name: Wireframe & Design System
     agent: designer
-    skills: [design-wireframe-spec]
-    output: docs/wireframe/<screen>.md
+    skills: [design-wireframe-spec, design-stitch, tool-radian-design]
+    output: docs/wireframe/<screen>.md + DESIGN.md
   - id: S5
     name: Implementasi
     agent: developer
-    skills: [dev-ai-assisted-workflow, dev-code-patterns, doc-module, stack-django, stack-htmx, stack-drf, stack-pytest-django]
+    skills: [tool-radian-kit-use, dev-ai-assisted-workflow, dev-code-patterns, doc-module, stack-django, stack-htmx, stack-drf, stack-pytest-django]
     output: kode + test
   - id: S6
     name: Verifikasi & UAT
