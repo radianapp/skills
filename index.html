@@ -369,7 +369,7 @@
               <text x="236" y="90" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-family="Inter, sans-serif">Cek keamanan &amp; uji</text>
 
               <rect x="352" y="42" width="90" height="68" rx="12" fill="var(--accent-soft)" stroke="var(--cta)" stroke-width="1.8" />
-              <text x="397" y="70" text-anchor="middle" fill="var(--heading)" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">skill sync</text>
+              <text x="397" y="70" text-anchor="middle" fill="var(--heading)" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">skills sync</text>
               <text x="397" y="90" text-anchor="middle" fill="var(--accent-text)" font-size="10.5" font-family="Inter, sans-serif">Pasang otomatis</text>
 
               <rect x="18" y="156" width="424" height="114" rx="14" fill="var(--bg-soft)" stroke="var(--border)" stroke-width="1.5" />
@@ -454,30 +454,34 @@
       <div class="section-head">
         <span class="sec-label" data-i18n="inst_lbl">Mulai dalam 2 Menit</span>
         <h2 data-i18n="inst_h2">Cara Instal, Cek Kesehatan Sistem, &amp; Sistem yang Didukung</h2>
-        <p data-i18n-html="inst_p">Tidak perlu Node bundler atau setup rumit. Cukup Python 3.9+ dan perintah <code>skill</code> bawaan repositori.</p>
+        <p data-i18n-html="inst_p">Tidak perlu Node bundler atau setup rumit. Cukup Python 3.9+ dan perintah global <code>skills</code> (bentuk jamak agar tidak bentrok dengan <code>/usr/bin/skill</code> bawaan Linux).</p>
       </div>
 
       <div class="grid-2">
         <div class="card">
-          <h3>Langkah 1 — Kloning &amp; Cek dengan <code>skill doctor</code></h3>
+          <h3>Langkah 1 — Kloning, Instal Global, &amp; <code>skills doctor</code></h3>
           <p style="color:var(--muted); font-size:0.93rem;">
-            Perintah <code>doctor</code> memeriksa Python, paket YAML/Markdown, Git, dan mendeteksi AI CLI mana saja yang siap dipakai di komputer Anda.
+            Jalankan installer global sekali agar perintah <code>skills</code> bisa dipakai dari folder proyek mana saja, lalu cek kesehatan sistem dengan <code>skills doctor</code>.
           </p>
           <div class="term">
             <div class="term-bar">
-              <span>PowerShell (Windows) / Terminal (Linux &amp; macOS)</span>
+              <span>Windows PowerShell / Linux &amp; macOS Terminal</span>
               <button type="button" class="copy-btn" data-copy>Salin</button>
             </div>
             <pre>git clone https://github.com/radianapp/skills.git
 cd skills
 
-# Windows PowerShell:
-.\skill.ps1 doctor
-.\skill.ps1 sync
+# Windows PowerShell (jika diblokir ExecutionPolicy, jalankan:
+# powershell -ExecutionPolicy Bypass -File .\install-global.ps1)
+.\install-global.ps1
+# Buka terminal baru, lalu:
+skills doctor
 
-# Linux / macOS:
-./skill.sh doctor
-./skill.sh sync</pre>
+# Linux / macOS (beri izin eksekusi dulu, atau jalankan lewat bash):
+chmod +x ./install-global.sh ./skills.sh
+./install-global.sh          # atau: bash ./install-global.sh
+source ~/.bashrc             # atau: source ~/.zshrc
+skills doctor</pre>
           </div>
           <div class="pill-list">
             <span class="chip">Windows (.ps1 / .cmd)</span>
@@ -489,19 +493,22 @@ cd skills
         <div class="card">
           <h3>Langkah 2 — Buka Web UI atau Pilih AI CLI</h3>
           <p style="color:var(--muted); font-size:0.93rem;">
-            Lebih suka klik tombol daripada mengetik? Jalankan <strong>Skill Manager</strong> lokal di browser, atau lihat &amp; ganti AI CLI aktif untuk fitur otomasi AI.
+            Setelah instalasi global aktif, seluruh perintah di bawah berlaku sama di Windows, Linux, maupun macOS. (Tanpa instal global, ganti <code>skills</code> dengan <code>.\skills.ps1</code> atau <code>bash ./skills.sh</code>.)
           </p>
           <div class="term">
             <div class="term-bar">
-              <span>Web UI &amp; Manajemen AI CLI</span>
+              <span>Web UI &amp; Manajemen AI CLI (Lintas OS)</span>
               <button type="button" class="copy-btn" data-copy>Salin</button>
             </div>
-            <pre># Buka Web Skill Manager (http://127.0.0.1:8765)
-.\skill.ps1 ui
+            <pre># Sinkronkan semua skill ke AI agent terpasang
+skills sync
+
+# Buka Web Skill Manager (http://127.0.0.1:8765)
+skills ui
 
 # Lihat daftar AI CLI terpasang &amp; ganti AI aktif
-.\skill.ps1 ai-cli list
-.\skill.ps1 ai-cli use agy</pre>
+skills ai-cli list
+skills ai-cli use agy</pre>
           </div>
           <div class="pill-list">
             <span class="chip">claude</span>
@@ -528,7 +535,7 @@ cd skills
           <span class="chip" style="margin-bottom:10px;">1. Domain = Rak Buku</span>
           <h3>16 Bidang Terkontrol</h3>
           <p style="color:var(--muted); margin:0;">
-            Setiap nama skill diawali nama domainnya, misalnya <code>doc-*</code> untuk dokumentasi, <code>dev-*</code> untuk coding, <code>qa-*</code> untuk pengujian. Cek daftar lengkap dengan <code>skill domains</code>.
+            Setiap nama skill diawali nama domainnya, misalnya <code>doc-*</code> untuk dokumentasi, <code>dev-*</code> untuk coding, <code>qa-*</code> untuk pengujian. Cek daftar lengkap dengan <code>skills domains</code>.
           </p>
         </div>
         <div class="card">
@@ -542,7 +549,7 @@ cd skills
           <span class="chip chip--ok" style="margin-bottom:10px;">3. Katalog = Daftar Isi</span>
           <h3>Selalu Sinkron</h3>
           <p style="color:var(--muted); margin:0;">
-            Perintah <code>skill build</code> menghasilkan <a href="catalog.html">catalog.html</a> dan <code>catalog.json</code> agar Anda bisa mencari skill, cek status <code>active</code>/<code>draft</code>, dan hasil eval.
+            Perintah <code>skills build</code> menghasilkan <a href="catalog.html">catalog.html</a> dan <code>catalog.json</code> agar Anda bisa mencari skill, cek status <code>active</code>/<code>draft</code>, dan hasil eval.
           </p>
         </div>
       </div>
@@ -612,52 +619,52 @@ cd skills
           <h3>Cari Skill yang Sudah Ada Sebelum Membuat Baru</h3>
           <p style="color:var(--muted);">Gunakan pencarian frasa persis (<code>--exact</code>) agar hasilnya tepat sasaran, atau cek daftar domain valid.</p>
           <div class="term"><div class="term-bar"><span>CLI</span><button type="button" class="copy-btn" data-copy>Salin</button></div>
-<pre>.\skill.ps1 domains
-.\skill.ps1 search "form inline" --exact
-.\skill.ps1 find doc --local</pre></div>
+<pre>skills domains
+skills search "form inline" --exact
+skills find doc --local</pre></div>
         </div>
 
         <div class="step-panel" data-panel="1">
           <h3>Buat dari Template atau Impor File <code>SKILL.md</code></h3>
           <p style="color:var(--muted);">Punya file <code>SKILL.md</code> sendiri? Impor langsung — CLI otomatis mengecek domain, sintaks, dan konvensi.</p>
           <div class="term"><div class="term-bar"><span>CLI</span><button type="button" class="copy-btn" data-copy>Salin</button></div>
-<pre>.\skill.ps1 new doc-panduan --ai "panduan onboarding user"
-.\skill.ps1 import path\ke\skill.md</pre></div>
+<pre>skills new doc-panduan --ai "panduan onboarding user"
+skills import path/ke/skill.md</pre></div>
         </div>
 
         <div class="step-panel" data-panel="2">
           <h3>Edit Manual atau Minta AI Memperbaiki</h3>
           <p style="color:var(--muted);">Setiap perubahan divalidasi terhadap <code>taxonomy.yaml</code> dan pemindai keamanan konten.</p>
           <div class="term"><div class="term-bar"><span>CLI</span><button type="button" class="copy-btn" data-copy>Salin</button></div>
-<pre>.\skill.ps1 edit doc-panduan
-.\skill.ps1 ai doc-panduan "tambahkan checklist akhir"
-.\skill.ps1 verify doc-panduan --fix</pre></div>
+<pre>skills edit doc-panduan
+skills ai doc-panduan "tambahkan checklist akhir"
+skills verify doc-panduan --fix</pre></div>
         </div>
 
         <div class="step-panel" data-panel="3">
           <h3>Buat Skenario Uji dan Jalankan Evaluasi</h3>
           <p style="color:var(--muted);">Di CLI cukup tambah <code>--init</code>; di Web UI klik tab <strong>Test → Saran skenario dari AI</strong>.</p>
           <div class="term"><div class="term-bar"><span>CLI</span><button type="button" class="copy-btn" data-copy>Salin</button></div>
-<pre>.\skill.ps1 eval doc-panduan --init
-.\skill.ps1 eval doc-panduan</pre></div>
+<pre>skills eval doc-panduan --init
+skills eval doc-panduan</pre></div>
         </div>
 
         <div class="step-panel" data-panel="4">
           <h3>Aktifkan Skill Draft dan Sinkronkan ke Agent</h3>
           <p style="color:var(--muted);">Skill berstatus <code>draft</code> tidak ikut terpasang sampai diaktifkan ke <code>active</code>.</p>
           <div class="term"><div class="term-bar"><span>CLI</span><button type="button" class="copy-btn" data-copy>Salin</button></div>
-<pre>.\skill.ps1 drafts
-.\skill.ps1 drafts activate --fix
-.\skill.ps1 sync</pre></div>
+<pre>skills drafts
+skills drafts activate --fix
+skills sync</pre></div>
         </div>
 
         <div class="step-panel" data-panel="5">
           <h3>Pensiunkan, Arsipkan, atau Pulihkan Skill</h3>
           <p style="color:var(--muted);">Skill tidak dihapus permanen agar riwayat tetap aman. Gunakan <code>retire</code>, <code>restore</code>, atau <code>tidy</code> untuk merapikan folder agent.</p>
           <div class="term"><div class="term-bar"><span>CLI</span><button type="button" class="copy-btn" data-copy>Salin</button></div>
-<pre>.\skill.ps1 retire nama-skill --no-replacement --archive
-.\skill.ps1 restore nama-skill
-.\skill.ps1 tidy</pre></div>
+<pre>skills retire nama-skill --no-replacement --archive
+skills restore nama-skill
+skills tidy</pre></div>
         </div>
 
         <div style="margin-top: var(--sp-3); display:flex; gap:12px; flex-wrap:wrap;">
@@ -680,26 +687,26 @@ cd skills
         <div class="card">
           <h3>Mengambil Skill Baru (Update)</h3>
           <p style="color:var(--muted); font-size:0.93rem;">
-            Skill baru dari repositori pusat tidak otomatis masuk sebelum Anda menarik pembaruan. Jalankan dua perintah ini (atau aktifkan <code>auto_sync_on_pull: true</code> + <code>skill hooks install</code> agar otomatis sinkron setelah <code>git pull</code>):
+            Skill baru dari repositori pusat tidak otomatis masuk sebelum Anda menarik pembaruan. Jalankan dua perintah ini (atau aktifkan <code>auto_sync_on_pull: true</code> + <code>skills hooks install</code> agar otomatis sinkron setelah <code>git pull</code>):
           </p>
           <div class="term">
             <div class="term-bar"><span>Update dari Repo Utama</span><button type="button" class="copy-btn" data-copy>Salin</button></div>
             <pre>git pull
-.\skill.ps1 sync</pre>
+skills sync</pre>
           </div>
         </div>
 
         <div class="card">
           <h3>Mengubah / Menambah Skill Tanpa Conflict</h3>
           <p style="color:var(--muted); font-size:0.93rem;">
-            Hindari mengedit langsung file bawaan di hasil clone. Buat <strong>repo overlay</strong> sendiri dengan <code>skill init</code> (atau beri awalan <code>org-*</code> untuk skill internal), lalu tarik pembaruan inti lewat <code>upstream sync</code>:
+            Hindari mengedit langsung file bawaan di hasil clone. Buat <strong>repo overlay</strong> sendiri dengan <code>skills init</code> (atau beri awalan <code>org-*</code> untuk skill internal), lalu tarik pembaruan inti lewat <code>upstream sync</code>:
           </p>
           <div class="term">
             <div class="term-bar"><span>Repo Overlay (Anti-Conflict)</span><button type="button" class="copy-btn" data-copy>Salin</button></div>
-            <pre>.\skill.ps1 init ..\my-skills
+            <pre>skills init ../my-skills
 # di folder my-skills, tarik update repo inti kapan saja:
-.\skill.ps1 upstream sync
-.\skill.ps1 sync</pre>
+skills upstream sync
+skills sync</pre>
           </div>
         </div>
       </div>
@@ -740,7 +747,7 @@ cd skills
     st2_t: "Built for Every Team Role", st2_p: "Not just for programmers. Includes skills for <strong>Product Managers</strong>, <strong>Designers</strong>, <strong>QA</strong>, <strong>Tech Writers</strong>, and <strong>DevOps</strong>.",
     st3_t: "Cross-Provider & Editor", st3_p: "Write once in this repo, then sync to <strong>Claude Code</strong>, <strong>Antigravity</strong>, <strong>Gemini CLI</strong>, <strong>Codex</strong>, <strong>Cursor</strong>, <strong>Copilot</strong>, and <strong>OpenCode</strong>.",
     inst_lbl: "Start in 2 Minutes", inst_h2: "Installation, Health Check, & Supported Systems",
-    inst_p: "No Node bundler or complex setup required. Just Python 3.9+ and the built-in <code>skill</code> command.",
+    inst_p: "No Node bundler or complex setup required. Just Python 3.9+ and the built-in <code>skills</code> command (plural to avoid colliding with Linux <code>/usr/bin/skill</code>).",
     kat_lbl: "Structure", kat_h2: "Domains, Catalog, and Skills — Like a Library",
     kat_p: "To keep dozens or hundreds of skills organized, this repository groups them into three simple layers.",
     cyc_lbl: "End-to-End Workflow", cyc_h2: "From Concept to Managing, Editing, and Retiring Skills",
