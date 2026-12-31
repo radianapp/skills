@@ -1,61 +1,60 @@
 ---
 name: stack-celery
-source_hash: c606284ba13b
-generated: 2026-12-02
-model: "default CLI"
+source_hash: e841b80f7f3f
+generated: 2026-12-27
+model: "claude-haiku-5-5"
 ---
 
 ## Singkatnya
-Skill ini berisi panduan agar pekerjaan berat di aplikasi web tidak membuat halaman lambat. Pekerjaan itu dipindah ke "jalur belakang" dan dikerjakan pelan-pelan oleh petugas khusus. Hasilnya, pengguna tetap bisa memakai aplikasi sambil menunggu.
+Skill ini membantu tim membuat pekerjaan berat berjalan di belakang layar, supaya aplikasi tetap cepat dan pekerjaan tidak hilang saat ada gangguan. Alat utamanya adalah Celery, dengan Redis sebagai tempat antrian pekerjaan.
 
 ## Untuk apa
-Beberapa pekerjaan di aplikasi memakan waktu lama. Contohnya membuat laporan Excel, memproses data dengan AI, mengirim notifikasi, atau mengambil data dari situs lain. Kalau dikerjakan langsung, layar pengguna macet menunggu.
+Ada pekerjaan yang lama, seperti membuat laporan besar, memproses data dengan AI, atau mengambil data dari layanan lain. Jika dikerjakan saat pengguna menunggu di layar, halaman bisa macet atau gagal. Skill ini memindahkan pekerjaan tersebut ke antrian. Pengguna tetap bisa memakai aplikasi, sementara pekerjaan selesai di belakang layar.
 
-Skill ini memandu pembuat aplikasi memindahkan pekerjaan tersebut ke latar belakang (di balik layar). Alat yang dipakai bernama Celery. Skill ini juga mengatur agar pekerjaan di belakang layar:
-
-- tidak dikerjakan dua kali dengan hasil ganda,
-- diulang otomatis bila gagal karena gangguan sementara,
-- tidak berjalan terlalu lama tanpa batas,
-- bisa dijadwalkan, misalnya tiap malam jam 2,
-- bisa dipantau, sehingga ketahuan kalau ada yang macet.
+Skill ini juga mengatur beberapa hal penting:
+- Pekerjaan tidak dikerjakan dua kali, walaupun dipicu dua kali.
+- Pekerjaan yang gagal karena gangguan sementara akan dicoba lagi, dengan jeda yang makin lama.
+- Pekerjaan yang gagal karena kesalahan biasa tidak diulang terus-menerus.
+- Pekerjaan yang berjalan terlalu lama dihentikan.
+- Pekerjaan berjadwal, misalnya setiap malam, bisa diatur.
 
 ## Dipakai di mana
-Dipakai saat membangun atau memeriksa aplikasi web berbasis Django (kerangka untuk membuat aplikasi web). Skill ini dipakai ketika ada:
-
-- proses berat yang perlu dipindah dari layar utama (ekspor, AI, webhook, pengambilan data otomatis),
-- tugas terjadwal, seperti membersihkan data lama,
-- antrean pekerjaan dan petugas yang mengerjakannya,
-- penerapan di server, termasuk memakai Docker Compose.
+Skill ini dipakai saat tim membuat, mengubah, atau memeriksa kode yang berjalan di belakang layar. Contohnya ekspor laporan, pengiriman webhook, pemrosesan AI, pengambilan data dari situs lain, dan tugas terjadwal. Skill ini juga dipakai saat menyiapkan tempat menjalankan pekerja di server, dengan Docker Compose atau systemd.
 
 ## Siapa yang memakai
-Pemakai langsungnya adalah pengembang aplikasi dan tim yang mengurus server. Staf dan manajer tidak memakainya sendiri. Mereka merasakan hasilnya: aplikasi lebih lancar dan laporan tidak gagal di tengah jalan.
+- **Developer**: menulis dan memeriksa kode pekerjaan latar belakang.
+- **DevOps**: menyiapkan server, pekerja, jadwal, dan pemantauan.
 
 ## Contoh kasus
-Bu Rina, staf keuangan, menekan tombol "Unduh laporan bulanan". Dulu layarnya berputar lama, lalu sering muncul pesan gagal.
+Sebuah tim keuangan sering meminta laporan Excel yang besar. Saat ini, halaman laporan sering berputar lama, lalu gagal karena waktu habis.
 
-Tim pengembang memakai skill ini. Pembuatan laporan dipindah ke belakang layar. Saat Bu Rina menekan tombol, aplikasi langsung menjawab: "Laporan sedang dibuat". Statusnya tercatat di database (tempat penyimpanan data) dan tampil di layar miliknya saja. Kalau server laporan sedang gangguan sebentar, pekerjaan diulang otomatis dengan jeda yang makin panjang. Bila laporan sudah jadi, Bu Rina bisa mengunduhnya. Dia tidak perlu menunggu di depan layar.
+Setelah memakai skill ini, pengguna menekan tombol "Buat laporan". Halaman langsung menampilkan status "sedang diproses". Di belakang layar, pekerja membuat laporan. Jika server sedang sibuk dan pekerjaan gagal sementara, sistem mencoba lagi dengan jeda yang makin lama. Saat laporan siap, status berubah dan pengguna bisa mengunduhnya.
+
+Hasilnya, halaman tidak lagi macet, dan laporan tidak hilang hanya karena koneksi putus.
 
 ## Mengapa perlu
-Tanpa aturan yang jelas, pekerjaan di belakang layar mudah bermasalah. Pekerjaan bisa jalan dua kali, menumpuk diam-diam di antrean yang tidak punya petugas, atau berjalan tanpa batas waktu.
-
-Skill ini memuat daftar periksa sebelum sebuah pekerjaan baru dirilis. Isinya memastikan hal-hal tadi sudah dijaga. Skill ini juga memuat daftar kesalahan umum yang perlu dihindari saat memeriksa kode.
+Pekerjaan di belakang layar mudah menimbulkan masalah jika tidak diatur. Tanpa aturan, pekerjaan bisa terduplikasi, data bisa rusak, atau pekerjaan hilang saat server dimulai ulang. Skill ini memberi aturan yang sudah teruji untuk mencegah masalah tersebut. Status pekerjaan disimpan di database, sehingga pengguna selalu bisa melihat kondisi terakhirnya.
 
 ## Bekerja bersama skill lain
-- **stack-django:** menjadi dasar aplikasi Django yang pekerjaannya dipindah ke belakang layar, dan memuat panduan Docker.
-- **stack-postgresql:** membahas pencadangan dan pengelolaan data terjadwal yang bisa dijalankan lewat skill ini.
+- **stack-django**: menyediakan dasar aplikasi tempat pekerjaan ini dipasang, termasuk lapisan layanan dan konfigurasi Docker.
+- **stack-redis**: mengatur Redis sebagai antrian, termasuk pemisahan antar-aplikasi dan pemeriksaan kesehatan.
+- **stack-postgresql**: mengatur pekerjaan terjadwal di database, misalnya cadangan dan pemeliharaan tabel.
 
 ## Bahan masuk dan hasil
-**Yang perlu disiapkan**
-- Kode aplikasi Django yang sudah ada.
-- Kebutuhan pekerjaan yang ingin dipindah ke belakang layar.
+**Yang perlu disiapkan:**
+- Aplikasi Django yang sudah berjalan.
+- Server Redis untuk antrian.
+- Daftar pekerjaan yang berat atau lama, serta daftar pekerjaan yang perlu dijadwalkan.
+- Tempat menjalankan pekerja, misalnya server dengan Docker Compose atau systemd.
 
-**Yang didapat**
-- Pekerjaan latar belakang (task) yang aman dan rapi.
-- Pengaturan antrean, petugas, dan jadwal otomatis.
-- Pengujian (test) untuk memastikan semuanya berjalan.
+**Yang didapat:**
+- Kode pekerjaan latar belakang yang aman untuk dicoba ulang.
+- Pengaturan antrian dan pekerja untuk setiap jenis pekerjaan.
+- Jadwal pekerjaan berulang.
+- Tes untuk memastikan pekerjaan berjalan sesuai rencana.
 
 ## Tips dan batasan
-- Jalankan daftar periksa di skill ini sebelum merilis pekerjaan latar belakang baru.
-- Aturan di proyek Anda (misalnya berkas `AGENTS.md`) didahulukan bila berbeda dengan skill ini.
-- Tidak cocok untuk merancang antrean pekerjaan antar-sistem yang tidak memakai Celery.
-- Alat pengatur jadwal tambahan (`django-celery-beat`) sengaja tidak dipakai karena belum cocok dengan Django versi terbaru, jadi jadwal diatur lewat kode oleh pengembang. Pengubahan jadwal oleh non-pengembang belum disediakan.
+- **Tidak cocok untuk antrian antar-sistem yang tidak memakai Celery.** Skill ini hanya membahas Celery.
+- **Pantau pekerja secara rutin.** Pekerjaan yang masuk ke antrian tanpa pekerja akan menumpuk tanpa pemberitahuan.
+- **Jalankan satu penjadwal saja.** Jika ada lebih dari satu, pekerjaan terjadwal bisa berjalan dobel.
+- **Beberapa alat pendukung belum cocok dengan versi Django terbaru.** Karena itu, skill ini tidak memakai django-celery-beat untuk jadwal. Jadwal memakai fitur bawaan Celery.

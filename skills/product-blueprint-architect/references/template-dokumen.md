@@ -4,7 +4,7 @@ Heading tetap Bahasa Inggris (agen dan skrip mencarinya); isi mengikuti bahasa u
 Setiap dokumen diawali metadata singkat: `Version`, `Status` (Draft/Reviewed), `Date`,
 `Owner`.
 
-## Discovery Brief (langkah 1, disimpan sebagai bagian README atau `DISCOVERY.md`)
+## 00 Discovery Brief (`docs/plan/00-discovery.md`)
 
 ```
 # Discovery Brief
@@ -16,7 +16,7 @@ Setiap dokumen diawali metadata singkat: `Version`, `Status` (Draft/Reviewed), `
 ## Assumptions             (tiap asumsi: cara memverifikasi)
 ```
 
-## Decision Log (`DECISIONS.md`)
+## 00 Decision Log (`docs/plan/00-decisions.md`)
 
 Tabel: `ID | Tanggal | Keputusan | Alasan | Menggantikan | Dokumen terdampak`.
 Revisi user menambah baris baru; baris lama tidak dihapus, ditandai "digantikan D-xx".
@@ -28,33 +28,37 @@ Revisi user menambah baris baru; baris lama tidak dihapus, ditandai "digantikan 
 tanggal), `Document Map`, `Open Questions` (satu-satunya tempat daftar asumsi),
 `Changelog`.
 
-## 01 Vision and Mission
+## 00 Vision and Mission (`docs/plan/00-vision.md`)
 
 `Vision`, `Market Thesis` (klaim pasar bertanda sumber atau asumsi), `Personas`,
 `Monetization and Unit Economics` (rentang biaya per pengguna vs pendapatan, dengan
 asumsi), `Anti-goals`.
 
-## 02 PRD
+## 01 PRD (`docs/plan/01-prd.md`)
 
 Ringkas; untuk PRD lengkap pakai `product-prd`. Minimal: `Scope` (in/out),
 `Functional Requirements` (ID `FR-01`, prioritas MoSCoW), `Non-functional Requirements`
 (angka dengan asal), `Edge Cases`.
 
-## 03 User Stories
+## 02 User Stories (`docs/plan/02-user-stories.md`)
 
 `Actors`, `Epics`, `Stories` (`US-01` merujuk FR), tiap story dengan acceptance criteria
 Given/When/Then yang bisa diuji. Tabel keterlacakan FR ke story.
 
-## 04 ADR
+## 03 ADR (`docs/plan/03-adr.md`)
 
 Satu entri per keputusan kunci: `Context`, `Options` (minimal dua nyata), `Decision`,
 `Consequences / Trade-offs`, `Status`. Untuk kedalaman pakai `arch-adr`.
 
-## 05 Wireframe
+## 04 Wireframe (`docs/plan/04-wireframe.md`)
 
 `Screens` (tujuan, elemen kunci, empat state: empty, loading, error, success),
 `Navigation`, `Responsive`, `Interaction and Endpoint Map`. Layanan tanpa UI: tulis
 "Tidak berlaku" dan peta endpoint saja.
+
+## 05 Stitch Prompts (`docs/plan/05-stitch-prompts.md` — opsional)
+
+Prompt desain antarmuka terstruktur atau `DESIGN.md` (pakai `design-stitch` bila ada UI).
 
 ## 06 Database Design
 

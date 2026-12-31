@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Version | 0.16.0 |
-| Diperbarui | 2026-12-26 |
+| Diperbarui | 2026-12-31 |
 | Sumber | Dibuat otomatis oleh `scripts/skills_catalog.py build`. Jangan diedit manual. |
 
 ## 1. Ringkasan
@@ -12,15 +12,15 @@ Katalog ini menjelaskan semua skill: apa yang bisa dikerjakan, cara memakainya, 
 
 | Item | Jumlah |
 |---|---|
-| Skill aktif (repo) | 77 |
+| Skill aktif (repo) | 79 |
 | Skill eksternal (vendor) | 9 |
 | Skill dari upstream | 0 |
 | Paket kerja | 2 |
 | Role agen | 11 |
 | Skill direncanakan | 10 |
-| Lulus verifikasi statis (validator + pemindaian keamanan) | 77/77 |
-| Punya test case perilaku (evals) | 76/77 |
-| Evals sudah dijalankan | 72/77 |
+| Lulus verifikasi statis (validator + pemindaian keamanan) | 79/79 |
+| Punya test case perilaku (evals) | 78/79 |
+| Evals sudah dijalankan | 74/79 |
 
 ## 2. Cara Memakai Skill
 
@@ -88,11 +88,11 @@ Output: video final .mp4 (9:16) + subtitle .srt; thumbnail + caption + hashtag; 
 | discover | Menggali masalah dan peluang | `product-blueprint-architect`, `product-validation-gtm` |
 | define | Menetapkan kebutuhan (PRD, user story) | `meta-project-bootstrap`, `product-prd`, `product-roadmap`, `product-user-story`, `tool-rakit-new-task` |
 | design | Merancang solusi (UX, arsitektur, ADR) | `arch-adr`, `arch-db-design`, `arch-design`, `design-ai-composer-ux`, `design-form-ux`, `design-stitch`, `design-wireframe-spec`, `doc-api`, `sec-baseline`, `sec-threat-model`, `tool-figcraft`, `tool-radian-design` |
-| build | Implementasi dan code review | `dev-ai-assisted-workflow`, `dev-ai-cli-integration`, `dev-code-patterns`, `dev-code-review`, `dev-debugging`, `dev-git-workflow`, `dev-refactor-large-files`, `doc-module`, `stack-alpinejs`, `stack-blades`, `stack-celery`, `stack-dasa-ui`, `stack-django`, `stack-django-cotton`, `stack-docker`, `stack-drf`, `stack-flutter`, `stack-htmx`, `stack-llm-integration`, `stack-object-storage`, `stack-picocss`, `stack-postgresql`, `stack-pytest-django`, `stack-python-tooling`, `tool-context7`, `tool-radian-kit-author`, `tool-radian-kit-use`, `tool-rakit-claim-ticket`, `tool-rakit-sync-progress` |
+| build | Implementasi dan code review | `dev-ai-assisted-workflow`, `dev-ai-cli-integration`, `dev-code-patterns`, `dev-code-review`, `dev-debugging`, `dev-git-workflow`, `dev-refactor-large-files`, `doc-module`, `stack-alpinejs`, `stack-blades`, `stack-celery`, `stack-dasa-ui`, `stack-django`, `stack-django-cotton`, `stack-docker`, `stack-drf`, `stack-flutter`, `stack-htmx`, `stack-llm-integration`, `stack-object-storage`, `stack-picocss`, `stack-postgresql`, `stack-pytest-django`, `stack-python-tooling`, `stack-redis`, `tool-context7`, `tool-radian-kit-author`, `tool-radian-kit-use`, `tool-rakit-claim-ticket`, `tool-rakit-sync-progress` |
 | verify | Pengujian, quality gate, UAT | `doc-page`, `qa-quality-gate`, `qa-test-strategy`, `qa-uat-release`, `tool-rakit-uat`, `tool-rakit-verify` |
 | release | Rilis dan deploy | `ops-ci-cd`, `ops-deploy-vps`, `ops-release`, `product-marketing-sales`, `tool-rakit-release` |
 | operate | Operasional, monitoring, insiden | `ops-incident-runbook`, `ops-observability`, `ops-runbook` |
-| any | Lintas fase (utilitas, format output) | `agent-ask-human`, `agent-handoff`, `doc-html-render`, `doc-project-status`, `doc-user-guide`, `doc-workflow`, `media-penulis`, `meta-agent-memory`, `meta-ai-token-strategy`, `meta-developer-profile`, `meta-package-runner`, `meta-skill-library`, `tool-rakit`, `tool-rakit-ask-human`, `tool-rakit-status` |
+| any | Lintas fase (utilitas, format output) | `agent-ask-human`, `agent-handoff`, `doc-html-render`, `doc-plan-standard`, `doc-project-status`, `doc-user-guide`, `doc-workflow`, `media-penulis`, `meta-agent-memory`, `meta-ai-token-strategy`, `meta-developer-profile`, `meta-package-runner`, `meta-skill-library`, `tool-rakit`, `tool-rakit-ask-human`, `tool-rakit-status` |
 
 ## 5. Domain: product
 
@@ -106,13 +106,13 @@ Discovery, PRD, user story, roadmap.
 |---|---|
 | Cocok untuk | product-manager, architect, business-analyst, lead-agent · fase discover · tipe process |
 | Contoh permintaan | Aku punya ide aplikasi pelacak harga tanah per kecamatan, tim cuma 2 orang. Bantu brainstorming, kritik jujur, lalu buatkan paket blueprint lengkapnya |
-| Dependensi | Opsional: doc-html-render untuk HTML, product-prd/product-user-story/arch-adr/design-wireframe-spec untuk memperdalam tiap dokumen; Python 3 untuk scripts/pack_blueprint.py |
+| Dependensi | Opsional: doc-plan-standard untuk tata letak, doc-html-render untuk HTML ke docs/_html/, product-prd/product-user-story/arch-adr/design-wireframe-spec untuk pendalaman; Python 3 untuk scripts/pack_blueprint.py |
 | Keterbatasan | Menghasilkan blueprint tingkat konsep, bukan desain final per fitur; angka pasar dan biaya yang tidak diberikan user ditandai asumsi, bukan dikarang; tidak menulis kode atau menyetujui keputusan atas nama user |
 | Input | ide produk mentah (bebas bentuk); target pengguna; batasan tim, waktu, dan biaya; keputusan yang sudah dibuat |
-| Output | folder blueprint (README + docs/01-10 Markdown, render HTML, opsional diagram alur) dan satu ZIP; ringkasan keputusan dan asumsi; handoff |
-| Sebelumnya / berikutnya | - / `product-prd`, `product-user-story`, `arch-adr`, `arch-design`, `design-wireframe-spec` |
+| Output | folder blueprint berstandar docs/plan/ (README.md + docs/plan/00-09 Markdown + opsional 10-workflow.html + render HTML ke docs/_html/) dan satu ZIP; ringkasan keputusan dan asumsi; handoff |
+| Sebelumnya / berikutnya | - / `doc-plan-standard`, `doc-html-render`, `product-prd`, `product-user-story`, `arch-adr`, `arch-design`, `design-wireframe-spec` |
 | Tag | `blueprint` `brainstorming` `discovery` `architecture` `validation` `documentation-bundle` |
-| Versi · status | 1.0.0 · active |
+| Versi · status | 2.0.0 · active |
 | Verifikasi | statis lulus · evals 1/3 (2026-12-10) |
 | Lokasi | [skills/product-blueprint-architect/SKILL.md](skills/product-blueprint-architect/SKILL.md) |
 
@@ -564,7 +564,7 @@ Deploy, release, infrastruktur, observability, incident.
 | Output | server terkonfigurasi, service berjalan, langkah rollback |
 | Sebelumnya / berikutnya | - / - |
 | Tag | `deploy` `vps` `systemd` `nginx` `gunicorn` `ssl` `docker` `dokploy` `coolify` `kubernetes` |
-| Versi · status | 2.3.0 · active |
+| Versi · status | 2.4.0 · active |
 | Verifikasi | statis lulus · evals 2/2 (2026-12-02) |
 | Lokasi | [skills/ops-deploy-vps/SKILL.md](skills/ops-deploy-vps/SKILL.md) |
 
@@ -709,14 +709,14 @@ Dokumentasi modul, API, runbook.
 | Aspek | Keterangan |
 |---|---|
 | Cocok untuk | tech-writer, product-manager, product-owner, architect, developer · fase any · tipe tool |
-| Contoh permintaan | Jadikan docs/prd/cuti.md versi HTML yang bisa dicetak |
+| Contoh permintaan | Jadikan docs/plan/ versi HTML di docs/_html/ lengkap dengan favicon dan tombol salin kode |
 | Dependensi | Python 3.9+ dan paket markdown; Mermaid CLI (opsional); file .doc-html-render.yaml (opsional) |
 | Keterbatasan | Bukan pembuat website; font web butuh internet; diagram Mermaid butuh mmdc; gambar dari URL eksternal tidak dimuat, diganti tautan (CSP img-src data:). Diuji di Linux dengan Python-Markdown 3.11 dan Chromium; belum di Windows, Firefox, atau Safari. |
 | Input | file atau folder Markdown; opsional .doc-html-render.yaml di project |
-| Output | file .html mandiri di samping file .md |
+| Output | file .html mandiri di samping file .md atau di folder output_dir (mis. docs/_html/) |
 | Sebelumnya / berikutnya | - / - |
-| Tag | `html` `render` `output-format` `toc` `dark-mode` `print` `theme` `svg` `mermaid` `csp` |
-| Versi · status | 1.4.0 · active |
+| Tag | `html` `render` `output-format` `toc` `dark-mode` `print` `theme` `svg` `mermaid` `csp` `favicon` |
+| Versi · status | 1.5.0 · active |
 | Verifikasi | statis lulus · evals 1/2 (2026-12-03) |
 | Lokasi | [skills/doc-html-render/SKILL.md](skills/doc-html-render/SKILL.md) |
 
@@ -755,6 +755,24 @@ Dokumentasi modul, API, runbook.
 | Versi · status | 0.1.0 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-06) |
 | Lokasi | [skills/doc-page/SKILL.md](skills/doc-page/SKILL.md) |
+
+### doc-plan-standard
+
+> Standar penataan dokumentasi perencanaan proyek lintas repositori: root bersih (hanya README.md dan file konfigurasi), satu folder datar docs/plan/ berisi Markdown sebagai sumber kebenaran dengan nama stabil bernomor urut tetap (00-99) tanpa sufiks versi, output render HTML dipisah ke docs/_html/ (diabaikan Git), aset bersama di docs/assets/, dan arsip aman di docs/_archive/. Pakai saat menyiapkan struktur dokumentasi proyek baru, merapikan folder docs atau root yang tercecer, menetapkan konvensi penamaan dokumen perencanaan, atau mengaudit kepatuhan struktur docs/plan/. Bukan untuk merender Markdown ke HTML (pakai doc-html-render) atau menulis isi PRD, User Stories, maupun ADR (pakai product-prd, product-user-story, atau arch-adr).
+
+| Aspek | Keterangan |
+|---|---|
+| Cocok untuk | product-manager, architect, tech-writer, developer, lead-agent · fase any · tipe process |
+| Contoh permintaan | Rapikan folder docs proyek ini ke standar docs/plan/ agar tidak tercecer lagi |
+| Dependensi | Git (opsional untuk riwayat revisi); skill doc-html-render bila perlu render HTML |
+| Keterbatasan | Tidak merender Markdown ke HTML (pakai doc-html-render), tidak menulis isi PRD/ADR, dan tidak pernah menghapus permanen file lama (selalu pindahkan ke docs/_archive/). |
+| Input | struktur folder proyek saat ini atau permintaan penataan dokumentasi perencanaan proyek baru maupun lama |
+| Output | struktur folder docs/plan/ yang rapi, README.md dengan Document Map, .gitignore, .doc-html-render.yaml, dan arsip file lama di docs/_archive/ |
+| Sebelumnya / berikutnya | - / `doc-html-render` |
+| Tag | `docs` `plan` `standard` `structure` `naming` `archive` `sop` `markdown` |
+| Versi · status | 1.0.0 · draft |
+| Verifikasi | statis lulus · evals 0/0 (2026-12-31) |
+| Lokasi | [skills/doc-plan-standard/SKILL.md](skills/doc-plan-standard/SKILL.md) |
 
 ### doc-project-status
 
@@ -864,7 +882,7 @@ Pengetahuan teknologi spesifik (framework, library, database).
 | Output | task, konfigurasi queue/worker/beat, dan test |
 | Sebelumnya / berikutnya | - / - |
 | Tag | `celery` `background-task` `queue` `retry` `idempotency` `celery-beat` `redis` `django` `docker` |
-| Versi · status | 3.0.0 · active |
+| Versi · status | 3.1.0 · active |
 | Verifikasi | statis lulus · evals 2/2 (2026-12-02) |
 | Lokasi | [skills/stack-celery/SKILL.md](skills/stack-celery/SKILL.md) |
 
@@ -1101,6 +1119,24 @@ Pengetahuan teknologi spesifik (framework, library, database).
 | Versi · status | 1.0.0 · active |
 | Verifikasi | statis lulus · evals 0/0 (2026-12-03) |
 | Lokasi | [skills/stack-python-tooling/SKILL.md](skills/stack-python-tooling/SKILL.md) |
+
+### stack-redis
+
+> Panduan Redis produksi untuk Django dan Celery pada VPS tunggal maupun multi-app: isolasi 4 lapis (nomor DB khusus, global_keyprefix Kombu, queue dan nodename worker unik, KEY_PREFIX cache), pemisahan broker vs cache (maxmemory-policy noeviction vs LRU), hardening bind/ACL/Docker-UFW, serta healthcheck dan diagnostik tabrakan worker (DuplicateNodenameWarning, unregistered task, job macet queued). Pakai saat menyiapkan Redis untuk cache atau broker, menjalankan beberapa aplikasi di satu VPS/Redis bersama, mengaudit kesehatan Redis/Celery, atau men-debug task yang hilang atau macet di antrean. Bukan untuk desain antrean non-Redis (RabbitMQ/Kafka) atau clustering Redis Cluster/Sentinel skala besar.
+
+| Aspek | Keterangan |
+|---|---|
+| Cocok untuk | developer, devops, architect · fase build · tipe knowledge |
+| Contoh permintaan | Siapkan konfigurasi Redis dan Celery yang aman untuk 3 aplikasi Django di satu VPS agar antrean tidak saling bentrok |
+| Dependensi | Redis 7+, Django 5.2+/6.x, Celery 5.4+/5.7+, redis-py 5+; opsional radian-kit (@local/redis-foundation) |
+| Keterbatasan | Fokus Redis single-node/shared-VPS untuk Django cache dan Celery broker. Tidak mencakup Redis Cluster, Sentinel HA, atau arsitektur Redis Streams lintas layanan. |
+| Input | konfigurasi Django/Celery atau topologi server (single-app vs multi-app di satu VPS) |
+| Output | konfigurasi Redis cache/broker terisolasi, unit worker/beat aman, checklist healthcheck, atau analisis akar masalah antrean |
+| Sebelumnya / berikutnya | - / `stack-celery`, `ops-deploy-vps` |
+| Tag | `redis` `celery` `cache` `broker` `multi-app` `isolation` `healthcheck` `systemd` `docker` |
+| Versi · status | 1.0.0 · active |
+| Verifikasi | statis lulus · evals 2/2 (2026-12-27) |
+| Lokasi | [skills/stack-redis/SKILL.md](skills/stack-redis/SKILL.md) |
 
 ## 14. Domain: tool
 
@@ -1599,6 +1635,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `api-first` | `doc-api` |
 | `architecture` | `arch-design`, `product-blueprint-architect` |
 | `architecture-decision` | `arch-adr` |
+| `archive` | `doc-plan-standard` |
 | `ask-human` | `agent-ask-human` |
 | `asvs` | `sec-baseline` |
 | `audit` | `meta-agent-memory`, `meta-ai-token-strategy` |
@@ -1619,10 +1656,12 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `bootstrap` | `meta-project-bootstrap` |
 | `brainstorming` | `product-blueprint-architect` |
 | `branch` | `dev-git-workflow` |
+| `broker` | `stack-redis` |
 | `budget-cap` | `stack-llm-integration` |
 | `c4` | `arch-design` |
+| `cache` | `stack-redis` |
 | `capture` | `doc-workflow` |
-| `celery` | `ops-incident-runbook`, `stack-celery` |
+| `celery` | `ops-incident-runbook`, `stack-celery`, `stack-redis` |
 | `celery-beat` | `stack-celery` |
 | `changelog` | `ops-release`, `tool-rakit-release` |
 | `checklist` | `qa-quality-gate` |
@@ -1681,9 +1720,10 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `django-cotton` | `stack-django-cotton` |
 | `django-orm` | `stack-postgresql` |
 | `django-storages` | `stack-object-storage` |
-| `docker` | `ops-deploy-vps`, `stack-celery`, `stack-django`, `stack-docker` |
+| `docker` | `ops-deploy-vps`, `stack-celery`, `stack-django`, `stack-docker`, `stack-redis` |
 | `docker-compose` | `stack-django` |
 | `dockerfile` | `stack-docker` |
+| `docs` | `doc-plan-standard` |
 | `documentation` | `doc-api`, `doc-module`, `doc-page`, `doc-workflow`, `tool-context7` |
 | `documentation-bundle` | `product-blueprint-architect` |
 | `documentation-recovery` | `doc-user-guide` |
@@ -1703,6 +1743,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `factory-boy` | `stack-pytest-django` |
 | `faq` | `doc-user-guide` |
 | `fastapi` | `doc-api`, `tool-radian-kit-author` |
+| `favicon` | `doc-html-render` |
 | `fieldset` | `design-form-ux` |
 | `figcraft` | `tool-figcraft` |
 | `fixtures` | `stack-pytest-django` |
@@ -1725,6 +1766,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `handoff` | `agent-ask-human`, `agent-handoff`, `doc-project-status`, `meta-agent-memory` |
 | `headless` | `dev-ai-cli-integration` |
 | `health-check` | `ops-observability` |
+| `healthcheck` | `stack-redis` |
 | `help-center` | `doc-user-guide` |
 | `html` | `doc-html-render` |
 | `htmx` | `stack-alpinejs`, `stack-django`, `stack-django-cotton`, `stack-htmx`, `stack-pytest-django` |
@@ -1743,6 +1785,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `interactivity` | `stack-alpinejs`, `stack-htmx` |
 | `invest` | `product-user-story` |
 | `invoker-commands` | `stack-blades` |
+| `isolation` | `stack-redis` |
 | `issue-analysis` | `doc-workflow` |
 | `katalog` | `tool-radian-kit-use` |
 | `kubernetes` | `ops-deploy-vps` |
@@ -1762,6 +1805,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `madr` | `arch-adr` |
 | `maintainability` | `dev-code-patterns` |
 | `manifest` | `tool-radian-kit-author` |
+| `markdown` | `doc-plan-standard` |
 | `marketing` | `product-marketing-sales` |
 | `mcp` | `tool-context7`, `tool-figcraft`, `tool-radian-kit-use`, `tool-rakit` |
 | `memory` | `meta-agent-memory` |
@@ -1781,10 +1825,12 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `modularization` | `dev-refactor-large-files` |
 | `module` | `doc-module` |
 | `multi-agent` | `meta-package-runner`, `tool-rakit-claim-ticket` |
+| `multi-app` | `stack-redis` |
 | `multi-stack` | `tool-radian-kit-author` |
 | `multi-stage` | `stack-docker` |
 | `multi-tenant` | `dev-code-review`, `stack-django`, `stack-drf` |
 | `multimodal` | `design-ai-composer-ux` |
+| `naming` | `doc-plan-standard` |
 | `naskah` | `media-penulis` |
 | `nextjs` | `tool-radian-kit-author` |
 | `nfr` | `arch-design` |
@@ -1816,6 +1862,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `picocss` | `stack-blades`, `stack-picocss` |
 | `pip-audit` | `stack-python-tooling` |
 | `pipeline` | `ops-ci-cd`, `product-marketing-sales` |
+| `plan` | `doc-plan-standard` |
 | `planning` | `product-roadmap` |
 | `playwright` | `tool-rakit-uat` |
 | `popover` | `stack-blades` |
@@ -1854,7 +1901,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `recall` | `meta-agent-memory` |
 | `recovery` | `ops-runbook` |
 | `redesign` | `design-stitch` |
-| `redis` | `stack-celery` |
+| `redis` | `stack-celery`, `stack-redis` |
 | `refactoring` | `dev-code-patterns`, `dev-refactor-large-files` |
 | `regression-test` | `dev-debugging` |
 | `release` | `tool-rakit-release` |
@@ -1898,15 +1945,18 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `skills` | `meta-project-bootstrap`, `meta-skill-library` |
 | `skills-home` | `meta-skill-library` |
 | `slo` | `ops-observability` |
+| `sop` | `doc-plan-standard` |
 | `sprint` | `product-marketing-sales` |
 | `ssl` | `ops-deploy-vps` |
 | `ssrf` | `sec-baseline` |
 | `stack-minio` | `stack-object-storage` |
 | `stages` | `meta-package-runner` |
 | `stale-detection` | `doc-module` |
+| `standard` | `doc-plan-standard` |
 | `status` | `doc-project-status`, `tool-rakit-status` |
 | `stitch` | `design-stitch` |
 | `stride` | `sec-threat-model` |
+| `structure` | `doc-plan-standard` |
 | `structured-output` | `stack-llm-integration` |
 | `subprocess` | `dev-ai-cli-integration` |
 | `success-metrics` | `product-prd` |
@@ -1915,7 +1965,7 @@ Produksi konten (riset ide, naskah, storyboard, suara, video, gambar).
 | `svg` | `doc-html-render` |
 | `swagger` | `doc-api` |
 | `sync` | `meta-skill-library`, `tool-rakit-sync-progress` |
-| `systemd` | `ops-deploy-vps` |
+| `systemd` | `ops-deploy-vps`, `stack-redis` |
 | `tag` | `ops-release` |
 | `tailwind` | `tool-radian-design` |
 | `tdd` | `tool-rakit-claim-ticket` |

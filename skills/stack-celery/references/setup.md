@@ -35,9 +35,15 @@ Tanpa `config/__init__.py` di atas, proses Django (web) tidak memuat konfigurasi
 
 ```python
 # config/settings/base.py
-CELERY_BROKER_URL = env("REDIS_URL", default="redis://localhost:6379/0")
+PROJECT_SLUG = "myapp"  # unik per aplikasi (lowercase-kebab-case), jangan "celery" atau "default"
+
+# Pisahkan nomor DB per aplikasi bila berbagi satu server Redis di VPS multi-app (lihat stack-redis)
+CELERY_BROKER_URL = env("REDIS_BROKER_URL", default="redis://127.0.0.1:6379/1")
 CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True      # tanpa ini Celery 5.3+ memberi peringatan deprecation
-CELERY_BROKER_TRANSPORT_OPTIONS = {"visibility_timeout": 3600 * 2}  # > durasi task / ETA terlama
+CELERY_BROKER_TRANSPORT_OPTIONS = {
+    "visibility_timeout": 3600 * 2,                   # > durasi task / ETA terlama
+    "global_keyprefix": f"{PROJECT_SLUG}:celery:",    # isolasi key broker & kanal control/pidbox lintas app
+}
 CELERY_ACCEPT_CONTENT = ["json"]                       # jangan pernah pickle
 CELERY_TASK_SERIALIZER = "json"
 CELERY_RESULT_SERIALIZER = "json"
@@ -56,7 +62,9 @@ CELERY_WORKER_PREFETCH_MULTIPLIER = 1                  # satu worker tidak membo
 CELERY_WORKER_CANCEL_LONG_RUNNING_TASKS_ON_CONNECTION_LOSS = True
 CELERY_TASK_TIME_LIMIT = 300                           # hard limit; override per task berat
 CELERY_TASK_SOFT_TIME_LIMIT = 270                      # SoftTimeLimitExceeded sebelum SIGKILL
-CELERY_TASK_DEFAULT_QUEUE = "default"
+CELERY_TASK_DEFAULT_QUEUE = PROJECT_SLUG               # hindari "celery"/"default" di VPS multi-app
+CELERY_TASK_DEFAULT_EXCHANGE = PROJECT_SLUG
+CELERY_TASK_DEFAULT_ROUTING_KEY = PROJECT_SLUG
 ```
 
 Konsekuensi `acks_late`: task bisa berjalan **lebih dari sekali** (worker mati, visibility timeout lewat). Itu sebabnya idempotensi (bagian 5) wajib, bukan opsional.

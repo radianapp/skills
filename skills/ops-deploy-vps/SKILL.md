@@ -3,7 +3,7 @@ name: ops-deploy-vps
 description: >-
   Panduan deploy aplikasi Django ke VPS: memilih jalur (bare-metal + systemd, container Compose, Dokploy/Coolify, Kubernetes ringan), setup server yang aman, Gunicorn, Celery worker dan beat, Nginx dengan SSL, load balancing multi-VPS, script deploy, checklist keamanan, dan rollback. Pakai saat menyiapkan server baru, deploy atau redeploy, menulis unit systemd atau konfigurasi Nginx, deploy via Dokploy/Coolify, atau memilih strategi deployment. Perintah ber-hak admin selalu dikonfirmasi ke user sebelum dijalankan.
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   status: active
   domain: ops
   type: process
@@ -16,7 +16,7 @@ metadata:
   dependencies: "Akses SSH ke server, domain, aplikasi Django siap rilis; konfirmasi user untuk perintah sudo"
   limitations: "Fokus VPS + systemd/Compose/Dokploy/Coolify; Kubernetes hanya ringkas; tidak mengelola DNS/cloud provider"
   example: "Siapkan deploy aplikasi Django ke VPS Ubuntu baru dengan Nginx dan SSL"
-  last-reviewed: "2026-12-14"
+  last-reviewed: "2026-12-27"
 ---
 # Deploy ke VPS
 
@@ -63,6 +63,7 @@ Sesuaikan pilihan berikut sebelum setup (detail konfigurasi ada di `references/s
 | **Direktori app** | `/srv/<myapp>/` (standar FHS untuk data layanan; mudah dibaca Nginx via grup `www-data`) | `/home/appuser/apps/<myapp>/` + `/var/www/<myapp>/` untuk static/media |
 | **User aplikasi** | User `app` (setara `sudo`, login SSH key-only) | User sistem `appuser` (`/usr/sbin/nologin`) + `sudoers.d` hanya untuk `systemctl restart` |
 | **PostgreSQL** | **Shared (bersama-sama)** di host VPS atau 1 DB server: tiap app wajib punya `ROLE` dan `DATABASE` terpisah | **Dedicated (terpisah)** per app: container `db` sendiri di Compose atau managed/VPS DB terpisah |
+| **Redis (Multi-App)** | **Shared** di 1 VPS: tiap app wajib memakai **nomor DB terpisah** (hindari `/0`), `global_keyprefix`, queue `-Q <myapp>`, nodename `-n <myapp>-worker@%H`, dan `KEY_PREFIX` cache (lihat `stack-redis`) | **Dedicated** per app: container/instance Redis terpisah antara broker (`noeviction`) dan cache (`allkeys-lru`) |
 | **Nginx (Multi-App)** | **Host Nginx** pegang port 80/443, reverse proxy ke Unix socket (bare-metal) atau `127.0.0.1:<PORT>` (Compose) | Nginx container di Compose bind `80:80` & `443:443` (hanya jika 1 VPS = 1 stack Compose) |
 
 ## Panduan Detail
@@ -92,7 +93,8 @@ Isi lengkap dipecah per topik agar hanya bagian yang relevan dibaca. Buka file s
 - [ ] Firewall (`ufw`) hanya allow port yang perlu (22, 80, 443)
 - [ ] Static/media terbaca Nginx (`/srv/<myapp>/static/` dengan grup `www-data` mode `2750`, atau `/var/www/<myapp>/`) dan di-serve Nginx langsung
 - [ ] Setiap unit systemd punya `RuntimeDirectory` sendiri; Celery worker `Type=simple`; rotasi log (`logrotate` atau `journald`) aktif agar disk tidak penuh
-- [ ] Database & Redis tidak expose ke public internet (bind localhost, socket, atau VPC); pada PostgreSQL shared, tiap app punya `ROLE` & `DATABASE` terpisah
+- [ ] Database & Redis tidak expose ke public internet (bind localhost, socket, atau VPC); pada PostgreSQL shared, tiap app punya `ROLE` & `DATABASE` terpisah; pada Redis shared, tiap app memakai nomor DB khusus + `global_keyprefix` + `-Q <myapp>` + `--hostname <myapp>-worker@%H` (lihat `stack-redis`)
+- [ ] Pasca-deploy memverifikasi bukan hanya `/health` web, melainkan juga `celery inspect ping` (pastikan hanya worker milik aplikasi ini yang merespons, nol worker asing, nol `DuplicateNodenameWarning`)
 - [ ] Header keamanan dan HSTS aktif setelah HTTPS berjalan
 - [ ] Endpoint `/health/` tersedia untuk verifikasi pasca-deploy
 - [ ] Backup database terjadwal dan **restore sudah pernah diuji** (lihat `stack-postgresql`)

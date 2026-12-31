@@ -12,19 +12,19 @@ description: >-
   Markdown-nya (mode --check untuk CI). Konten aktif dari Markdown dibuang dan
   halaman membawa CSP sendiri. Bukan untuk membangun website atau aplikasi web.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   status: active
   domain: doc
   type: tool
   phase: any
   roles: "tech-writer, product-manager, product-owner, architect, developer"
-  tags: "html, render, output-format, toc, dark-mode, print, theme, svg, mermaid, csp"
+  tags: "html, render, output-format, toc, dark-mode, print, theme, svg, mermaid, csp, favicon"
   inputs: "file atau folder Markdown; opsional .doc-html-render.yaml di project"
-  outputs: "file .html mandiri di samping file .md"
+  outputs: "file .html mandiri di samping file .md atau di folder output_dir (mis. docs/_html/)"
   dependencies: "Python 3.9+ dan paket markdown; Mermaid CLI (opsional); file .doc-html-render.yaml (opsional)"
   limitations: "Bukan pembuat website; font web butuh internet; diagram Mermaid butuh mmdc; gambar dari URL eksternal tidak dimuat, diganti tautan (CSP img-src data:). Diuji di Linux dengan Python-Markdown 3.11 dan Chromium; belum di Windows, Firefox, atau Safari."
-  example: "Jadikan docs/prd/cuti.md versi HTML yang bisa dicetak"
-  last-reviewed: "2026-12-10"
+  example: "Jadikan docs/plan/ versi HTML di docs/_html/ lengkap dengan favicon dan tombol salin kode"
+  last-reviewed: "2026-12-31"
 ---
 
 # Doc HTML Render
@@ -65,9 +65,12 @@ dengan tampilan yang sama untuk semua dokumen.
 
 | Opsi | Fungsi | Default |
 |---|---|---|
-| `--logo-text` | Teks badge logo, singkatan jenis dokumen (`PRD`, `US`, `ADR`) | `DOC` |
+| `--logo-text` | Teks badge logo, singkatan jenis dokumen (`PRD`, `US`, `ADR`), juga fallback favicon | `DOC` |
 | `--logo` | File logo (svg/png) yang disematkan ke HTML | tidak ada |
+| `--favicon` | File favicon (svg/png) disematkan sebagai data URI offline | SVG monogram `logo_text` |
+| `--home` | Tautan balik di header (mis. `README.html`, atau `none` untuk mematikan) | otomatis jika `README.html` ada |
 | `-o`, `--output` | Path HTML tujuan (hanya untuk satu input) | di samping `.md` |
+| `--output-dir` | Folder tujuan seluruh file HTML (mis. `docs/_html`), kompatibel dengan `--check` | di samping `.md` |
 | `--lang` | Atribut bahasa halaman | `id` |
 | `--theme` | Tema visual: nama di `assets/themes/` (`dasa-ui-v3`, `dasa-ui-v2`) atau path `.css` | `default` |
 | `--web-fonts` | Muat font web milik tema (butuh internet saat dibuka) | mati |
@@ -86,11 +89,14 @@ Skill ini netral; aturan gaya ditetapkan oleh project, bukan oleh skill. Letakka
 `assets/examples/doc-html-render.example.yaml`):
 
 ```yaml
-project: Aplikasi Cuti     # nama proyek di footer sidebar (default: nama folder repo)
-project_version: 1.4.0     # opsional; default dari VERSION/pyproject.toml/package.json/pubspec.yaml
-theme: dasa-ui-v3          # semua dokumen project memakai gaya Dasa UI v3
+project: Aplikasi Cuti      # nama proyek di footer sidebar (default: nama folder repo)
+project_version: 1.4.0      # opsional; default dari VERSION/pyproject.toml/package.json/pubspec.yaml
+theme: dasa-ui-v3           # semua dokumen project memakai gaya Dasa UI v3
 logo: docs/assets/logo.svg
 logo_text: DOC
+favicon: docs/assets/favicon.svg
+output_dir: docs/_html      # opsional; pisahkan HTML hasil render ke folder yang diabaikan Git
+home: README.html           # opsional; set 'none' untuk menyembunyikan tautan balik
 web_fonts: false
 lang: id
 ```
@@ -145,7 +151,10 @@ lewat komentar `@fonts <url>`. Tema tidak boleh memuat komponen atau JavaScript.
 | Tema terang/gelap | Awalnya mengikuti preferensi OS, pilihan disimpan di browser |
 | Ukuran huruf | `A−` / `A+` dari 80% sampai 150%, klik persentase untuk reset |
 | Layar penuh | Fullscreen API; tombol disembunyikan jika browser tidak mendukung |
-| Cetak | Toolbar dan sidebar disembunyikan, warna terang, tabel dan kode tidak terpotong |
+| Cetak | Toolbar, sidebar, tautan balik, dan tombol salin disembunyikan; warna terang; tabel/kode tidak terpotong |
+| Favicon offline | Disematkan sebagai `data:` URI dari `favicon:` (atau fallback monogram `logo_text`) |
+| Tombol salin kode | Tombol `Salin` di pojok kanan atas setiap blok kode (umpan balik `Tersalin`, patuh CSP hash) |
+| Tautan balik `← README` | Tampil otomatis di header bila `README.html` ada di folder output atau diatur lewat `home:` |
 | Ilustrasi SVG | Animasi berjalan; berhenti bila pembaca memilih *reduce motion* |
 
 Semua fitur di atas diuji di Chromium lewat `file://` (2026-12-03): daftar isi dan sorotan,
@@ -161,7 +170,8 @@ menolak template yang tidak lengkap:
 `{{LANG}}` `{{TITLE}}` `{{LOGO}}` `{{SOURCE}}` `{{GENERATED}}` `{{VERSION}}` `{{CONTENT}}`
 
 Placeholder opsional: `{{CSP}}` (meta CSP; letakkan sebelum script pertama, bila tidak ada
-renderer menyisipkannya tepat setelah `<head>`), `{{HEAD_EXTRA}}` (font web), `{{THEME_CSS}}`
+renderer menyisipkannya tepat setelah `<head>`), `{{FAVICON}}` (`<link rel="icon">` data URI),
+`{{HOME_LINK}}` (tautan balik `← README` di header), `{{HEAD_EXTRA}}` (font web), `{{THEME_CSS}}`
 (isi tema), `{{PROJECT_INFO}}` (blok info proyek di sidebar), dan `{{PROJECT_LINE}}` (info
 proyek di footer). Hash CSP dihitung dari script inline template, jadi template boleh punya
 script sendiri; isi dokumen tidak pernah ikut di-hash.

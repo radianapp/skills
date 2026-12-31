@@ -2,10 +2,11 @@
 <html lang="id" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jNnBhn2WQLmeWT3h/qF8Wlqd2kwd7dujxI7yzd6PRBs=' 'sha256-2sfHy34y51u2woB5ozi+aMCsVIQHbd3Gh5GHq7tQJhA='; style-src 'unsafe-inline'; img-src data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jNnBhn2WQLmeWT3h/qF8Wlqd2kwd7dujxI7yzd6PRBs=' 'sha256-GgEJ7sIW29oJCSCYhWyom+uy8j3yp1VfUS9sJLTordw='; style-src 'unsafe-inline'; img-src data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="generator" content="doc-html-render 1.4.0">
+<meta name="generator" content="doc-html-render 1.5.0">
 <title>Katalog Skill</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwODZBRDgiLz48dGV4dCB4PSIzMiIgeT0iNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI0Y4RkFGRSI+U0tJPC90ZXh0Pjwvc3ZnPg==">
 
 <script>/* skills-check: ignore[SEC-SVG-SCRIPT] tema awal dan preferensi pembaca */
 (function () {
@@ -49,6 +50,8 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
   border-radius: 8px; background: var(--logo-bg); color: var(--logo-fg); font: 700 13px/1 var(--font-ui); letter-spacing: .04em; }
 .logo.has-img { background: none; padding: 0; }
 .logo img { height: 32px; width: auto; display: block; }
+.home-link { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--fg); text-decoration: none; font: 600 12px/1 var(--font-ui); white-space: nowrap; }
+.home-link:hover { border-color: var(--accent); color: var(--accent); }
 .doc-title { font: 600 15px/1.2 var(--font-display); color: var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tools { margin-left: auto; display: flex; align-items: center; gap: 4px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0;
@@ -96,6 +99,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 .content a { color: var(--accent); }
 .content code { font-family: var(--font-mono); font-size: .88em;
   background: var(--code-bg); padding: .12em .35em; border-radius: 4px; }
+.code-wrap { position: relative; margin: 0 0 1rem; }
+.code-wrap pre { margin: 0; }
+.btn-copy { position: absolute; top: 8px; right: 8px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--muted); font: 600 11px/1 var(--font-ui); cursor: pointer; opacity: .85; }
+.btn-copy:hover { opacity: 1; color: var(--accent); border-color: var(--accent); }
 .content pre { background: var(--code-bg); padding: 1rem; border: 1px solid var(--border); border-radius: 8px; overflow: auto; line-height: 1.5; }
 .content pre code { background: none; padding: 0; }
 .table-wrap { overflow-x: auto; margin: 0 0 1.25rem; border: 1px solid var(--border); border-radius: 8px; }
@@ -129,7 +136,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
   :root, [data-theme="dark"] { --bg: #fff; --bg-soft: #f3f4f6; --fg: #000; --muted: #444; --border: #bbb;
     --accent: #1d4ed8; --accent-soft: #eef2ff; --code-bg: #f4f4f4; }
   html { font-size: 11pt; }
-  .topbar, .sidebar, .backdrop, .skip { display: none !important; }
+  .topbar, .sidebar, .backdrop, .skip, .home-link, .btn-copy { display: none !important; }
   .main { margin: 0 !important; padding: 0 !important; transition: none !important; }
   .content, .doc-footer { max-width: none; }
   .content h2, .content h3, .content h4 { break-after: avoid; }
@@ -199,7 +206,6 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 }
 
 </style>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij4KICA8dGl0bGU+U2tpbGwgTWFuYWdlcjwvdGl0bGU+CiAgPHN0eWxlPgogICAgLmJ7ZmlsbDojMTQyQjRGfQogICAgLnN7ZmlsbDpub25lO3N0cm9rZTojZmZmO3N0cm9rZS13aWR0aDo3O3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1saW5lam9pbjpyb3VuZH0KICAgIEBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6ZGFyayl7LmJ7ZmlsbDojRkY1RjAwfS5ze3N0cm9rZTojMDAwOTJDfX0KICA8L3N0eWxlPgogIDxyZWN0IGNsYXNzPSJiIiB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNSIvPgogIDxwYXRoIGNsYXNzPSJzIiBkPSJNNDQgMjJDNDQgMTcgMzkgMTQgMzIgMTRDMjUgMTQgMjAgMTcuNSAyMCAyM0MyMCAyOC41IDI1IDMwIDMyIDMyQzM5IDM0IDQ0IDM1LjUgNDQgNDFDNDQgNDYuNSAzOSA1MCAzMiA1MEMyNSA1MCAyMCA0NyAyMCA0MiIvPgo8bWV0YWRhdGE+PGMycGE6bWFuaWZlc3Q+QUFBV2dtcDFiV0lBQUFBZWFuVnRaR015Y0dFQUVRQVFnQUFBcWdBNG0zRURZekp3WVFBQUFCWmNhblZ0WWdBQUFFZHFkVzFrWXpKdFlRQVJBQkNBQUFDcUFEaWJjUU4xY200Nll6SndZVG8xTnpsa09XRTJaQzFpTmprMExUUmxaV1F0T1RVME5DMWlOMlUzWWpsaU5EYzFZemNBQUFBRGwycDFiV0lBQUFBcGFuVnRaR015WVhNQUVRQVFnQUFBcWdBNG0zRURZekp3WVM1aGMzTmxjblJwYjI1ekFBQUFBTHhxZFcxaUFBQUFSR3AxYldSalltOXlBQkVBRUlBQUFLb0FPSnR4RTJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTXdBQUFBQVlZekp6YUdCeklCN3pOMEN4cVBVb0I5eXpSbklBQUFCd1kySnZjcU5wWkdNNlptOXliV0YwYldsdFlXZGxMM04yWnl0NGJXeHFhVzV6ZEdGdVkyVkpSSGdzZUcxd09tbHBaRG8zT1RVd1kySmtOQzFpWkRRMUxUUTRZalV0T1dKbE9DMWhNR1k1TldJNU5tVTRPVE5zY21Wc1lYUnBiMjV6YUdsd2FIQmhjbVZ1ZEU5bUFBQUI0bXAxYldJQUFBQkJhblZ0WkdOaWIzSUFFUUFRZ0FBQXFnQTRtM0VUWXpKd1lTNWhZM1JwYjI1ekxuWXlBQUFBQUJoak1uTm9EdVhYWjJKdTk2cFJvNG01ZGlSbEV3QUFBWmxqWW05eW9tZGhZM1JwYjI1emdxSm1ZV04wYVc5dWEyTXljR0V1YjNCbGJtVmthbkJoY21GdFpYUmxjbk9oYTJsdVozSmxaR2xsYm5SemdhSmpkWEpzZUMxelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbWx1WjNKbFpHbGxiblF1ZGpOa2FHRnphRmdnY1pBVzVsejVCNVgxN1FFLzdKNWpER3VIOGlqRmdINTlSY1RuNUtxUFROaWtabUZqZEdsdmJuZ2RZMjl0TG1GdWRHaHliM0JwWXk1amJHRjFaR1V1Y0hKdmRtbGtaV1JxY0dGeVlXMWxkR1Z5YzZGNEgyTnZiUzVoYm5Sb2NtOXdhV011YjNKcFoybHVMV052Ym1acFpHVnVZMlZuZFc1cmJtOTNibXRrWlhOamNtbHdkR2x2Ym5obVEyeGhkV1JsSUhCeWIzWnBaR1ZrSUhSb2FYTWdabWxzWlNCaGRDQjBhR1VnY21WeGRXVnpkQ0J2WmlCaElIVnpaWElnWVc1a0lHMWhlU0JvWVhabElHTnlaV0YwWldRZ2IzSWdiVzlrYVdacFpXUWdkR2hsSUdacGJHVWdZMjl1ZEdWdWRITXViWE52Wm5SM1lYSmxRV2RsYm5TaFpHNWhiV1ZtUTJ4aGRXUmxjbUZzYkVGamRHbHZibk5KYm1Oc2RXUmxaUFVBQUFESWFuVnRZZ0FBQUVCcWRXMWtZMkp2Y2dBUkFCQ0FBQUNxQURpYmNSTmpNbkJoTG1oaGMyZ3VaR0YwWVFBQUFBQVlZekp6YU91ZW5YdmEvanNZZmt4Wkk2aER3MGNBQUFDQVkySnZjcVZqWVd4blpuTm9ZVEkxTm1Od1lXUk1BQUFBQUFBQUFBQUFBQUFBWkdoaGMyaFlJSTJ5NGw4R3VTRnJjR2ZvcWpIc0w3MWpaT290NldHQnRmbS9EOFJMSzNFOFpHNWhiV1Z1YW5WdFltWWdiV0Z1YVdabGMzUnFaWGhqYkhWemFXOXVjNEdpWlhOMFlYSjBHUUl1Wm14bGJtZDBhQmtlQkFBQUFqNXFkVzFpQUFBQUoycDFiV1JqTW1Oc0FCRUFFSUFBQUtvQU9KdHhBMk15Y0dFdVkyeGhhVzB1ZGpJQUFBQUNEMk5pYjNLbFkyRnNaMlp6YUdFeU5UWnBjMmxuYm1GMGRYSmxlRTF6Wld4bUkycDFiV0ptUFM5ak1uQmhMM1Z5Ympwak1uQmhPalUzT1dRNVlUWmtMV0kyT1RRdE5HVmxaQzA1TlRRMExXSTNaVGRpT1dJME56VmpOeTlqTW5CaExuTnBaMjVoZEhWeVpXcHBibk4wWVc1alpVbEVlQ3g0YlhBNmFXbGtPakl6TTJSaU5XTTRMV0UwTUdVdE5HRTNZeTA1WXpKa0xXTTFNMlU1TkdFeU0yUTVZM0pqY21WaGRHVmtYMkZ6YzJWeWRHbHZibk9Eb21OMWNteDRMWE5sYkdZamFuVnRZbVk5WXpKd1lTNWhjM05sY25ScGIyNXpMMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNMlJvWVhOb1dDQnhrQmJtWFBrSGxmWHRBVC9zbm1NTWE0ZnlLTVdBZm4xRnhPZmtxbzlNMktKamRYSnNlQ3B6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtRmpkR2x2Ym5NdWRqSmthR0Z6YUZnZy83L3dDaU5rTXl1bytkZjlvU2hsZGQ4Z2N0c0tsZHFMRFBRc2ZlSXcxaUtpWTNWeWJIZ3BjMlZzWmlOcWRXMWlaajFqTW5CaExtRnpjMlZ5ZEdsdmJuTXZZekp3WVM1b1lYTm9MbVJoZEdGa2FHRnphRmdnQlM3ZVhQaDhrVUR2SnErNjc5eHd5eDJLUHF1bDB1OHZGTGdaNG9xZEplQjBZMnhoYVcxZloyVnVaWEpoZEc5eVgybHVabStqWkc1aGJXVnZRVzUwYUhKdmNHbGpJRVpwYkdWelozWmxjbk5wYjI1bE1TNHdMakJyYzNCbFkxWmxjbk5wYjI1bE1pNDBMakFBQUJBNGFuVnRZZ0FBQUNocWRXMWtZekpqY3dBUkFCQ0FBQUNxQURpYmNRTmpNbkJoTG5OcFoyNWhkSFZ5WlFBQUFCQUlZMkp2Y3RLRVdRSVNvZ0VtR0NGWkFnb3dnZ0lHTUlJQmphQURBZ0VDQWhSQTVhQUs3c0k1MEw2NGcvb0dRZ1U5WjFVVEFEQUtCZ2dxaGtqT1BRUURBekJKTVJjd0ZRWURWUVFLRXc1QmJuUm9jbTl3YVdNc0lGQkNRekV1TUN3R0ExVUVBeE1sUVc1MGFISnZjR2xqSUVOdmJuUmxiblFnUTNKbFpHVnVkR2xoYkhNZ1VtOXZkQ0JEUVRBZUZ3MHlOakE0TURjeE9EUXpOVFphRncweU9EQTRNRFl4T1RRek5UWmFNRVF4RnpBVkJnTlZCQW9URGtGdWRHaHliM0JwWXl3Z1VFSkRNU2t3SndZRFZRUURFeUJCYm5Sb2NtOXdhV01nUTJ4aGRXUmxJRU52Ym5SbGJuUWdVMmxuYm1sdVp6QlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJKaDZDbXZMVUJnRkZOVTB2VUtsT1Z0RTZkamQxN0w1U3V3WDBMZW1GaXNCTTNka2QvM2N5anhGQTNRbzVTNDZmWDAvaWhZMFZaN21mYjlLRjcwM3Q1T2pXREJXTUE0R0ExVWREd0VCL3dRRUF3SUhnREFWQmdOVkhTVUVEakFNQmdvckJnRUVBWVBvWGdJQk1Bd0dBMVVkRXdFQi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVXpsSGlCSUZPWkZzaitPUEV6NW8rbk1IWFhNSXdDZ1lJS29aSXpqMEVBd01EWndBd1pBSXdNWE1kRko0QmV0TExWWTdPUnVFOW5vcWJiQVpPWm4vYUFyWHlUd0ZBWmZLclB6eEYydlBvSk5mMStVQ2RnMVhHQWpCd1gxemQ5V0dxWWtxbUw1U0ZxdzFReVNqcjF6SmZwSk05KzFyZER3U1BMTU9QT2pLdWlYam9VL3BVVWVHOVJ3bWhZM0JoWkZrTm5nQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBUFpZUU42Y0lvZGMxZzh3TzBPUlZ4SEl6L2dHUTNpakpxTG10bitySC9CZG5jcmVGWnZhWXVKOUExbHhSQ3luOU1nT1QyNTMzZGg3aVBHY05lS2Q2UnVyVmtZPTwvYzJwYTptYW5pZmVzdD48L21ldGFkYXRhPjwvc3ZnPgo=">
 </head>
 <body>
 <a class="skip" href="#content">Lewati ke konten</a>
@@ -207,7 +213,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
   <button class="btn" id="btn-menu" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Tampilkan atau sembunyikan daftar isi" title="Daftar isi">
     <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
   </button>
-  <div class="brand"><span class="logo">SKILL</span><span class="doc-title">Katalog Skill</span></div>
+  <a class="home-link" href="README.html" title="Kembali ke README">&larr; README</a><div class="brand"><span class="logo">SKILL</span><span class="doc-title">Katalog Skill</span></div>
   <div class="tools">
     <button class="btn" id="btn-font-dec" type="button" aria-label="Perkecil huruf" title="Perkecil huruf">A−</button>
     <button class="btn btn-label" id="btn-font-reset" type="button" aria-label="Ukuran huruf normal" title="Kembalikan ukuran huruf">100%</button>
@@ -229,7 +235,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <nav class="sidebar" id="sidebar" aria-label="Daftar isi">
   <div class="toc-title">Daftar Isi</div>
   <div class="toc" id="toc"></div>
-  <div class="sidebar-footer"><div class="sf-project">radian-skills</div><div class="sf-row"><span>Versi proyek</span><b>0.16.0</b></div><div class="sf-row"><span>Versi dokumen</span><b>0.16.0</b></div><div class="sf-row"><span>Dirender</span><b>2026-12-26 10:50</b></div></div>
+  <div class="sidebar-footer"><div class="sf-project">radian-skills</div><div class="sf-row"><span>Versi proyek</span><b>0.16.0</b></div><div class="sf-row"><span>Versi dokumen</span><b>0.16.0</b></div><div class="sf-row"><span>Dirender</span><b>2026-12-31 09:55</b></div></div>
 </nav>
 <div class="backdrop" id="backdrop"></div>
 <main class="main" id="content">
@@ -249,7 +255,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Diperbarui</td>
-<td>2026-12-26</td>
+<td>2026-12-31</td>
 </tr>
 <tr>
 <td>Sumber</td>
@@ -269,7 +275,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tbody>
 <tr>
 <td>Skill aktif (repo)</td>
-<td>77</td>
+<td>79</td>
 </tr>
 <tr>
 <td>Skill eksternal (vendor)</td>
@@ -293,15 +299,15 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lulus verifikasi statis (validator + pemindaian keamanan)</td>
-<td>77/77</td>
+<td>79/79</td>
 </tr>
 <tr>
 <td>Punya test case perilaku (evals)</td>
-<td>76/77</td>
+<td>78/79</td>
 </tr>
 <tr>
 <td>Evals sudah dijalankan</td>
-<td>72/77</td>
+<td>74/79</td>
 </tr>
 </tbody>
 </table>
@@ -515,7 +521,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td>build</td>
 <td>Implementasi dan code review</td>
-<td><code>dev-ai-assisted-workflow</code>, <code>dev-ai-cli-integration</code>, <code>dev-code-patterns</code>, <code>dev-code-review</code>, <code>dev-debugging</code>, <code>dev-git-workflow</code>, <code>dev-refactor-large-files</code>, <code>doc-module</code>, <code>stack-alpinejs</code>, <code>stack-blades</code>, <code>stack-celery</code>, <code>stack-dasa-ui</code>, <code>stack-django</code>, <code>stack-django-cotton</code>, <code>stack-docker</code>, <code>stack-drf</code>, <code>stack-flutter</code>, <code>stack-htmx</code>, <code>stack-llm-integration</code>, <code>stack-object-storage</code>, <code>stack-picocss</code>, <code>stack-postgresql</code>, <code>stack-pytest-django</code>, <code>stack-python-tooling</code>, <code>tool-context7</code>, <code>tool-radian-kit-author</code>, <code>tool-radian-kit-use</code>, <code>tool-rakit-claim-ticket</code>, <code>tool-rakit-sync-progress</code></td>
+<td><code>dev-ai-assisted-workflow</code>, <code>dev-ai-cli-integration</code>, <code>dev-code-patterns</code>, <code>dev-code-review</code>, <code>dev-debugging</code>, <code>dev-git-workflow</code>, <code>dev-refactor-large-files</code>, <code>doc-module</code>, <code>stack-alpinejs</code>, <code>stack-blades</code>, <code>stack-celery</code>, <code>stack-dasa-ui</code>, <code>stack-django</code>, <code>stack-django-cotton</code>, <code>stack-docker</code>, <code>stack-drf</code>, <code>stack-flutter</code>, <code>stack-htmx</code>, <code>stack-llm-integration</code>, <code>stack-object-storage</code>, <code>stack-picocss</code>, <code>stack-postgresql</code>, <code>stack-pytest-django</code>, <code>stack-python-tooling</code>, <code>stack-redis</code>, <code>tool-context7</code>, <code>tool-radian-kit-author</code>, <code>tool-radian-kit-use</code>, <code>tool-rakit-claim-ticket</code>, <code>tool-rakit-sync-progress</code></td>
 </tr>
 <tr>
 <td>verify</td>
@@ -535,7 +541,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td>any</td>
 <td>Lintas fase (utilitas, format output)</td>
-<td><code>agent-ask-human</code>, <code>agent-handoff</code>, <code>doc-html-render</code>, <code>doc-project-status</code>, <code>doc-user-guide</code>, <code>doc-workflow</code>, <code>media-penulis</code>, <code>meta-agent-memory</code>, <code>meta-ai-token-strategy</code>, <code>meta-developer-profile</code>, <code>meta-package-runner</code>, <code>meta-skill-library</code>, <code>tool-rakit</code>, <code>tool-rakit-ask-human</code>, <code>tool-rakit-status</code></td>
+<td><code>agent-ask-human</code>, <code>agent-handoff</code>, <code>doc-html-render</code>, <code>doc-plan-standard</code>, <code>doc-project-status</code>, <code>doc-user-guide</code>, <code>doc-workflow</code>, <code>media-penulis</code>, <code>meta-agent-memory</code>, <code>meta-ai-token-strategy</code>, <code>meta-developer-profile</code>, <code>meta-package-runner</code>, <code>meta-skill-library</code>, <code>tool-rakit</code>, <code>tool-rakit-ask-human</code>, <code>tool-rakit-status</code></td>
 </tr>
 </tbody>
 </table>
@@ -563,7 +569,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Dependensi</td>
-<td>Opsional: doc-html-render untuk HTML, product-prd/product-user-story/arch-adr/design-wireframe-spec untuk memperdalam tiap dokumen; Python 3 untuk scripts/pack_blueprint.py</td>
+<td>Opsional: doc-plan-standard untuk tata letak, doc-html-render untuk HTML ke docs/_html/, product-prd/product-user-story/arch-adr/design-wireframe-spec untuk pendalaman; Python 3 untuk scripts/pack_blueprint.py</td>
 </tr>
 <tr>
 <td>Keterbatasan</td>
@@ -575,11 +581,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Output</td>
-<td>folder blueprint (README + docs/01-10 Markdown, render HTML, opsional diagram alur) dan satu ZIP; ringkasan keputusan dan asumsi; handoff</td>
+<td>folder blueprint berstandar docs/plan/ (README.md + docs/plan/00-09 Markdown + opsional 10-workflow.html + render HTML ke docs/_html/) dan satu ZIP; ringkasan keputusan dan asumsi; handoff</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
-<td>- / <code>product-prd</code>, <code>product-user-story</code>, <code>arch-adr</code>, <code>arch-design</code>, <code>design-wireframe-spec</code></td>
+<td>- / <code>doc-plan-standard</code>, <code>doc-html-render</code>, <code>product-prd</code>, <code>product-user-story</code>, <code>arch-adr</code>, <code>arch-design</code>, <code>design-wireframe-spec</code></td>
 </tr>
 <tr>
 <td>Tag</td>
@@ -587,7 +593,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.0.0 · active</td>
+<td>2.0.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
@@ -595,7 +601,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/product-blueprint-architect/SKILL.md">skills/product-blueprint-architect/SKILL.md</a></td>
+<td><a href="skills/product-blueprint-architect/SKILL.html">skills/product-blueprint-architect/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -653,7 +659,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/product-marketing-sales/SKILL.md">skills/product-marketing-sales/SKILL.md</a></td>
+<td><a href="skills/product-marketing-sales/SKILL.html">skills/product-marketing-sales/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -711,7 +717,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/product-prd/SKILL.md">skills/product-prd/SKILL.md</a></td>
+<td><a href="skills/product-prd/SKILL.html">skills/product-prd/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -769,7 +775,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/product-roadmap/SKILL.md">skills/product-roadmap/SKILL.md</a></td>
+<td><a href="skills/product-roadmap/SKILL.html">skills/product-roadmap/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -827,7 +833,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/product-user-story/SKILL.md">skills/product-user-story/SKILL.md</a></td>
+<td><a href="skills/product-user-story/SKILL.html">skills/product-user-story/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -885,7 +891,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/product-validation-gtm/SKILL.md">skills/product-validation-gtm/SKILL.md</a></td>
+<td><a href="skills/product-validation-gtm/SKILL.html">skills/product-validation-gtm/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -945,7 +951,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/design-ai-composer-ux/SKILL.md">skills/design-ai-composer-ux/SKILL.md</a></td>
+<td><a href="skills/design-ai-composer-ux/SKILL.html">skills/design-ai-composer-ux/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -1003,7 +1009,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/design-form-ux/SKILL.md">skills/design-form-ux/SKILL.md</a></td>
+<td><a href="skills/design-form-ux/SKILL.html">skills/design-form-ux/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -1061,7 +1067,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/design-stitch/SKILL.md">skills/design-stitch/SKILL.md</a></td>
+<td><a href="skills/design-stitch/SKILL.html">skills/design-stitch/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -1119,7 +1125,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/design-wireframe-spec/SKILL.md">skills/design-wireframe-spec/SKILL.md</a></td>
+<td><a href="skills/design-wireframe-spec/SKILL.html">skills/design-wireframe-spec/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -1179,7 +1185,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/arch-adr/SKILL.md">skills/arch-adr/SKILL.md</a></td>
+<td><a href="skills/arch-adr/SKILL.html">skills/arch-adr/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -1237,7 +1243,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/arch-db-design/SKILL.md">skills/arch-db-design/SKILL.md</a></td>
+<td><a href="skills/arch-db-design/SKILL.html">skills/arch-db-design/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -1295,7 +1301,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/arch-design/SKILL.md">skills/arch-design/SKILL.md</a></td>
+<td><a href="skills/arch-design/SKILL.html">skills/arch-design/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -1355,7 +1361,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/dev-ai-assisted-workflow/SKILL.md">skills/dev-ai-assisted-workflow/SKILL.md</a></td>
+<td><a href="skills/dev-ai-assisted-workflow/SKILL.html">skills/dev-ai-assisted-workflow/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -1413,7 +1419,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/dev-ai-cli-integration/SKILL.md">skills/dev-ai-cli-integration/SKILL.md</a></td>
+<td><a href="skills/dev-ai-cli-integration/SKILL.html">skills/dev-ai-cli-integration/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -1471,7 +1477,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/dev-code-patterns/SKILL.md">skills/dev-code-patterns/SKILL.md</a></td>
+<td><a href="skills/dev-code-patterns/SKILL.html">skills/dev-code-patterns/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -1529,7 +1535,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/dev-code-review/SKILL.md">skills/dev-code-review/SKILL.md</a></td>
+<td><a href="skills/dev-code-review/SKILL.html">skills/dev-code-review/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -1587,7 +1593,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/dev-debugging/SKILL.md">skills/dev-debugging/SKILL.md</a></td>
+<td><a href="skills/dev-debugging/SKILL.html">skills/dev-debugging/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -1645,7 +1651,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/dev-git-workflow/SKILL.md">skills/dev-git-workflow/SKILL.md</a></td>
+<td><a href="skills/dev-git-workflow/SKILL.html">skills/dev-git-workflow/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -1703,7 +1709,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/dev-refactor-large-files/SKILL.md">skills/dev-refactor-large-files/SKILL.md</a></td>
+<td><a href="skills/dev-refactor-large-files/SKILL.html">skills/dev-refactor-large-files/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -1763,7 +1769,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/qa-quality-gate/SKILL.md">skills/qa-quality-gate/SKILL.md</a></td>
+<td><a href="skills/qa-quality-gate/SKILL.html">skills/qa-quality-gate/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -1821,7 +1827,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/qa-test-strategy/SKILL.md">skills/qa-test-strategy/SKILL.md</a></td>
+<td><a href="skills/qa-test-strategy/SKILL.html">skills/qa-test-strategy/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -1879,7 +1885,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/qa-uat-release/SKILL.md">skills/qa-uat-release/SKILL.md</a></td>
+<td><a href="skills/qa-uat-release/SKILL.html">skills/qa-uat-release/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -1939,7 +1945,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/ops-ci-cd/SKILL.md">skills/ops-ci-cd/SKILL.md</a></td>
+<td><a href="skills/ops-ci-cd/SKILL.html">skills/ops-ci-cd/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -1989,7 +1995,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>2.3.0 · active</td>
+<td>2.4.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
@@ -1997,7 +2003,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/ops-deploy-vps/SKILL.md">skills/ops-deploy-vps/SKILL.md</a></td>
+<td><a href="skills/ops-deploy-vps/SKILL.html">skills/ops-deploy-vps/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -2055,7 +2061,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/ops-incident-runbook/SKILL.md">skills/ops-incident-runbook/SKILL.md</a></td>
+<td><a href="skills/ops-incident-runbook/SKILL.html">skills/ops-incident-runbook/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -2113,7 +2119,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/ops-observability/SKILL.md">skills/ops-observability/SKILL.md</a></td>
+<td><a href="skills/ops-observability/SKILL.html">skills/ops-observability/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -2171,7 +2177,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/ops-release/SKILL.md">skills/ops-release/SKILL.md</a></td>
+<td><a href="skills/ops-release/SKILL.html">skills/ops-release/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -2229,7 +2235,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/ops-runbook/SKILL.md">skills/ops-runbook/SKILL.md</a></td>
+<td><a href="skills/ops-runbook/SKILL.html">skills/ops-runbook/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -2289,7 +2295,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/sec-baseline/SKILL.md">skills/sec-baseline/SKILL.md</a></td>
+<td><a href="skills/sec-baseline/SKILL.html">skills/sec-baseline/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -2347,7 +2353,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/sec-threat-model/SKILL.md">skills/sec-threat-model/SKILL.md</a></td>
+<td><a href="skills/sec-threat-model/SKILL.html">skills/sec-threat-model/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -2407,7 +2413,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/doc-api/SKILL.md">skills/doc-api/SKILL.md</a></td>
+<td><a href="skills/doc-api/SKILL.html">skills/doc-api/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -2429,7 +2435,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Contoh permintaan</td>
-<td>Jadikan docs/prd/cuti.md versi HTML yang bisa dicetak</td>
+<td>Jadikan docs/plan/ versi HTML di docs/_html/ lengkap dengan favicon dan tombol salin kode</td>
 </tr>
 <tr>
 <td>Dependensi</td>
@@ -2445,7 +2451,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Output</td>
-<td>file .html mandiri di samping file .md</td>
+<td>file .html mandiri di samping file .md atau di folder output_dir (mis. docs/_html/)</td>
 </tr>
 <tr>
 <td>Sebelumnya / berikutnya</td>
@@ -2453,11 +2459,11 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Tag</td>
-<td><code>html</code> <code>render</code> <code>output-format</code> <code>toc</code> <code>dark-mode</code> <code>print</code> <code>theme</code> <code>svg</code> <code>mermaid</code> <code>csp</code></td>
+<td><code>html</code> <code>render</code> <code>output-format</code> <code>toc</code> <code>dark-mode</code> <code>print</code> <code>theme</code> <code>svg</code> <code>mermaid</code> <code>csp</code> <code>favicon</code></td>
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>1.4.0 · active</td>
+<td>1.5.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
@@ -2465,7 +2471,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/doc-html-render/SKILL.md">skills/doc-html-render/SKILL.md</a></td>
+<td><a href="skills/doc-html-render/SKILL.html">skills/doc-html-render/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -2523,7 +2529,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/doc-module/SKILL.md">skills/doc-module/SKILL.md</a></td>
+<td><a href="skills/doc-module/SKILL.html">skills/doc-module/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -2581,7 +2587,65 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/doc-page/SKILL.md">skills/doc-page/SKILL.md</a></td>
+<td><a href="skills/doc-page/SKILL.html">skills/doc-page/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="doc-plan-standard">doc-plan-standard</h3>
+<blockquote>
+<p>Standar penataan dokumentasi perencanaan proyek lintas repositori: root bersih (hanya README.md dan file konfigurasi), satu folder datar docs/plan/ berisi Markdown sebagai sumber kebenaran dengan nama stabil bernomor urut tetap (00-99) tanpa sufiks versi, output render HTML dipisah ke docs/_html/ (diabaikan Git), aset bersama di docs/assets/, dan arsip aman di docs/_archive/. Pakai saat menyiapkan struktur dokumentasi proyek baru, merapikan folder docs atau root yang tercecer, menetapkan konvensi penamaan dokumen perencanaan, atau mengaudit kepatuhan struktur docs/plan/. Bukan untuk merender Markdown ke HTML (pakai doc-html-render) atau menulis isi PRD, User Stories, maupun ADR (pakai product-prd, product-user-story, atau arch-adr).</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>product-manager, architect, tech-writer, developer, lead-agent · fase any · tipe process</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Rapikan folder docs proyek ini ke standar docs/plan/ agar tidak tercecer lagi</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>Git (opsional untuk riwayat revisi); skill doc-html-render bila perlu render HTML</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Tidak merender Markdown ke HTML (pakai doc-html-render), tidak menulis isi PRD/ADR, dan tidak pernah menghapus permanen file lama (selalu pindahkan ke docs/_archive/).</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>struktur folder proyek saat ini atau permintaan penataan dokumentasi perencanaan proyek baru maupun lama</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>struktur folder docs/plan/ yang rapi, README.md dengan Document Map, .gitignore, .doc-html-render.yaml, dan arsip file lama di docs/_archive/</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>doc-html-render</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>docs</code> <code>plan</code> <code>standard</code> <code>structure</code> <code>naming</code> <code>archive</code> <code>sop</code> <code>markdown</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · draft</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 0/0 (2026-12-31)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/doc-plan-standard/SKILL.html">skills/doc-plan-standard/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -2639,7 +2703,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/doc-project-status/SKILL.md">skills/doc-project-status/SKILL.md</a></td>
+<td><a href="skills/doc-project-status/SKILL.html">skills/doc-project-status/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -2697,7 +2761,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/doc-user-guide/SKILL.md">skills/doc-user-guide/SKILL.md</a></td>
+<td><a href="skills/doc-user-guide/SKILL.html">skills/doc-user-guide/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -2755,7 +2819,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/doc-workflow/SKILL.md">skills/doc-workflow/SKILL.md</a></td>
+<td><a href="skills/doc-workflow/SKILL.html">skills/doc-workflow/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -2815,7 +2879,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/stack-alpinejs/SKILL.md">skills/stack-alpinejs/SKILL.md</a></td>
+<td><a href="skills/stack-alpinejs/SKILL.html">skills/stack-alpinejs/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -2873,7 +2937,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/stack-blades/SKILL.md">skills/stack-blades/SKILL.md</a></td>
+<td><a href="skills/stack-blades/SKILL.html">skills/stack-blades/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -2923,7 +2987,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Versi · status</td>
-<td>3.0.0 · active</td>
+<td>3.1.0 · active</td>
 </tr>
 <tr>
 <td>Verifikasi</td>
@@ -2931,7 +2995,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/stack-celery/SKILL.md">skills/stack-celery/SKILL.md</a></td>
+<td><a href="skills/stack-celery/SKILL.html">skills/stack-celery/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -2989,7 +3053,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/stack-dasa-ui/SKILL.md">skills/stack-dasa-ui/SKILL.md</a></td>
+<td><a href="skills/stack-dasa-ui/SKILL.html">skills/stack-dasa-ui/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -3047,7 +3111,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/stack-django/SKILL.md">skills/stack-django/SKILL.md</a></td>
+<td><a href="skills/stack-django/SKILL.html">skills/stack-django/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -3105,7 +3169,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/stack-django-cotton/SKILL.md">skills/stack-django-cotton/SKILL.md</a></td>
+<td><a href="skills/stack-django-cotton/SKILL.html">skills/stack-django-cotton/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -3163,7 +3227,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/stack-docker/SKILL.md">skills/stack-docker/SKILL.md</a></td>
+<td><a href="skills/stack-docker/SKILL.html">skills/stack-docker/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -3221,7 +3285,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/stack-drf/SKILL.md">skills/stack-drf/SKILL.md</a></td>
+<td><a href="skills/stack-drf/SKILL.html">skills/stack-drf/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -3279,7 +3343,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/stack-flutter/SKILL.md">skills/stack-flutter/SKILL.md</a></td>
+<td><a href="skills/stack-flutter/SKILL.html">skills/stack-flutter/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -3337,7 +3401,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/stack-htmx/SKILL.md">skills/stack-htmx/SKILL.md</a></td>
+<td><a href="skills/stack-htmx/SKILL.html">skills/stack-htmx/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -3395,7 +3459,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/stack-llm-integration/SKILL.md">skills/stack-llm-integration/SKILL.md</a></td>
+<td><a href="skills/stack-llm-integration/SKILL.html">skills/stack-llm-integration/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -3453,7 +3517,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/stack-object-storage/SKILL.md">skills/stack-object-storage/SKILL.md</a></td>
+<td><a href="skills/stack-object-storage/SKILL.html">skills/stack-object-storage/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -3511,7 +3575,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/stack-picocss/SKILL.md">skills/stack-picocss/SKILL.md</a></td>
+<td><a href="skills/stack-picocss/SKILL.html">skills/stack-picocss/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -3569,7 +3633,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/stack-postgresql/SKILL.md">skills/stack-postgresql/SKILL.md</a></td>
+<td><a href="skills/stack-postgresql/SKILL.html">skills/stack-postgresql/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -3627,7 +3691,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/stack-pytest-django/SKILL.md">skills/stack-pytest-django/SKILL.md</a></td>
+<td><a href="skills/stack-pytest-django/SKILL.html">skills/stack-pytest-django/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -3685,7 +3749,65 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/stack-python-tooling/SKILL.md">skills/stack-python-tooling/SKILL.md</a></td>
+<td><a href="skills/stack-python-tooling/SKILL.html">skills/stack-python-tooling/SKILL.md</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="stack-redis">stack-redis</h3>
+<blockquote>
+<p>Panduan Redis produksi untuk Django dan Celery pada VPS tunggal maupun multi-app: isolasi 4 lapis (nomor DB khusus, global_keyprefix Kombu, queue dan nodename worker unik, KEY_PREFIX cache), pemisahan broker vs cache (maxmemory-policy noeviction vs LRU), hardening bind/ACL/Docker-UFW, serta healthcheck dan diagnostik tabrakan worker (DuplicateNodenameWarning, unregistered task, job macet queued). Pakai saat menyiapkan Redis untuk cache atau broker, menjalankan beberapa aplikasi di satu VPS/Redis bersama, mengaudit kesehatan Redis/Celery, atau men-debug task yang hilang atau macet di antrean. Bukan untuk desain antrean non-Redis (RabbitMQ/Kafka) atau clustering Redis Cluster/Sentinel skala besar.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Aspek</th>
+<th>Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cocok untuk</td>
+<td>developer, devops, architect · fase build · tipe knowledge</td>
+</tr>
+<tr>
+<td>Contoh permintaan</td>
+<td>Siapkan konfigurasi Redis dan Celery yang aman untuk 3 aplikasi Django di satu VPS agar antrean tidak saling bentrok</td>
+</tr>
+<tr>
+<td>Dependensi</td>
+<td>Redis 7+, Django 5.2+/6.x, Celery 5.4+/5.7+, redis-py 5+; opsional radian-kit (@local/redis-foundation)</td>
+</tr>
+<tr>
+<td>Keterbatasan</td>
+<td>Fokus Redis single-node/shared-VPS untuk Django cache dan Celery broker. Tidak mencakup Redis Cluster, Sentinel HA, atau arsitektur Redis Streams lintas layanan.</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>konfigurasi Django/Celery atau topologi server (single-app vs multi-app di satu VPS)</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>konfigurasi Redis cache/broker terisolasi, unit worker/beat aman, checklist healthcheck, atau analisis akar masalah antrean</td>
+</tr>
+<tr>
+<td>Sebelumnya / berikutnya</td>
+<td>- / <code>stack-celery</code>, <code>ops-deploy-vps</code></td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>redis</code> <code>celery</code> <code>cache</code> <code>broker</code> <code>multi-app</code> <code>isolation</code> <code>healthcheck</code> <code>systemd</code> <code>docker</code></td>
+</tr>
+<tr>
+<td>Versi · status</td>
+<td>1.0.0 · active</td>
+</tr>
+<tr>
+<td>Verifikasi</td>
+<td>statis lulus · evals 2/2 (2026-12-27)</td>
+</tr>
+<tr>
+<td>Lokasi</td>
+<td><a href="skills/stack-redis/SKILL.html">skills/stack-redis/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -3745,7 +3867,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/tool-context7/SKILL.md">skills/tool-context7/SKILL.md</a></td>
+<td><a href="skills/tool-context7/SKILL.html">skills/tool-context7/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -3803,7 +3925,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/tool-figcraft/SKILL.md">skills/tool-figcraft/SKILL.md</a></td>
+<td><a href="skills/tool-figcraft/SKILL.html">skills/tool-figcraft/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -3861,7 +3983,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/tool-radian-design/SKILL.md">skills/tool-radian-design/SKILL.md</a></td>
+<td><a href="skills/tool-radian-design/SKILL.html">skills/tool-radian-design/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -3919,7 +4041,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/tool-radian-kit-author/SKILL.md">skills/tool-radian-kit-author/SKILL.md</a></td>
+<td><a href="skills/tool-radian-kit-author/SKILL.html">skills/tool-radian-kit-author/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -3977,7 +4099,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/tool-radian-kit-use/SKILL.md">skills/tool-radian-kit-use/SKILL.md</a></td>
+<td><a href="skills/tool-radian-kit-use/SKILL.html">skills/tool-radian-kit-use/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -4035,7 +4157,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/tool-rakit/SKILL.md">skills/tool-rakit/SKILL.md</a></td>
+<td><a href="skills/tool-rakit/SKILL.html">skills/tool-rakit/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -4093,7 +4215,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/tool-rakit-ask-human/SKILL.md">skills/tool-rakit-ask-human/SKILL.md</a></td>
+<td><a href="skills/tool-rakit-ask-human/SKILL.html">skills/tool-rakit-ask-human/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -4151,7 +4273,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/tool-rakit-claim-ticket/SKILL.md">skills/tool-rakit-claim-ticket/SKILL.md</a></td>
+<td><a href="skills/tool-rakit-claim-ticket/SKILL.html">skills/tool-rakit-claim-ticket/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -4209,7 +4331,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/tool-rakit-new-task/SKILL.md">skills/tool-rakit-new-task/SKILL.md</a></td>
+<td><a href="skills/tool-rakit-new-task/SKILL.html">skills/tool-rakit-new-task/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -4267,7 +4389,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/tool-rakit-release/SKILL.md">skills/tool-rakit-release/SKILL.md</a></td>
+<td><a href="skills/tool-rakit-release/SKILL.html">skills/tool-rakit-release/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -4325,7 +4447,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/tool-rakit-status/SKILL.md">skills/tool-rakit-status/SKILL.md</a></td>
+<td><a href="skills/tool-rakit-status/SKILL.html">skills/tool-rakit-status/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -4383,7 +4505,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/tool-rakit-sync-progress/SKILL.md">skills/tool-rakit-sync-progress/SKILL.md</a></td>
+<td><a href="skills/tool-rakit-sync-progress/SKILL.html">skills/tool-rakit-sync-progress/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -4441,7 +4563,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/tool-rakit-uat/SKILL.md">skills/tool-rakit-uat/SKILL.md</a></td>
+<td><a href="skills/tool-rakit-uat/SKILL.html">skills/tool-rakit-uat/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -4499,7 +4621,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/tool-rakit-verify/SKILL.md">skills/tool-rakit-verify/SKILL.md</a></td>
+<td><a href="skills/tool-rakit-verify/SKILL.html">skills/tool-rakit-verify/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -4559,7 +4681,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/meta-agent-memory/SKILL.md">skills/meta-agent-memory/SKILL.md</a></td>
+<td><a href="skills/meta-agent-memory/SKILL.html">skills/meta-agent-memory/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -4617,7 +4739,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/meta-ai-token-strategy/SKILL.md">skills/meta-ai-token-strategy/SKILL.md</a></td>
+<td><a href="skills/meta-ai-token-strategy/SKILL.html">skills/meta-ai-token-strategy/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -4675,7 +4797,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/meta-developer-profile/SKILL.md">skills/meta-developer-profile/SKILL.md</a></td>
+<td><a href="skills/meta-developer-profile/SKILL.html">skills/meta-developer-profile/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -4733,7 +4855,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/meta-package-runner/SKILL.md">skills/meta-package-runner/SKILL.md</a></td>
+<td><a href="skills/meta-package-runner/SKILL.html">skills/meta-package-runner/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -4791,7 +4913,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/meta-project-bootstrap/SKILL.md">skills/meta-project-bootstrap/SKILL.md</a></td>
+<td><a href="skills/meta-project-bootstrap/SKILL.html">skills/meta-project-bootstrap/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -4849,7 +4971,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/meta-skill-library/SKILL.md">skills/meta-skill-library/SKILL.md</a></td>
+<td><a href="skills/meta-skill-library/SKILL.html">skills/meta-skill-library/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -4909,7 +5031,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/agent-ask-human/SKILL.md">skills/agent-ask-human/SKILL.md</a></td>
+<td><a href="skills/agent-ask-human/SKILL.html">skills/agent-ask-human/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -4967,7 +5089,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/agent-handoff/SKILL.md">skills/agent-handoff/SKILL.md</a></td>
+<td><a href="skills/agent-handoff/SKILL.html">skills/agent-handoff/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -5027,7 +5149,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td>Lokasi</td>
-<td><a href="skills/media-penulis/SKILL.md">skills/media-penulis/SKILL.md</a></td>
+<td><a href="skills/media-penulis/SKILL.html">skills/media-penulis/SKILL.md</a></td>
 </tr>
 </tbody>
 </table>
@@ -5343,6 +5465,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>arch-adr</code></td>
 </tr>
 <tr>
+<td><code>archive</code></td>
+<td><code>doc-plan-standard</code></td>
+</tr>
+<tr>
 <td><code>ask-human</code></td>
 <td><code>agent-ask-human</code></td>
 </tr>
@@ -5423,6 +5549,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>dev-git-workflow</code></td>
 </tr>
 <tr>
+<td><code>broker</code></td>
+<td><code>stack-redis</code></td>
+</tr>
+<tr>
 <td><code>budget-cap</code></td>
 <td><code>stack-llm-integration</code></td>
 </tr>
@@ -5431,12 +5561,16 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>arch-design</code></td>
 </tr>
 <tr>
+<td><code>cache</code></td>
+<td><code>stack-redis</code></td>
+</tr>
+<tr>
 <td><code>capture</code></td>
 <td><code>doc-workflow</code></td>
 </tr>
 <tr>
 <td><code>celery</code></td>
-<td><code>ops-incident-runbook</code>, <code>stack-celery</code></td>
+<td><code>ops-incident-runbook</code>, <code>stack-celery</code>, <code>stack-redis</code></td>
 </tr>
 <tr>
 <td><code>celery-beat</code></td>
@@ -5672,7 +5806,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>docker</code></td>
-<td><code>ops-deploy-vps</code>, <code>stack-celery</code>, <code>stack-django</code>, <code>stack-docker</code></td>
+<td><code>ops-deploy-vps</code>, <code>stack-celery</code>, <code>stack-django</code>, <code>stack-docker</code>, <code>stack-redis</code></td>
 </tr>
 <tr>
 <td><code>docker-compose</code></td>
@@ -5681,6 +5815,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>dockerfile</code></td>
 <td><code>stack-docker</code></td>
+</tr>
+<tr>
+<td><code>docs</code></td>
+<td><code>doc-plan-standard</code></td>
 </tr>
 <tr>
 <td><code>documentation</code></td>
@@ -5757,6 +5895,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>fastapi</code></td>
 <td><code>doc-api</code>, <code>tool-radian-kit-author</code></td>
+</tr>
+<tr>
+<td><code>favicon</code></td>
+<td><code>doc-html-render</code></td>
 </tr>
 <tr>
 <td><code>fieldset</code></td>
@@ -5847,6 +5989,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>ops-observability</code></td>
 </tr>
 <tr>
+<td><code>healthcheck</code></td>
+<td><code>stack-redis</code></td>
+</tr>
+<tr>
 <td><code>help-center</code></td>
 <td><code>doc-user-guide</code></td>
 </tr>
@@ -5917,6 +6063,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>invoker-commands</code></td>
 <td><code>stack-blades</code></td>
+</tr>
+<tr>
+<td><code>isolation</code></td>
+<td><code>stack-redis</code></td>
 </tr>
 <tr>
 <td><code>issue-analysis</code></td>
@@ -5995,6 +6145,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>tool-radian-kit-author</code></td>
 </tr>
 <tr>
+<td><code>markdown</code></td>
+<td><code>doc-plan-standard</code></td>
+</tr>
+<tr>
 <td><code>marketing</code></td>
 <td><code>product-marketing-sales</code></td>
 </tr>
@@ -6071,6 +6225,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>meta-package-runner</code>, <code>tool-rakit-claim-ticket</code></td>
 </tr>
 <tr>
+<td><code>multi-app</code></td>
+<td><code>stack-redis</code></td>
+</tr>
+<tr>
 <td><code>multi-stack</code></td>
 <td><code>tool-radian-kit-author</code></td>
 </tr>
@@ -6085,6 +6243,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>multimodal</code></td>
 <td><code>design-ai-composer-ux</code></td>
+</tr>
+<tr>
+<td><code>naming</code></td>
+<td><code>doc-plan-standard</code></td>
 </tr>
 <tr>
 <td><code>naskah</code></td>
@@ -6209,6 +6371,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>pipeline</code></td>
 <td><code>ops-ci-cd</code>, <code>product-marketing-sales</code></td>
+</tr>
+<tr>
+<td><code>plan</code></td>
+<td><code>doc-plan-standard</code></td>
 </tr>
 <tr>
 <td><code>planning</code></td>
@@ -6364,7 +6530,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>redis</code></td>
-<td><code>stack-celery</code></td>
+<td><code>stack-celery</code>, <code>stack-redis</code></td>
 </tr>
 <tr>
 <td><code>refactoring</code></td>
@@ -6539,6 +6705,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>ops-observability</code></td>
 </tr>
 <tr>
+<td><code>sop</code></td>
+<td><code>doc-plan-standard</code></td>
+</tr>
+<tr>
 <td><code>sprint</code></td>
 <td><code>product-marketing-sales</code></td>
 </tr>
@@ -6563,6 +6733,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <td><code>doc-module</code></td>
 </tr>
 <tr>
+<td><code>standard</code></td>
+<td><code>doc-plan-standard</code></td>
+</tr>
+<tr>
 <td><code>status</code></td>
 <td><code>doc-project-status</code>, <code>tool-rakit-status</code></td>
 </tr>
@@ -6573,6 +6747,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 <tr>
 <td><code>stride</code></td>
 <td><code>sec-threat-model</code></td>
+</tr>
+<tr>
+<td><code>structure</code></td>
+<td><code>doc-plan-standard</code></td>
 </tr>
 <tr>
 <td><code>structured-output</code></td>
@@ -6608,7 +6786,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tr>
 <tr>
 <td><code>systemd</code></td>
-<td><code>ops-deploy-vps</code></td>
+<td><code>ops-deploy-vps</code>, <code>stack-redis</code></td>
 </tr>
 <tr>
 <td><code>tag</code></td>
@@ -6828,7 +7006,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 </tbody>
 </table>
   </article>
-  <footer class="doc-footer">Proyek: radian-skills v0.16.0 · Dokumen v0.16.0 · Sumber: index.md · Dirender 2026-12-26 10:50 · doc-html-render 1.4.0</footer>
+  <footer class="doc-footer">Proyek: radian-skills v0.16.0 · Dokumen v0.16.0 · Sumber: index.md · Dirender 2026-12-31 09:55 · doc-html-render 1.5.0</footer>
 </main>
 <script>/* skills-check: ignore[SEC-SVG-SCRIPT] interaksi viewer (TOC, tema, font, fullscreen, print) */
 (function () {
@@ -6846,6 +7024,24 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
     if (t.parentNode.classList.contains('table-wrap')) return;
     var w = document.createElement('div'); w.className = 'table-wrap';
     t.parentNode.insertBefore(w, t); w.appendChild(t);
+  });
+
+  /* tombol salin kode */
+  content.querySelectorAll('pre').forEach(function (pre) {
+    if (pre.parentNode.classList.contains('code-wrap')) return;
+    var w = document.createElement('div'); w.className = 'code-wrap';
+    pre.parentNode.insertBefore(w, pre); w.appendChild(pre);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn-copy';
+    b.textContent = 'Salin'; b.setAttribute('aria-label', 'Salin kode');
+    b.addEventListener('click', function () {
+      var text = (pre.querySelector('code') || pre).textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          b.textContent = 'Tersalin'; setTimeout(function () { b.textContent = 'Salin'; }, 1500);
+        }).catch(function () {});
+      }
+    });
+    w.appendChild(b);
   });
 
   /* daftar isi dari h2 (bab) dan h3 (sub bab) */

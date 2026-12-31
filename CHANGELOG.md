@@ -5,6 +5,21 @@ Versi tiap skill dicatat di `metadata.version` masing-masing skill.
 
 ## [Unreleased]
 
+### Skill
+
+#### stack-redis 1.0.0 (baru, active)
+
+- Skill baru untuk fondasi Redis produksi (Django cache & Celery broker) pada VPS tunggal maupun multi-app: isolasi 4 lapis (nomor DB khusus, `global_keyprefix` Kombu, queue/routing unik `-Q <slug>`, nodename worker unik `<slug>-worker@%H` & `KEY_PREFIX` cache), pemisahan broker vs cache (`maxmemory-policy noeviction` vs LRU), hardening bind/ACL/Docker-UFW, serta healthcheck dan diagnostik tabrakan broker (`DuplicateNodenameWarning`, `Received unregistered task`, job macet `queued`).
+- Referensi `references/multi-app-isolation.md` dan `references/healthcheck-troubleshooting.md`, ringkasan `summaries/stack-redis.md`, plus 2 kasus eval (`multi-app-shared-redis`, `diagnose-stuck-queue-collision`) yang lulus penuh (2/2 case, 15/15 suara juri PASS).
+
+#### stack-celery 3.1.0
+
+- Memperkuat aturan dan contoh `references/setup.md` serta `references/anti-pattern-hindari-ini.md` agar tidak memakai queue generik `celery`/`default`, DB `/0`, atau nodename `celery@%H` pada Redis bersama di VPS multi-app, dengan rujukan ke `stack-redis`.
+
+#### ops-deploy-vps 2.4.0
+
+- Menambahkan konvensi & checklist isolasi Redis multi-app (DB khusus, `global_keyprefix`, `-Q <myapp>`, `--hostname <myapp>-worker@%H`), verifikasi pasca-deploy `celery inspect ping` (nol worker asing / `DuplicateNodenameWarning`), serta menyelaraskan contoh unit `celery-beat` di `references/server-initial-setup.md` dengan scheduler bawaan (`StateDirectory`).
+
 ### Tooling
 
 - `skill version` (`scripts/skills_version.py`): `status` menampilkan skill yang isinya berubah tapi `metadata.version` belum naik (dibanding git HEAD); `bump <nama|--changed> [patch|minor|major|--to X.Y.Z] [--note]` menaikkan versi skill, memperbarui `last-reviewed`, dan menulis catatan ke `[Unreleased]`; `release [level] [--tag]` menaikkan `VERSION` dan memindahkan `[Unreleased]` ke entri bertanggal. Semua mendukung `--dry-run`.

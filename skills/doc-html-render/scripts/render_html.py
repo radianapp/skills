@@ -39,13 +39,13 @@ import sys
 import tempfile
 from pathlib import Path
 
-VERSION = "1.4.0"
+VERSION = "1.5.0"
 SKILL_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_TEMPLATE = SKILL_DIR / "assets" / "template.html"
 THEMES_DIR = SKILL_DIR / "assets" / "themes"
 CONFIG_NAMES = (".doc-html-render.yaml", ".doc-html-render.yml")
 REQUIRED = ("LANG", "TITLE", "LOGO", "SOURCE", "GENERATED", "VERSION")
-OPTIONAL = ("HEAD_EXTRA", "THEME_CSS", "PROJECT_INFO", "PROJECT_LINE", "CSP")
+OPTIONAL = ("HEAD_EXTRA", "THEME_CSS", "PROJECT_INFO", "PROJECT_LINE", "CSP", "FAVICON", "HOME_LINK")
 
 
 # ---------- konfigurasi ----------
@@ -285,14 +285,84 @@ def logo_html(logo: Path | None, logo_text: str) -> str:
     return f'<span class="logo">{html.escape(str(logo_text)[:6])}</span>'
 
 
+def favicon_html(favicon: Path | None, logo_text: str) -> str:
+    if favicon and favicon.is_file():
+        if favicon.suffix.lower() == ".svg":
+            svg = clean_svg(favicon.read_text(encoding="utf-8")).encode("utf-8")
+            data = base64.b64encode(svg).decode("ascii")
+            return f'<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{data}">'
+        mime = mimetypes.guess_type(favicon.name)[0] or "image/png"
+        data = base64.b64encode(favicon.read_bytes()).decode("ascii")
+        return f'<link rel="icon" type="{mime}" href="data:{mime};base64,{data}">'
+    initials = html.escape(str(logo_text or "DOC")[:3])
+    fallback = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+        '<rect width="64" height="64" rx="16" fill="#086AD8"/>'
+        f'<text x="32" y="42" text-anchor="middle" font-family="system-ui,sans-serif" '
+        f'font-size="26" font-weight="800" fill="#F8FAFE">{initials}</text></svg>'
+    ).encode("utf-8")
+    data = base64.b64encode(fallback).decode("ascii")
+    return f'<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{data}">'
+
+
+def home_link_html(home: str | bool | None, src: Path, out: Path) -> str:
+    if home is False or (isinstance(home, str) and home.lower() == "none"):
+        return ""
+    if isinstance(home, str) and home.strip():
+        href = html.escape(home.strip())
+        return f'<a class="home-link" href="{href}" title="Kembali ke beranda">&larr; README</a>'
+    if src.stem.lower() != "readme" and (out.parent / "README.html").is_file():
+        return '<a class="home-link" href="README.html" title="Kembali ke README">&larr; README</a>'
+    return ""
+
+
+def resolve_output(src: Path, args: argparse.Namespace, cfg: dict, cfg_dir: Path | None) -> tuple[Path, bool]:
+    if args.output:
+        return args.output, args.output.resolve().parent != src.resolve().parent
+    if args.output_dir:
+        return args.output_dir / src.with_suffix(".html").name, True
+    if cfg.get("output_dir") and cfg_dir:
+        return (cfg_dir / str(cfg["output_dir"])) / src.with_suffix(".html").name, True
+    return src.with_suffix(".html"), False
+
+
+def rewrite_links(body: str, src: Path, out: Path, flat_output: bool) -> str:
+    """Tulis ulang tautan relatif .md (dan file lokal saat output_dir dipakai) agar valid di HTML."""
+    src_dir = src.resolve().parent
+    out_dir = out.resolve().parent
+
+    def repl(m: re.Match) -> str:
+        prefix, href, suffix = m.group(1), html.unescape(m.group(2)), m.group(3)
+        if not href or re.match(r"^(?:[a-z][a-z0-9+.-]*:|#|//)", href, re.I):
+            return m.group(0)
+        path_part, _, frag = href.partition("#")
+        frag_str = f"#{frag}" if frag else ""
+        if not path_part:
+            return m.group(0)
+        if path_part.lower().endswith(".md"):
+            new_path = Path(path_part).with_suffix(".html").name if flat_output else str(Path(path_part).with_suffix(".html").as_posix())
+            return f"{prefix}{html.escape(new_path + frag_str)}{suffix}"
+        if flat_output:
+            target = (src_dir / path_part).resolve()
+            if target.exists():
+                rel = Path(os.path.relpath(target, out_dir)).as_posix()
+                return f"{prefix}{html.escape(rel + frag_str)}{suffix}"
+        return m.group(0)
+
+    return re.sub(r'(<a\b[^>]*\bhref=")([^"]*)(")', repl, body, flags=re.I)
+
+
 # ---------- render ----------
 
-def render(src: Path, out: Path, template: str, args: argparse.Namespace) -> bool:
+def render(src: Path, template: str, args: argparse.Namespace) -> bool:
     cfg, cfg_dir = find_config(src.resolve().parent)
     pick = lambda opt, key, default=None: opt if opt is not None else cfg.get(key, default)
+    out, flat_output = resolve_output(src, args, cfg, cfg_dir)
 
     theme_css, fonts_url = load_theme(pick(args.theme, "theme"), cfg_dir)
     logo_path = args.logo or (cfg_dir / cfg["logo"] if cfg.get("logo") and cfg_dir else None)
+    favicon_path = args.favicon or (cfg_dir / cfg["favicon"] if cfg.get("favicon") and cfg_dir else None)
+    logo_text = pick(args.logo_text, "logo_text", "DOC")
     head = ""
     if pick(args.web_fonts, "web_fonts", False) and fonts_url:
         head = (f'<link rel="preconnect" href="https://fonts.googleapis.com">\n'
@@ -304,6 +374,7 @@ def render(src: Path, out: Path, template: str, args: argparse.Namespace) -> boo
     body = sanitize_html(body, notes)
     body = embed_images(body, src.resolve().parent, notes)
     body = render_mermaid(body, cfg, notes)
+    body = rewrite_links(body, src, out, flat_output)
 
     epoch = os.environ.get("SOURCE_DATE_EPOCH")
     now = dt.datetime.fromtimestamp(int(epoch), dt.timezone.utc) if epoch and epoch.isdigit() else dt.datetime.now()
@@ -312,7 +383,9 @@ def render(src: Path, out: Path, template: str, args: argparse.Namespace) -> boo
     values = {
         "LANG": str(pick(args.lang, "lang", "id")),
         "TITLE": html.escape(find_title(text, src.stem)),
-        "LOGO": logo_html(logo_path, pick(args.logo_text, "logo_text", "DOC")),
+        "LOGO": logo_html(logo_path, logo_text),
+        "FAVICON": favicon_html(favicon_path, logo_text),
+        "HOME_LINK": home_link_html(pick(args.home, "home"), src, out),
         "SOURCE": html.escape(src.name),
         "GENERATED": generated,
         "VERSION": VERSION,
@@ -349,9 +422,12 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("inputs", nargs="*", type=Path, help="file Markdown atau folder (semua .md di dalamnya)")
     p.add_argument("-o", "--output", type=Path, help="file HTML tujuan (hanya untuk satu input)")
+    p.add_argument("--output-dir", type=Path, help="folder tujuan semua file HTML (mis. docs/_html)")
     p.add_argument("--theme", help="nama tema (lihat --list-themes) atau path file .css")
     p.add_argument("--logo", type=Path, help="file logo (svg/png)")
     p.add_argument("--logo-text", help="teks logo jika tanpa gambar, mis. PRD, US, ADR (default DOC)")
+    p.add_argument("--favicon", type=Path, help="file favicon (svg/png) yang disematkan sebagai data URI")
+    p.add_argument("--home", help="tautan balik di header (mis. README.html atau 'none' untuk mematikan)")
     p.add_argument("--lang", help="atribut bahasa HTML (default id)")
     p.add_argument("--web-fonts", action="store_true", default=None, help="muat font web milik tema")
     p.add_argument("--template", type=Path, default=DEFAULT_TEMPLATE, help="template HTML alternatif")
@@ -364,6 +440,8 @@ def main() -> int:
         return 0
     if not args.inputs:
         p.error("butuh minimal satu file Markdown")
+    if args.output and args.output_dir:
+        p.error("--output dan --output-dir tidak bisa dipakai bersamaan")
     files: list[Path] = []
     for item in args.inputs:
         if item.is_dir():
@@ -384,7 +462,7 @@ def main() -> int:
             print(f"GAGAL {src} (file tidak ditemukan)")
             failed += 1
             continue
-        if not render(src, args.output or src.with_suffix(".html"), template, args):
+        if not render(src, template, args):
             failed += 1
     return 1 if failed else 0
 

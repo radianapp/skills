@@ -17,7 +17,19 @@ import sys
 import zipfile
 from pathlib import Path
 
-REQUIRED = [
+REQUIRED_PLAN = [
+    "README.md",
+    "docs/plan/00-vision.md",
+    "docs/plan/01-prd.md",
+    "docs/plan/02-user-stories.md",
+    "docs/plan/03-adr.md",
+    "docs/plan/04-wireframe.md",
+    "docs/plan/06-database.md",
+    "docs/plan/07-qa-uat.md",
+    "docs/plan/08-deployment.md",
+    "docs/plan/09-legal.md",
+]
+REQUIRED_LEGACY = [
     "README.md",
     "docs/01-VISION-MISSION.md",
     "docs/02-PRD.md",
@@ -54,7 +66,8 @@ def main() -> int:
         return 1
 
     problems: list[str] = []
-    for rel in REQUIRED:
+    required = REQUIRED_PLAN if (root / "docs/plan").is_dir() else REQUIRED_LEGACY
+    for rel in required:
         if not (root / rel).is_file():
             problems.append(f"berkas wajib hilang: {rel}")
 

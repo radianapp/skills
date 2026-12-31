@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26",
+  "generated": "2026-12-31",
   "version": "0.16.0",
   "repo": "radian-skills",
   "upstream": null,
@@ -739,13 +739,13 @@
       "domain": "doc",
       "type": "tool",
       "phase": "any",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "status": "active",
       "inputs": "file atau folder Markdown; opsional .doc-html-render.yaml di project",
-      "outputs": "file .html mandiri di samping file .md",
+      "outputs": "file .html mandiri di samping file .md atau di folder output_dir (mis. docs/_html/)",
       "dependencies": "Python 3.9+ dan paket markdown; Mermaid CLI (opsional); file .doc-html-render.yaml (opsional)",
       "limitations": "Bukan pembuat website; font web butuh internet; diagram Mermaid butuh mmdc; gambar dari URL eksternal tidak dimuat, diganti tautan (CSP img-src data:). Diuji di Linux dengan Python-Markdown 3.11 dan Chromium; belum di Windows, Firefox, atau Safari.",
-      "example": "Jadikan docs/prd/cuti.md versi HTML yang bisa dicetak",
+      "example": "Jadikan docs/plan/ versi HTML di docs/_html/ lengkap dengan favicon dan tombol salin kode",
       "replaced-by": "",
       "roles": [
         "tech-writer",
@@ -764,13 +764,14 @@
         "theme",
         "svg",
         "mermaid",
-        "csp"
+        "csp",
+        "favicon"
       ],
       "next": [],
       "requires": [],
       "path": "skills/doc-html-render/SKILL.md",
       "evals": {
-        "cases": 3,
+        "cases": 4,
         "last_run": "2026-12-03",
         "passed": 1,
         "total": 2,
@@ -861,6 +862,52 @@
         "total": 0,
         "status": "lulus",
         "model": "claude-sonnet-5-5"
+      }
+    },
+    {
+      "name": "doc-plan-standard",
+      "source": "repo",
+      "description": "Standar penataan dokumentasi perencanaan proyek lintas repositori: root bersih (hanya README.md dan file konfigurasi), satu folder datar docs/plan/ berisi Markdown sebagai sumber kebenaran dengan nama stabil bernomor urut tetap (00-99) tanpa sufiks versi, output render HTML dipisah ke docs/_html/ (diabaikan Git), aset bersama di docs/assets/, dan arsip aman di docs/_archive/. Pakai saat menyiapkan struktur dokumentasi proyek baru, merapikan folder docs atau root yang tercecer, menetapkan konvensi penamaan dokumen perencanaan, atau mengaudit kepatuhan struktur docs/plan/. Bukan untuk merender Markdown ke HTML (pakai doc-html-render) atau menulis isi PRD, User Stories, maupun ADR (pakai product-prd, product-user-story, atau arch-adr).",
+      "domain": "doc",
+      "type": "process",
+      "phase": "any",
+      "version": "1.0.0",
+      "status": "draft",
+      "inputs": "struktur folder proyek saat ini atau permintaan penataan dokumentasi perencanaan proyek baru maupun lama",
+      "outputs": "struktur folder docs/plan/ yang rapi, README.md dengan Document Map, .gitignore, .doc-html-render.yaml, dan arsip file lama di docs/_archive/",
+      "dependencies": "Git (opsional untuk riwayat revisi); skill doc-html-render bila perlu render HTML",
+      "limitations": "Tidak merender Markdown ke HTML (pakai doc-html-render), tidak menulis isi PRD/ADR, dan tidak pernah menghapus permanen file lama (selalu pindahkan ke docs/_archive/).",
+      "example": "Rapikan folder docs proyek ini ke standar docs/plan/ agar tidak tercecer lagi",
+      "replaced-by": "",
+      "roles": [
+        "product-manager",
+        "architect",
+        "tech-writer",
+        "developer",
+        "lead-agent"
+      ],
+      "tags": [
+        "docs",
+        "plan",
+        "standard",
+        "structure",
+        "naming",
+        "archive",
+        "sop",
+        "markdown"
+      ],
+      "next": [
+        "doc-html-render"
+      ],
+      "requires": [],
+      "path": "skills/doc-plan-standard/SKILL.md",
+      "evals": {
+        "cases": 2,
+        "last_run": "2026-12-31",
+        "passed": 0,
+        "total": 0,
+        "status": "lulus",
+        "model": "claude-haiku-5-5"
       }
     },
     {
@@ -1340,7 +1387,7 @@
       "domain": "ops",
       "type": "process",
       "phase": "release",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "status": "active",
       "inputs": "aplikasi siap rilis, akses server, domain",
       "outputs": "server terkonfigurasi, service berjalan, langkah rollback",
@@ -1557,11 +1604,11 @@
       "domain": "product",
       "type": "process",
       "phase": "discover",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "active",
       "inputs": "ide produk mentah (bebas bentuk); target pengguna; batasan tim, waktu, dan biaya; keputusan yang sudah dibuat",
-      "outputs": "folder blueprint (README + docs/01-10 Markdown, render HTML, opsional diagram alur) dan satu ZIP; ringkasan keputusan dan asumsi; handoff",
-      "dependencies": "Opsional: doc-html-render untuk HTML, product-prd/product-user-story/arch-adr/design-wireframe-spec untuk memperdalam tiap dokumen; Python 3 untuk scripts/pack_blueprint.py",
+      "outputs": "folder blueprint berstandar docs/plan/ (README.md + docs/plan/00-09 Markdown + opsional 10-workflow.html + render HTML ke docs/_html/) dan satu ZIP; ringkasan keputusan dan asumsi; handoff",
+      "dependencies": "Opsional: doc-plan-standard untuk tata letak, doc-html-render untuk HTML ke docs/_html/, product-prd/product-user-story/arch-adr/design-wireframe-spec untuk pendalaman; Python 3 untuk scripts/pack_blueprint.py",
       "limitations": "Menghasilkan blueprint tingkat konsep, bukan desain final per fitur; angka pasar dan biaya yang tidak diberikan user ditandai asumsi, bukan dikarang; tidak menulis kode atau menyetujui keputusan atas nama user",
       "example": "Aku punya ide aplikasi pelacak harga tanah per kecamatan, tim cuma 2 orang. Bantu brainstorming, kritik jujur, lalu buatkan paket blueprint lengkapnya",
       "replaced-by": "",
@@ -1580,6 +1627,8 @@
         "documentation-bundle"
       ],
       "next": [
+        "doc-plan-standard",
+        "doc-html-render",
         "product-prd",
         "product-user-story",
         "arch-adr",
@@ -2131,7 +2180,7 @@
       "domain": "stack",
       "type": "knowledge",
       "phase": "build",
-      "version": "3.0.0",
+      "version": "3.1.0",
       "status": "active",
       "inputs": "kode Django dan kebutuhan proses latar belakang",
       "outputs": "task, konfigurasi queue/worker/beat, dan test",
@@ -2712,6 +2761,52 @@
         "total": 0,
         "status": "lulus",
         "model": "default CLI"
+      }
+    },
+    {
+      "name": "stack-redis",
+      "source": "repo",
+      "description": "Panduan Redis produksi untuk Django dan Celery pada VPS tunggal maupun multi-app: isolasi 4 lapis (nomor DB khusus, global_keyprefix Kombu, queue dan nodename worker unik, KEY_PREFIX cache), pemisahan broker vs cache (maxmemory-policy noeviction vs LRU), hardening bind/ACL/Docker-UFW, serta healthcheck dan diagnostik tabrakan worker (DuplicateNodenameWarning, unregistered task, job macet queued). Pakai saat menyiapkan Redis untuk cache atau broker, menjalankan beberapa aplikasi di satu VPS/Redis bersama, mengaudit kesehatan Redis/Celery, atau men-debug task yang hilang atau macet di antrean. Bukan untuk desain antrean non-Redis (RabbitMQ/Kafka) atau clustering Redis Cluster/Sentinel skala besar.",
+      "domain": "stack",
+      "type": "knowledge",
+      "phase": "build",
+      "version": "1.0.0",
+      "status": "active",
+      "inputs": "konfigurasi Django/Celery atau topologi server (single-app vs multi-app di satu VPS)",
+      "outputs": "konfigurasi Redis cache/broker terisolasi, unit worker/beat aman, checklist healthcheck, atau analisis akar masalah antrean",
+      "dependencies": "Redis 7+, Django 5.2+/6.x, Celery 5.4+/5.7+, redis-py 5+; opsional radian-kit (@local/redis-foundation)",
+      "limitations": "Fokus Redis single-node/shared-VPS untuk Django cache dan Celery broker. Tidak mencakup Redis Cluster, Sentinel HA, atau arsitektur Redis Streams lintas layanan.",
+      "example": "Siapkan konfigurasi Redis dan Celery yang aman untuk 3 aplikasi Django di satu VPS agar antrean tidak saling bentrok",
+      "replaced-by": "",
+      "roles": [
+        "developer",
+        "devops",
+        "architect"
+      ],
+      "tags": [
+        "redis",
+        "celery",
+        "cache",
+        "broker",
+        "multi-app",
+        "isolation",
+        "healthcheck",
+        "systemd",
+        "docker"
+      ],
+      "next": [
+        "stack-celery",
+        "ops-deploy-vps"
+      ],
+      "requires": [],
+      "path": "skills/stack-redis/SKILL.md",
+      "evals": {
+        "cases": 2,
+        "last_run": "2026-12-27",
+        "passed": 2,
+        "total": 2,
+        "status": "lulus",
+        "model": "claude-haiku-5-5"
       }
     },
     {

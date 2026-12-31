@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: cleanup-messy-docs
+expected_outcome: |
+  Reorganizes scattered root and docs/ files into a flat docs/plan/ folder using stable numbered
+  Markdown filenames without version suffixes, moves generated HTML files to docs/_html/ (added to
+  .gitignore), archives legacy files into docs/_archive/ without permanent deletion, and updates
+  README.md Document Map links.

@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="doc-html-render {{VERSION}}">
 <title>{{TITLE}}</title>
+{{FAVICON}}
 {{HEAD_EXTRA}}
 <script>/* skills-check: ignore[SEC-SVG-SCRIPT] tema awal dan preferensi pembaca */
 (function () {
@@ -49,6 +50,8 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
   border-radius: 8px; background: var(--logo-bg); color: var(--logo-fg); font: 700 13px/1 var(--font-ui); letter-spacing: .04em; }
 .logo.has-img { background: none; padding: 0; }
 .logo img { height: 32px; width: auto; display: block; }
+.home-link { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-soft); color: var(--fg); text-decoration: none; font: 600 12px/1 var(--font-ui); white-space: nowrap; }
+.home-link:hover { border-color: var(--accent); color: var(--accent); }
 .doc-title { font: 600 15px/1.2 var(--font-display); color: var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tools { margin-left: auto; display: flex; align-items: center; gap: 4px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0;
@@ -96,6 +99,10 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
 .content a { color: var(--accent); }
 .content code { font-family: var(--font-mono); font-size: .88em;
   background: var(--code-bg); padding: .12em .35em; border-radius: 4px; }
+.code-wrap { position: relative; margin: 0 0 1rem; }
+.code-wrap pre { margin: 0; }
+.btn-copy { position: absolute; top: 8px; right: 8px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--muted); font: 600 11px/1 var(--font-ui); cursor: pointer; opacity: .85; }
+.btn-copy:hover { opacity: 1; color: var(--accent); border-color: var(--accent); }
 .content pre { background: var(--code-bg); padding: 1rem; border: 1px solid var(--border); border-radius: 8px; overflow: auto; line-height: 1.5; }
 .content pre code { background: none; padding: 0; }
 .table-wrap { overflow-x: auto; margin: 0 0 1.25rem; border: 1px solid var(--border); border-radius: 8px; }
@@ -129,7 +136,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
   :root, [data-theme="dark"] { --bg: #fff; --bg-soft: #f3f4f6; --fg: #000; --muted: #444; --border: #bbb;
     --accent: #1d4ed8; --accent-soft: #eef2ff; --code-bg: #f4f4f4; }
   html { font-size: 11pt; }
-  .topbar, .sidebar, .backdrop, .skip { display: none !important; }
+  .topbar, .sidebar, .backdrop, .skip, .home-link, .btn-copy { display: none !important; }
   .main { margin: 0 !important; padding: 0 !important; transition: none !important; }
   .content, .doc-footer { max-width: none; }
   .content h2, .content h3, .content h4 { break-after: avoid; }
@@ -151,7 +158,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
   <button class="btn" id="btn-menu" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Tampilkan atau sembunyikan daftar isi" title="Daftar isi">
     <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
   </button>
-  <div class="brand">{{LOGO}}<span class="doc-title">{{TITLE}}</span></div>
+  {{HOME_LINK}}<div class="brand">{{LOGO}}<span class="doc-title">{{TITLE}}</span></div>
   <div class="tools">
     <button class="btn" id="btn-font-dec" type="button" aria-label="Perkecil huruf" title="Perkecil huruf">A−</button>
     <button class="btn btn-label" id="btn-font-reset" type="button" aria-label="Ukuran huruf normal" title="Kembalikan ukuran huruf">100%</button>
@@ -198,6 +205,24 @@ body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.65; fo
     if (t.parentNode.classList.contains('table-wrap')) return;
     var w = document.createElement('div'); w.className = 'table-wrap';
     t.parentNode.insertBefore(w, t); w.appendChild(t);
+  });
+
+  /* tombol salin kode */
+  content.querySelectorAll('pre').forEach(function (pre) {
+    if (pre.parentNode.classList.contains('code-wrap')) return;
+    var w = document.createElement('div'); w.className = 'code-wrap';
+    pre.parentNode.insertBefore(w, pre); w.appendChild(pre);
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'btn-copy';
+    b.textContent = 'Salin'; b.setAttribute('aria-label', 'Salin kode');
+    b.addEventListener('click', function () {
+      var text = (pre.querySelector('code') || pre).textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          b.textContent = 'Tersalin'; setTimeout(function () { b.textContent = 'Salin'; }, 1500);
+        }).catch(function () {});
+      }
+    });
+    w.appendChild(b);
   });
 
   /* daftar isi dari h2 (bab) dan h3 (sub bab) */

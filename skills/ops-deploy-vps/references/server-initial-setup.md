@@ -182,7 +182,8 @@ EnvironmentFile=/home/appuser/apps/myapp/.env
 ExecStart=/home/appuser/apps/myapp/repo/.venv/bin/celery -A config worker \
     --loglevel=INFO \
     --logfile=/home/appuser/apps/myapp/logs/celery-worker.log \
-    -Q default,high_priority
+    -Q myapp,myapp-high \
+    --hostname myapp-worker@%H
 Restart=on-failure
 RestartSec=5
 # Beri waktu task yang sedang jalan untuk selesai (warm shutdown) saat stop/restart
@@ -191,6 +192,10 @@ TimeoutStopSec=300
 [Install]
 WantedBy=multi-user.target
 ```
+
+> **Multi-app di satu VPS:** Jangan pernah memakai queue bawaan `celery`/`default` atau
+> `--hostname celery@%H` pada Redis bersama; lihat `stack-redis` untuk isolasi 4 lapis dan
+> verifikasi `celery -A config inspect ping` (nol worker asing & nol `DuplicateNodenameWarning`).
 
 ```ini
 # /etc/systemd/system/myapp-celery-beat.service
@@ -204,9 +209,10 @@ User=appuser
 Group=appuser
 WorkingDirectory=/home/appuser/apps/myapp/repo
 EnvironmentFile=/home/appuser/apps/myapp/.env
+StateDirectory=myapp-beat
 ExecStart=/home/appuser/apps/myapp/repo/.venv/bin/celery -A config beat \
     --loglevel=INFO \
-    --scheduler django_celery_beat.schedulers:DatabaseScheduler \
+    --schedule=/var/lib/myapp-beat/celerybeat-schedule \
     --logfile=/home/appuser/apps/myapp/logs/celery-beat.log
 Restart=on-failure
 RestartSec=5

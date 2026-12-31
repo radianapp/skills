@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: diagnose-stuck-queue-collision
+expected_outcome: |
+  The agent identifies that the stuck queued job and DuplicateNodenameWarning with another app's worker replying to `inspect ping` are caused by cross-app Redis broker/queue collision (foreign worker consuming and dropping unregistered tasks). It gives safe diagnostic steps before restarting, recommends isolating Redis DB + global_keyprefix + queue + nodename, and notes that restarting alone will not re-run a lost task whose queue depth is already 0 so the stuck job must be cancelled and re-triggered.

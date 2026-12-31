@@ -3,7 +3,7 @@ name: stack-celery
 description: >-
   Panduan Celery 5 untuk background task di Django 6: setup dan pengaturan aman (acks_late, time limit, visibility timeout), pemisahan queue dan worker, retry dengan backoff hanya untuk error sementara, idempotensi berbasis constraint database, Celery Beat tanpa django-celery-beat, canvas (chain, group, chord), worker di Docker Compose, monitoring (Flower, inspect ping), dan pola status task untuk HTMX. Pakai saat menulis atau meninjau task asynchronous, job terjadwal, antrian, atau worker, dan saat proses berat (ekspor, AI inference, webhook, crawling) perlu dipindah dari request. Bukan untuk desain antrian lintas sistem tanpa Celery.
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   status: active
   domain: stack
   type: knowledge
@@ -15,7 +15,7 @@ metadata:
   dependencies: "Celery 5.7+, Redis 7+, Django 6.x, skill stack-django"
   limitations: "Tidak membahas orkestrasi antrian lintas sistem non-Celery. django-celery-beat belum mendukung Django 6.1 (2.9.0: Django<6.1)"
   example: "Pindahkan ekspor laporan Excel ke background task dengan status di database dan retry"
-  last-reviewed: "2026-12-02"
+  last-reviewed: "2026-12-27"
 ---
 # Celery
 
@@ -36,7 +36,7 @@ metadata:
 1. **Idempotensi wajib**, dijamin oleh **constraint unik atau update bersyarat di database**, bukan `exists()` lalu `create()` (dua task bersamaan lolos keduanya).
 2. **Kirim ID, bukan objek**, sebagai argumen task. Argumen harus JSON-serializable (UUID dikirim sebagai `str`). Jangan pernah mengaktifkan pickle.
 3. **Kirim task setelah commit**: `transaction.on_commit(lambda: task.delay(str(obj.pk)))`.
-4. **Queue terpisah menurut tujuan**, dan **setiap queue punya worker** yang menjalankannya (`-Q`). Task ke queue tanpa worker menumpuk diam-diam.
+4. **Queue terpisah menurut tujuan dan terisolasi per aplikasi**, dan **setiap queue punya worker** yang menjalankannya (`-Q`). Pada VPS multi-app yang berbagi Redis, jangan memakai queue generik `celery`/`default` maupun nodename `celery@%H` — pakai slug aplikasi (`<slug>`, `global_keyprefix: "<slug>:celery:"`, dan `-n <slug>-worker@%H`) agar worker aplikasi lain tidak mencuri task dan membuangnya sebagai `unregistered task` (lihat `stack-redis`). Task ke queue tanpa worker menumpuk diam-diam.
 5. **Retry dengan backoff hanya untuk error sementara** (timeout, 5xx, 429). Error logika dan 4xx gagal langsung.
 6. **Status task di database, bukan di `AsyncResult`.** Polling HTMX membaca model milik user, bukan `task_id` mentah.
 7. **Time limit di semua task**, `acks_late` + `reject_on_worker_lost`, dan `visibility_timeout` Redis lebih besar dari task/ETA terlama.
@@ -56,7 +56,7 @@ metadata:
 - [ ] Task idempoten; kuncinya constraint unik atau `update(...)` bersyarat
 - [ ] `autoretry_for` hanya exception sementara; 4xx tidak diulang; `retry_backoff` + `retry_jitter` + `max_retries`
 - [ ] Argumen: ID `str`, tanpa objek model; `transaction.on_commit` bila dipanggil di dalam transaksi
-- [ ] Queue lewat `CELERY_TASK_ROUTES`, dan ada worker `-Q` untuk setiap queue
+- [ ] Queue lewat `CELERY_TASK_ROUTES`, dan ada worker `-Q` untuk setiap queue; pada VPS multi-app pakai `CELERY_TASK_DEFAULT_QUEUE = "<slug>"`, `global_keyprefix: "<slug>:celery:"`, DB Redis terpisah, dan nodename `-n <slug>-worker@%H` (lihat `stack-redis`)
 - [ ] `time_limit`/`soft_time_limit` sesuai task berat (override per task); `SoftTimeLimitExceeded` ditangani
 - [ ] `visibility_timeout` > task/ETA terlama; Redis `maxmemory-policy noeviction` bila Redis dipakai sebagai broker
 - [ ] Jadwal di `CELERY_BEAT_SCHEDULE`; beat tepat **satu** instance; nama task memakai path lengkap `apps.<app>.tasks.<fn>`
@@ -80,4 +80,4 @@ metadata:
 
 ---
 
-*Stack: Django 6 + Celery 5.7 + Redis, beat bawaan, deploy Docker Compose atau systemd. Lihat `stack-django` (service layer, `references/docker.md`) dan `stack-postgresql` (backup/partisi terjadwal).*
+*Stack: Django 6 + Celery 5.7 + Redis, beat bawaan, deploy Docker Compose atau systemd. Lihat `stack-redis` (isolasi multi-app, hardening, & healthcheck broker/cache), `stack-django` (service layer, `references/docker.md`), dan `stack-postgresql` (backup/partisi terjadwal).*

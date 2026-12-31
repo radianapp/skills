@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: favicon-and-output-dir
+expected_outcome: |
+  Renders Markdown into docs/_html/ using output_dir from .doc-html-render.yaml (keeping docs/plan/
+  free of .html files), embeds a data-URI favicon (from favicon: or fallback monogram), includes
+  a Copy button on fenced code blocks, and adds a back-to-README link when README.html is present.

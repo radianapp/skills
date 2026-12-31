@@ -34,6 +34,10 @@ process_job.delay(job)                   # kirim str(job.pk)
 # SALAH: queue di-route ke nama yang tidak punya worker
 CELERY_TASK_ROUTES = {"apps.reports.tasks.*": {"queue": "reports"}}   # tanpa worker -Q reports: task menumpuk diam-diam
 
+# SALAH: beberapa aplikasi di satu VPS berbagi Redis DB /0 + queue bawaan "celery" + nodename "celery@%H"
+# Akibat: worker app lain mencuri task lalu membuangnya sebagai "Received unregistered task" dan muncul DuplicateNodenameWarning
+# BENAR: pisahkan DB Redis + global_keyprefix "<slug>:celery:" + CELERY_TASK_DEFAULT_QUEUE="<slug>" + -Q <slug> -n <slug>-worker@%H (lihat stack-redis)
+
 # SALAH: hardcode queue di kode
 crawl_page.apply_async(args=[url], queue="crawling")                  # pakai CELERY_TASK_ROUTES
 

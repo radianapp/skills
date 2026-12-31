@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-27",
+  "passed": 2,
+  "total": 2,
+  "unit": "case",
+  "status": "lulus",
+  "exit_code": 0,
+  "pass_rate": 1,
+  "mode": "cepat",
+  "mean_delta": null,
+  "threshold": 1,
+  "cases": [
+    {
+      "case": "diagnose-stuck-queue-collision",
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
+    },
+    {
+      "case": "multi-app-shared-redis",
+      "score": 1,
+      "pass_rate": 1,
+      "delta": null,
+      "runs": 1,
+      "run_errors": 0,
+      "failed_graders": [],
+      "not_run": false
+    }
+  ],
+  "runner": "claude plugin eval",
+  "model": "claude-haiku-5-5",
+  "judge_model": "default (haiku)",
+  "details": "evals/results/last-run-result.json",
+  "previous": {
+    "date": "2026-12-27",
+    "passed": 0,
+    "total": 0,
+    "unit": "case",
+    "status": "lulus",
+    "exit_code": 1,
+    "pass_rate": 0,
+    "mode": "cepat",
+    "mean_delta": null,
+    "threshold": 1,
+    "cases": [],
+    "runner": "claude plugin eval",
+    "model": "claude-haiku-5-5",
+    "judge_model": "default (haiku)",
+    "details": "evals/results/last-run-result.json"
+  }
+}

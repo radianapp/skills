@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: init-new-project
+expected_outcome: |
+  Creates clean project documentation layout: root has README.md (with Document Map), .gitignore
+  containing docs/_html/, and .doc-html-render.yaml. docs/plan/ contains stable numbered Markdown
+  files without -vXX.RR suffixes, plus docs/assets/, docs/_html/, and docs/_archive/.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: multi-app-shared-redis
+expected_outcome: |
+  The agent configures Redis and Celery for two Django apps sharing one VPS Redis server using 4-layer isolation: separate Redis DB indexes (not sharing /0), Kombu global_keyprefix per app, unique default queue/exchange/routing key per app (not celery/default), unique worker nodename (<slug>-worker@%H) with explicit -Q flag, unique Django cache KEY_PREFIX, and separated broker vs cache eviction policy guidance. It does not hardcode credentials or expose Redis port 6379 publicly.
