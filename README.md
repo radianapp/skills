@@ -22,10 +22,13 @@ catalog.json                   # katalog untuk mesin (generated)
 local/                         # file pribadi, tidak di-commit
 ```
 
-## CLI `skill`
+## CLI `skills`
 
-Semua pengelolaan lewat satu perintah: `.\skill.ps1` (PowerShell), `skill.cmd` (cmd),
-atau `./skill.sh` (Linux/macOS/Git Bash). Tanpa argumen akan tampil **menu interaktif**.
+Semua pengelolaan lewat satu perintah global **`skills`**: `.\skills.ps1` (PowerShell),
+`skills.cmd` (cmd), atau `./skills.sh` (Linux/macOS/Git Bash — memakai bentuk jamak
+`skills` agar tidak bentrok dengan `/usr/bin/skill` bawaan Linux). Wrapper lama
+(`skill.ps1`/`skill.cmd`/`skill.sh`) tetap dipertahankan untuk kompatibilitas. Tanpa
+argumen akan tampil **menu interaktif**.
 
 ```bash
 skill doctor                         # cek Python, paket, git, AI CLI
@@ -64,10 +67,20 @@ Jalankan `skill home --apply` sekali. Skill `meta-skill-library` (ikut terpasang
 AI di project mana pun untuk mengubah skill di repo ini lewat `$SKILLS_HOME`, bukan
 mengedit salinan di `~/.agents/skills` atau `~/.claude/skills` yang akan tertimpa saat sync.
 
-### Instalasi global Windows
+### Instalasi global (Windows & Linux/macOS)
 
-Untuk Windows, `install-global.ps1` menetapkan `SKILLS_HOME`, menambahkan repo ke `PATH`
-user, dan memasang skill ke seluruh target global yang didukung:
+Untuk **Linux/macOS**, `install-global.sh` menetapkan `SKILLS_HOME`, membuat symlink
+`~/.local/bin/skills` (tidak menyentuh `/usr/bin/skill`), dan memasang skill ke seluruh
+target global:
+
+```bash
+chmod +x ./install-global.sh ./skills.sh
+./install-global.sh           # tambahkan --dry-run untuk melihat rencana
+```
+
+Untuk **Windows**, `install-global.ps1` menetapkan `SKILLS_HOME`, menambahkan repo ke
+`PATH` user (sehingga perintah `skills` langsung tersedia), dan memasang skill ke seluruh
+target global yang didukung:
 
 ```powershell
 .\install-global.ps1

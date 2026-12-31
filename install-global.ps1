@@ -26,6 +26,7 @@ $env:Path = "$repo;$env:Path"
 
 Write-Host "Repository : $repo"
 Write-Host "SKILLS_HOME: $repo"
+Write-Host "CLI Command: skills (skills.ps1 / skills.cmd)"
 Write-Host "Targets    : $($Targets -join ', ')"
 
 $python = Get-Command python -ErrorAction SilentlyContinue
@@ -61,5 +62,6 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host "`nCatatan:"
+Write-Host "- Perintah CLI global yang disarankan: skills --help (konsisten dengan Linux/macOS; skill.ps1/skill.cmd tetap dipertahankan untuk kompatibilitas)."
 Write-Host "- Claude Desktop/claude.ai tidak memakai folder ini; skill perlu diunggah sebagai ZIP."
 Write-Host "- Buka terminal baru agar perubahan PATH/SKILLS_HOME diterima aplikasi lain."
